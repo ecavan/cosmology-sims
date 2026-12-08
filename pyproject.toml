@@ -1,0 +1,27 @@
+[build-system]
+requires = ["maturin>=1.5,<2"]
+build-backend = "maturin"
+
+[project]
+name = "cosmosims"
+version = "2.0.0"
+description = "Gravity and fields-on-gravity simulations on a laptop: particle mesh, scalar fields, background cosmology and likelihoods. Rust core, Python front."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Elijah Cavan" }]
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.22", "scipy>=1.8"]
+classifiers = ["Programming Language :: Rust", "Programming Language :: Python :: 3", "Topic :: Scientific/Engineering :: Astronomy", "License :: OSI Approved :: MIT License"]
+
+[project.optional-dependencies]
+mcmc = ["emcee>=3"]
+plot = ["matplotlib>=3.5"]
+all = ["emcee>=3", "matplotlib>=3.5"]
+test = ["pytest", "emcee>=3", "matplotlib>=3.5"]
+
+[tool.maturin]
+manifest-path = "crates/py/Cargo.toml"
+python-source = "python"
+module-name = "cosmosims._core"
+features = ["pyo3/extension-module"]
+include = [{ path = "python/cosmosims/data/*.npz", format = ["sdist", "wheel"] }]

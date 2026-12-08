@@ -1,6 +1,385 @@
+//! cosmosims._core: the Rust crates exposed to Python. The friendly API is in python/cosmosims.
+
+use ::background as bgcore;
+use bgcore::effective::{anchored_omega_m, fit_cpl, w_eff, Z_STAR};
+use bgcore::{Cosmo, DarkEnergy};
+use fields::pm_coupling::run_with_pm;
+use fields::symmetron::{DensityBracket, Model, Symmetron};
+use gravity::cosmo::Background as PmBackground;
+use gravity::ics::{linear_field as lin_field, transfer_eh_nowiggle, LinearSpectrum};
+use gravity::pm::{Pm, PmSchedule};
+use numpy::{PyArray1, PyArray2, PyArray3, PyArrayMethods, PyReadonlyArray1, PyReadonlyArray3, PyUntypedArrayMethods};
+use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
+use std::collections::HashMap;
+
+// ---------------------------------------------------------------- background (cosmo_bg.Cosmology, unchanged API)
+
+#[pyclass(name = "Background", skip_from_py_object)]
+#[derive(Clone)]
+struct PyBackground {
+    inner: Cosmo,
+}
+
+#[pymethods]
+impl PyBackground {
+    #[new]
+    #[pyo3(signature = (h=0.6736, ombh2=0.02237, omch2=0.1200, neff=3.044, tcmb=2.7255, model="lcdm", w0=-1.0, wa=0.0, nu=0.0, m_nu=0.0, z1=1.0, z2=2.0))]
+    #[allow(clippy::too_many_arguments)]
+    fn new(h: f64, ombh2: f64, omch2: f64, neff: f64, tcmb: f64, model: &str, w0: f64, wa: f64, nu: f64, m_nu: f64,
+           z1: f64, z2: f64) -> PyResult<Self> {
+        let de = DarkEnergy::from_name(model, w0, wa, nu, z1, z2).map_err(PyValueError::new_err)?;
+        Ok(PyBackground { inner: Cosmo { h, omega_b: ombh2, omega_c: omch2, t_cmb: tcmb, n_eff: neff, m_nu, de } })
+    }
+    fn e_of_z(&self, zs: Vec<f64>) -> Vec<f64> {
+        zs.iter().map(|&z| self.inner.e_of_z(z)).collect()
+    }
+    fn d_m(&self, zs: Vec<f64>) -> Vec<f64> {
+        self.inner.d_c_many(&zs)
+    }
+    fn d_h(&self, zs: Vec<f64>) -> Vec<f64> {
+        zs.iter().map(|&z| self.inner.d_h(z)).collect()
+    }
+    fn d_l(&self, zs: Vec<f64>) -> Vec<f64> {
+        zs.iter().zip(self.inner.d_c_many(&zs)).map(|(&z, d)| (1.0 + z) * d).collect()
+    }
+    fn d_v(&self, zs: Vec<f64>) -> Vec<f64> {
+        zs.iter().map(|&z| self.inner.d_v(z)).collect()
+    }
+    fn z_drag_eh98(&self) -> f64 {
+        self.inner.z_drag_eh98()
+    }
+    /// Sound horizon r_s(z) [Mpc] without recombination physics (use ratios).
+    fn sound_horizon(&self, z: f64) -> f64 {
+        self.inner.sound_horizon(z)
+    }
+    fn r_d_integral(&self) -> f64 {
+        self.inner.r_d_integral()
+    }
+    fn omegas(&self) -> HashMap<&'static str, f64> {
+        let o = self.inner.omegas();
+        HashMap::from([("b", o.b), ("c", o.c), ("gamma", o.gamma), ("nu", o.nu), ("r", o.r), ("nu_m", o.nu_m), ("de", o.de)])
+    }
+    /// Observer's effective w(z) with matter anchored at z_anchor.
+    #[pyo3(signature = (zs, z_anchor=Z_STAR))]
+    fn w_eff(&self, zs: Vec<f64>, z_anchor: f64) -> Vec<f64> {
+        let om = anchored_omega_m(&self.inner, z_anchor);
+        zs.iter().map(|&z| w_eff(&self.inner, 1.0 / (1.0 + z), om)).collect()
+    }
+    /// CPL projection (w0, wa, rms) of the observer's dark energy over (0, z_max].
+    #[pyo3(signature = (z_max=2.5, n=400, z_anchor=Z_STAR))]
+    fn fit_cpl(&self, z_max: f64, n: usize, z_anchor: f64) -> Option<(f64, f64, f64)> {
+        let om = anchored_omega_m(&self.inner, z_anchor);
+        fit_cpl(&self.inner, om, z_max, n).map(|f| (f.w0, f.wa, f.rms))
+    }
+    fn __repr__(&self) -> String {
+        format!("{:?}", self.inner)
+    }
+}
+
+// ---------------------------------------------------------------- linear field and spectrum
+
+fn spec(om: f64, ob: f64, h: f64, ns: f64, sigma8: f64) -> LinearSpectrum {
+    LinearSpectrum { om, ob, h, ns, sigma8 }
+}
+
+fn contiguous<T: numpy::Element + Clone, D: numpy::ndarray::Dimension>(a: &numpy::PyReadonlyArray<'_, T, D>, what: &str) -> PyResult<Vec<T>> {
+    a.as_slice().map(|s| s.to_vec()).map_err(|_| PyValueError::new_err(format!("{what} must be C-contiguous")))
+}
+
+/// Gaussian linear density contrast today on an n^3 grid (gravity::ics; same draws as make_density.py).
+#[pyfunction]
+#[pyo3(signature = (n, boxl, seed, smooth=0.0, om=0.315, ob=0.049, h=0.674, ns=0.965, sigma8=0.811, threads=4))]
+#[allow(clippy::too_many_arguments)]
+fn linear_field<'py>(py: Python<'py>, n: usize, boxl: f64, seed: u64, smooth: f64, om: f64, ob: f64, h: f64, ns: f64,
+                     sigma8: f64, threads: usize) -> PyResult<Bound<'py, PyArray3<f64>>> {
+    if !n.is_power_of_two() {
+        return Err(PyValueError::new_err("n must be a power of two"));
+    }
+    let s = spec(om, ob, h, ns, sigma8);
+    let (g, _) = py.detach(|| lin_field(n, boxl, seed, smooth, &s, threads));
+    PyArray1::from_vec(py, g).reshape([n, n, n])
+}
+
+/// Linear P(k) today in (Mpc/h)^3 (EH no-wiggle, normalised to sigma8), k in h/Mpc.
+#[pyfunction]
+#[pyo3(signature = (k, om=0.315, ob=0.049, h=0.674, ns=0.965, sigma8=0.811))]
+fn linear_pk(k: Vec<f64>, om: f64, ob: f64, h: f64, ns: f64, sigma8: f64) -> Vec<f64> {
+    let s = spec(om, ob, h, ns, sigma8);
+    let a = s.amplitude();
+    k.iter().map(|&k| if k > 0.0 { a * k.powf(ns) * transfer_eh_nowiggle(k, om, ob, h).powi(2) } else { 0.0 }).collect()
+}
+
+/// Linear growth factor D(a), D(1) = 1 (the particle mesh's flat LCDM background).
+#[pyfunction]
+fn growth(om: f64, a: f64) -> f64 {
+    PmBackground::lcdm(om).growth(a)
+}
+
+/// Power spectrum of a grid in shells one fundamental wide: (k, P, modes). `order` divides out the assignment window.
+#[pyfunction]
+#[pyo3(signature = (grid, boxl, order=0, threads=4))]
+fn power_spectrum(py: Python<'_>, grid: PyReadonlyArray3<f64>, boxl: f64, order: i32, threads: usize) -> PyResult<(Vec<f64>, Vec<f64>, Vec<usize>)> {
+    let n = grid.shape()[0];
+    let g = contiguous(&grid, "grid")?;
+    let r = py.detach(|| analysis::power_spectrum(&g, n, boxl, order, threads));
+    Ok((r.iter().map(|v| v.0).collect(), r.iter().map(|v| v.1).collect(), r.iter().map(|v| v.2).collect()))
+}
+
+// ---------------------------------------------------------------- particle mesh
+
+#[pyclass(name = "Pm")]
+struct PyPm {
+    inner: Pm,
+}
+
+#[pymethods]
+impl PyPm {
+    /// Particles on the np^3 grid of `delta0` (linear contrast today), Zel'dovich-displaced to a_init. Force mesh = np^3.
+    #[new]
+    #[pyo3(signature = (delta0, boxl, om=0.315, a_init=0.02, threads=4, deconv=2))]
+    fn new(py: Python<'_>, delta0: PyReadonlyArray3<f64>, boxl: f64, om: f64, a_init: f64, threads: usize, deconv: i32) -> PyResult<Self> {
+        let np = delta0.shape()[0];
+        let d = contiguous(&delta0, "delta0")?;
+        let inner = py.detach(|| Pm::zeldovich(np, np, boxl, PmBackground::lcdm(om), &d, a_init, threads, deconv));
+        Ok(PyPm { inner })
+    }
+    #[getter]
+    fn a(&self) -> f64 {
+        self.inner.a
+    }
+    #[getter]
+    fn np(&self) -> usize {
+        self.inner.np
+    }
+    /// One kick-drift-kick step to scale factor a1.
+    fn step_to(&mut self, py: Python<'_>, a1: f64) {
+        let p = &mut self.inner;
+        py.detach(|| p.step_to(a1));
+    }
+    /// Steps uniform in ln a from the current a to a_end.
+    fn run_to(&mut self, py: Python<'_>, a_end: f64, steps: usize) {
+        let p = &mut self.inner;
+        py.detach(|| p.run_to(a_end, steps));
+    }
+    /// Comoving positions (N, 3), Mpc/h, f32.
+    fn positions<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyArray2<f32>>> {
+        PyArray1::from_slice(py, &self.inner.x).reshape([self.inner.x.len() / 3, 3])
+    }
+    /// Momenta p = a^2 dx/dt (N, 3), f32.
+    fn momenta<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyArray2<f32>>> {
+        PyArray1::from_slice(py, &self.inner.p).reshape([self.inner.p.len() / 3, 3])
+    }
+    /// 1 + delta on an n^3 grid (TSC), Gaussian-filtered with radius r_s (Mpc/h; 0 = none).
+    #[pyo3(signature = (n, r_s=0.0))]
+    fn density<'py>(&self, py: Python<'py>, n: usize, r_s: f64) -> PyResult<Bound<'py, PyArray3<f64>>> {
+        let p = &self.inner;
+        let d = py.detach(|| p.density(n, r_s));
+        PyArray1::from_vec(py, d).reshape([n, n, n])
+    }
+    /// Mass deposit (1 + delta) with assignment order 1 (NGP), 2 (CIC) or 3 (TSC), unfiltered.
+    #[pyo3(signature = (n, order=3))]
+    fn deposit<'py>(&self, py: Python<'py>, n: usize, order: i32) -> PyResult<Bound<'py, PyArray3<f64>>> {
+        let p = &self.inner;
+        let d = py.detach(|| p.deposit(n, order));
+        PyArray1::from_vec(py, d).reshape([n, n, n])
+    }
+    fn release_buffers(&mut self) {
+        self.inner.release_buffers();
+    }
+}
+
+// ---------------------------------------------------------------- symmetron on the particle-mesh density
+
+/// The symmetron field on a particle-mesh density, set up exactly as `symm --density pm`.
+#[pyclass(name = "SymmetronPm")]
+struct PySymmetronPm {
+    s: Symmetron,
+    p: Pm,
+    sched: PmSchedule,
+    g32: Vec<f32>,
+    refresh: usize,
+    r_s: f64,
+}
+
+#[pymethods]
+impl PySymmetronPm {
+    #[new]
+    #[pyo3(signature = (delta0, boxl, n, lc, zstar, z_end, r_s, om=0.315, pmsteps=200, pm_a_init=0.02, a_init=None,
+                        deconv=2, cap=30.0, cfl=0.4, refresh=4, amp=1e-4, lseed=1, noise=0, threads=4))]
+    #[allow(clippy::too_many_arguments)]
+    fn new(py: Python<'_>, delta0: PyReadonlyArray3<f64>, boxl: f64, n: usize, lc: f64, zstar: f64, z_end: f64, r_s: f64,
+           om: f64, pmsteps: usize, pm_a_init: f64, a_init: Option<f64>, deconv: i32, cap: f64, cfl: f64, refresh: usize,
+           amp: f64, lseed: u64, noise: u64, threads: usize) -> PyResult<Self> {
+        let np = delta0.shape()[0];
+        let d = contiguous(&delta0, "delta0")?;
+        let dx = boxl / n as f64;
+        if dx > 0.75 * lc {
+            return Err(PyValueError::new_err(format!("lattice too coarse: need dx <= 0.75 L_C (dx = {dx}, L_C = {lc})")));
+        }
+        let a_star = 1.0 / (1.0 + zstar);
+        let a_init = a_init.unwrap_or((0.4 * a_star).min(0.3));
+        if pm_a_init > a_init {
+            return Err(PyValueError::new_err("pm_a_init must not be after a_init"));
+        }
+        let m = Model { n, dx, dt: cfl * dx, lc, a_star, eps_cap: cap, threads, bg: PmBackground::lcdm(om) };
+        let out = py.detach(move || {
+            // as symm.rs (--density pm)
+            let mut p = Pm::zeldovich(np, np, boxl, m.bg, &d, pm_a_init, threads, deconv);
+            let mut sched = PmSchedule { a0: pm_a_init, a_end: 1.0 / (1.0 + z_end), steps: pmsteps, j: 0 };
+            while sched.a(sched.j + 1) <= a_init {
+                sched.j += 1;
+                p.step_to(sched.a(sched.j));
+            }
+            let (mut d0, mut d1) = (vec![0.0f32; n * n * n], vec![0.0f32; n * n * n]);
+            p.density_into(n, r_s, &mut d0);
+            let a0 = p.a;
+            sched.j += 1;
+            p.step_to(sched.a(sched.j));
+            p.density_into(n, r_s, &mut d1);
+            p.release_buffers();
+            let b = DensityBracket { a0, a1: p.a, d0, d1 };
+            let g32 = b.d0.clone();
+            let mut s = Symmetron::new(m, g32.iter().map(|&v| v as f64).collect(), a_init);
+            s.g = Vec::new();
+            s.dens = Some(b);
+            s.seed(amp, 1000 * lseed + 7919 * noise + 13);
+            (s, p, sched, g32)
+        });
+        Ok(PySymmetronPm { s: out.0, p: out.1, sched: out.2, g32: out.3, refresh, r_s })
+    }
+    #[getter]
+    fn a(&self) -> f64 {
+        self.s.a
+    }
+    #[getter]
+    fn g_rms(&self) -> f64 {
+        self.s.g_var.sqrt()
+    }
+    /// Evolve field and particles to redshift z.
+    fn run_to(&mut self, py: Python<'_>, z: f64) {
+        let (s, p, sched, refresh, r_s) = (&mut self.s, &mut self.p, &mut self.sched, self.refresh, self.r_s);
+        py.detach(|| {
+            run_with_pm(s, p, sched, 1.0 / (1.0 + z), refresh, r_s);
+            p.release_buffers();
+        });
+    }
+    /// eps(x) at the current time, as symm evaluates it at an output.
+    fn eps<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyArray3<f64>>> {
+        let n = self.s.m.n;
+        let a = self.s.dens.as_ref().map_or(self.s.a, |b| self.s.a.min(b.a1));
+        PyArray1::from_vec(py, self.s.eps_field(a)).reshape([n, n, n])
+    }
+    fn chi<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyArray3<f64>>> {
+        let n = self.s.m.n;
+        PyArray1::from_slice(py, &self.s.chi).reshape([n, n, n])
+    }
+    /// 1 + delta at the start of the field run (the density `measure` uses for basins), f32 values as f64.
+    fn start_density<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyArray3<f64>>> {
+        let n = self.s.m.n;
+        PyArray1::from_vec(py, self.g32.iter().map(|&v| v as f64).collect()).reshape([n, n, n])
+    }
+    /// The particle positions (N, 3).
+    fn positions<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyArray2<f32>>> {
+        PyArray1::from_slice(py, &self.p.x).reshape([self.p.x.len() / 3, 3])
+    }
+    /// symm's CSV row as a dict (same rule and numbers).
+    #[pyo3(signature = (deep=0.1))]
+    fn measure(&self, py: Python<'_>, deep: f64) -> HashMap<&'static str, f64> {
+        let s = &self.s;
+        let g32 = &self.g32;
+        py.detach(|| {
+            let n = s.m.n;
+            let eps = s.eps_field(s.dens.as_ref().map_or(s.a, |b| s.a.min(b.a1)));
+            let g64: Vec<f64> = g32.iter().map(|&v| v as f64).collect();
+            let o = analysis::measure(n, &g64, &s.chi, |f| eps[f], deep);
+            let boxl = s.m.dx * n as f64;
+            let mean_abs = s.chi.iter().map(|v| v.abs()).sum::<f64>() / s.chi.len() as f64;
+            outcome_dict(&o, s.a, o.wall_links_condensed as f64 * s.m.dx * s.m.dx / boxl.powi(3), mean_abs)
+        })
+    }
+}
+
+fn outcome_dict(o: &analysis::Outcome, a: f64, area: f64, mean_abs: f64) -> HashMap<&'static str, f64> {
+    HashMap::from([
+        ("a", a), ("broken_frac", o.broken_frac), ("void_pieces", o.void_pieces as f64), ("pieces_condensed", o.pieces_condensed as f64),
+        ("wall_links", o.wall_links as f64), ("wall_links_condensed", o.wall_links_condensed as f64), ("wall_area_per_volume", area),
+        ("domains", o.domains as f64), ("domains_condensed", o.domains_condensed as f64), ("mean_abs_chi", mean_abs),
+        ("minima_below", o.minima_below as f64), ("basin_links", o.basin_links as f64), ("largest_piece_frac", o.largest_piece_frac),
+    ])
+}
+
+/// Walls, domains and pieces of a field phi on the lattice (`analysis::measure`): deep region eps < -deep.
+#[pyfunction]
+#[pyo3(signature = (g, phi, eps, deep=0.1))]
+fn measure(py: Python<'_>, g: PyReadonlyArray3<f64>, phi: PyReadonlyArray3<f64>, eps: PyReadonlyArray3<f64>, deep: f64) -> PyResult<HashMap<&'static str, f64>> {
+    let n = g.shape()[0];
+    let (g, phi, eps) = (contiguous(&g, "g")?, contiguous(&phi, "phi")?, contiguous(&eps, "eps")?);
+    Ok(py.detach(|| {
+        let o = analysis::measure(n, &g, &phi, |f| eps[f], deep);
+        let mean_abs = phi.iter().map(|v| v.abs()).sum::<f64>() / phi.len() as f64;
+        outcome_dict(&o, f64::NAN, f64::NAN, mean_abs)
+    }))
+}
+
+// ---------------------------------------------------------------- lattice phi^4 with noise
+
+#[pyclass(name = "Lattice")]
+struct PyLattice {
+    inner: fields::Field,
+}
+
+#[pymethods]
+impl PyLattice {
+    /// Overdamped phi^4 field with noise on a periodic n^3 lattice (spacing 1): d phi/dt = lap phi - eps phi - phi^3 + noise.
+    #[new]
+    #[pyo3(signature = (n, dt=0.1, temp=0.0, seed=1, threads=4))]
+    fn new(n: usize, dt: f64, temp: f64, seed: u64, threads: usize) -> PyResult<Self> {
+        if n < 4 || dt >= 1.0 / 6.0 {
+            return Err(PyValueError::new_err("need n >= 4 and dt < 1/6"));
+        }
+        Ok(PyLattice { inner: fields::Field::new(fields::Params { n, dt, temp, threads }, seed) })
+    }
+    /// `steps` Euler-Maruyama steps with a fixed eps(x) (flattened, x fastest).
+    #[pyo3(signature = (eps, steps=1))]
+    fn step(&mut self, py: Python<'_>, eps: PyReadonlyArray1<f64>, steps: usize) -> PyResult<()> {
+        let e = contiguous(&eps, "eps")?;
+        if e.len() != self.inner.phi.len() {
+            return Err(PyValueError::new_err("eps has the wrong size"));
+        }
+        let f = &mut self.inner;
+        py.detach(|| {
+            for _ in 0..steps {
+                f.step(|i| e[i]);
+            }
+        });
+        Ok(())
+    }
+    fn phi<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyArray3<f64>>> {
+        let n = self.inner.p.n;
+        PyArray1::from_slice(py, &self.inner.phi).reshape([n, n, n])
+    }
+}
+
+/// Smooth Gaussian random landscape (zero mean, unit variance, correlation exp(-r^2 / 2 ell^2)), in lattice sites.
+#[pyfunction]
+fn landscape<'py>(py: Python<'py>, n: usize, ell: f64, seed: u64) -> PyResult<Bound<'py, PyArray3<f64>>> {
+    PyArray1::from_vec(py, fields::landscape(n, ell, seed)).reshape([n, n, n])
+}
 
 #[pymodule]
-fn _core(_m: &Bound<'_, PyModule>) -> PyResult<()> {
+fn _core(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.add_class::<PyBackground>()?;
+    m.add_class::<PyPm>()?;
+    m.add_class::<PySymmetronPm>()?;
+    m.add_class::<PyLattice>()?;
+    m.add_function(wrap_pyfunction!(linear_field, m)?)?;
+    m.add_function(wrap_pyfunction!(linear_pk, m)?)?;
+    m.add_function(wrap_pyfunction!(growth, m)?)?;
+    m.add_function(wrap_pyfunction!(power_spectrum, m)?)?;
+    m.add_function(wrap_pyfunction!(measure, m)?)?;
+    m.add_function(wrap_pyfunction!(landscape, m)?)?;
+    m.add("__version__", env!("CARGO_PKG_VERSION"))?;
+    m.add("__git_hash__", env!("COSMOSIMS_GIT_HASH"))?;
     Ok(())
 }
