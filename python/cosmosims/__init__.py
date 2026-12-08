@@ -11,10 +11,12 @@ Lengths are comoving Mpc/h. Paper one's archived code is at tag v1.0.1 of this r
 from . import _core
 from .cosmology import Cosmology
 from .fields import Lattice, Symmetron
+from .fofr import FofRGravity
 from .gravity import Gravity
 from .halos import Halos, find_halos
 from .io import load, save
 from .memory import memory_estimate
+from .ndgp import NDGPGravity
 from .spectrum import PowerSpectrum, power_spectrum
 from .screened import ScreenedField
 from .strings import Strings
@@ -22,5 +24,5 @@ from .strings import Strings
 __version__ = _core.__version__
 __git_hash__ = _core.__git_hash__
 
-__all__ = ["Cosmology", "Gravity", "Halos", "find_halos", "Symmetron", "Lattice", "Strings", "ScreenedField", "PowerSpectrum", "power_spectrum", "save", "load",
+__all__ = ["Cosmology", "Gravity", "FofRGravity", "NDGPGravity", "Halos", "find_halos", "Symmetron", "Lattice", "Strings", "ScreenedField", "PowerSpectrum", "power_spectrum", "save", "load",
            "memory_estimate", "__version__", "__git_hash__"]

@@ -45,7 +45,9 @@ pip install matplotlib emcee       # optional: plotting, MCMC
 | 2LPT | `Gravity(..., lpt=2)` | second-order Lagrangian initial conditions |
 | Cosmic strings | `cs.Strings` | global strings on a lattice, plaquette winding finder |
 | Gadget export | `Gravity.save_gadget` | Gadget-2 format-1 snapshots |
-| Experimental | `cosmosims.experimental` | FoF haloes, Yukawa / MOG and linear f(R), chameleon and dilaton, Hu-Sawicki f(R), nDGP (see STATUS.md for why each is experimental) |
+| Modified gravity | `Gravity(mg=...)`, `cs.FofRGravity`, `cs.NDGPGravity` | Yukawa / MOG weak field and linear f(R); screened Hu-Sawicki f(R); nDGP with Vainshtein screening |
+| Screened fields | `cs.ScreenedField` | chameleon and dilaton, quasi-static and dynamic |
+| Haloes | `cs.find_halos`, `cosmosims.halos` | friends-of-friends; Watson 2013 and Sheth-Tormen mass functions |
 | Command line | `crates/cli` | `pm`, `symm`, `linfield` |
 
 Examples (`examples/`, each under 5 minutes on a laptop, each writes a PNG): first gravity run, power spectrum

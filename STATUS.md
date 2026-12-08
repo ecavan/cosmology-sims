@@ -68,8 +68,10 @@ Started after Part A passed. Each module has code, a known-answer test, an examp
 | B8.1 | nDGP Vainshtein: top hat R = 10 cells, r_V = 3R, 128^3, vs the spherical solution (equation integrated once, as Winther et al. 2015 eqs. 18-19) | psi' within 5 % for 0.5R <= r <= 2.5R | **PASS** | worst 1.4 % where screening reduces the gradient to 0.32-0.75 of its linear value; 6 Newton steps, 84 Krylov, residual 1e-11 (`crates/fields/tests/ndgp.rs`) | 12 s | 0.32 GB |
 | B8.2 | nDGP r_c H0 = 1, screened (solved on the mesh each step), vs the linear form 1 + 1/(3 beta(a)); box 512, np 128, z = 0 | within 2 % for k < 0.05 h/Mpc | **PASS** | worst 0.22 % (nDGP/GR = +14 % on these scales; screening pulls it down by 0.4 % at k = 0.1). Solver <= 3 Newton steps, residual <= 2e-15 (`validation/v2/b8_ndgp_large_scale.py`, output beside it) | 234 s | 0.50 GB |
 | B8.3 | nDGP P/P_GR vs Winther et al. 2015 | within the inter-code scatter | **PENDING** | ratios only in figures, no table | | |
+| B8.3 (instructor's ruling 2026-12-08) | nDGP r_c H0 = 1 vs the nDGPemu emulator 1.0.1 (arXiv:2310.05786, commit 8b55f30; A_s = 2.018e-9 for sigma8 = 0.811 from CAMB 2.0.5), P_nDGP/P_GR at z = 0, box 512, np 256 | 2 % at every k <= 0.5 h/Mpc in the emulator's range (>= 0.0157) | **PASS** | worst 0.83 % (`validation/v2/b8_3_ndgpemu.py`, output beside it). **nDGP ships: `cs.NDGPGravity`** | 3196 s | |
 | B7.1 | Hu-Sawicki f(R) n = 1, \|f_R0\| = 1e-4, screened (f_R solved on the mesh each step), vs B4's linear form with the background scalaron mass; box 512, np 128, z = 0 | P_screened / P_linear within 2 % for k < 0.05 h/Mpc | **PASS** | worst 0.29 %; screening then lowers the enhancement gradually (P_screened / P_lin = 0.985 at k = 0.2; f(R)/GR = +28 % there). Solver: <= 4 Newton steps per force, residual <= 4e-13 (`validation/v2/b7_fofr_large_scale.py`, output beside it). GR path still bitwise equal to kz3d after adding the source hook | 116 s (GR + linear + screened) | 0.44 GB |
 | B7.2 | P_fR / P_GR at z = 0 for \|f_R0\| = 1e-5, 1e-6 vs the code comparison of Winther et al. 2015 (arXiv:1506.06384) | within the inter-code scatter | **PENDING** | the ratios appear only in their Fig. 3, with no table. The text gives the scatter (<1 % for k <~ 7 h/Mpc at z = 0) but not values to compare against. I did not read numbers off the figure | | |
+| B7.2 (instructor's ruling 2026-12-08) | screened Hu-Sawicki \|f_R0\| = 1e-5 vs the e-MANTIS emulator 1.4.0 (doi:10.1093/mnras/stad3343), P_fR/P_GR at z = 0, box 512, np 256, paired runs | \|ours - ref\| <= max(2 %, 2 x reading uncertainty) = 2 % at every k <= 0.5 h/Mpc in the emulator's range (>= 0.0385) | **PASS** | worst 1.32 % relative (absolute difference in the ratio 0.013, at k = 0.48); ours is slightly above the emulator at k > 0.2 (`validation/v2/b7_2_emantis.py`, output beside it). **f(R) ships: `cs.FofRGravity`** | 1121 s | |
 | B6.1 | global string: 2D lattice relaxation (dx = 0.1/m) vs radial ODE (shooting) | within 1e-3 for 0.5 <= mr <= 8 | **PASS** | 2.0e-4 (`crates/fields/tests/strings.rs`) | 2.6 s (all B6) | 0.33 GB |
 | B6.2 | plaquette winding finder on an analytic two-string field (string along x, anti-string along z) | exact | **PASS** | 48 / 48 plaquettes, signs exact, no extras | | |
 | B6.3 | winding conserved: 4 periodic strings (+ - - +), 1 % noise, 64^3, damped evolution to t = 20/m | every z-plane keeps one string of the right sign per quadrant at t = 0, 5, 10, 15, 20 | **PASS** | conserved at all outputs | | |
@@ -79,18 +81,13 @@ Started after Part A passed. Each module has code, a known-answer test, an examp
 | B5.3 (follow-up, 2026-12-08) | when does KW04 eq. (27) hold? Radial ODE scan (`validation/v2/b5_kw04_validity_scan.py`) | — | **still FAIL; needs a ruling** | exact / KW04 at r = 1.25R ... 3R: m_inf R = 1.2: 0.58-0.63; 0.5: 0.72-0.79; 0.2: 0.84-0.89 (Delta R/R = 0.07) and 0.87-0.92 (0.03); 0.1: 0.90-0.93 and 0.93-0.96. A 15 % match needs m_inf R <~ 0.2 with Delta R/R <~ 0.03. On a periodic lattice that means R ~ 100 cells (a resolved shell) and a box many Compton lengths wide: far beyond the <= 256^3 test size. The solver agrees with the exact ODE (0.3 %), so a feasible replacement would be lattice vs exact spherical solution; not run as a pass mark without the instructor's ruling | 3 min | — |
 | B5.4 (instructor's ruling 2026-12-08) | the B5.3 sphere (R = 24, contrast 14, m_inf = 0.05) on the lattice vs the exact radial ODE; ODE converged (residual < 1e-12; dr = 0.05 and 0.025 agree to 1e-4) | within 2 % for r in [R+3, 3R] | **PASS** | worst 0.18 %; ODE resolutions agree to 1.0e-6; lattice 256^3 (at 128^3 the periodic images would dominate near r = 3R), 5 Newton steps, residual 3.5e-15 (`validation/v2/b5_4_lattice_vs_ode.py`). B5.3 stays FAIL with its diagnosis. **Chameleon/dilaton moved to the main API: `cs.ScreenedField`** | 106 s | ~3 GB |
 
-## Experimental (`cosmosims.experimental`)
+## Release policy (instructor, 2026-12-08)
 
-- `cosmosims.experimental.halos` (B2): FoF haloes and the Sheth-Tormen mass function. The FoF partition is exact
-  (B2.1); the mass-function sanity check B2.2 fails at high mass. The Rust finder `analysis::fof` is unchanged and
-  correct; the mass-function comparison is what is unresolved. `cosmosims/halos.py` is a stub that raises ImportError
-  and points to the experimental module (no rm/mv).
-- ~~`cosmosims.experimental.modified_gravity`~~ (B4): moved to the main API after B4.3 passed; the experimental module is now an alias.
-- ~~`cosmosims.experimental.screened`~~ (B5): moved to the main API after B5.4 passed; the experimental module is now an alias.
-- `cosmosims.experimental.fofr` (B7): Hu-Sawicki f(R), n = 1, with screening (`fields::fofr`, `fields::scalar::newton_cg`,
-  PM source hook). B7.1 passes; B7.2 is PENDING (no tabulated reference), so the module stays experimental.
-- `cosmosims.experimental.ndgp` (B8): normal-branch DGP with Vainshtein screening (`fields::ndgp`). B8.1 and B8.2 pass;
-  B8.3 is PENDING (no tabulated reference).
+A module ships in v2.0 only if its tests pass; a module that does not pass would leave the tree for a branch
+`dev-<module>`. After the rulings every module passes (B2.3, B4.3, B5.4, B7.2, B8.3). `cosmosims.experimental` has been
+removed (its code moved into the main API, in git history before the removal), and no `dev-` branch was needed.
+Recorded FAILs stay recorded with their diagnoses: B2.2 (PM haloes vs Sheth-Tormen), B4.2 (test amplitude),
+B5.3 (KW04 outside its validity).
 
 ## Notes
 

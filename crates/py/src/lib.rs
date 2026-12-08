@@ -444,7 +444,7 @@ impl PyLattice {
     }
 }
 
-// ---------------------------------------------------------------- screened scalars (experimental in Python)
+// ---------------------------------------------------------------- screened scalars (chameleon, dilaton)
 
 #[pyclass(name = "ScreenedField")]
 struct PyScreened {

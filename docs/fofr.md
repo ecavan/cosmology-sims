@@ -1,8 +1,7 @@
-# Hu–Sawicki f(R) with screening (experimental)
+# Hu–Sawicki f(R) with screening
 
 ```python
-from cosmosims.experimental.fofr import FofRGravity
-sim = FofRGravity(cosmo, 1e-5, n=128, box=256).run_to(z=0)
+sim = cs.FofRGravity(cosmo, 1e-5, n=128, box=256).run_to(z=0)
 ```
 
 Hu & Sawicki (2007), n = 1. The field equations follow Oyaizu (2008), in the PM's comoving units with c = 1 and
@@ -19,8 +18,9 @@ source hook (`gravity::pm::Pm::source`). With no hook, GR is bitwise unchanged, 
 
 Tests (B7):
 1. |f_R0| = 10⁻⁴: P(k) on large scales (k < 0.05 h/Mpc) against B4's linear form with the background scalaron mass,
-   m²(a) = R̄(a)/(6|f̄_R(a)|); mark 2 %. See STATUS.md for the result.
-2. P_fR/P_GR at z = 0 for |f_R0| = 10⁻⁵ and 10⁻⁶ against the code comparison of Winther et al. 2015 (MNRAS 454,
-   4208): **PENDING**. Their power-spectrum ratios appear only in their Fig. 3, with no table, and values read off a
-   figure are not used as references. The paper states the codes agree to better than 1 % for k ≲ 7 h/Mpc at
-   z = 0. A PM run at this resolution does not reach those scales anyway.
+   m²(a) = R̄(a)/(6|f̄_R(a)|): within 0.29 % (mark 2 %). **PASS.**
+2. P_fR/P_GR at z = 0 for |f_R0| = 10⁻⁵ (box 512, np 256) against the e-MANTIS emulator, version 1.4.0
+   (Sáez-Casares, Rasera & Li, MNRAS, doi:10.1093/mnras/stad3343; arXiv:2303.08899). The ruling's mark is
+   max(2 %, 2 × reading uncertainty), which is 2 % for an emulator. Ours is within 1.32 % for 0.0385 ≤ k ≤ 0.5 h/Mpc
+   (the largest absolute difference in the ratio is 0.013). **PASS.** The Winther et al. 2015 comparison is not used,
+   because that paper tabulates no values.
