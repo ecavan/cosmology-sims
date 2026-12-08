@@ -135,6 +135,23 @@ pub fn window(order: i32, n: usize, mx: f64, my: f64, mz: f64) -> f64 {
     (s(mx) * s(my) * s(mz)).powi(order)
 }
 
+/// deconv = 3: the exact linear response of TSC deposit + TSC interpolation for particles at the mesh nodes (the
+/// linear regime of a grid start), R = [sum_i k_i sin(k_i h) / h prod_{j != i} c(k_j) / k^2] prod_j c(k_j), with
+/// c(k) = 0.75 + 0.25 cos(k h) the node-sampled TSC kernel. Dividing the Green's function by R makes linear growth
+/// exact on the mesh for particles near their grid positions (deconv = 2 divides by W^2 = prod sinc^6(k_j h / 2), which
+/// agrees only to O((k h)^2)). Integer wavenumbers (mx, my, mz) on an n-point grid.
+pub fn linear_response(n: usize, mx: f64, my: f64, mz: f64) -> f64 {
+    let t = |m: f64| 2.0 * PI * m / n as f64; // k h
+    let (a, b, c3) = (t(mx), t(my), t(mz));
+    let c = |x: f64| 0.75 + 0.25 * x.cos();
+    let k2 = a * a + b * b + c3 * c3;
+    if k2 == 0.0 {
+        return 1.0;
+    }
+    let r1 = (a * a.sin() * c(b) * c(c3) + b * b.sin() * c(a) * c(c3) + c3 * c3.sin() * c(a) * c(b)) / k2;
+    r1 * c(a) * c(b) * c(c3)
+}
+
 /// Zel'dovich displacement field psi (3 values per node) from the linear density contrast today.
 pub fn zeldovich_displacement(delta0: &[f64], n: usize, boxl: f64, threads: usize) -> Vec<f64> {
     assert_eq!(delta0.len(), n * n * n);
@@ -168,7 +185,7 @@ impl Pm {
     #[allow(clippy::too_many_arguments)]
     pub fn zeldovich(np: usize, nm: usize, boxl: f64, bg: Background, delta0: &[f64], a_init: f64, threads: usize, deconv: i32) -> Self {
         assert!(bg.h0 > 0.0, "PM needs an expanding background");
-        assert!((0..=2).contains(&deconv), "deconv must be 0, 1 or 2");
+        assert!((0..=3).contains(&deconv), "deconv must be 0, 1, 2 or 3");
         let psi = zeldovich_displacement(delta0, np, boxl, threads);
         let d = bg.growth(a_init);
         // p = a^2 dx/dt = a^2 (dD/dt) psi = a^2 D f H psi
@@ -194,7 +211,7 @@ impl Pm {
     pub fn from_parts(
         np: usize, nm: usize, boxl: f64, bg: Background, a: f64, x: Vec<f32>, p: Vec<f32>, g: Vec<f32>, threads: usize, deconv: i32,
     ) -> Self {
-        assert!((0..=2).contains(&deconv), "deconv must be 0, 1 or 2");
+        assert!((0..=3).contains(&deconv), "deconv must be 0, 1, 2 or 3");
         assert!(x.len() == 3 * np * np * np && p.len() == x.len() && g.len() == x.len());
         Pm { np, nm, boxl, bg, a, x, p, g, threads, deconv, mg: None, source: None, buf: Vec::new(), buf2: Vec::new() }
     }
@@ -307,7 +324,13 @@ impl Pm {
                 for x in 0..nm {
                     let k2 = kf * kf * (freq(x, nm).powi(2) + freq(y, nm).powi(2) + freq(z, nm).powi(2));
                     let f = (z * nm + y) * nm + x;
-                    let w = if dec > 0 { window(3, nm, freq(x, nm), freq(y, nm), freq(z, nm)).powi(dec) } else { 1.0 };
+                    let w = if dec == 3 {
+                        linear_response(nm, freq(x, nm), freq(y, nm), freq(z, nm))
+                    } else if dec > 0 {
+                        window(3, nm, freq(x, nm), freq(y, nm), freq(z, nm)).powi(dec)
+                    } else {
+                        1.0
+                    };
                     dk[f] = if k2 <= 0.0 {
                         C::default()
                     } else if let Some(m) = &mg {

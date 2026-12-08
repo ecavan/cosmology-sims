@@ -21,3 +21,12 @@ and start-time convergence under 1.1 %; checkpoint resume bit for bit.
 
 Command line: `pm --glin FILE --np 256 --box 256 --steps 200 --outs 0.25,0.5,1`, `linfield --n 256 --box 256 --seed 1
 --out FILE`.
+
+## Force deconvolution
+
+`deconv=2` (default) divides the Green's function by W² = Π sinc⁶(k_i h/2), the TSC deposit and interpolation
+windows. For particles near their grid positions (the linear regime of a grid start) the actual response is
+R = [Σ_i k_i sin(k_i h)/h Π_{j≠i} c(k_j)/k²] Π_j c(k_j), with c(k) = 0.75 + 0.25 cos(kh). W² agrees with R only to
+O((kh)²), which leaves a large-scale growth deficit of 1.25 % in P at kh = 0.39. `deconv=3` divides by R itself. At
+σ8/10 the PM then matches linear growth to 0.13 % for k < 0.05 h/Mpc at a ≤ 0.5 (box 1024, np 128). The default
+stays 2 so that results remain bitwise equal to the validated kz3d runs.

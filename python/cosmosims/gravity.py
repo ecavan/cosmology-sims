@@ -15,8 +15,8 @@ class Gravity:
     a_init from a Gaussian linear field (seed) with the Cosmology's spectrum.
 
     steps: number of kick-drift-kick steps from a_init to a = 1, uniform in ln a (a run ending earlier takes its
-    share, as the `pm` command does). deconv: deconvolution power of the TSC window in the force (2 is the default
-    of the validated runs). smooth: optional Gaussian filter (Mpc/h) on the linear field.
+    share, as the `pm` command does). deconv: 0, 1, 2 = power of the TSC window divided out of the force (2 is the default
+    of the validated runs); 3 = the exact linear response of deposit + interpolation (best large-scale growth). smooth: optional Gaussian filter (Mpc/h) on the linear field.
     lpt: 1 = Zel'dovich start (default; the validated runs), 2 = second-order LPT start.
     Modified gravity (G_eff(k, a)) is experimental: cosmosims.experimental.modified_gravity.ModifiedGravity.
     """

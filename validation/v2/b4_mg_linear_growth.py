@@ -12,6 +12,8 @@ from cosmosims import _core
 from cosmosims.experimental.modified_gravity import ModifiedGravity
 
 n, box, a0, outs = 128, 1024.0, 0.02, [0.1, 0.25, 0.5]
+# force deconvolution: 2 (default; the original B4.2 run) or 3 (exact linear response, added after B4.2 failed)
+DECONV = int(sys.argv[1]) if len(sys.argv) > 1 else 2
 cosmo = cs.Cosmology()
 kf = 2 * np.pi / box
 f = np.fft.fftfreq(n, 1 / n)
@@ -29,7 +31,7 @@ ok, rows = True, []
 for name, kind, p1, p2, marked in [("GR control", "gr", 0, 0, False), ("Yukawa beta=1 mu=0.05", "yukawa", 1.0, 0.05, True),
                                     ("linear f(R) m=0.05", "fr", 0.05, 0, True)]:
     t = time.time()
-    kw = dict(n=n, box=box, seed=1, a_init=a0, steps=round(120 * np.log(1 / a0) / np.log(0.5 / a0)))
+    kw = dict(n=n, box=box, seed=1, a_init=a0, steps=round(120 * np.log(1 / a0) / np.log(0.5 / a0)), deconv=DECONV)
     sim = cs.Gravity(cosmo, **kw) if kind == "gr" else ModifiedGravity(cosmo, (kind, p1, p2), **kw)
     p0 = modes(sim.pm)
     kg = np.geomspace(kf * 0.5, kf * n, 400)
