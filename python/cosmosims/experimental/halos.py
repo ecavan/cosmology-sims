@@ -82,7 +82,9 @@ def sheth_tormen(cosmo, mass, z: float = 0.0):
     r = (3 * m / (4 * np.pi * rho)) ** (1 / 3)
     s = sigma_r(cosmo, r) * cosmo.growth(1 / (1 + z))[0]
     nu = (DELTA_C / s) ** 2
-    lr = np.log(r)
-    dlnnu_dlnm = np.gradient(np.log(nu), lr) / 3.0
+    # d ln nu / d ln M by a centred difference at each mass (np.gradient is one-sided at the array ends)
+    eps = 1e-3
+    sp = sigma_r(cosmo, r * np.exp(eps / 3)); sm = sigma_r(cosmo, r * np.exp(-eps / 3))
+    dlnnu_dlnm = -2 * (np.log(sp) - np.log(sm)) / (2 * eps)
     nf = ST_A * (1 + (ST_A_SMALL * nu) ** -ST_P) * np.sqrt(ST_A_SMALL * nu / 2) * np.exp(-ST_A_SMALL * nu / 2) / np.sqrt(np.pi)
     return rho / m * nf * dlnnu_dlnm
