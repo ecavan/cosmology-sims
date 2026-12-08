@@ -474,6 +474,71 @@ impl PyScreened {
     }
 }
 
+// ---------------------------------------------------------------- global strings
+
+#[pyclass(name = "Strings")]
+struct PyStrings {
+    inner: fields::strings::StringField,
+}
+
+#[pymethods]
+impl PyStrings {
+    /// Complex field with V = (lambda/4)(|phi|^2 - eta^2)^2 on a periodic n^3 lattice, started from Gaussian noise of
+    /// rms `amp` per component (seed), at rest.
+    #[new]
+    #[pyo3(signature = (n, dx, lam=2.0, eta=1.0, amp=0.1, seed=1, threads=4))]
+    #[allow(clippy::too_many_arguments)]
+    fn new(n: usize, dx: f64, lam: f64, eta: f64, amp: f64, seed: u64, threads: usize) -> Self {
+        let mut f = fields::strings::StringField::new(n, dx, lam, eta, threads);
+        let mut rng = gravity::rng::Rng::new(seed);
+        for i in 0..f.re.len() {
+            f.re[i] = amp * rng.gaussian();
+            f.im[i] = amp * rng.gaussian();
+        }
+        PyStrings { inner: f }
+    }
+    /// Set the field from arrays (n, n, n) of real and imaginary parts; momenta set to zero.
+    fn set_field(&mut self, re: PyReadonlyArray3<f64>, im: PyReadonlyArray3<f64>) -> PyResult<()> {
+        self.inner.re = contiguous(&re, "re")?;
+        self.inner.im = contiguous(&im, "im")?;
+        self.inner.pre.iter_mut().for_each(|v| *v = 0.0);
+        self.inner.pim.iter_mut().for_each(|v| *v = 0.0);
+        Ok(())
+    }
+    #[pyo3(signature = (dt, damping=0.0, steps=1))]
+    fn step(&mut self, py: Python<'_>, dt: f64, damping: f64, steps: usize) {
+        let f = &mut self.inner;
+        py.detach(|| {
+            for _ in 0..steps {
+                f.step(dt, damping);
+            }
+        });
+    }
+    fn modulus<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyArray3<f64>>> {
+        let n = self.inner.n;
+        let v: Vec<f64> = self.inner.re.iter().zip(&self.inner.im).map(|(a, b)| (a * a + b * b).sqrt()).collect();
+        PyArray1::from_vec(py, v).reshape([n, n, n])
+    }
+    fn phase<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyArray3<f64>>> {
+        let n = self.inner.n;
+        PyArray1::from_vec(py, self.inner.phase()).reshape([n, n, n])
+    }
+    /// Pierced plaquettes as an (N, 5) int array: normal axis, x, y, z (lower corner), winding.
+    fn strings<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyArray2<i64>>> {
+        let s = self.inner.strings();
+        let v: Vec<i64> = s.iter().flat_map(|p| [p.normal as i64, p.corner.0 as i64, p.corner.1 as i64, p.corner.2 as i64, p.w as i64]).collect();
+        PyArray1::from_vec(py, v).reshape([s.len(), 5])
+    }
+}
+
+/// Radial profile (r, f) of a straight static global string, f'' + f'/r - f/r^2 = m^2 (f^2 - 1) f.
+#[pyfunction]
+#[pyo3(signature = (m=1.0, r_max=8.0, steps=8000))]
+fn string_profile(m: f64, r_max: f64, steps: usize) -> (Vec<f64>, Vec<f64>) {
+    let p = fields::strings::radial_profile(m, r_max, steps);
+    (p.iter().map(|v| v.0).collect(), p.iter().map(|v| v.1).collect())
+}
+
 /// Smooth Gaussian random landscape (zero mean, unit variance, correlation exp(-r^2 / 2 ell^2)), in lattice sites.
 #[pyfunction]
 fn landscape<'py>(py: Python<'py>, n: usize, ell: f64, seed: u64) -> PyResult<Bound<'py, PyArray3<f64>>> {
@@ -487,6 +552,8 @@ fn _core(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<PySymmetronPm>()?;
     m.add_class::<PyLattice>()?;
     m.add_class::<PyScreened>()?;
+    m.add_class::<PyStrings>()?;
+    m.add_function(wrap_pyfunction!(string_profile, m)?)?;
     m.add_function(wrap_pyfunction!(linear_field, m)?)?;
     m.add_function(wrap_pyfunction!(linear_pk, m)?)?;
     m.add_function(wrap_pyfunction!(growth, m)?)?;

@@ -11,6 +11,7 @@
 
 pub mod pm_coupling;
 pub mod scalar;
+pub mod strings;
 pub mod symmetron;
 pub use analysis::{basins, components, components_labelled, count_links, measure, neighbours, Outcome};
 pub use gravity::{idx, rng};
