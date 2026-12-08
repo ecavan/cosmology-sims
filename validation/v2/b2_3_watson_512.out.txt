@@ -1,0 +1,17 @@
+(a) particle mass 1.092800e+10 M_sun/h; rho_crit Omega_m (L/N)^3 with rho_crit = 2.775e11: 1.092656e+10; ratio 1.000132 (rho_crit used here: 2.775366e+11)
+PM 2538 s, FoF 307 s, 251352 haloes with >= 20 members
+M = 2.400e+12 (N ~     220):  15447 haloes, n/n_Watson = 0.920 +- 0.007, n/n_ST = 0.886
+M = 4.268e+12 (N ~     391):   9528 haloes, n/n_Watson = 0.959 +- 0.010, n/n_ST = 0.925
+M = 7.591e+12 (N ~     695):   6027 haloes, n/n_Watson = 1.030 +- 0.013, n/n_ST = 1.000
+M = 1.350e+13 (N ~    1235):   3796 haloes, n/n_Watson = 1.110 +- 0.018, n/n_ST = 1.093
+M = 2.400e+13 (N ~    2197):   2181 haloes, n/n_Watson = 1.107 +- 0.024, n/n_ST = 1.113
+M = 4.268e+13 (N ~    3906):   1246 haloes, n/n_Watson = 1.124 +- 0.032, n/n_ST = 1.163
+M = 7.591e+13 (N ~    6946):    650 haloes, n/n_Watson = 1.084 +- 0.043, n/n_ST = 1.161
+M = 1.350e+14 (N ~   12352):    332 haloes, n/n_Watson = 1.092 +- 0.060, n/n_ST = 1.213
+M = 2.400e+14 (N ~   21965):    159 haloes, n/n_Watson = 1.140 +- 0.090, n/n_ST = 1.308
+M = 4.268e+14 (N ~   39060):     67 haloes, n/n_Watson = 1.224 +- 0.149, n/n_ST = 1.433   (not in the mark)
+M = 7.591e+14 (N ~   69460):     17 haloes, n/n_Watson = 1.008 +- 0.244, n/n_ST = 1.170   (not in the mark)
+M = 1.350e+15 (N ~  123518):      6 haloes, n/n_Watson = 1.680 +- 0.686, n/n_ST = 1.833   (not in the mark)
+M = 2.400e+15 (N ~  219650):      1 haloes, n/n_Watson = 2.368 +- 2.368, n/n_ST = 2.218   (not in the mark)
+9 bins in the mark: B2.3 PASS
+     2847.68 real     11436.82 user        68.68 sys

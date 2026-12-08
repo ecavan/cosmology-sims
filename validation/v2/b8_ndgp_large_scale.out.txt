@@ -1,0 +1,28 @@
+gr       : 12 s
+linear   : 13 s
+screened : 209 s; nDGP solver: max Newton 3, total Krylov 1727, max residual 2.0e-15
+k = 0.0157: P_lin/P_GR = 1.1428  P_screened/P_GR = 1.1407  P_screened/P_lin = 0.9982
+k = 0.0274: P_lin/P_GR = 1.1419  P_screened/P_GR = 1.1400  P_screened/P_lin = 0.9983
+k = 0.0385: P_lin/P_GR = 1.1402  P_screened/P_GR = 1.1381  P_screened/P_lin = 0.9982
+k = 0.0498: P_lin/P_GR = 1.1431  P_screened/P_GR = 1.1407  P_screened/P_lin = 0.9978
+k = 0.0626: P_lin/P_GR = 1.1390  P_screened/P_GR = 1.1362  P_screened/P_lin = 0.9976
+k = 0.0751: P_lin/P_GR = 1.1350  P_screened/P_GR = 1.1316  P_screened/P_lin = 0.9970
+k = 0.0868: P_lin/P_GR = 1.1444  P_screened/P_GR = 1.1403  P_screened/P_lin = 0.9964
+k = 0.0985: P_lin/P_GR = 1.1477  P_screened/P_GR = 1.1431  P_screened/P_lin = 0.9960
+k = 0.1112: P_lin/P_GR = 1.1437  P_screened/P_GR = 1.1388  P_screened/P_lin = 0.9957
+k = 0.1239: P_lin/P_GR = 1.1380  P_screened/P_GR = 1.1330  P_screened/P_lin = 0.9956
+k = 0.1357: P_lin/P_GR = 1.1439  P_screened/P_GR = 1.1383  P_screened/P_lin = 0.9951
+k = 0.1476: P_lin/P_GR = 1.1460  P_screened/P_GR = 1.1399  P_screened/P_lin = 0.9947
+k = 0.1601: P_lin/P_GR = 1.1507  P_screened/P_GR = 1.1439  P_screened/P_lin = 0.9941
+k = 0.1725: P_lin/P_GR = 1.1538  P_screened/P_GR = 1.1465  P_screened/P_lin = 0.9937
+k = 0.1843: P_lin/P_GR = 1.1576  P_screened/P_GR = 1.1496  P_screened/P_lin = 0.9932
+k = 0.1964: P_lin/P_GR = 1.1577  P_screened/P_GR = 1.1497  P_screened/P_lin = 0.9930
+k = 0.2090: P_lin/P_GR = 1.1543  P_screened/P_GR = 1.1458  P_screened/P_lin = 0.9926
+k = 0.2215: P_lin/P_GR = 1.1654  P_screened/P_GR = 1.1560  P_screened/P_lin = 0.9919
+k = 0.2336: P_lin/P_GR = 1.1616  P_screened/P_GR = 1.1521  P_screened/P_lin = 0.9918
+k = 0.2457: P_lin/P_GR = 1.1626  P_screened/P_GR = 1.1530  P_screened/P_lin = 0.9917
+k = 0.2581: P_lin/P_GR = 1.1726  P_screened/P_GR = 1.1618  P_screened/P_lin = 0.9909
+k = 0.2704: P_lin/P_GR = 1.1764  P_screened/P_GR = 1.1655  P_screened/P_lin = 0.9907
+k = 0.2825: P_lin/P_GR = 1.1702  P_screened/P_GR = 1.1591  P_screened/P_lin = 0.9905
+k = 0.2946: P_lin/P_GR = 1.1750  P_screened/P_GR = 1.1632  P_screened/P_lin = 0.9899
+worst |P_screened/P_lin - 1| for k < 0.05: 0.0022: B8.2 PASS

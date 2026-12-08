@@ -4,30 +4,26 @@ __pycache__/
 .venv/
 .DS_Store
 *.whl
+.pytest_cache/
 
-# downloaded datasets (python3 -m p1.data)
-data/*
-!data/README.md
-!data/cmb_prior_massless.npz
-!data/camb_early_table_mnu006.npz
+# built extension (maturin develop)
+python/cosmosims/*.so
 
-# generated outputs and local builds
-out/*
-!out/triangle_*.pdf
-results/*_start.json
-boltzmann/classy_rvm/
-lean/.lake/
-boltzmann/logs/
+# downloaded datasets (python3 -m cosmosims.likelihoods.data; default ~/.cache/cosmosims/data)
+data/
 
-# MCMC scratch; the final full-Planck chains are kept in chains_v2/ (chain.1.txt only)
+# example and test outputs
+examples/*.png
+examples/*.npz
+examples/*.json
+
+# local files left from v1 work (untracked; paper one is at tag v1.0.1)
+/boltzmann/
 /chains/
-chains_v2/**/logs/
-chains_v2/**/chain.[!1]*
-chains_v2/*.json
-chains_v2/*.log
-chains_v2/*.out
-chains_nocov/
-chains_pilot/
-chains_v2/*/CONVERGED
-chains_v2/*/DONE
-chains_v2/*/rule_state.json
+/chains_nocov/
+/chains_pilot/
+/chains_v2/
+/out/
+/results/
+/lean/
+/rust/

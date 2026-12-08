@@ -1,74 +1,92 @@
-# cosmology-sims
+# cosmosims
 
-Code and results for **Can a running vacuum explain DESI's phantom crossing?** (Elijah Cavan, 2026).
+Gravity and fields-on-gravity simulations on a laptop: particle-mesh N-body, scalar fields evolving on the
+particle-mesh density (with walls and domains measured), background cosmology and BAO / SN / CMB likelihoods.
+Rust core, Python front, no MPI.
 
-The paper compares four flat models on DESI DR2 BAO, Pantheon+ (and three other SN Ia samples) and the CMB:
-
-| Model | Parameters | Code name |
-|---|---|---|
-| ΛCDM | h, ω_b, ω_bc | `lcdm` |
-| w0waCDM (CPL) | + w0, wa | `cpl` |
-| Running vacuum, ρ_vac = ρ_vac0 + (3ν/8πG)(H² − H0²), exchanging energy with CDM | + ν | `rvm` |
-| Flipped running vacuum (arXiv:2512.20616 §II.E), running only for z1 < z < z2 | + ν, z1, z2 | `flipped` |
-
-## Layout
-
-| Path | Contents |
-|---|---|
-| `rust/cosmo-bg` | Background solver: E(z), distances, sound horizon, the observer's effective w(z) and its CPL projection |
-| `rust/cosmo-bg-py` | Python bindings (`import cosmo_bg`) |
-| `python/p1` | Data loaders, likelihoods (BAO, SN with M profiled, compressed CMB), fits, mocks |
-| `scripts/` | One script per analysis step; each writes to `results/` |
-| `results/` | The outputs the paper quotes (fits, chains, mocks, profiles) |
-| `boltzmann/` | CLASS v3.4.1 patch for the running vacuum, the full-Planck profile likelihood and the full-Planck MCMC (`mcmc_full.py`, `mcmc_queue.py`, `mcmc_summary.py`) |
-| `chains_v2/` | The final full-Planck MCMC chains (ΛCDM, RVM, flipped RVM at switches 1.22 and 2.16; four unseeded chains each). `results/chains_summary_*.json` are computed from these with a 30% burn-in |
-| `validation/` | Distances vs astropy and CLASS; published ΛCDM fits reproduced |
-| `lean/` | Lean 4 proofs of the closed-form solution and the apparent equation of state |
-
-## Reproduce
-
-Needs Rust, Python ≥ 3.9 with numpy, scipy, emcee and matplotlib, and maturin.
+It is a lab bench, not a supercomputer code: try an idea in an afternoon at 64³–256³, run the same call at 1024³ on
+one large machine, and move to Gadget or RAMSES when the idea needs them.
 
 ```bash
-cargo test --release -p cosmo-bg                     # unit tests (limits, closed form vs ODE, conservation)
-(cd rust/cosmo-bg-py && maturin develop --release)   # builds the cosmo_bg module
-(cd python && python3 -m p1.data)                    # downloads the data (pinned versions)
-
-python3 scripts/make_numbers.py           # out/numbers.tex and out/sn_table.tex
-python3 scripts/flipped_summary.py        # out/numbers_flipped.tex and out/figures/fig_flipped.pdf
-python3 scripts/flipped_switch_figure.py  # out/numbers_switches.tex and out/figures/fig_flipped_switches.pdf
-python3 scripts/figures.py                # the other paper figures
+pip install "git+https://github.com/ecavan/cosmology-sims"     # builds the Rust core: needs a Rust toolchain
 ```
 
-Together the first three write every number in the paper. These four read only `results/`. To recompute `results/` (hours on one core):
+**Docs:** [index](docs/index.md) · [gravity](docs/gravity.md) · [fields](docs/fields.md) ·
+[modified gravity](docs/modified_gravity.md) · [haloes](docs/halos.md) · [likelihoods](docs/likelihoods.md) ·
+[validation and test status](STATUS.md) · [related codes](docs/landscape.md)
 
-| Script | Output |
-|---|---|
-| `fit_real.py` | `real_fits.json`, `chains/`: best fits and MCMC for ΛCDM, w0wa, RVM |
-| `mock_test.py` | `mock_test.json`: w0wa fits to noiseless RVM mocks |
-| `noisy_mocks.py n=98 seed=11 tag=a` | `noisy_mocks_a.jsonl`; the paper's 1,000 Pantheon+ realisations are tags a–d: `n=98 seed=22 tag=b`, `n=402 seed=3 tag=c`, `n=402 seed=4 tag=d`. DES-Y5: `sn=desy5 n=45` with `seed=33 tag=a`, `seed=44 tag=b` |
-| `refit_check.py` | checks that noisy-mock minima are global |
-| `compressed_profile.py` | `compressed_profile.json`: RVM profile in ν |
-| `sn_robustness.py sn=desy5` | `sn_robustness_<sn>.json` (also `union3`, `dovekie`, `pantheon+`) |
-| `flipped_fit.py` | `flipped_fit_pantheon+.json`: all four models, flipped RVM by grid screen + polish |
-| `flipped_switch_map.py` | `flipped_switch_map_pantheon+.json`: the flipped RVM refitted at 117 fixed pairs of switch redshifts |
-| `flipped_mocks.py truth=lcdm n=200` | `flipped_mocks_<truth>_a.jsonl` (also `truth=cpl`, `truth=flipped`, `noise=0`) |
-| `boltzmann/full_cmb.py` | `full_cmb_pr4.jsonl`, `full_cmb_flipped.jsonl`: full-Planck profiles with PR4 lensing; `full_cmb_actplanck.jsonl`, `full_cmb_flipped_actplanck.jsonl`: the same with ACT DR6 + PR4 lensing; `full_cmb.jsonl`: 2018-lensing cross-check (see `boltzmann/README.md`) |
-| `validation/*.py` | consistency checks; exit non-zero on failure |
+| | | |
+|---|---|---|
+| <img src="docs/gallery/01_first_gravity_run.png" width="260"><br>PM density slice | <img src="docs/gallery/02_power_spectrum_vs_linear.png" width="260"><br>P(k) vs linear theory | <img src="docs/gallery/03_symmetron_walls.png" width="260"><br>symmetron domain walls |
+| <img src="docs/gallery/04_fit_w0wa_to_desi.png" width="260"><br>w0wa fit to DESI + SN + CMB | <img src="docs/gallery/06_2lpt_vs_zeldovich.png" width="260"><br>2LPT vs Zel'dovich starts | <img src="docs/gallery/07_fof_halos.png" width="260"><br>FoF haloes, mass function |
+| <img src="docs/gallery/09_modified_gravity.png" width="260"><br>Yukawa and linear f(R) | <img src="docs/gallery/10_chameleon_on_pm.png" width="260"><br>chameleon on the PM density | <img src="docs/gallery/11_cosmic_strings.png" width="260"><br>global string network |
+| <img src="docs/gallery/12_fofr.png" width="260"><br>screened Hu-Sawicki f(R) | <img src="docs/gallery/13_ndgp.png" width="260"><br>nDGP with Vainshtein | <img src="docs/gallery/08_gadget_export.png" width="260"><br>Gadget-2 snapshot |
 
-`scripts/make_cmb_prior.py` writes the compressed CMB prior from DESI DR2 App. A; every real-data result in `results/`
-uses it. Noisy-mock tags c and d were drawn about the current best fit. The earlier ensembles (`noisy_mocks_a`, `_b`,
-`noisy_mocks_desy5_*`, `flipped_mocks_*_a`) were drawn about best fits from an earlier prior that differed in the fifth
-significant figure, far below the mock noise, so rerunning them reproduces the draws but not every digit of the fits.
-All p-values are computed against the current real-data Δχ².
-The seeds of the `flipped_mocks_*_a` ensembles were not recorded; rerunning them gives statistically equivalent draws,
-not identical ones.
+Each picture is made by the example of the same number in `examples/` (all under ~1 minute on a laptop).
 
-## License
+```python
+import cosmosims as cs
 
-MIT; see `LICENSE`.
+cosmo = cs.Cosmology(h=0.674, omega_m=0.315, sigma8=0.811)
+sim = cs.Gravity(cosmo, n=128, box=256, seed=1).run_to(z=0)
+sim.plot_slice(path="slice.png")
+sim.power_spectrum().plot(vs="linear", path="pk.png")
 
-## Citation and licence
+field = cs.Symmetron(sim, L_C=2, z_star=-0.3, z_end=-0.2).run_to(z=-0.2)
+print(field.measure())            # broken fraction, domains, wall area per volume
+field.save("run")                 # run.npz + run.json (settings, version, git hash)
+```
 
-MIT licence. To cite, see `CITATION.cff`. The code was written with AI assistance (Anthropic's Claude), as the paper
-states; the author checked the results and is responsible for them.
+Lengths are comoving Mpc/h. Runs whose estimated memory exceeds 4 GB print the estimate before they start
+(`cs.memory_estimate("symmetron", 1024)`).
+
+## Install
+
+From source (needs Rust and Python ≥ 3.9):
+
+```bash
+pip install maturin
+maturin develop --release          # builds cosmosims._core into the current environment
+pip install matplotlib emcee       # optional: plotting, MCMC
+```
+
+## What is in it
+
+| Part | Where | What |
+|---|---|---|
+| Background | `crates/background`, `cs.Cosmology` | E(z), distances, sound horizon for ΛCDM, w0wa, running vacuum; the observer's effective w(z) and its CPL fit |
+| Gravity | `crates/gravity`, `cs.Gravity` | own FFT; Zel'dovich starts from a Gaussian field with the Eisenstein–Hu spectrum; kick-drift-kick PM, TSC; checkpoints |
+| Fields | `crates/fields`, `cs.Symmetron`, `cs.Lattice` | the symmetron on the PM density; a noisy φ⁴ lattice |
+| Analysis | `crates/analysis` | power spectra; pieces, walls and domains of a field |
+| Likelihoods | `cosmosims.likelihoods` | DESI DR2 BAO, Pantheon+ / DES-Y5 / Union3 / DES-Dovekie, compressed CMB; best fits and emcee |
+| 2LPT | `Gravity(..., lpt=2)` | second-order Lagrangian initial conditions |
+| Cosmic strings | `cs.Strings` | global strings on a lattice, plaquette winding finder |
+| Gadget export | `Gravity.save_gadget` | Gadget-2 format-1 snapshots |
+| Modified gravity | `Gravity(mg=...)`, `cs.FofRGravity`, `cs.NDGPGravity` | Yukawa / MOG weak field and linear f(R); screened Hu-Sawicki f(R); nDGP with Vainshtein screening |
+| Screened fields | `cs.ScreenedField` | chameleon and dilaton, quasi-static and dynamic |
+| Haloes | `cs.find_halos`, `cosmosims.halos` | friends-of-friends; Watson 2013 and Sheth-Tormen mass functions |
+| Command line | `crates/cli` | `pm`, `symm`, `linfield` |
+
+Examples (`examples/`, each under 5 minutes on a laptop, each writes a PNG): first gravity run, power spectrum
+against linear theory, symmetron walls, a w0wa fit to DESI, and a pod-sized run (memory estimate; runs with `--go`).
+
+## Tests
+
+```bash
+cargo test --release               # Rust: physics and checkpoint tests
+pytest tests                       # Python API
+python3 validation/reproduce_published_lcdm.py
+```
+
+`STATUS.md` lists every validation test with its pass mark and result. `docs/` has one page per topic.
+
+## Paper one
+
+The code and results of *Can a running vacuum explain DESI's phantom crossing?* (E. Cavan, 2026) are archived at tag
+**v1.0.1** of this repository, DOI [10.5281/zenodo.24347604](https://doi.org/10.5281/zenodo.24347604). That tag holds the scripts, chains, CLASS patch, Lean
+proofs and results; v2 keeps only the general code (the background solver and the likelihoods).
+
+## Licence
+
+MIT; see `LICENSE`. The code was written with AI assistance (Anthropic's Claude); the author checked the results and
+is responsible for them.

@@ -1,0 +1,241 @@
+//! Gaussian linear density field today with the LCDM spectrum: a port of cosmology-research
+//! p2-kibble-zurek/python/walls/make_density.py (566f633).
+//!
+//! P(k) = A k^ns T(k)^2, T = Eisenstein & Hu (1998) no-wiggle transfer function (eqs. 26, 28-31), A set so that
+//! the top-hat rms at 8 Mpc/h is sigma8. White noise is drawn with numpy's default generator
+//! (`np.random.default_rng(seed).standard_normal`: SeedSequence -> PCG64 -> ziggurat), reproduced here, so the
+//! same seed gives the same field as the Python script. Optional Gaussian filter exp(-k^2 R^2 / 2).
+//! Output: delta on the n^3 grid, flat index (z * n + y) * n + x, lengths in Mpc/h.
+
+use crate::fft::{fft3, freq, C};
+use std::f64::consts::PI;
+
+#[derive(Clone, Copy, Debug)]
+pub struct LinearSpectrum {
+    pub om: f64,
+    pub ob: f64,
+    pub h: f64,
+    pub ns: f64,
+    pub sigma8: f64,
+}
+
+impl Default for LinearSpectrum {
+    /// make_density.py defaults
+    fn default() -> Self {
+        LinearSpectrum { om: 0.315, ob: 0.049, h: 0.674, ns: 0.965, sigma8: 0.811 }
+    }
+}
+
+/// Eisenstein & Hu 1998 no-wiggle transfer function, k in h/Mpc.
+pub fn transfer_eh_nowiggle(k: f64, om: f64, ob: f64, h: f64) -> f64 {
+    let tcmb = 2.7255;
+    let (omh2, obh2, fb) = (om * h * h, ob * h * h, ob / om);
+    let theta = tcmb / 2.7;
+    let s = 44.5 * (9.83 / omh2).ln() / (1.0 + 10.0 * obh2.powf(0.75)).sqrt();
+    let alpha = 1.0 - 0.328 * (431.0 * omh2).ln() * fb + 0.38 * (22.3 * omh2).ln() * fb * fb;
+    let kmpc = k * h;
+    let gamma = om * h * (alpha + (1.0 - alpha) / (1.0 + (0.43 * kmpc * s).powi(4)));
+    let q = k * theta * theta / gamma;
+    let l0 = (2.0 * std::f64::consts::E + 1.8 * q).ln();
+    let c0 = 14.2 + 731.0 / (1.0 + 62.5 * q);
+    l0 / (l0 + c0 * q * q)
+}
+
+impl LinearSpectrum {
+    /// rms of the unnormalised spectrum in a top-hat sphere of radius r (Mpc/h), as make_density.sigma_r
+    /// (4000 log-spaced k from 1e-4 to 1e2, trapezoid in ln k).
+    pub fn sigma_r_unnorm(&self, r: f64) -> f64 {
+        let m = 4000;
+        let lk: Vec<f64> = (0..m).map(|i| -4.0 + 6.0 * i as f64 / (m - 1) as f64).collect();
+        let f = |l: f64| {
+            let k = 10f64.powf(l);
+            let x = k * r;
+            let w = 3.0 * (x.sin() - x * x.cos()) / x.powi(3);
+            k.powi(3) * k.powf(self.ns) * transfer_eh_nowiggle(k, self.om, self.ob, self.h).powi(2) * w * w / (2.0 * PI * PI)
+        };
+        let ln10 = 10f64.ln();
+        let mut s = 0.0;
+        for i in 0..m - 1 {
+            s += 0.5 * (f(lk[i]) + f(lk[i + 1])) * (lk[i + 1] - lk[i]) * ln10;
+        }
+        s.sqrt()
+    }
+    pub fn amplitude(&self) -> f64 {
+        (self.sigma8 / self.sigma_r_unnorm(8.0)).powi(2)
+    }
+    /// P(k) in (Mpc/h)^3 for k in h/Mpc
+    pub fn pk(&self, k: f64) -> f64 {
+        if k > 0.0 { self.amplitude() * k.powf(self.ns) * transfer_eh_nowiggle(k, self.om, self.ob, self.h).powi(2) } else { 0.0 }
+    }
+}
+
+/// The linear density contrast today on an n^3 grid of side `boxl` (Mpc/h), as make_density.make(n, box, seed,
+/// smooth). Returns (delta, amplitude A).
+pub fn linear_field(n: usize, boxl: f64, seed: u64, smooth: f64, spec: &LinearSpectrum, threads: usize) -> (Vec<f64>, f64) {
+    let amp = spec.amplitude();
+    let mut g = NumpyNormal::new(seed);
+    let mut d: Vec<C> = (0..n * n * n).map(|_| C::new(g.standard_normal(), 0.0)).collect();
+    fft3(&mut d, n, false, threads);
+    let kf = 2.0 * PI / boxl;
+    let vol = (n as f64).powi(3) / boxl.powi(3);
+    for z in 0..n {
+        for y in 0..n {
+            for x in 0..n {
+                let (kx, ky, kz) = (freq(x, n) * kf, freq(y, n) * kf, freq(z, n) * kf);
+                let k = (kx * kx + ky * ky + kz * kz).sqrt();
+                let pk = if k > 0.0 { amp * k.powf(spec.ns) * transfer_eh_nowiggle(k, spec.om, spec.ob, spec.h).powi(2) } else { 0.0 };
+                let f = (z * n + y) * n + x;
+                d[f] = d[f].scale((pk * vol).sqrt() * (-0.5 * (k * smooth).powi(2)).exp());
+            }
+        }
+    }
+    fft3(&mut d, n, true, threads);
+    (d.iter().map(|c| c.re).collect(), amp)
+}
+
+/// numpy's `default_rng(seed).standard_normal()`: SeedSequence(seed) -> PCG64 (XSL-RR 128/64) -> ziggurat
+/// (numpy/random/src/distributions/distributions.c, random_standard_normal).
+pub struct NumpyNormal {
+    state: u128,
+    inc: u128,
+    ki: [u64; 256],
+    wi: [f64; 256],
+    fi: [f64; 256],
+}
+
+const PCG_MULT: u128 = (2549297995355413924u128 << 64) | 4865540595714422341u128;
+const ZIG_R: f64 = 3.654_152_885_361_008_8;
+
+/// numpy SeedSequence(entropy = seed).generate_state(4, uint64), pool size 4, no spawn key.
+fn seed_sequence_state(seed: u64) -> [u64; 4] {
+    const INIT_A: u32 = 0x43b0_d7e5;
+    const MULT_A: u32 = 0x931e_8875;
+    const INIT_B: u32 = 0x8b51_f9dd;
+    const MULT_B: u32 = 0x58f3_8ded;
+    const MIX_L: u32 = 0xca01_f9dd;
+    const MIX_R: u32 = 0x4973_f715;
+    let mut entropy = vec![];
+    let mut s = seed;
+    loop {
+        entropy.push(s as u32);
+        s >>= 32;
+        if s == 0 {
+            break;
+        }
+    }
+    let mut hc = INIT_A;
+    let hashmix = |v: u32, hc: &mut u32| {
+        let mut v = v ^ *hc;
+        *hc = hc.wrapping_mul(MULT_A);
+        v = v.wrapping_mul(*hc);
+        v ^ (v >> 16)
+    };
+    let mix = |x: u32, y: u32| {
+        let r = MIX_L.wrapping_mul(x).wrapping_sub(MIX_R.wrapping_mul(y));
+        r ^ (r >> 16)
+    };
+    let mut pool = [0u32; 4];
+    for i in 0..4 {
+        pool[i] = hashmix(if i < entropy.len() { entropy[i] } else { 0 }, &mut hc);
+    }
+    for src in 0..4 {
+        for dst in 0..4 {
+            if src != dst {
+                let h = hashmix(pool[src], &mut hc);
+                pool[dst] = mix(pool[dst], h);
+            }
+        }
+    }
+    for &e in entropy.iter().skip(4) {
+        for dst in 0..4 {
+            let h = hashmix(e, &mut hc);
+            pool[dst] = mix(pool[dst], h);
+        }
+    }
+    let mut hb = INIT_B;
+    let mut words = [0u32; 8];
+    for (i, w) in words.iter_mut().enumerate() {
+        let mut v = pool[i % 4] ^ hb;
+        hb = hb.wrapping_mul(MULT_B);
+        v = v.wrapping_mul(hb);
+        *w = v ^ (v >> 16);
+    }
+    let mut out = [0u64; 4];
+    for i in 0..4 {
+        out[i] = words[2 * i] as u64 | (words[2 * i + 1] as u64) << 32;
+    }
+    out
+}
+
+impl NumpyNormal {
+    pub fn new(seed: u64) -> Self {
+        let v = seed_sequence_state(seed);
+        let initstate = (v[0] as u128) << 64 | v[1] as u128;
+        let initseq = (v[2] as u128) << 64 | v[3] as u128;
+        let mut g = NumpyNormal { state: 0, inc: (initseq << 1) | 1, ki: [0; 256], wi: [0.0; 256], fi: [0.0; 256] };
+        g.step();
+        g.state = g.state.wrapping_add(initstate);
+        g.step();
+        g.tables();
+        g
+    }
+    fn step(&mut self) {
+        self.state = self.state.wrapping_mul(PCG_MULT).wrapping_add(self.inc);
+    }
+    pub fn next_u64(&mut self) -> u64 {
+        self.step();
+        let s = self.state;
+        ((s >> 64) as u64 ^ s as u64).rotate_right((s >> 122) as u32)
+    }
+    pub fn next_double(&mut self) -> f64 {
+        (self.next_u64() >> 11) as f64 * (1.0 / 9007199254740992.0)
+    }
+    /// Ziggurat tables (256 layers, 52-bit), generated as numpy's ziggurat_constants.h were.
+    fn tables(&mut self) {
+        let m1 = 4503599627370496.0; // 2^52
+        let v = 0.00492867323399;
+        let mut dn = ZIG_R;
+        let mut tn = dn;
+        let q = v / (-0.5 * dn * dn).exp();
+        self.ki[0] = ((dn / q) * m1) as u64;
+        self.ki[1] = 0;
+        self.wi[0] = q / m1;
+        self.wi[255] = dn / m1;
+        self.fi[0] = 1.0;
+        self.fi[255] = (-0.5 * dn * dn).exp();
+        for i in (1..=254).rev() {
+            dn = (-2.0 * (v / dn + (-0.5 * dn * dn).exp()).ln()).sqrt();
+            self.ki[i + 1] = ((dn / tn) * m1) as u64;
+            tn = dn;
+            self.fi[i] = (-0.5 * dn * dn).exp();
+            self.wi[i] = dn / m1;
+        }
+    }
+    pub fn standard_normal(&mut self) -> f64 {
+        loop {
+            let mut r = self.next_u64();
+            let idx = (r & 0xff) as usize;
+            r >>= 8;
+            let sign = r & 1;
+            let rabs = (r >> 1) & 0x000f_ffff_ffff_ffff;
+            let mut x = rabs as f64 * self.wi[idx];
+            if sign == 1 {
+                x = -x;
+            }
+            if rabs < self.ki[idx] {
+                return x;
+            }
+            if idx == 0 {
+                loop {
+                    let xx = -(1.0 / ZIG_R) * (-self.next_double()).ln_1p();
+                    let yy = -(-self.next_double()).ln_1p();
+                    if yy + yy > xx * xx {
+                        return if (rabs >> 8) & 1 == 1 { -(ZIG_R + xx) } else { ZIG_R + xx };
+                    }
+                }
+            } else if (self.fi[idx - 1] - self.fi[idx]) * self.next_double() + self.fi[idx] < (-0.5 * x * x).exp() {
+                return x;
+            }
+        }
+    }
+}

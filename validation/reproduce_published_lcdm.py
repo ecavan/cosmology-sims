@@ -6,16 +6,15 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "python"))
-import cosmo_bg  # noqa: E402
-from p1.data import fetch_all, load_desi_dr2, load_pantheon_plus  # noqa: E402
-from p1.likelihoods import SnLikelihood, bao_theory  # noqa: E402
+from cosmosims._core import Background  # noqa: E402
+from cosmosims.likelihoods.data import fetch_all, load_desi_dr2, load_pantheon_plus  # noqa: E402
+from cosmosims.likelihoods.core import SnLikelihood, bao_theory  # noqa: E402
 
 H_FID, OMBH2 = 0.6736, 0.02237
 
 
 def cosmo(om):
-    return cosmo_bg.Cosmology(h=H_FID, ombh2=OMBH2, omch2=om * H_FID**2 - OMBH2)
+    return Background(h=H_FID, ombh2=OMBH2, omch2=om * H_FID**2 - OMBH2)
 
 
 def summarize(x, p):
