@@ -7,7 +7,6 @@ import sys, time
 import numpy as np
 import cosmosims as cs
 from cosmosims import _core
-from cosmosims.experimental.modified_gravity import ModifiedGravity
 
 n, box, a0, outs = 128, 1024.0, 0.02, [0.1, 0.25, 0.5]
 cosmo = cs.Cosmology(sigma8=0.0811)
@@ -25,7 +24,7 @@ for deconv in (2, 3):
     for a in outs:
         gr.run_to(a=a); pgr[a] = modes(gr.pm)
     for name, mg in [("Yukawa beta=1 mu=0.05", ("yukawa", 1.0, 0.05)), ("linear f(R) m=0.05", ("fr", 0.05))]:
-        t = time.time(); sim = ModifiedGravity(cosmo, mg, **kw); worst = 0.0
+        t = time.time(); sim = cs.Gravity(cosmo, mg=mg, **kw); worst = 0.0
         for a in outs:
             sim.run_to(a=a); pa = modes(sim.pm)
             dm = np.interp(kmode, kg, np.array(_core.mg_linear_growth(cosmo.omega_m, mg[0], list(kg), a0, a, *mg[1:])))
