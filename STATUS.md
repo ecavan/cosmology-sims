@@ -22,6 +22,22 @@ Machine: Apple M-series laptop, 14 cores, 48 GB. Wall time and peak memory (max 
 Example run times (dev venv): 01 6 s, 02 32 s, 03 12 s, 04 56 s, 05 1 s (estimate only), 06 30 s, 07 35 s, 08 3 s,
 09 57 s, 10 6 s, 11 3 s, 12 19 s, 13 62 s.
 
+## Release-tree check (instructor item 2, 2026-12-08)
+
+Fresh `git clone` of `v2` at 157c2bc, fresh uv venv (Python 3.13), `maturin develop --release` (10.7 s):
+- **Tree:** no `cosmosims.experimental`.
+- **Rust:** `cargo test --release` (= A1): 54 passed, 0 failed, 1 ignored (B5.3, a recorded FAIL); 54 s; 0.36 GB.
+- **Python:** `pytest tests`: 9 passed, 7 s.
+- **Examples 01-13:** all exit 0 and write 13 PNGs. Wall times: 2.8, 19, 8.0, 38, 0.5, 30, 21, 2.0, 57, 2.6, 3.1, 22
+  and 61 s. Peak RSS ≤ 0.62 GB. Examples 01-04 in this fresh venv are A7.
+- **Equivalence and validation:**
+  - A2: worst 0, PASS.
+  - A3: positions, momenta and P(k) bitwise against kz3d 566f633.
+  - A4: symm CSVs bitwise (box 64 / L_C 1.5 and box 32 / L_C 1).
+  - A5: PASS.
+  - A6: worst 0, PASS.
+  - `reproduce_published_lcdm.py`: REPRODUCED.
+
 ## Part A: v2.0 equivalence tests
 
 | Test | What | Pass mark | Result | Value | Wall | Peak mem |

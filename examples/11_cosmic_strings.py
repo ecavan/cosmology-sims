@@ -15,7 +15,7 @@ print(f"string length at t = {ts[0]:.0f}: {ls[0]:.0f}; at t = {ts[-1]:.0f}: {ls[
 p = s.strings()
 fig = plt.figure(figsize=(11, 4.5))
 ax = fig.add_subplot(1, 2, 1)
-ax.loglog(ts, ls, "o-"); ax.set_xlabel("t [1/m]"); ax.set_ylabel("string length [1/m]")
+ax.semilogy(ts, ls, "o-"); ax.set_xlabel("t [1/m]"); ax.set_ylabel("string length [1/m]")
 ax3 = fig.add_subplot(1, 2, 2, projection="3d")
 ax3.scatter(p[:, 1], p[:, 2], p[:, 3], s=0.5, c=p[:, 4], cmap="coolwarm")
 ax3.set_title(f"strings at t = {s.t:.0f}")

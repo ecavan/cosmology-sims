@@ -7,6 +7,7 @@ authors:
     given-names: Elijah
     affiliation: "Independent researcher, Montréal, QC, Canada"
 version: 2.0.0
+date-released: 2026-12-08
 license: MIT
 repository-code: "https://github.com/ecavan/cosmology-sims"
 abstract: "A Python package with a Rust core for particle-mesh gravity, scalar fields on the evolving matter density (with walls and domains measured), background cosmology (LCDM, w0wa, running vacuum) and BAO, supernova and compressed-CMB likelihoods. Paper one's archived code is at tag v1.0.1."

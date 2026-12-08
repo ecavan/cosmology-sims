@@ -7,6 +7,23 @@ Rust core, Python front, no MPI.
 It is a lab bench, not a supercomputer code: try an idea in an afternoon at 64³–256³, run the same call at 1024³ on
 one large machine, and move to Gadget or RAMSES when the idea needs them.
 
+```bash
+pip install "git+https://github.com/ecavan/cosmology-sims"     # builds the Rust core: needs a Rust toolchain
+```
+
+**Docs:** [index](docs/index.md) · [gravity](docs/gravity.md) · [fields](docs/fields.md) ·
+[modified gravity](docs/modified_gravity.md) · [haloes](docs/halos.md) · [likelihoods](docs/likelihoods.md) ·
+[validation and test status](STATUS.md) · [related codes](docs/landscape.md)
+
+| | | |
+|---|---|---|
+| <img src="docs/gallery/01_first_gravity_run.png" width="260"><br>PM density slice | <img src="docs/gallery/02_power_spectrum_vs_linear.png" width="260"><br>P(k) vs linear theory | <img src="docs/gallery/03_symmetron_walls.png" width="260"><br>symmetron domain walls |
+| <img src="docs/gallery/04_fit_w0wa_to_desi.png" width="260"><br>w0wa fit to DESI + SN + CMB | <img src="docs/gallery/06_2lpt_vs_zeldovich.png" width="260"><br>2LPT vs Zel'dovich starts | <img src="docs/gallery/07_fof_halos.png" width="260"><br>FoF haloes, mass function |
+| <img src="docs/gallery/09_modified_gravity.png" width="260"><br>Yukawa and linear f(R) | <img src="docs/gallery/10_chameleon_on_pm.png" width="260"><br>chameleon on the PM density | <img src="docs/gallery/11_cosmic_strings.png" width="260"><br>global string network |
+| <img src="docs/gallery/12_fofr.png" width="260"><br>screened Hu-Sawicki f(R) | <img src="docs/gallery/13_ndgp.png" width="260"><br>nDGP with Vainshtein | <img src="docs/gallery/08_gadget_export.png" width="260"><br>Gadget-2 snapshot |
+
+Each picture is made by the example of the same number in `examples/` (all under ~1 minute on a laptop).
+
 ```python
 import cosmosims as cs
 
