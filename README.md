@@ -64,7 +64,7 @@ python3 validation/reproduce_published_lcdm.py
 ## Paper one
 
 The code and results of *Can a running vacuum explain DESI's phantom crossing?* (E. Cavan, 2026) are archived at tag
-**v1.0.1** of this repository (the release cited by its DOI). That tag holds the scripts, chains, CLASS patch, Lean
+**v1.0.1** of this repository, DOI [10.5281/zenodo.24347604](https://doi.org/10.5281/zenodo.24347604). That tag holds the scripts, chains, CLASS patch, Lean
 proofs and results; v2 keeps only the general code (the background solver and the likelihoods).
 
 ## Licence

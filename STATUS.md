@@ -99,6 +99,5 @@ Started after Part A passed. Each module has code, a known-answer test, an examp
 ## Open questions
 
 - Is `cosmosims` free on PyPI? Not checked; nothing is published.
-- **Paper one's DOI number is not recorded anywhere in the repository.** The README points to tag v1.0.1 without the
-  number. Please add it (I did not type one from memory).
+- Paper one's DOI: 10.5281/zenodo.24347604 (given by the instructor 2026-12-08), now in the README.
 - Python 3.14 (the Homebrew default) was not used for the tests. The venvs use 3.13 (uv). The wheel is abi3 (≥ 3.9).
