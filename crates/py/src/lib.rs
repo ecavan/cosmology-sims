@@ -200,6 +200,10 @@ impl PyPm {
     fn release_buffers(&mut self) {
         self.inner.release_buffers();
     }
+    /// Write a Gadget-2 format-1 snapshot (kpc/h, km/s, 1e10 M_sun/h; type-1 particles, IDs 1..N).
+    fn write_gadget(&self, path: &str, particle_mass: f64, h: f64) -> PyResult<()> {
+        gravity::gadget::write_snapshot(path, &self.inner, particle_mass, h).map(|_| ()).map_err(|e| PyValueError::new_err(e.to_string()))
+    }
 }
 
 // ---------------------------------------------------------------- symmetron on the particle-mesh density
@@ -322,6 +326,15 @@ fn outcome_dict(o: &analysis::Outcome, a: f64, area: f64, mean_abs: f64) -> Hash
     ])
 }
 
+/// Friends-of-friends groups of positions (N, 3) in a periodic box with linking length `ll`: (group id per particle,
+/// group sizes). Ids are numbered by each group's lowest particle index.
+#[pyfunction]
+fn fof<'py>(py: Python<'py>, positions: numpy::PyReadonlyArray2<f32>, boxl: f64, ll: f64) -> PyResult<(Bound<'py, PyArray1<u32>>, Vec<usize>)> {
+    let x = contiguous(&positions, "positions")?;
+    let (label, sizes) = py.detach(|| analysis::fof::fof(&x, boxl, ll));
+    Ok((PyArray1::from_vec(py, label), sizes))
+}
+
 /// Walls, domains and pieces of a field phi on the lattice (`analysis::measure`): deep region eps < -deep.
 #[pyfunction]
 #[pyo3(signature = (g, phi, eps, deep=0.1))]
@@ -392,6 +405,7 @@ fn _core(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(growth2, m)?)?;
     m.add_function(wrap_pyfunction!(power_spectrum, m)?)?;
     m.add_function(wrap_pyfunction!(measure, m)?)?;
+    m.add_function(wrap_pyfunction!(fof, m)?)?;
     m.add_function(wrap_pyfunction!(landscape, m)?)?;
     m.add("__version__", env!("CARGO_PKG_VERSION"))?;
     m.add("__git_hash__", env!("COSMOSIMS_GIT_HASH"))?;

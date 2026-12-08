@@ -10,3 +10,5 @@ name = "analysis"
 
 [dependencies]
 gravity = { package = "cosmosims-gravity", path = "../gravity" }
+
+[dev-dependencies]

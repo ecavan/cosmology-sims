@@ -36,10 +36,16 @@ Started after Part A passed. Each module has code, a known-answer test, an examp
 | B1.1 | 2LPT: D2 from its ODE vs -(3/7) D1^2 Om(a)^(-1/143), a = 0.02-1, Om = 0.25/0.315/0.4 | within 1 % | **PASS** | worst 1.8e-4; D1 equals Background::growth to 3e-10 (`crates/gravity/tests/lpt2.rs`) | 2.5 s | 0.31 GB (cargo) |
 | B1.2 | 2LPT: P(k, z=0) 2LPT vs Zel'dovich starts at z = 9, 19, 49 (np 128, box 256) | max over k <= k_Nyq/2 of the difference shrinks strictly | **PASS** | 10.3 % → 5.4 % → 2.2 %. Diagnostic: against a 2LPT z = 99 start, 2LPT from z = 9 is off by 0.7 %, Zel'dovich by 8.9 % (`validation/v2/b1_2lpt_convergence.py`) | 78 s | 0.39 GB |
 | B1.3 | 2LPT off: GR unchanged | bitwise | **PASS** | A3 harness (positions, momenta, P(k)) and the symm CSV still bitwise equal to kz3d 566f633 | 2 s | 0.05 GB |
+| B2.1 | FoF (b = 0.2): exact membership on Plummer spheres (5 x 1500 particles + 3000 background, one sphere across the periodic corner) | partition equal to brute-force O(N^2) FoF, exactly | **PASS** | identical at ll = 0.15, 0.3, 0.6 (`crates/analysis/tests/fof.rs`). An extra check I added (the core within 1.5 scale radii stays in one group) failed at ll = 0.15 as first written. The expectation was wrong: the mean spacing there is ~0.38 > ll. It now applies to r < 0.5 and ll >= 0.3 and passes | 3 s | 0.33 GB (cargo) |
+| B2.2 | FoF mass function, 256^3, box 256, z = 0, seed 1, vs Sheth & Tormen 1999 eq. (10) (a = 0.707, p = 0.3 and delta_c = 1.68647 read from the paper; A = 0.32218 from the normalisation integral) | within 20 % in every bin (d log10 N = 0.25 from N = 100) with >= 25 haloes | **FAIL** | n/n_ST = 0.88, 0.96, 1.05, 1.12, 1.27, 1.26, 1.45, 1.49 for N ~ 133 ... 7500 (37,919 haloes >= 20 particles). Above ~1e14 M_sun/h, 25-50 % too many haloes. Seed 2: see below | 229 s (PM 215 s, FoF 14 s) | ~2.5 GB |
+| B3 | Gadget-2 format-1 snapshot: write, read back with a reader from the user's guide (Table 4) and with pynbody 2.8 | positions, velocities, IDs, header bitwise | **PASS** | both readers bitwise equal (`tests/test_gadget.py`) | 1 s | 0.12 GB |
 
 ## Experimental (`cosmosims.experimental`)
 
-None yet.
+- `cosmosims.experimental.halos` (B2): FoF haloes and the Sheth-Tormen mass function. The FoF partition is exact
+  (B2.1); the mass-function sanity check B2.2 fails at high mass. The Rust finder `analysis::fof` is unchanged and
+  correct; the mass-function comparison is what is unresolved. `cosmosims/halos.py` is a stub that raises ImportError
+  and points to the experimental module (no rm/mv).
 
 ## Notes
 

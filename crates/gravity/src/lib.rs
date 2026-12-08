@@ -4,6 +4,7 @@
 pub mod checkpoint;
 pub mod cosmo;
 pub mod fft;
+pub mod gadget;
 pub mod ics;
 pub mod lpt2;
 pub mod pm;

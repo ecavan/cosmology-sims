@@ -86,6 +86,16 @@ class Gravity:
         return plot_slice(self.density(self.n, r_s), self.box, ax=ax, log=True, cmap="magma",
                           title=f"log10(1 + delta), z = {self.z:.2f}", path=path)
 
+    def particle_mass(self) -> float:
+        """Particle mass in M_sun/h (Omega_m rho_crit box^3 / n^3)."""
+        from .constants import RHO_CRIT
+        return self.cosmo.omega_m * RHO_CRIT * self.box**3 / self.n**3
+
+    def save_gadget(self, path):
+        """Gadget-2 snapshot (format 1; kpc/h, km/s with u = v / sqrt(a), 1e10 M_sun/h; IDs 1..n^3 in grid order)."""
+        self.pm.write_gadget(str(path), self.particle_mass() / 1e10, self.cosmo.h)
+        return path
+
     def save(self, path):
         from .io import save
         return save(path, {"positions": self.positions(), "momenta": self.pm.momenta()}, self.settings)
