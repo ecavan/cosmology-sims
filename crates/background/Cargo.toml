@@ -1,8 +1,11 @@
 [package]
-name = "cosmo-bg"
-version = "0.1.0"
+name = "cosmosims-background"
+version.workspace = true
 edition.workspace = true
 license.workspace = true
 description = "Background cosmology (Friedmann, distances, sound horizon) for LCDM, CPL and running-vacuum models"
 
 [dependencies]
+
+[lib]
+name = "background"

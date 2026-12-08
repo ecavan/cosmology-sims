@@ -1,0 +1,16 @@
+[package]
+name = "cosmosims-fields"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Lattice and symmetron field solvers for cosmosims"
+
+[lib]
+name = "fields"
+
+[dependencies]
+gravity = { package = "cosmosims-gravity", path = "../gravity" }
+analysis = { package = "cosmosims-analysis", path = "../analysis" }
+
+[dev-dependencies]
+analysis = { package = "cosmosims-analysis", path = "../analysis" }

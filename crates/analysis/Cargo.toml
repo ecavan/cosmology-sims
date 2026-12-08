@@ -1,0 +1,12 @@
+[package]
+name = "cosmosims-analysis"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Walls, domains, pieces and power spectra for cosmosims"
+
+[lib]
+name = "analysis"
+
+[dependencies]
+gravity = { package = "cosmosims-gravity", path = "../gravity" }

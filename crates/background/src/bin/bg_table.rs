@@ -1,6 +1,6 @@
 //! CSV of E, D_M, D_H, D_L, D_V on a redshift grid: bg_table [model=..] [h=..] [ombh2=..] ... [zs=0.1,0.5]
 
-use cosmo_bg::cosmo_from_args;
+use background::cosmo_from_args;
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
