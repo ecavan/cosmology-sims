@@ -14,4 +14,5 @@
 - [Chameleon and dilaton](screened_fields.md)
 - [Hu-Sawicki f(R) (experimental)](fofr.md)
 - [nDGP with Vainshtein screening (experimental)](ndgp.md)
+- [Landscape: related codes and v2.1 plan](landscape.md)
 - [Validation](validation.md)
