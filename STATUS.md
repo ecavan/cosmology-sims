@@ -96,6 +96,11 @@ Started after Part A passed. Each module has code, a known-answer test, an examp
   locally (`.git/info/exclude`) and not part of the build. It was left in place because the rules allow no rm outside
   `git rm`.
 
+## Prepared, not done (instructor item 6)
+
+- `docs/release_checklist.md`: steps for making v2 public (merge to main, release notes, Zenodo).
+- `docs/ai_disclosure.md`: draft AI-usage paragraph (tools, nature of help, human review and decisions).
+
 ## Open questions
 
 - Is `cosmosims` free on PyPI? Not checked; nothing is published.
