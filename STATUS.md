@@ -5,6 +5,23 @@ Sources: crates/background is cosmo-bg from main (git mv). crates/gravity, analy
 cosmology-research pm-gravity 566f633; the only edits are `use` paths and moving functions between crates.
 Machine: Apple M-series laptop, 14 cores, 48 GB. Wall time and peak memory (max RSS, `/usr/bin/time -l`) are per test run.
 
+## Summary (2026-12-08, end of the overnight run)
+
+- **Part A (v2.0): all seven equivalence tests PASS.** Rerun on the final tree: A2 and A6 bitwise; A3 and A4 bitwise
+  against kz3d 566f633 (after all Part B changes); examples 01-04 run in a fresh venv (2.9 s, 19 s, 8.5 s, 38 s).
+  `cargo test --release`: 54 passed, 0 failed, 1 ignored (B5.3, a recorded FAIL). `pytest tests`: 8 passed.
+  `validation/reproduce_published_lcdm.py`: REPRODUCED.
+- **Part B:**
+  - **Main API:** B1 2LPT (PASS), B3 Gadget-2 export (PASS), B6 cosmic strings (PASS).
+  - **Experimental, a test failed:** B2 FoF haloes (mass function 25-50 % above Sheth-Tormen at high mass);
+    B4 Yukawa / linear f(R) (growth 2.2 % / 3.7 % vs 2 %); B5 chameleon / dilaton (thin shell vs KW04).
+  - **Experimental, a published-comparison test is PENDING:** B7 f(R) and B8 nDGP. Their own known-answer tests
+    pass; Winther et al. 2015 has no tabulated ratios.
+- Nothing pushed, nothing published, no pod runs, no paper edits. Tags v1.0.0 / v1.0.1 untouched.
+
+Example run times (dev venv): 01 6 s, 02 32 s, 03 12 s, 04 56 s, 05 1 s (estimate only), 06 30 s, 07 35 s, 08 3 s,
+09 57 s, 10 6 s, 11 3 s, 12 19 s, 13 62 s.
+
 ## Part A: v2.0 equivalence tests
 
 | Test | What | Pass mark | Result | Value | Wall | Peak mem |

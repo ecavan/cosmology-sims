@@ -42,6 +42,10 @@ pip install matplotlib emcee       # optional: plotting, MCMC
 | Fields | `crates/fields`, `cs.Symmetron`, `cs.Lattice` | the symmetron on the PM density; a noisy φ⁴ lattice |
 | Analysis | `crates/analysis` | power spectra; pieces, walls and domains of a field |
 | Likelihoods | `cosmosims.likelihoods` | DESI DR2 BAO, Pantheon+ / DES-Y5 / Union3 / DES-Dovekie, compressed CMB; best fits and emcee |
+| 2LPT | `Gravity(..., lpt=2)` | second-order Lagrangian initial conditions |
+| Cosmic strings | `cs.Strings` | global strings on a lattice, plaquette winding finder |
+| Gadget export | `Gravity.save_gadget` | Gadget-2 format-1 snapshots |
+| Experimental | `cosmosims.experimental` | FoF haloes, Yukawa / MOG and linear f(R), chameleon and dilaton, Hu-Sawicki f(R), nDGP (see STATUS.md for why each is experimental) |
 | Command line | `crates/cli` | `pm`, `symm`, `linfield` |
 
 Examples (`examples/`, each under 5 minutes on a laptop, each writes a PNG): first gravity run, power spectrum
