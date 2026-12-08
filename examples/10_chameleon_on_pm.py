@@ -1,4 +1,4 @@
-"""Chameleon field on a particle-mesh density (EXPERIMENTAL, see STATUS.md B5): 64^3 particles in a 128 Mpc/h box at
+"""Chameleon field on a particle-mesh density (tests B5 in STATUS.md): 64^3 particles in a 128 Mpc/h box at
 z = 0, density smoothed over 2 Mpc/h; quasi-static solve. Units are illustrative: rho = 1 + delta, kappa = 1, n = 1,
 lam chosen so that the background Compton length is 4 Mpc/h. Dense regions are screened (phi near phi_min of the
 local density); voids are not. About 20 s. Writes 10_chameleon_on_pm.png."""
@@ -7,7 +7,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import cosmosims as cs
-from cosmosims.experimental.screened import ScreenedField
+from cosmosims.screened import ScreenedField
 
 sim = cs.Gravity(cs.Cosmology(), n=64, box=128, seed=1, steps=100).run_to(z=0)
 m_bg = 1 / 4.0                           # background mass, h/Mpc

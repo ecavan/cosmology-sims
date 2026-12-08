@@ -11,7 +11,7 @@
 - [Friends-of-friends haloes (experimental)](halos.md)
 - [Gadget-2 export](gadget.md)
 - [Modified gravity: Yukawa and linear f(R)](modified_gravity.md)
-- [Chameleon and dilaton (experimental)](screened_fields.md)
+- [Chameleon and dilaton](screened_fields.md)
 - [Hu-Sawicki f(R) (experimental)](fofr.md)
 - [nDGP with Vainshtein screening (experimental)](ndgp.md)
 - [Validation](validation.md)

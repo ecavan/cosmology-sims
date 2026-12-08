@@ -74,6 +74,7 @@ Started after Part A passed. Each module has code, a known-answer test, an examp
 | B5.2 | small-amplitude response to a Gaussian bump (128^3, sigma 5 cells, m dx 0.15) vs the continuum Yukawa solution with mass m(rho) | within 1 % | **PASS** | chameleon 0.361 %, dilaton 0.364 % | | |
 | B5.3 | chameleon thin shell, sphere R = 24 cells, rho_c/rho_inf = 14, m_inf R = 1.2, Delta R/R = 0.073, vs Khoury & Weltman 2004 eqs. (27)-(28) (read from arXiv:astro-ph/0309411) | within 15 % (stated before the run as ~2 Delta R/R) | **FAIL** | lattice / KW04 = 0.62-0.65 near the surface (worst \|ratio - 1\| 0.39 over r in [R+3, 3R]). Diagnostic: a radial ODE solve (scipy solve_bvp; it hit its node limit and reported no convergence) gives 0.638 against the lattice's 0.640 at r = 27.5. The solver agrees with the ODE; KW04's matching assumes m_inf R << 1, and this setup has 1.2. The test is `#[ignore]`d so that `cargo test` stays green; it still fails with `cargo test -- --ignored` | | |
 | B5.3 (follow-up, 2026-12-08) | when does KW04 eq. (27) hold? Radial ODE scan (`validation/v2/b5_kw04_validity_scan.py`) | — | **still FAIL; needs a ruling** | exact / KW04 at r = 1.25R ... 3R: m_inf R = 1.2: 0.58-0.63; 0.5: 0.72-0.79; 0.2: 0.84-0.89 (Delta R/R = 0.07) and 0.87-0.92 (0.03); 0.1: 0.90-0.93 and 0.93-0.96. A 15 % match needs m_inf R <~ 0.2 with Delta R/R <~ 0.03. On a periodic lattice that means R ~ 100 cells (a resolved shell) and a box many Compton lengths wide: far beyond the <= 256^3 test size. The solver agrees with the exact ODE (0.3 %), so a feasible replacement would be lattice vs exact spherical solution; not run as a pass mark without the instructor's ruling | 3 min | — |
+| B5.4 (instructor's ruling 2026-12-08) | the B5.3 sphere (R = 24, contrast 14, m_inf = 0.05) on the lattice vs the exact radial ODE; ODE converged (residual < 1e-12; dr = 0.05 and 0.025 agree to 1e-4) | within 2 % for r in [R+3, 3R] | **PASS** | worst 0.18 %; ODE resolutions agree to 1.0e-6; lattice 256^3 (at 128^3 the periodic images would dominate near r = 3R), 5 Newton steps, residual 3.5e-15 (`validation/v2/b5_4_lattice_vs_ode.py`). B5.3 stays FAIL with its diagnosis. **Chameleon/dilaton moved to the main API: `cs.ScreenedField`** | 106 s | ~3 GB |
 
 ## Experimental (`cosmosims.experimental`)
 
@@ -82,9 +83,7 @@ Started after Part A passed. Each module has code, a known-answer test, an examp
   correct; the mass-function comparison is what is unresolved. `cosmosims/halos.py` is a stub that raises ImportError
   and points to the experimental module (no rm/mv).
 - ~~`cosmosims.experimental.modified_gravity`~~ (B4): moved to the main API after B4.3 passed; the experimental module is now an alias.
-- `cosmosims.experimental.screened` (B5): chameleon and dilaton fields (`fields::scalar`), quasi-static Newton-CG and
-  dynamic leapfrog. B5.1 and B5.2 pass; B5.3 (thin shell against KW04) fails, apparently because KW04's approximation
-  does not hold at the chosen m_inf R.
+- ~~`cosmosims.experimental.screened`~~ (B5): moved to the main API after B5.4 passed; the experimental module is now an alias.
 - `cosmosims.experimental.fofr` (B7): Hu-Sawicki f(R), n = 1, with screening (`fields::fofr`, `fields::scalar::newton_cg`,
   PM source hook). B7.1 passes; B7.2 is PENDING (no tabulated reference), so the module stays experimental.
 - `cosmosims.experimental.ndgp` (B8): normal-branch DGP with Vainshtein screening (`fields::ndgp`). B8.1 and B8.2 pass;

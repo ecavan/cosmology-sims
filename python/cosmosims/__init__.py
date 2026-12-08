@@ -15,10 +15,11 @@ from .gravity import Gravity
 from .io import load, save
 from .memory import memory_estimate
 from .spectrum import PowerSpectrum, power_spectrum
+from .screened import ScreenedField
 from .strings import Strings
 
 __version__ = _core.__version__
 __git_hash__ = _core.__git_hash__
 
-__all__ = ["Cosmology", "Gravity", "Symmetron", "Lattice", "Strings", "PowerSpectrum", "power_spectrum", "save", "load",
+__all__ = ["Cosmology", "Gravity", "Symmetron", "Lattice", "Strings", "ScreenedField", "PowerSpectrum", "power_spectrum", "save", "load",
            "memory_estimate", "__version__", "__git_hash__"]
