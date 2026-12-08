@@ -11,9 +11,9 @@ Machine: Apple M-series laptop, 14 cores, 48 GB. Wall time and peak memory (max 
 |---|---|---|---|---|---|---|
 | A1 | all Rust tests from cosmo-bg (18) and kz3d (27) in the new crates | all pass | **PASS** | 45 / 45 | 99 s (whole `cargo test --release`) | 0.31 GB |
 | A2 | E(z), distances, w_eff, CPL fit vs cosmo-bg main, 200 z, 4 models | max rel diff < 1e-12 | pending | | | |
-| A3 | PM np 64, box 64, 50 steps, seed 1: positions and P(k) vs kz3d `pm` | bitwise | pending | | | |
-| A4 | symm --density pm, n = np = 64, box 64, L_C 1: CSV vs kz3d `symm` | bitwise | pending | | | |
-| A5 | Rust linear field vs make_density.py, same seed: P(k) ratio per shell | within 1e-6 | pending | | | |
+| A3 | PM np 64, box 64, 50 steps, seed 1: positions and P(k) vs kz3d `pm` | bitwise | **PASS** | positions, momenta, P(k) bitwise (786,432 coordinates, 32 shells); `pm` binaries' P(k) CSVs identical | 11.6 s | 0.05 GB |
+| A4 | symm --density pm, n = np = 64, box 64, L_C 1: CSV vs kz3d `symm` | bitwise | **PASS** (with deviation) | box 64 / L_C 1 is refused by both versions (dx = 1 > 0.75 L_C, same panic). Ran box 64 / L_C 1.5 and box 32 / L_C 1 instead: CSVs bitwise identical | 36 s / 48 s | 0.04 GB |
+| A5 | Rust linear field vs make_density.py, same seed: P(k) ratio per shell | within 1e-6 | **PASS** | worst \|ratio - 1\| 7.9e-10 (3 fields: 64³ and 128³, seeds 1 and 7, smoothing 0 and 2). **Not bitwise**: 0.03 % of the f32 values differ by one rounding step (FFT rounding; max \|diff\| 4.8e-7) | 1.5 s | 0.25 GB |
 | A6 | likelihood chi^2 at paper-one best fits vs v1.0.1 | within 1e-8 | pending | | | |
 | A7 | examples 01-04 in a clean venv after `maturin develop --release` | all run, write PNG | pending | | | |
 
