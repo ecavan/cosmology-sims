@@ -18,12 +18,14 @@ class Gravity:
     share, as the `pm` command does). deconv: 0, 1, 2 = power of the TSC window divided out of the force (2 is the default
     of the validated runs); 3 = the exact linear response of deposit + interpolation (best large-scale growth). smooth: optional Gaussian filter (Mpc/h) on the linear field.
     lpt: 1 = Zel'dovich start (default; the validated runs), 2 = second-order LPT start.
-    Modified gravity (G_eff(k, a)) is experimental: cosmosims.experimental.modified_gravity.ModifiedGravity.
+    mg: modified gravity in the Poisson equation, G_eff(k, a) / G, no screening: None (GR), ("yukawa", beta, mu):
+        1 + beta (a mu)^2 / (k^2 + (a mu)^2) with mu the physical mass in h/Mpc (MOG weak field: beta = alpha), or
+        ("fr", m): 1 + (1/3) k^2 / (k^2 + a^2 m^2). See docs/modified_gravity.md (tests B4.1, B4.3).
     """
 
     def __init__(self, cosmo, n: int = 128, box: float = 256.0, seed: int = 1, a_init: float = 0.02,
                  steps: int = 200, deconv: int = 2, smooth: float = 0.0, threads: int | None = None,
-                 lpt: int = 1):
+                 lpt: int = 1, mg: tuple | None = None):
         cosmo.require_lcdm()
         if n & (n - 1):
             raise ValueError("n must be a power of two")
@@ -32,7 +34,9 @@ class Gravity:
         self.threads = threads or os.cpu_count()
         self.delta0 = _core.linear_field(n, self.box, seed, smooth, cosmo.omega_m, cosmo.omega_b, cosmo.h, cosmo.ns,
                                          cosmo.sigma8, self.threads)
-        self.mg = None  # set only by cosmosims.experimental.modified_gravity
+        if mg is not None and mg[0] not in ("yukawa", "fr"):
+            raise ValueError("mg must be None, ('yukawa', beta, mu) or ('fr', m)")
+        self.mg = tuple(mg) if mg is not None else None
         self._pm = None
         self._done = 0
 
@@ -47,6 +51,8 @@ class Gravity:
         if self._pm is None:
             memory.check("gravity", self.n)
             self._pm = _core.Pm(self.delta0, self.box, self.cosmo.omega_m, self.a_init, self.threads, self.deconv, self.lpt)
+            if self.mg is not None:
+                self._pm.set_mod_gravity(self.mg[0], *self.mg[1:])
             if self.mg is not None:
                 self._pm.set_mod_gravity(self.mg[0], *self.mg[1:])
         return self._pm

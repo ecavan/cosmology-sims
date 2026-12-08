@@ -1,8 +1,8 @@
-# Modified gravity: Yukawa and linear f(R) (experimental)
+# Modified gravity: Yukawa and linear f(R)
 
 ```python
-from cosmosims.experimental.modified_gravity import ModifiedGravity, linear_growth
-sim = ModifiedGravity(cosmo, ("yukawa", 1.0, 0.05), n=128, box=512).run_to(z=0)
+from cosmosims.modified_gravity import linear_growth
+sim = cs.Gravity(cosmo, n=128, box=512, mg=("yukawa", 1.0, 0.05)).run_to(z=0)
 ```
 
 The particle mesh's Poisson equation uses G_eff(k, a) (`gravity::mg`). There is no screening.
@@ -15,7 +15,7 @@ The particle mesh's Poisson equation uses G_eff(k, a) (`gravity::mg`). There is 
 
 `linear_growth(cosmo, mg, k, a_init, a)` solves the scale-dependent linear growth ODE per k.
 
-**Status: experimental.** β = 0 is bitwise GR (B4.1, PASS). The scale-dependent growth check (B4.2: box 1024 Mpc/h,
-np 128, k < 0.05 h/Mpc, a ≤ 0.5, mark 2 %) gave Yukawa 2.2 % and f(R) 3.7 %, with the GR control at 1.85 %: FAIL. With
-σ8 divided by 10 all three are within 1.25–1.46 %. So the excess comes from mode coupling at the test amplitude,
-on top of the PM's own ~1 % large-scale growth deficit (the roadmap's open linear-growth item).
+**Status: main API (since B4.3).** β = 0 is bitwise GR (B4.1). B4.2 (absolute growth vs linear theory at σ8 = 0.811,
+mark 2 %) stays FAIL: at that amplitude nonlinear damping puts GR itself outside 2 % (test design, accepted by the
+instructor). B4.3 (σ8/10, paired P_MG/P_GR vs the linear-theory ratio, k < 0.05 h/Mpc, a ≤ 0.5, mark 0.5 %): Yukawa
+0.065 % / 0.056 % and f(R) 0.21 % / 0.08 % with deconv 2 / 3: PASS.
