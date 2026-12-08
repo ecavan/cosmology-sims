@@ -41,6 +41,8 @@ Started after Part A passed. Each module has code, a known-answer test, an examp
 | B4.1 | Yukawa beta = 0 vs GR (np 32, 30 steps) | bitwise | **PASS** | positions and momenta bitwise; beta = 1 differs (`crates/gravity/tests/mg.rs`). The GR path is still bitwise equal to kz3d (A3 harness, symm CSV) after moving `self.a = a1` before the force calculation | 3 s | 0.32 GB (cargo) |
 | B4.2 | P(k, a)/P_init vs per-k linear growth ODE, box 1024, np 128, k < 0.05 h/Mpc, a = 0.1, 0.25, 0.5; Yukawa beta = 1, mu = 0.05 h/Mpc and f(R) m = 0.05 h/Mpc | within 2 % in every shell | **FAIL** | Yukawa 2.17 %, f(R) 3.72 % (GR control, unmarked: 1.85 %); worst shell k = 0.037 at a = 0.5 in all three. Diagnostic with sigma8 / 10: GR 1.25 %, Yukawa 1.25 %, f(R) 1.46 %. The G_eff implementation tracks GR; the excess is mode coupling at the test amplitude plus the PM's ~1 % large-scale growth deficit (`validation/v2/b4_mg_linear_growth.py`) | 52 s | ~1 GB |
 | B3 | Gadget-2 format-1 snapshot: write, read back with a reader from the user's guide (Table 4) and with pynbody 2.8 | positions, velocities, IDs, header bitwise | **PASS** | both readers bitwise equal (`tests/test_gadget.py`) | 1 s | 0.12 GB |
+| B7.1 | Hu-Sawicki f(R) n = 1, \|f_R0\| = 1e-4, screened (f_R solved on the mesh each step), vs B4's linear form with the background scalaron mass; box 512, np 128, z = 0 | P_screened / P_linear within 2 % for k < 0.05 h/Mpc | **PASS** | worst 0.29 %; screening then lowers the enhancement gradually (P_screened / P_lin = 0.985 at k = 0.2; f(R)/GR = +28 % there). Solver: <= 4 Newton steps per force, residual <= 4e-13 (`validation/v2/b7_fofr_large_scale.py`, output beside it). GR path still bitwise equal to kz3d after adding the source hook | 116 s (GR + linear + screened) | 0.44 GB |
+| B7.2 | P_fR / P_GR at z = 0 for \|f_R0\| = 1e-5, 1e-6 vs the code comparison of Winther et al. 2015 (arXiv:1506.06384) | within the inter-code scatter | **PENDING** | the ratios appear only in their Fig. 3, with no table. The text gives the scatter (<1 % for k <~ 7 h/Mpc at z = 0) but not values to compare against. I did not read numbers off the figure | | |
 | B6.1 | global string: 2D lattice relaxation (dx = 0.1/m) vs radial ODE (shooting) | within 1e-3 for 0.5 <= mr <= 8 | **PASS** | 2.0e-4 (`crates/fields/tests/strings.rs`) | 2.6 s (all B6) | 0.33 GB |
 | B6.2 | plaquette winding finder on an analytic two-string field (string along x, anti-string along z) | exact | **PASS** | 48 / 48 plaquettes, signs exact, no extras | | |
 | B6.3 | winding conserved: 4 periodic strings (+ - - +), 1 % noise, 64^3, damped evolution to t = 20/m | every z-plane keeps one string of the right sign per quadrant at t = 0, 5, 10, 15, 20 | **PASS** | conserved at all outputs | | |
@@ -60,6 +62,8 @@ Started after Part A passed. Each module has code, a known-answer test, an examp
 - `cosmosims.experimental.screened` (B5): chameleon and dilaton fields (`fields::scalar`), quasi-static Newton-CG and
   dynamic leapfrog. B5.1 and B5.2 pass; B5.3 (thin shell against KW04) fails, apparently because KW04's approximation
   does not hold at the chosen m_inf R.
+- `cosmosims.experimental.fofr` (B7): Hu-Sawicki f(R), n = 1, with screening (`fields::fofr`, `fields::scalar::newton_cg`,
+  PM source hook). B7.1 passes; B7.2 is PENDING (no tabulated reference), so the module stays experimental.
 
 ## Notes
 

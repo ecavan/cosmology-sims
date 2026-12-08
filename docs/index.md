@@ -12,4 +12,5 @@
 - [Gadget-2 export](gadget.md)
 - [Modified gravity (experimental)](modified_gravity.md)
 - [Chameleon and dilaton (experimental)](screened_fields.md)
+- [Hu-Sawicki f(R) (experimental)](fofr.md)
 - [Validation](validation.md)

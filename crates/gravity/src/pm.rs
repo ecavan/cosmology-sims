@@ -23,6 +23,9 @@ use crate::cosmo::Background;
 use crate::fft::{fft3, freq, freq_odd, C};
 use std::f64::consts::PI;
 
+/// See `Pm::source`.
+pub type SourceHook = Box<dyn FnMut(&[f64], f64) -> Vec<f64> + Send + Sync>;
+
 pub struct Pm {
     /// particles per side
     pub np: usize,
@@ -44,6 +47,9 @@ pub struct Pm {
     pub deconv: i32,
     /// modified gravity: G_eff(k, a) / G in the Poisson solve (None = GR; see crate::mg)
     pub mg: Option<crate::mg::ModGravity>,
+    /// source hook for screened modified gravity: given delta on the force mesh and a, returns S such that
+    /// lap(phi~) = (3/2) Om H0^2 S (None = GR, S = delta). Used by f(R) (fields::fofr).
+    pub source: Option<SourceHook>,
     /// mesh buffers of compute_force (density / potential in k-space, one force component), kept between steps
     buf: Vec<C>,
     buf2: Vec<C>,
@@ -190,7 +196,7 @@ impl Pm {
     ) -> Self {
         assert!((0..=2).contains(&deconv), "deconv must be 0, 1 or 2");
         assert!(x.len() == 3 * np * np * np && p.len() == x.len() && g.len() == x.len());
-        Pm { np, nm, boxl, bg, a, x, p, g, threads, deconv, mg: None, buf: Vec::new(), buf2: Vec::new() }
+        Pm { np, nm, boxl, bg, a, x, p, g, threads, deconv, mg: None, source: None, buf: Vec::new(), buf2: Vec::new() }
     }
 
     /// Switch on modified gravity (or back to GR with None) and recompute the force for the current positions.
@@ -283,6 +289,13 @@ impl Pm {
         let norm = (nm as f64 / self.np as f64).powi(3);
         for v in dk.iter_mut() {
             *v = C::new(v.re * norm - 1.0, 0.0);
+        }
+        if let Some(hook) = self.source.as_mut() {
+            let delta: Vec<f64> = dk.iter().map(|c| c.re).collect();
+            let s = hook(&delta, self.a);
+            for (v, sv) in dk.iter_mut().zip(s) {
+                v.re = sv;
+            }
         }
         fft3(&mut dk, nm, false, threads);
         // Green's function 1 / k^2, divided by the assignment window `deconv` times. Dividing it out boosts the

@@ -128,7 +128,8 @@ fn mod_gravity(kind: &str, p1: f64, p2: f64) -> PyResult<Option<gravity::mg::Mod
         "gr" => None,
         "yukawa" => Some(ModGravity::Yukawa { beta: p1, mu: p2 }),
         "fr" => Some(ModGravity::LinearFR { m: p1 }),
-        _ => return Err(PyValueError::new_err("kind must be gr, yukawa or fr")),
+        "hs_linear" => Some(ModGravity::HuSawickiLinear { fr0: p1, om: p2, h0: 1.0 / gravity::cosmo::HUBBLE_LENGTH }),
+        _ => return Err(PyValueError::new_err("kind must be gr, yukawa, fr or hs_linear")),
     })
 }
 
@@ -156,6 +157,7 @@ fn power_spectrum(py: Python<'_>, grid: PyReadonlyArray3<f64>, boxl: f64, order:
 #[pyclass(name = "Pm")]
 struct PyPm {
     inner: Pm,
+    fofr: Option<fields::fofr::FofRStats>,
 }
 
 #[pymethods]
@@ -174,7 +176,7 @@ impl PyPm {
             2 => py.detach(|| Pm::lpt2(np, np, boxl, bg, &d, a_init, threads, deconv)),
             _ => return Err(PyValueError::new_err("lpt must be 1 (Zel'dovich) or 2 (2LPT)")),
         };
-        Ok(PyPm { inner })
+        Ok(PyPm { inner, fofr: None })
     }
     #[getter]
     fn a(&self) -> f64 {
@@ -226,6 +228,19 @@ impl PyPm {
         let p = &mut self.inner;
         py.detach(|| p.set_mod_gravity(mg));
         Ok(())
+    }
+    /// Screened Hu-Sawicki f(R) (n = 1): f_R solved on the force mesh at every force calculation (fields::fofr).
+    fn set_hu_sawicki(&mut self, py: Python<'_>, fr0: f64) {
+        let p = &mut self.inner;
+        let (hook, stats) = fields::fofr::hu_sawicki_hook(fr0, p.bg.om, p.bg.h0, p.nm, p.boxl, p.threads);
+        p.source = Some(hook);
+        self.fofr = Some(stats);
+        let p = &mut self.inner;
+        py.detach(|| p.compute_force());
+    }
+    /// f(R) solver statistics per force calculation: (a, Newton steps, CG iterations, residual, max phi / phi_bar).
+    fn fofr_stats(&self) -> Vec<(f64, usize, usize, f64, f64)> {
+        self.fofr.as_ref().map_or(Vec::new(), |s| s.lock().unwrap().clone())
     }
     /// Write a Gadget-2 format-1 snapshot (kpc/h, km/s, 1e10 M_sun/h; type-1 particles, IDs 1..N).
     fn write_gadget(&self, path: &str, particle_mass: f64, h: f64) -> PyResult<()> {
