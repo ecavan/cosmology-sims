@@ -1,5 +1,5 @@
 //! B8 test 1: Vainshtein screening around a top hat. The nDGP equation lap psi + alpha [(lap psi)^2 - psi_ij^2] = s
-//! (fields::ndgp; Winther et al. 2015, MNRAS 454, 4208, eq. 16 in the PM's variable psi) is solved on a 128^3 periodic
+//! (fields::ndgp; Winther et al. 2015, MNRAS, doi:10.1093/mnras/stv2253, eq. 16 in the PM's variable psi) is solved on a 128^3 periodic
 //! lattice (dx = 1) for a top hat of radius R = 10 (s = 1 inside, mean subtracted), with alpha set so that the
 //! Vainshtein radius r_V = (8 alpha m)^(1/3) is 3 R. Spherical symmetry integrates the equation once (as their
 //! eqs. 18-19): psi'/r = [-1 + sqrt(1 + 8 alpha m(r) / r^3)] / (4 alpha), m(r) = int_0^r s r'^2 dr'.

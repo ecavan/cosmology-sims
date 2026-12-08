@@ -3,7 +3,7 @@
 //!   x = q + D1 psi1 + D2 psi2,   psi1 = -grad phi1,  lap phi1 = delta0,
 //!   psi2 = grad phi2,  lap phi2 = sum_{i<j} (phi1_ii phi1_jj - phi1_ij^2)
 //!
-//! (Scoccimarro 1998, MNRAS 299, 1097; Crocce, Pueblas & Scoccimarro 2006, MNRAS 373, 369, Sec. 2), with delta0 the
+//! (Scoccimarro 1998, MNRAS, doi:10.1046/j.1365-8711.1998.01845.x; Crocce, Pueblas & Scoccimarro 2006, MNRAS 373, 369, Sec. 2), with delta0 the
 //! linear density contrast today, D1 normalised to 1 today and D2 from its ODE (so D2 < 0, D2 ~ -3/7 D1^2).
 //! Momenta p = a^2 dx/dt = a^2 H (f1 D1 psi1 + f2 D2 psi2), f = d ln D / d ln a.
 //! The first-order part is exactly `Pm::zeldovich`'s (same displacement and growth functions), so 2LPT differs from the

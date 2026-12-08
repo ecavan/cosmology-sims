@@ -1,6 +1,6 @@
 //! Normal-branch DGP (nDGP) with Vainshtein screening, quasi-static, on a periodic mesh.
 //!
-//! Brane-bending mode (Koyama & Silva 2007; as written in Winther et al. 2015, MNRAS 454, 4208, eqs. 15-17):
+//! Brane-bending mode (Koyama & Silva 2007; as written in Winther et al. 2015, MNRAS, doi:10.1093/mnras/stv2253, eqs. 15-17):
 //!   lap(phi) + rc^2 / (3 beta a^2) [(lap phi)^2 - (d_i d_j phi)^2] = 8 pi G a^2 delta_rho / (3 beta),  Phi = Phi_N + phi / 2,
 //!   beta(a) = 1 + 2 H rc (1 + Hdot / (3 H^2)) = 1 + 2 (H / H0)(rc H0)(1 - Om(a) / 2)   (flat LCDM background).
 //! In the PM's variable psi = a phi / 2 (comoving Mpc/h, c = 1, 8 pi G a^2 rho_bar = 3 H0^2 Om / a):
