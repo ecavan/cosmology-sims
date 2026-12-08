@@ -5,7 +5,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import cosmosims as cs
-from cosmosims.experimental.halos import sheth_tormen
+from cosmosims.halos import sheth_tormen, watson13
 
 cosmo = cs.Cosmology()
 sim = cs.Gravity(cosmo, n=128, box=256, seed=1, steps=150).run_to(z=0)

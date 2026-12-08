@@ -8,7 +8,7 @@
 import sys, time
 import numpy as np
 import cosmosims as cs
-from cosmosims.experimental.halos import sheth_tormen, watson13
+from cosmosims.halos import sheth_tormen, watson13
 
 t = time.time()
 cosmo = cs.Cosmology()

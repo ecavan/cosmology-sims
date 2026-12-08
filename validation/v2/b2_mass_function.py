@@ -5,7 +5,7 @@ A PM code with a 1 Mpc/h mesh under-resolves small haloes, so this is a sanity c
 import sys, time
 import numpy as np
 import cosmosims as cs
-from cosmosims.experimental.halos import find_halos, sheth_tormen
+from cosmosims.halos import find_halos, sheth_tormen
 
 t = time.time()
 cosmo = cs.Cosmology()
