@@ -79,3 +79,10 @@ def test_symmetron_matches_symm_command(tmp_path):
         assert f"{s.a:.5}" == row[1] or f"{s.a:.5f}" == row[1]
         assert int(m["wall_links_condensed"]) == int(row[6]) and int(m["domains"]) == int(row[8])
         assert f"{m['broken_frac']:.4f}" == row[2] and f"{m['mean_abs_chi']:.4f}" == row[10]
+
+
+def test_delta_c_spherical_collapse():
+    """delta_c for Omega = 1 equals the value Sheth & Tormen 1999 quote (1.68647, Sec. 2) to 1e-5."""
+    from cosmosims.experimental.halos import delta_c, DELTA_C_EDS
+    assert abs(delta_c(1.0) / DELTA_C_EDS - 1) < 1e-5
+    assert 1.66 < delta_c(0.315) < 1.686

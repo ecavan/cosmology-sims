@@ -2,6 +2,8 @@
 is exact (B2.1); the 256^3 PM mass function is 25-50 % above Sheth-Tormen above 1e14 M_sun/h (mark: 20 %)."""
 from __future__ import annotations
 
+import functools
+
 from dataclasses import dataclass
 
 import numpy as np
@@ -10,8 +12,9 @@ from .. import _core
 
 # Sheth & Tormen 1999 (MNRAS 308, 119), eq. (10): nu f(nu) = A (1 + nu'^-p) (nu'/2)^(1/2) e^(-nu'/2) / sqrt(pi),
 # nu' = a nu, nu = (delta_c / sigma)^2, a = 0.707, p = 0.3, A fixed by normalising f to unity.
-# delta_c = 1.68647 is the value quoted there for Omega = 1 (Sec. 2); its weak dependence on Omega_m is ignored.
-ST_A_SMALL, ST_P, DELTA_C = 0.707, 0.3, 1.68647
+# delta_c(z) is, as there (Sec. 2), the critical linear overdensity from the spherical collapse model, computed here for
+# flat LCDM (`delta_c`); for Omega = 1 it gives 1.686459, the paper's 1.68647 to 7e-6 (DELTA_C_EDS, a check).
+ST_A_SMALL, ST_P, DELTA_C_EDS = 0.707, 0.3, 1.68647
 # mean matter density: rho_crit = 3 H0^2 / (8 pi G) with H0 = 100 h km/s/Mpc, in (M_sun/h) / (Mpc/h)^3
 _G, _MPC, _MSUN = 6.67430e-11, 3.0856775814913673e22, 1.98841e30  # CODATA 2018 G; IAU 2012 au-based Mpc; IAU M_sun
 RHO_CRIT = 3 * (1e5 / _MPC) ** 2 / (8 * np.pi * _G) * _MPC**3 / _MSUN
@@ -63,6 +66,35 @@ def find_halos(positions, box: float, b: float = 0.2, min_members: int = 20, ome
     return Halos(sizes[keep], sizes[keep] * mp, cen[keep], mp, float(box), labels)
 
 
+@functools.lru_cache(maxsize=32)
+def delta_c(om: float, a_c: float = 1.0) -> float:
+    """Linear overdensity, extrapolated to a_c, of a top hat collapsing at a_c in flat LCDM (spherical collapse):
+    delta'' + (2 + dlnE/dlna) delta' - (4/3) delta'^2 / (1 + delta) = (3/2) Om(a) delta (1 + delta),  ' = d/dln a,
+    started on the growing mode at a = 1e-7; collapse = delta reaching 1e10."""
+    from scipy.integrate import solve_ivp
+    oma = lambda a: om / a**3 / (om / a**3 + 1 - om)
+
+    def rhs(x, y, nonlin):
+        a = np.exp(x); o = oma(a); fr = 2 - 1.5 * o
+        d, dp = y
+        if nonlin:
+            return [dp, -fr * dp + 4 / 3 * dp * dp / (1 + d) + 1.5 * o * d * (1 + d)]
+        return [dp, -fr * dp + 1.5 * o * d]
+    ai = 1e-7
+    blow = lambda x, y, nl: y[0] - 1e10
+    blow.terminal = True
+
+    def collapses(di):
+        s = solve_ivp(rhs, [np.log(ai), np.log(a_c)], [di, di], args=(True,), events=blow, rtol=1e-10, atol=1e-14, method="LSODA")
+        return s.status == 1
+    lo, hi = 1e-8, 1e-5
+    for _ in range(80):
+        mid = np.sqrt(lo * hi)
+        lo, hi = (lo, mid) if collapses(mid) else (mid, hi)
+    lin = solve_ivp(rhs, [np.log(ai), np.log(a_c)], [hi, hi], args=(False,), rtol=1e-11, atol=1e-16)
+    return float(lin.y[0, -1])
+
+
 def sigma_r(cosmo, r):
     """rms linear density contrast today in top-hat spheres of radius r (Mpc/h)."""
     k = np.geomspace(1e-4, 1e2, 6000)
@@ -81,7 +113,7 @@ def sheth_tormen(cosmo, mass, z: float = 0.0):
     m = np.atleast_1d(mass)
     r = (3 * m / (4 * np.pi * rho)) ** (1 / 3)
     s = sigma_r(cosmo, r) * cosmo.growth(1 / (1 + z))[0]
-    nu = (DELTA_C / s) ** 2
+    nu = (delta_c(round(cosmo.omega_m, 12)) / s) ** 2
     # d ln nu / d ln M by a centred difference at each mass (np.gradient is one-sided at the array ends)
     eps = 1e-3
     sp = sigma_r(cosmo, r * np.exp(eps / 3)); sm = sigma_r(cosmo, r * np.exp(-eps / 3))
