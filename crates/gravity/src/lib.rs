@@ -7,6 +7,7 @@ pub mod fft;
 pub mod gadget;
 pub mod ics;
 pub mod lpt2;
+pub mod mg;
 pub mod pm;
 pub mod rng;
 

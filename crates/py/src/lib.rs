@@ -122,6 +122,25 @@ fn growth2(om: f64, a: f64) -> (f64, f64, f64, f64) {
     gravity::lpt2::growth2(&PmBackground::lcdm(om), a)
 }
 
+fn mod_gravity(kind: &str, p1: f64, p2: f64) -> PyResult<Option<gravity::mg::ModGravity>> {
+    use gravity::mg::ModGravity;
+    Ok(match kind {
+        "gr" => None,
+        "yukawa" => Some(ModGravity::Yukawa { beta: p1, mu: p2 }),
+        "fr" => Some(ModGravity::LinearFR { m: p1 }),
+        _ => return Err(PyValueError::new_err("kind must be gr, yukawa or fr")),
+    })
+}
+
+/// Linear growth D(k, a) / D(k, a_init) per k with G_eff(k, a) (gravity::mg::linear_growth).
+#[pyfunction]
+#[pyo3(signature = (om, kind, ks, a_init, a, p1=0.0, p2=0.0))]
+fn mg_linear_growth(om: f64, kind: &str, ks: Vec<f64>, a_init: f64, a: f64, p1: f64, p2: f64) -> PyResult<Vec<f64>> {
+    let mg = mod_gravity(kind, p1, p2)?;
+    let bg = PmBackground::lcdm(om);
+    Ok(ks.iter().map(|&k| gravity::mg::linear_growth(&bg, mg, k, a_init, a)).collect())
+}
+
 /// Power spectrum of a grid in shells one fundamental wide: (k, P, modes). `order` divides out the assignment window.
 #[pyfunction]
 #[pyo3(signature = (grid, boxl, order=0, threads=4))]
@@ -199,6 +218,14 @@ impl PyPm {
     }
     fn release_buffers(&mut self) {
         self.inner.release_buffers();
+    }
+    /// Modified gravity in the Poisson solve: kind "gr", "yukawa" (beta, mu) or "fr" (m, unused); masses physical, h/Mpc.
+    #[pyo3(signature = (kind, p1=0.0, p2=0.0))]
+    fn set_mod_gravity(&mut self, py: Python<'_>, kind: &str, p1: f64, p2: f64) -> PyResult<()> {
+        let mg = mod_gravity(kind, p1, p2)?;
+        let p = &mut self.inner;
+        py.detach(|| p.set_mod_gravity(mg));
+        Ok(())
     }
     /// Write a Gadget-2 format-1 snapshot (kpc/h, km/s, 1e10 M_sun/h; type-1 particles, IDs 1..N).
     fn write_gadget(&self, path: &str, particle_mass: f64, h: f64) -> PyResult<()> {
@@ -403,6 +430,7 @@ fn _core(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(linear_pk, m)?)?;
     m.add_function(wrap_pyfunction!(growth, m)?)?;
     m.add_function(wrap_pyfunction!(growth2, m)?)?;
+    m.add_function(wrap_pyfunction!(mg_linear_growth, m)?)?;
     m.add_function(wrap_pyfunction!(power_spectrum, m)?)?;
     m.add_function(wrap_pyfunction!(measure, m)?)?;
     m.add_function(wrap_pyfunction!(fof, m)?)?;

@@ -42,6 +42,8 @@ pub struct Pm {
     /// how many times the triangular-shaped-cloud window is divided out of the force: 0, 1 or 2
     /// (2 corrects both the deposit and the interpolation)
     pub deconv: i32,
+    /// modified gravity: G_eff(k, a) / G in the Poisson solve (None = GR; see crate::mg)
+    pub mg: Option<crate::mg::ModGravity>,
     /// mesh buffers of compute_force (density / potential in k-space, one force component), kept between steps
     buf: Vec<C>,
     buf2: Vec<C>,
@@ -188,7 +190,13 @@ impl Pm {
     ) -> Self {
         assert!((0..=2).contains(&deconv), "deconv must be 0, 1 or 2");
         assert!(x.len() == 3 * np * np * np && p.len() == x.len() && g.len() == x.len());
-        Pm { np, nm, boxl, bg, a, x, p, g, threads, deconv, buf: Vec::new(), buf2: Vec::new() }
+        Pm { np, nm, boxl, bg, a, x, p, g, threads, deconv, mg: None, buf: Vec::new(), buf2: Vec::new() }
+    }
+
+    /// Switch on modified gravity (or back to GR with None) and recompute the force for the current positions.
+    pub fn set_mod_gravity(&mut self, mg: Option<crate::mg::ModGravity>) {
+        self.mg = mg;
+        self.compute_force();
     }
 
     /// Free the mesh buffers (they are allocated again by the next force calculation).
@@ -280,13 +288,20 @@ impl Pm {
         // Green's function 1 / k^2, divided by the assignment window `deconv` times. Dividing it out boosts the
         // modes near the mesh Nyquist frequency (up to ~3000x at the corner for deconv = 2).
         let dec = self.deconv;
+        let (mg, a_force) = (self.mg, self.a);
         for z in 0..nm {
             for y in 0..nm {
                 for x in 0..nm {
                     let k2 = kf * kf * (freq(x, nm).powi(2) + freq(y, nm).powi(2) + freq(z, nm).powi(2));
                     let f = (z * nm + y) * nm + x;
                     let w = if dec > 0 { window(3, nm, freq(x, nm), freq(y, nm), freq(z, nm)).powi(dec) } else { 1.0 };
-                    dk[f] = if k2 > 0.0 { dk[f].scale(pref / (k2 * w)) } else { C::default() };
+                    dk[f] = if k2 <= 0.0 {
+                        C::default()
+                    } else if let Some(m) = &mg {
+                        dk[f].scale(pref * m.ratio(k2.sqrt(), a_force) / (k2 * w))
+                    } else {
+                        dk[f].scale(pref / (k2 * w))
+                    };
                 }
             }
         }
@@ -366,9 +381,10 @@ impl Pm {
         let mid = (a0 * a1).sqrt();
         self.kick(a0, mid);
         self.drift(a0, a1);
+        // the force is for the positions at a1 (GR does not read self.a; G_eff(k, a) does)
+        self.a = a1;
         self.compute_force();
         self.kick(mid, a1);
-        self.a = a1;
     }
 
     /// `steps` steps uniform in ln a to a_end.

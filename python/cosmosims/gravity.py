@@ -18,6 +18,7 @@ class Gravity:
     share, as the `pm` command does). deconv: deconvolution power of the TSC window in the force (2 is the default
     of the validated runs). smooth: optional Gaussian filter (Mpc/h) on the linear field.
     lpt: 1 = Zel'dovich start (default; the validated runs), 2 = second-order LPT start.
+    Modified gravity (G_eff(k, a)) is experimental: cosmosims.experimental.modified_gravity.ModifiedGravity.
     """
 
     def __init__(self, cosmo, n: int = 128, box: float = 256.0, seed: int = 1, a_init: float = 0.02,
@@ -31,13 +32,14 @@ class Gravity:
         self.threads = threads or os.cpu_count()
         self.delta0 = _core.linear_field(n, self.box, seed, smooth, cosmo.omega_m, cosmo.omega_b, cosmo.h, cosmo.ns,
                                          cosmo.sigma8, self.threads)
+        self.mg = None  # set only by cosmosims.experimental.modified_gravity
         self._pm = None
         self._done = 0
 
     @property
     def settings(self) -> dict:
         return {"kind": "gravity", "n": self.n, "box": self.box, "seed": self.seed, "a_init": self.a_init,
-                "steps": self.steps, "deconv": self.deconv, "smooth": self.smooth, "lpt": self.lpt, "a": self.a,
+                "steps": self.steps, "deconv": self.deconv, "smooth": self.smooth, "lpt": self.lpt, "mg": self.mg, "a": self.a,
                 "cosmology": self.cosmo.to_dict()}
 
     @property
@@ -45,6 +47,8 @@ class Gravity:
         if self._pm is None:
             memory.check("gravity", self.n)
             self._pm = _core.Pm(self.delta0, self.box, self.cosmo.omega_m, self.a_init, self.threads, self.deconv, self.lpt)
+            if self.mg is not None:
+                self._pm.set_mod_gravity(self.mg[0], *self.mg[1:])
         return self._pm
 
     @property
