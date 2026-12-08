@@ -31,3 +31,6 @@ chains_pilot/
 chains_v2/*/CONVERGED
 chains_v2/*/DONE
 chains_v2/*/rule_state.json
+
+# built extension (maturin develop)
+python/cosmosims/*.so
