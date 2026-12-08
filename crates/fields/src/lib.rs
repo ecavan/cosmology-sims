@@ -10,6 +10,7 @@
 //! time 1. Each z-plane has its own random stream, so results do not depend on the thread count.
 
 pub mod fofr;
+pub mod ndgp;
 pub mod pm_coupling;
 pub mod scalar;
 pub mod strings;

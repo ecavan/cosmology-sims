@@ -129,6 +129,7 @@ fn mod_gravity(kind: &str, p1: f64, p2: f64) -> PyResult<Option<gravity::mg::Mod
         "yukawa" => Some(ModGravity::Yukawa { beta: p1, mu: p2 }),
         "fr" => Some(ModGravity::LinearFR { m: p1 }),
         "hs_linear" => Some(ModGravity::HuSawickiLinear { fr0: p1, om: p2, h0: 1.0 / gravity::cosmo::HUBBLE_LENGTH }),
+        "dgp_linear" => Some(ModGravity::DgpLinear { rc_h0: p1, om: p2 }),
         _ => return Err(PyValueError::new_err("kind must be gr, yukawa, fr or hs_linear")),
     })
 }
@@ -158,6 +159,7 @@ fn power_spectrum(py: Python<'_>, grid: PyReadonlyArray3<f64>, boxl: f64, order:
 struct PyPm {
     inner: Pm,
     fofr: Option<fields::fofr::FofRStats>,
+    ndgp: Option<fields::ndgp::NdgpStats>,
 }
 
 #[pymethods]
@@ -176,7 +178,7 @@ impl PyPm {
             2 => py.detach(|| Pm::lpt2(np, np, boxl, bg, &d, a_init, threads, deconv)),
             _ => return Err(PyValueError::new_err("lpt must be 1 (Zel'dovich) or 2 (2LPT)")),
         };
-        Ok(PyPm { inner, fofr: None })
+        Ok(PyPm { inner, fofr: None, ndgp: None })
     }
     #[getter]
     fn a(&self) -> f64 {
@@ -237,6 +239,19 @@ impl PyPm {
         self.fofr = Some(stats);
         let p = &mut self.inner;
         py.detach(|| p.compute_force());
+    }
+    /// Normal-branch DGP with Vainshtein screening (fields::ndgp), crossover scale rc_h0 = r_c H0.
+    fn set_ndgp(&mut self, py: Python<'_>, rc_h0: f64) {
+        let p = &mut self.inner;
+        let (hook, stats) = fields::ndgp::ndgp_hook(rc_h0, p.bg.om, p.bg.h0, p.nm, p.boxl, p.threads);
+        p.source = Some(hook);
+        self.ndgp = Some(stats);
+        let p = &mut self.inner;
+        py.detach(|| p.compute_force());
+    }
+    /// nDGP solver statistics per force calculation: (a, Newton steps, Krylov iterations, residual).
+    fn ndgp_stats(&self) -> Vec<(f64, usize, usize, f64)> {
+        self.ndgp.as_ref().map_or(Vec::new(), |s| s.lock().unwrap().clone())
     }
     /// f(R) solver statistics per force calculation: (a, Newton steps, CG iterations, residual, max phi / phi_bar).
     fn fofr_stats(&self) -> Vec<(f64, usize, usize, f64, f64)> {

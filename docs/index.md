@@ -13,4 +13,5 @@
 - [Modified gravity (experimental)](modified_gravity.md)
 - [Chameleon and dilaton (experimental)](screened_fields.md)
 - [Hu-Sawicki f(R) (experimental)](fofr.md)
+- [nDGP with Vainshtein screening (experimental)](ndgp.md)
 - [Validation](validation.md)

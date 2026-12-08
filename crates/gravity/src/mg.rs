@@ -18,6 +18,8 @@ pub enum ModGravity {
     /// Linearised Hu-Sawicki f(R) (n = 1): the LinearFR form with the scalaron mass of the background,
     /// m^2(a) = R(a) / (6 |f_R(a)|), R(a) = 3 H0^2 (Om a^-3 + 4 (1 - Om)), f_R(a) = f_R0 (R0 / R(a))^2.
     HuSawickiLinear { fr0: f64, om: f64, h0: f64 },
+    /// Linearised normal-branch DGP: G_eff / G = 1 + 1 / (3 beta(a)), beta = 1 + 2 (H/H0)(rc H0)(1 - Om(a)/2).
+    DgpLinear { rc_h0: f64, om: f64 },
 }
 
 impl ModGravity {
@@ -30,6 +32,11 @@ impl ModGravity {
                 1.0 + beta * mc2 / (k * k + mc2)
             }
             ModGravity::LinearFR { m } => 1.0 + k * k / (3.0 * (k * k + a * a * m * m)),
+            ModGravity::DgpLinear { rc_h0, om } => {
+                let e2 = om / (a * a * a) + 1.0 - om;
+                let om_a = om / (a * a * a) / e2;
+                1.0 + 1.0 / (3.0 * (1.0 + 2.0 * e2.sqrt() * rc_h0 * (1.0 - 0.5 * om_a)))
+            }
             ModGravity::HuSawickiLinear { fr0, om, h0 } => {
                 let r = 3.0 * h0 * h0 * (om / (a * a * a) + 4.0 * (1.0 - om));
                 let r0 = 3.0 * h0 * h0 * (om + 4.0 * (1.0 - om));
