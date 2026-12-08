@@ -41,6 +41,9 @@ Started after Part A passed. Each module has code, a known-answer test, an examp
 | B4.1 | Yukawa beta = 0 vs GR (np 32, 30 steps) | bitwise | **PASS** | positions and momenta bitwise; beta = 1 differs (`crates/gravity/tests/mg.rs`). The GR path is still bitwise equal to kz3d (A3 harness, symm CSV) after moving `self.a = a1` before the force calculation | 3 s | 0.32 GB (cargo) |
 | B4.2 | P(k, a)/P_init vs per-k linear growth ODE, box 1024, np 128, k < 0.05 h/Mpc, a = 0.1, 0.25, 0.5; Yukawa beta = 1, mu = 0.05 h/Mpc and f(R) m = 0.05 h/Mpc | within 2 % in every shell | **FAIL** | Yukawa 2.17 %, f(R) 3.72 % (GR control, unmarked: 1.85 %); worst shell k = 0.037 at a = 0.5 in all three. Diagnostic with sigma8 / 10: GR 1.25 %, Yukawa 1.25 %, f(R) 1.46 %. The G_eff implementation tracks GR; the excess is mode coupling at the test amplitude plus the PM's ~1 % large-scale growth deficit (`validation/v2/b4_mg_linear_growth.py`) | 52 s | ~1 GB |
 | B3 | Gadget-2 format-1 snapshot: write, read back with a reader from the user's guide (Table 4) and with pynbody 2.8 | positions, velocities, IDs, header bitwise | **PASS** | both readers bitwise equal (`tests/test_gadget.py`) | 1 s | 0.12 GB |
+| B5.1 | chameleon and dilaton: uniform density relaxes to the analytic phi_min, quasi-static (Newton-CG) and dynamic (damped leapfrog) | within 1e-4 | **PASS** | worst 2.4e-15 (`crates/fields/tests/scalar.rs`) | 45 s (all B5) | 0.32 GB |
+| B5.2 | small-amplitude response to a Gaussian bump (128^3, sigma 5 cells, m dx 0.15) vs the continuum Yukawa solution with mass m(rho) | within 1 % | **PASS** | chameleon 0.361 %, dilaton 0.364 % | | |
+| B5.3 | chameleon thin shell, sphere R = 24 cells, rho_c/rho_inf = 14, m_inf R = 1.2, Delta R/R = 0.073, vs Khoury & Weltman 2004 eqs. (27)-(28) (read from arXiv:astro-ph/0309411) | within 15 % (stated before the run as ~2 Delta R/R) | **FAIL** | lattice / KW04 = 0.62-0.65 near the surface (worst \|ratio - 1\| 0.39 over r in [R+3, 3R]). Diagnostic: a radial ODE solve (scipy solve_bvp; it hit its node limit and reported no convergence) gives 0.638 against the lattice's 0.640 at r = 27.5. The solver agrees with the ODE; KW04's matching assumes m_inf R << 1, and this setup has 1.2 | | |
 
 ## Experimental (`cosmosims.experimental`)
 
@@ -51,6 +54,9 @@ Started after Part A passed. Each module has code, a known-answer test, an examp
 - `cosmosims.experimental.modified_gravity` (B4): Yukawa / MOG weak-field and linear f(R) G_eff(k, a) in the PM. β = 0 is
   bitwise GR; B4.2 missed its 2 % mark (see above). The Rust code (`gravity::mg`, `Pm::set_mod_gravity`) is in the
   crate, but the main Python API (`Gravity`) does not expose it.
+- `cosmosims.experimental.screened` (B5): chameleon and dilaton fields (`fields::scalar`), quasi-static Newton-CG and
+  dynamic leapfrog. B5.1 and B5.2 pass; B5.3 (thin shell against KW04) fails, apparently because KW04's approximation
+  does not hold at the chosen m_inf R.
 
 ## Notes
 

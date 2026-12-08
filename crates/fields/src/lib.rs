@@ -10,6 +10,7 @@
 //! time 1. Each z-plane has its own random stream, so results do not depend on the thread count.
 
 pub mod pm_coupling;
+pub mod scalar;
 pub mod symmetron;
 pub use analysis::{basins, components, components_labelled, count_links, measure, neighbours, Outcome};
 pub use gravity::{idx, rng};

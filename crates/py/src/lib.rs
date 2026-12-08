@@ -414,6 +414,66 @@ impl PyLattice {
     }
 }
 
+// ---------------------------------------------------------------- screened scalars (experimental in Python)
+
+#[pyclass(name = "ScreenedField")]
+struct PyScreened {
+    inner: fields::scalar::ScalarLattice,
+}
+
+fn screened_model(kind: &str, p: (f64, f64, f64)) -> PyResult<fields::scalar::Model> {
+    use fields::scalar::Model;
+    match kind {
+        "chameleon" => Ok(Model::Chameleon { n: p.0, lam: p.1, kappa: p.2 }),
+        "dilaton" => Ok(Model::Dilaton { vc: p.0, a2: p.1, s: p.2 }),
+        _ => Err(PyValueError::new_err("kind must be chameleon (n, lam, kappa) or dilaton (vc, a2, s)")),
+    }
+}
+
+#[pymethods]
+impl PyScreened {
+    #[new]
+    #[pyo3(signature = (n, dx, kind, p1, p2, p3, threads=4))]
+    #[allow(clippy::too_many_arguments)]
+    fn new(n: usize, dx: f64, kind: &str, p1: f64, p2: f64, p3: f64, threads: usize) -> PyResult<Self> {
+        Ok(PyScreened { inner: fields::scalar::ScalarLattice::new(n, dx, screened_model(kind, (p1, p2, p3))?, threads) })
+    }
+    fn phi_min(&self, rho: f64) -> f64 {
+        self.inner.model.phi_min(rho)
+    }
+    fn mass2(&self, rho: f64) -> f64 {
+        self.inner.model.mass2(rho)
+    }
+    fn init_min(&mut self, rho: PyReadonlyArray3<f64>) -> PyResult<()> {
+        let r = contiguous(&rho, "rho")?;
+        self.inner.init_min(&r);
+        Ok(())
+    }
+    /// Quasi-static solve (Newton-CG): returns (Newton steps, CG iterations, residual).
+    #[pyo3(signature = (rho, tol, max_newton=50, cg_tol=1e-8))]
+    fn solve(&mut self, py: Python<'_>, rho: PyReadonlyArray3<f64>, tol: f64, max_newton: usize, cg_tol: f64) -> PyResult<(usize, usize, f64)> {
+        let r = contiguous(&rho, "rho")?;
+        let f = &mut self.inner;
+        Ok(py.detach(|| f.newton_cg(&r, tol, max_newton, cg_tol)))
+    }
+    /// `steps` damped leapfrog steps of phi'' = lap phi - V_eff' - damping phi'.
+    #[pyo3(signature = (rho, dt, damping, steps=1))]
+    fn step(&mut self, py: Python<'_>, rho: PyReadonlyArray3<f64>, dt: f64, damping: f64, steps: usize) -> PyResult<()> {
+        let r = contiguous(&rho, "rho")?;
+        let f = &mut self.inner;
+        py.detach(|| {
+            for _ in 0..steps {
+                f.step(&r, dt, damping);
+            }
+        });
+        Ok(())
+    }
+    fn phi<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyArray3<f64>>> {
+        let n = self.inner.n;
+        PyArray1::from_slice(py, &self.inner.phi).reshape([n, n, n])
+    }
+}
+
 /// Smooth Gaussian random landscape (zero mean, unit variance, correlation exp(-r^2 / 2 ell^2)), in lattice sites.
 #[pyfunction]
 fn landscape<'py>(py: Python<'py>, n: usize, ell: f64, seed: u64) -> PyResult<Bound<'py, PyArray3<f64>>> {
@@ -426,6 +486,7 @@ fn _core(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<PyPm>()?;
     m.add_class::<PySymmetronPm>()?;
     m.add_class::<PyLattice>()?;
+    m.add_class::<PyScreened>()?;
     m.add_function(wrap_pyfunction!(linear_field, m)?)?;
     m.add_function(wrap_pyfunction!(linear_pk, m)?)?;
     m.add_function(wrap_pyfunction!(growth, m)?)?;
