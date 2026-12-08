@@ -17,15 +17,17 @@ class Gravity:
     steps: number of kick-drift-kick steps from a_init to a = 1, uniform in ln a (a run ending earlier takes its
     share, as the `pm` command does). deconv: deconvolution power of the TSC window in the force (2 is the default
     of the validated runs). smooth: optional Gaussian filter (Mpc/h) on the linear field.
+    lpt: 1 = Zel'dovich start (default; the validated runs), 2 = second-order LPT start.
     """
 
     def __init__(self, cosmo, n: int = 128, box: float = 256.0, seed: int = 1, a_init: float = 0.02,
-                 steps: int = 200, deconv: int = 2, smooth: float = 0.0, threads: int | None = None):
+                 steps: int = 200, deconv: int = 2, smooth: float = 0.0, threads: int | None = None,
+                 lpt: int = 1):
         cosmo.require_lcdm()
         if n & (n - 1):
             raise ValueError("n must be a power of two")
         self.cosmo, self.n, self.box, self.seed = cosmo, n, float(box), seed
-        self.a_init, self.steps, self.deconv, self.smooth = a_init, steps, deconv, smooth
+        self.a_init, self.steps, self.deconv, self.smooth, self.lpt = a_init, steps, deconv, smooth, lpt
         self.threads = threads or os.cpu_count()
         self.delta0 = _core.linear_field(n, self.box, seed, smooth, cosmo.omega_m, cosmo.omega_b, cosmo.h, cosmo.ns,
                                          cosmo.sigma8, self.threads)
@@ -35,14 +37,14 @@ class Gravity:
     @property
     def settings(self) -> dict:
         return {"kind": "gravity", "n": self.n, "box": self.box, "seed": self.seed, "a_init": self.a_init,
-                "steps": self.steps, "deconv": self.deconv, "smooth": self.smooth, "a": self.a,
+                "steps": self.steps, "deconv": self.deconv, "smooth": self.smooth, "lpt": self.lpt, "a": self.a,
                 "cosmology": self.cosmo.to_dict()}
 
     @property
     def pm(self) -> "_core.Pm":
         if self._pm is None:
             memory.check("gravity", self.n)
-            self._pm = _core.Pm(self.delta0, self.box, self.cosmo.omega_m, self.a_init, self.threads, self.deconv)
+            self._pm = _core.Pm(self.delta0, self.box, self.cosmo.omega_m, self.a_init, self.threads, self.deconv, self.lpt)
         return self._pm
 
     @property

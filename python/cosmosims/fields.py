@@ -30,6 +30,8 @@ class Symmetron:
         self.steps = steps or sim.steps
         if sim.box / self.n > 0.75 * L_C:
             raise ValueError(f"lattice too coarse: box / n = {sim.box / self.n} > 0.75 L_C; raise n or L_C")
+        if getattr(sim, 'lpt', 1) != 1:
+            raise ValueError('Symmetron reruns the particles from a Zel\'dovich start; use a Gravity setup with lpt=1')
         self._core = None
 
     @property

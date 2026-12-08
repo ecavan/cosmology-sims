@@ -29,7 +29,13 @@ the package (python/cosmosims/data). README, CITATION.cff and .zenodo.json now d
 
 ## Part B: new modules
 
-Started after Part A passed.
+Started after Part A passed. Each module has code, a known-answer test, an example and a docs page.
+
+| Test | What | Pass mark | Result | Value | Wall | Peak mem |
+|---|---|---|---|---|---|---|
+| B1.1 | 2LPT: D2 from its ODE vs -(3/7) D1^2 Om(a)^(-1/143), a = 0.02-1, Om = 0.25/0.315/0.4 | within 1 % | **PASS** | worst 1.8e-4; D1 equals Background::growth to 3e-10 (`crates/gravity/tests/lpt2.rs`) | 2.5 s | 0.31 GB (cargo) |
+| B1.2 | 2LPT: P(k, z=0) 2LPT vs Zel'dovich starts at z = 9, 19, 49 (np 128, box 256) | max over k <= k_Nyq/2 of the difference shrinks strictly | **PASS** | 10.3 % → 5.4 % → 2.2 %. Diagnostic: against a 2LPT z = 99 start, 2LPT from z = 9 is off by 0.7 %, Zel'dovich by 8.9 % (`validation/v2/b1_2lpt_convergence.py`) | 78 s | 0.39 GB |
+| B1.3 | 2LPT off: GR unchanged | bitwise | **PASS** | A3 harness (positions, momenta, P(k)) and the symm CSV still bitwise equal to kz3d 566f633 | 2 s | 0.05 GB |
 
 ## Experimental (`cosmosims.experimental`)
 

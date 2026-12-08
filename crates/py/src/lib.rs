@@ -116,6 +116,12 @@ fn growth(om: f64, a: f64) -> f64 {
     PmBackground::lcdm(om).growth(a)
 }
 
+/// (D1, f1, D2, f2): linear and second-order growth and their log rates (D1(1) = 1), flat LCDM.
+#[pyfunction]
+fn growth2(om: f64, a: f64) -> (f64, f64, f64, f64) {
+    gravity::lpt2::growth2(&PmBackground::lcdm(om), a)
+}
+
 /// Power spectrum of a grid in shells one fundamental wide: (k, P, modes). `order` divides out the assignment window.
 #[pyfunction]
 #[pyo3(signature = (grid, boxl, order=0, threads=4))]
@@ -135,13 +141,20 @@ struct PyPm {
 
 #[pymethods]
 impl PyPm {
-    /// Particles on the np^3 grid of `delta0` (linear contrast today), Zel'dovich-displaced to a_init. Force mesh = np^3.
+    /// Particles on the np^3 grid of `delta0` (linear contrast today), displaced to a_init with the Zel'dovich
+    /// approximation (lpt = 1) or 2LPT (lpt = 2). Force mesh = np^3.
     #[new]
-    #[pyo3(signature = (delta0, boxl, om=0.315, a_init=0.02, threads=4, deconv=2))]
-    fn new(py: Python<'_>, delta0: PyReadonlyArray3<f64>, boxl: f64, om: f64, a_init: f64, threads: usize, deconv: i32) -> PyResult<Self> {
+    #[pyo3(signature = (delta0, boxl, om=0.315, a_init=0.02, threads=4, deconv=2, lpt=1))]
+    #[allow(clippy::too_many_arguments)]
+    fn new(py: Python<'_>, delta0: PyReadonlyArray3<f64>, boxl: f64, om: f64, a_init: f64, threads: usize, deconv: i32, lpt: u8) -> PyResult<Self> {
         let np = delta0.shape()[0];
         let d = contiguous(&delta0, "delta0")?;
-        let inner = py.detach(|| Pm::zeldovich(np, np, boxl, PmBackground::lcdm(om), &d, a_init, threads, deconv));
+        let bg = PmBackground::lcdm(om);
+        let inner = match lpt {
+            1 => py.detach(|| Pm::zeldovich(np, np, boxl, bg, &d, a_init, threads, deconv)),
+            2 => py.detach(|| Pm::lpt2(np, np, boxl, bg, &d, a_init, threads, deconv)),
+            _ => return Err(PyValueError::new_err("lpt must be 1 (Zel'dovich) or 2 (2LPT)")),
+        };
         Ok(PyPm { inner })
     }
     #[getter]
@@ -376,6 +389,7 @@ fn _core(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(linear_field, m)?)?;
     m.add_function(wrap_pyfunction!(linear_pk, m)?)?;
     m.add_function(wrap_pyfunction!(growth, m)?)?;
+    m.add_function(wrap_pyfunction!(growth2, m)?)?;
     m.add_function(wrap_pyfunction!(power_spectrum, m)?)?;
     m.add_function(wrap_pyfunction!(measure, m)?)?;
     m.add_function(wrap_pyfunction!(landscape, m)?)?;
