@@ -1,15 +1,15 @@
 """Friends-of-friends haloes (b = 0.2) in a 128^3, 256 Mpc/h run at z = 0, and their mass function against Sheth &
-Tormen 1999 (about 40 s). EXPERIMENTAL: see STATUS.md (B2.2). Writes 07_fof_halos.png."""
+Tormen 1999 (about 40 s). The finder is exact (B2.1); the mass function vs Sheth-Tormen is a recorded FAIL (B2.2, STATUS.md). Writes 07_fof_halos.png."""
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import cosmosims as cs
-from cosmosims.experimental.halos import find_halos, sheth_tormen
+from cosmosims.experimental.halos import sheth_tormen
 
 cosmo = cs.Cosmology()
 sim = cs.Gravity(cosmo, n=128, box=256, seed=1, steps=150).run_to(z=0)
-h = find_halos(sim.positions(), 256.0, b=0.2, min_members=50)
+h = cs.find_halos(sim.positions(), 256.0, b=0.2, min_members=50)
 print(f"{len(h.mass)} haloes with >= 50 particles; particle mass {h.particle_mass:.2e} M_sun/h; largest {h.mass.max():.2e}")
 edges = h.particle_mass * 50 * 10 ** (0.25 * np.arange(12))
 dn, err, cnt = h.mass_function(edges)

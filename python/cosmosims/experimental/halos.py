@@ -1,5 +1,5 @@
-"""EXPERIMENTAL (failed B2.2, see STATUS.md): friends-of-friends haloes and the Sheth-Tormen mass function. FoF membership
-is exact (B2.1); the 256^3 PM mass function is 25-50 % above Sheth-Tormen above 1e14 M_sun/h (mark: 20 %)."""
+"""EXPERIMENTAL: halo mass-function predictions to compare FoF haloes (cosmosims.halos, main API) against: Sheth & Tormen
+1999 (B2.2 FAILS: PM haloes exceed it by 15-65 % above 1e14 M_sun/h) and Watson et al. 2013 (B2.3). See STATUS.md."""
 from __future__ import annotations
 
 import functools
@@ -15,9 +15,8 @@ from .. import _core
 # delta_c(z) is, as there (Sec. 2), the critical linear overdensity from the spherical collapse model, computed here for
 # flat LCDM (`delta_c`); for Omega = 1 it gives 1.686459, the paper's 1.68647 to 7e-6 (DELTA_C_EDS, a check).
 ST_A_SMALL, ST_P, DELTA_C_EDS = 0.707, 0.3, 1.68647
-# mean matter density: rho_crit = 3 H0^2 / (8 pi G) with H0 = 100 h km/s/Mpc, in (M_sun/h) / (Mpc/h)^3
-_G, _MPC, _MSUN = 6.67430e-11, 3.0856775814913673e22, 1.98841e30  # CODATA 2018 G; IAU 2012 au-based Mpc; IAU M_sun
-RHO_CRIT = 3 * (1e5 / _MPC) ** 2 / (8 * np.pi * _G) * _MPC**3 / _MSUN
+from ..constants import RHO_CRIT  # noqa: E402
+from ..halos import Halos, find_halos  # noqa: E402,F401
 
 
 def _st_norm():
@@ -28,42 +27,6 @@ def _st_norm():
 
 
 ST_A = _st_norm()
-
-
-@dataclass
-class Halos:
-    """FoF groups with at least `min_members` particles: member counts, masses (M_sun/h) and centres of mass."""
-    members: np.ndarray
-    mass: np.ndarray
-    centre: np.ndarray
-    particle_mass: float
-    box: float
-    labels: np.ndarray
-
-    def mass_function(self, bins):
-        """dn/dlnM [(Mpc/h)^-3] and Poisson error in mass bins (edges in M_sun/h); also counts."""
-        c, _ = np.histogram(self.mass, bins)
-        dln = np.diff(np.log(bins))
-        v = self.box**3
-        return c / v / dln, np.sqrt(c) / v / dln, c
-
-
-def find_halos(positions, box: float, b: float = 0.2, min_members: int = 20, omega_m: float = 0.315) -> Halos:
-    """FoF with linking length b x mean interparticle spacing."""
-    x = np.ascontiguousarray(positions, dtype=np.float32)
-    n = len(x)
-    labels, sizes = _core.fof(x, float(box), b * box / n ** (1 / 3))
-    sizes = np.asarray(sizes)
-    keep = np.flatnonzero(sizes >= min_members)
-    mp = omega_m * RHO_CRIT * box**3 / n
-    # periodic centre of mass: mean of the offsets from the group's first particle, wrapped
-    first = np.full(len(sizes), -1)
-    idx = np.arange(n)
-    first[labels[::-1]] = idx[::-1]
-    off = x - x[first[labels]]
-    off -= box * np.round(off / box)
-    cen = (x[first] + np.stack([np.bincount(labels, off[:, k], len(sizes)) for k in range(3)], 1) / sizes[:, None]) % box
-    return Halos(sizes[keep], sizes[keep] * mp, cen[keep], mp, float(box), labels)
 
 
 @functools.lru_cache(maxsize=32)
@@ -120,3 +83,24 @@ def sheth_tormen(cosmo, mass, z: float = 0.0):
     dlnnu_dlnm = -2 * (np.log(sp) - np.log(sm)) / (2 * eps)
     nf = ST_A * (1 + (ST_A_SMALL * nu) ** -ST_P) * np.sqrt(ST_A_SMALL * nu / 2) * np.exp(-ST_A_SMALL * nu / 2) / np.sqrt(np.pi)
     return rho / m * nf * dlnnu_dlnm
+
+
+# Watson et al. 2013 (MNRAS 433, 1230; arXiv:1212.0095), the universal FoF (b = 0.2) fit, eq. (12):
+#   f(sigma) = A [(beta / sigma)^alpha + 1] exp(-gamma / sigma^2), A = 0.282, alpha = 2.163, beta = 1.406, gamma = 1.210,
+# valid for -0.55 <= ln(1/sigma) < 1.31 (1.8e12 to 7.0e15 M_sun/h at z = 0); dN/dM = (rho_m / M^2) f d ln(1/sigma) / d ln M
+# (their eq. 5).
+WATSON_A, WATSON_ALPHA, WATSON_BETA, WATSON_GAMMA = 0.282, 2.163, 1.406, 1.210
+
+
+def watson13(cosmo, mass, z: float = 0.0):
+    """dn/dlnM [(Mpc/h)^-3] at masses in M_sun/h, Watson et al. 2013 eq. (12) with the D(z)-scaled linear sigma."""
+    rho = cosmo.omega_m * RHO_CRIT
+    m = np.atleast_1d(mass)
+    r = (3 * m / (4 * np.pi * rho)) ** (1 / 3)
+    g = cosmo.growth(1 / (1 + z))[0]
+    s = sigma_r(cosmo, r) * g
+    eps = 1e-3
+    sp = sigma_r(cosmo, r * np.exp(eps / 3)); sm = sigma_r(cosmo, r * np.exp(-eps / 3))
+    dlninv_dlnm = -(np.log(sp) - np.log(sm)) / (2 * eps)
+    f = WATSON_A * ((WATSON_BETA / s) ** WATSON_ALPHA + 1) * np.exp(-WATSON_GAMMA / s**2)
+    return rho / m * f * dlninv_dlnm
