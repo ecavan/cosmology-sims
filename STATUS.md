@@ -17,9 +17,19 @@ Machine: Apple M-series laptop, 14 cores, 48 GB. Wall time and peak memory (max 
 | A6 | likelihood chi^2 at paper-one best fits vs v1.0.1 | within 1e-8 | **PASS** | worst \|diff\| 0 (bitwise, BAO/SN/CMB parts, 4 models at results/flipped_fit_pantheon+.json). Both versions differ from the chi^2 stored in that file by 2-4e-8 (same in old and new; library versions) | 1.8 s | 0.22 GB |
 | A7 | examples 01-04 in a clean venv after `maturin develop --release` | all run, write PNG | **PASS** | fresh uv venv (Python 3.13, numpy, scipy, matplotlib, emcee, maturin); all four exit 0 and write their PNG. 01: 6.4 s / 0.14 GB; 02: 31.6 s / 0.34 GB; 03: 11.6 s / 0.12 GB; 04: 56 s / 0.25 GB (includes a data download) | build 16.7 s | 0.34 GB |
 
+**Part A: all seven PASS.** After the cleanup: `cargo test --release` 45/45, `pytest tests` 6/6, and
+`validation/reproduce_published_lcdm.py` REPRODUCED (DESI DR2 Ω_m 0.2975 ± 0.0086, h·r_d 101.53 ± 0.74 against
+101.54 ± 0.73 published; Pantheon+ Ω_m 0.3331 ± 0.0183 against 0.334 ± 0.018).
+
+Layout done: crates/{background, gravity, analysis, fields, cli, py}, python/cosmosims, examples 01-05, tests,
+validation, docs, and .github/workflows/ci.yml (written, not run). Removed with `git rm`, after checking each path is
+identical to tag v1.0.1: chains_v2, results, out, boltzmann, lean, scripts, rust/cosmo-bg-py, python/p1, data. The
+two data tables the likelihoods need (compressed CMB prior and CAMB early table, byte-identical to v1.0.1) moved into
+the package (python/cosmosims/data). README, CITATION.cff and .zenodo.json now describe the package.
+
 ## Part B: new modules
 
-Not started (starts after Part A passes).
+Started after Part A passed.
 
 ## Experimental (`cosmosims.experimental`)
 
@@ -34,3 +44,6 @@ None yet.
 ## Open questions
 
 - Is `cosmosims` free on PyPI? Not checked; nothing is published.
+- **Paper one's DOI number is not recorded anywhere in the repository.** The README points to tag v1.0.1 without the
+  number. Please add it (I did not type one from memory).
+- Python 3.14 (the Homebrew default) was not used for the tests. The venvs use 3.13 (uv). The wheel is abi3 (≥ 3.9).

@@ -1,13 +1,12 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite it as below."
-title: "cosmology-sims: running-vacuum background, likelihoods and mock tests"
+title: "cosmosims: gravity and fields-on-gravity simulations, background cosmology and likelihoods"
 type: software
 authors:
   - family-names: Cavan
     given-names: Elijah
     affiliation: "Independent researcher, Montréal, QC, Canada"
-version: 1.0.0
-date-released: 2026-11-18
+version: 2.0.0
 license: MIT
 repository-code: "https://github.com/ecavan/cosmology-sims"
-abstract: "Code and results for the paper 'Can a running vacuum explain DESI's phantom crossing?': a Rust background solver for running-vacuum cosmologies, Python likelihoods and mock tests for DESI DR2 BAO, supernovae and the CMB, a CLASS patch for the full Planck likelihood, and Lean 4 proofs of the analytic results."
+abstract: "A Python package with a Rust core for particle-mesh gravity, scalar fields on the evolving matter density (with walls and domains measured), background cosmology (LCDM, w0wa, running vacuum) and BAO, supernova and compressed-CMB likelihoods. Paper one's archived code is at tag v1.0.1."
