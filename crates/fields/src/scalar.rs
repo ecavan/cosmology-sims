@@ -71,20 +71,26 @@ impl Model {
                 fr0 * (r0 / r) * (r0 / r)
             }
             Model::Dilaton { .. } => {
-                // dv is negative at 0 and increasing (for A2 > 0): Newton from the right of the root, safeguarded
-                let mut x = 0.0f64;
-                let mut hi = 1.0;
+                // dv < 0 at 0 and increasing (for A2 > 0): bracket [lo, hi] and safeguarded Newton
+                let (mut lo, mut hi) = (0.0f64, 1.0f64);
                 while self.dv(hi, rho) < 0.0 {
+                    lo = hi;
                     hi *= 2.0;
                 }
+                let mut x = lo;
                 for _ in 0..200 {
                     let f = self.dv(x, rho);
-                    let mut nx = x - f / self.d2v(x, rho);
-                    if !(nx > 0.0 && nx < hi) || f.abs() < 1e-300 {
-                        nx = 0.5 * (x + hi);
+                    if f == 0.0 {
+                        return x;
                     }
-                    if self.dv(nx, rho) > 0.0 {
-                        hi = nx;
+                    if f < 0.0 {
+                        lo = x;
+                    } else {
+                        hi = x;
+                    }
+                    let mut nx = x - f / self.d2v(x, rho);
+                    if !(nx > lo && nx < hi) {
+                        nx = 0.5 * (lo + hi);
                     }
                     if (nx - x).abs() <= 1e-15 * nx.abs() {
                         return nx;

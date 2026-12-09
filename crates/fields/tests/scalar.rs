@@ -140,3 +140,18 @@ fn c_thin_shell_matches_khoury_weltman() {
     println!("thin shell: max |ratio - 1| over r in [R+3, 3R] = {worst:.3}");
     assert!(worst < 0.15);
 }
+
+/// Regression (found 2026-12-08 while making the gallery): the dilaton phi_min left an exact root when the Newton
+/// residual was exactly zero and could return a value 260x too large (rho = 5). phi_min must satisfy dV/dphi = 0 to
+/// rounding over six decades of density, for both models.
+#[test]
+fn phi_min_is_the_minimum_over_six_decades() {
+    for model in [Model::Dilaton { vc: 1.0, a2: 50.0, s: 1.0 }, Model::Chameleon { n: 1.0, lam: 2.0, kappa: 1.0 }] {
+        for i in 0..=60 {
+            let rho = 10f64.powf(-2.0 + 6.0 * i as f64 / 60.0);
+            let p = model.phi_min(rho);
+            let scale = model.d2v(p, rho) * p.abs().max(1e-300);
+            assert!(model.dv(p, rho).abs() <= 1e-12 * scale, "{model:?} rho = {rho}: dV = {}", model.dv(p, rho));
+        }
+    }
+}
