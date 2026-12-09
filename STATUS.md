@@ -45,6 +45,20 @@ Example run times (dev venv): 01 6 s, 02 32 s, 03 12 s, 04 56 s, 05 1 s (estimat
 3. **Gallery 11 at 512³** (B6.4 below; example 11 reads the run's output, `--live N` runs a small one). ξ does not
    reach Hiramatsu et al.'s band as a plateau: it is still rising at the end (open item below). Nothing was tuned.
 
+### Fresh-clone check of 017c90f (2026-12-09, not pushed)
+
+`git clone` of the local tree at 017c90f, fresh uv venv (Python 3.13, numpy, scipy, matplotlib, emcee, pytest, camb
+2.0.5, emantis 1.4.0, pynbody 2.8.0), `maturin develop --release` (11 s):
+- **Rust:** `cargo test --release` (A1): 55 passed, 0 failed, 1 ignored (B5.3); 52 s; 0.34 GB.
+- **Python:** `pytest tests`: 9 passed (the pynbody reader check skips without pynbody; it was added and rerun).
+- **Examples 01-13:** all exit 0 and write 13 PNGs. Wall times 2.8, 38, 57, 38, 0.5, 30, 21, 2.0, 57, 2.9, 0.5, 1.9 and
+  61 s; peak RSS ≤ 0.65 GB. Examples 11 and 12 now read the saved B6.4 / B7.2 runs (their own runs: 25 and 19 min).
+  `docs/gallery/` holds the PNGs from this run (04 differs from the last set: its MCMC has no fixed seed).
+- **Equivalence and validation:** A2 worst 0 (against `cosmo_bg` built from v1.0.1's `rust/cosmo-bg-py`); A3
+  positions, momenta and P(k) bitwise and the `pm` binaries' CSVs identical; A4 symm CSVs bitwise (box 64 / L_C 1.5,
+  box 32 / L_C 1); A5 PASS, worst 7.9e-10; A6 worst 0, PASS; published LCDM REPRODUCED; B4.3 PASS (deconv 3: Yukawa
+  0.056 %, f(R) 0.082 %); B4.4 PASS; S1 PASS.
+
 ## Polish pass: fresh-clone check of main at 012b944 (2026-12-08, not pushed)
 
 The check ran in a fresh uv venv (Python 3.13, with camb and emantis so the optional panels run); `maturin develop`
