@@ -22,6 +22,19 @@ Machine: Apple M-series laptop, 14 cores, 48 GB. Wall time and peak memory (max 
 Example run times (dev venv): 01 6 s, 02 32 s, 03 12 s, 04 56 s, 05 1 s (estimate only), 06 30 s, 07 35 s, 08 3 s,
 09 57 s, 10 6 s, 11 3 s, 12 19 s, 13 62 s.
 
+## Polish pass: fresh-clone check of main at 012b944 (2026-12-08, not pushed)
+
+The check ran in a fresh uv venv (Python 3.13, with camb and emantis so the optional panels run); `maturin develop`
+took 11 s.
+- **Rust:** `cargo test --release` 55 passed (the B5 dilaton phi_min regression test is new), 0 failed, 1 ignored
+  (B5.3); 51 s.
+- **Python:** `pytest` 9 passed.
+- **Examples 01-13:** all exit 0 and write 13 PNGs. Wall times: 2.8, 38, 56, 38, 0.5, 30, 21, 2.0, 57, 2.9, 36, 23 and
+  61 s. Peak RSS ≤ 0.65 GB, except 11 (192^3 strings) at 4.2 GB.
+- **A1-A7:** A2 worst 0; A3 and A4 bitwise against kz3d 566f633; A5 PASS; A6 worst 0; published LCDM REPRODUCED.
+- **Validation:** B4.3 PASS, B4.4 PASS, S1 (input spectra) PASS.
+- **Gallery:** `docs/gallery/` holds the PNGs from this run.
+
 ## Input spectra (polish item 2, 2026-12-08)
 
 | Test | What | Pass mark | Result | Value | Wall | Peak mem |

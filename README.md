@@ -22,7 +22,7 @@ pip install "git+https://github.com/ecavan/cosmology-sims"     # builds the Rust
 | <img src="docs/gallery/09_modified_gravity.png" width="260"><br>Yukawa and linear f(R) | <img src="docs/gallery/10_chameleon_on_pm.png" width="260"><br>chameleon on the PM density | <img src="docs/gallery/11_cosmic_strings.png" width="260"><br>global string network |
 | <img src="docs/gallery/12_fofr.png" width="260"><br>screened Hu-Sawicki f(R) | <img src="docs/gallery/13_ndgp.png" width="260"><br>nDGP with Vainshtein | <img src="docs/gallery/08_gadget_export.png" width="260"><br>Gadget-2 snapshot |
 
-Each picture is made by the example of the same number in `examples/` (all under ~1 minute on a laptop).
+Each picture is made by the example of the same number in `examples/` (each about a minute or less on a laptop); captions in [docs/gallery.md](docs/gallery.md).
 
 ```python
 import cosmosims as cs
