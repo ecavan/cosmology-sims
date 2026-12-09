@@ -10,6 +10,13 @@ from . import _core, memory
 from .spectrum import PowerSpectrum, power_spectrum
 
 
+def _core_mg(mg, cosmo):
+    """(kind, p1, p2) for _core from the public mg tuple."""
+    if mg[0] == "hs":
+        return ("hs_linear", float(mg[1]), cosmo.omega_m)
+    return (mg[0], *map(float, mg[1:]))
+
+
 class Gravity:
     """n^3 particles in a box of side `box` Mpc/h, force mesh n^3, started with the Zel'dovich approximation at
     a_init from a Gaussian linear field (seed) with the Cosmology's spectrum.
@@ -20,7 +27,8 @@ class Gravity:
     lpt: 1 = Zel'dovich start (default; the validated runs), 2 = second-order LPT start.
     mg: modified gravity in the Poisson equation, G_eff(k, a) / G, no screening: None (GR), ("yukawa", beta, mu):
         1 + beta (a mu)^2 / (k^2 + (a mu)^2) with mu the physical mass in h/Mpc (MOG weak field: beta = alpha), or
-        ("fr", m): 1 + (1/3) k^2 / (k^2 + a^2 m^2). See docs/modified_gravity.md (tests B4.1, B4.3).
+        ("fr", m): 1 + (1/3) k^2 / (k^2 + a^2 m^2), or ("hs", fr0): the same form with the scale-factor-dependent mass
+        of linearised Hu-Sawicki f(R) (n = 1), m^2(a) = R(a) / (6 |f_R(a)|). See docs/modified_gravity.md (B4.1, B4.3, B4.4).
     """
 
     def __init__(self, cosmo, n: int = 128, box: float = 256.0, seed: int = 1, a_init: float = 0.02,
@@ -38,8 +46,8 @@ class Gravity:
         else:
             self.delta0 = _core.linear_field(n, self.box, seed, smooth, cosmo.omega_m, cosmo.omega_b, cosmo.h, cosmo.ns,
                                              cosmo.sigma8, self.threads)
-        if mg is not None and mg[0] not in ("yukawa", "fr"):
-            raise ValueError("mg must be None, ('yukawa', beta, mu) or ('fr', m)")
+        if mg is not None and mg[0] not in ("yukawa", "fr", "hs"):
+            raise ValueError("mg must be None, ('yukawa', beta, mu), ('fr', m) or ('hs', fr0)")
         self.mg = tuple(mg) if mg is not None else None
         self._pm = None
         self._done = 0
@@ -56,9 +64,9 @@ class Gravity:
             memory.check("gravity", self.n)
             self._pm = _core.Pm(self.delta0, self.box, self.cosmo.omega_m, self.a_init, self.threads, self.deconv, self.lpt)
             if self.mg is not None:
-                self._pm.set_mod_gravity(self.mg[0], *self.mg[1:])
+                self._pm.set_mod_gravity(*_core_mg(self.mg, self.cosmo))
             if self.mg is not None:
-                self._pm.set_mod_gravity(self.mg[0], *self.mg[1:])
+                self._pm.set_mod_gravity(*_core_mg(self.mg, self.cosmo))
         return self._pm
 
     @property

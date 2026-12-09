@@ -4,6 +4,33 @@ from __future__ import annotations
 import numpy as np
 
 
+WIDTH_IN = 7.0  # every gallery figure is 7 inches wide: at 600 px, 13 pt text is ~16 px high
+
+
+def style():
+    """The gallery style: readable at 600 px wide, plain (not mathtext) log-axis labels."""
+    import matplotlib as mpl
+    mpl.rcParams.update({"font.size": 13, "axes.titlesize": 13, "axes.labelsize": 13, "legend.fontsize": 11,
+                         "xtick.labelsize": 12, "ytick.labelsize": 12, "lines.linewidth": 2.0, "savefig.dpi": 150,
+                         "savefig.bbox": "tight", "figure.constrained_layout.use": True})
+
+
+def subplots(nrows: int = 1, ncols: int = 1, height: float = 4.6, **kw):
+    """Figure 7 in wide (gallery style); panel height `height` inches per row."""
+    plt = _plt()
+    style()
+    return plt.subplots(nrows, ncols, figsize=(WIDTH_IN, height * nrows), **kw)
+
+
+def log_ticks(ax, axis: str = "x"):
+    """Major ticks only, labelled 0.01, 0.1, 1 ... (no overlapping minor labels)."""
+    from matplotlib.ticker import LogLocator, NullFormatter, FuncFormatter
+    a = ax.xaxis if axis == "x" else ax.yaxis
+    a.set_major_locator(LogLocator(base=10))
+    a.set_minor_formatter(NullFormatter())
+    a.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+
+
 def _plt():
     import matplotlib.pyplot as plt
     return plt

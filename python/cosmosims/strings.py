@@ -27,6 +27,20 @@ class Strings:
         self.t += t
         return self
 
+    def evolve_radiation(self, tau0: float, tau1: float, tau_ref: float, dt: float | None = None):
+        """Radiation era in conformal time (a = tau / tau_ref, a^2 on the potential, damping 2 / tau), from tau0 to tau1.
+        The physical equation: string cores shrink in comoving units as 1 / a. Returns self."""
+        self._core.evolve_radiation(tau0, tau1, dt or 0.2 * self.dx, tau_ref)
+        self.t = tau1
+        return self
+
+    def xi(self, tau: float) -> float:
+        """Scaling parameter xi = (string length / volume) t^2 (Hiramatsu et al. 2011, eq. 2) in the radiation era:
+        with a = tau / tau_ref and t = tau^2 / (2 tau_ref), xi = (L_comoving / V_comoving) tau^2 / 4. The length is
+        (2/3) x pierced plaquettes x dx: a randomly oriented segment pierces 3/2 plaquettes per unit length on average."""
+        length = 2.0 / 3.0 * len(self.strings()) * self.dx
+        return length / (self.n * self.dx) ** 3 * tau**2 / 4
+
     def strings(self) -> np.ndarray:
         return self._core.strings()
 
