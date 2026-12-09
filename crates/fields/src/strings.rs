@@ -91,8 +91,14 @@ impl StringField {
 
     /// One leapfrog step (dt < dx / sqrt(3) for stability).
     pub fn step(&mut self, dt: f64, damping: f64) {
+        self.step_scaled(dt, damping, 1.0)
+    }
+
+    /// As `step`, with the potential force multiplied by `pot_scale`: a^2 for the radiation-era equation in conformal
+    /// time, phi'' + 2 (a'/a) phi' = lap phi - a^2 (lambda / 2)(|phi|^2 - eta^2) phi (then damping = 2 / tau).
+    pub fn step_scaled(&mut self, dt: f64, damping: f64, pot_scale: f64) {
         let (n, inv) = (self.n, 1.0 / (self.dx * self.dx));
-        let k = 0.5 * self.lambda;
+        let k = 0.5 * self.lambda * pot_scale;
         let e2 = self.eta * self.eta;
         let h = 0.5 * damping * dt;
         let (c1, c2) = ((1.0 - h) / (1.0 + h), dt / (1.0 + h));

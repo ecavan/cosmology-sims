@@ -559,6 +559,21 @@ impl PyStrings {
             }
         });
     }
+    /// Radiation-era evolution in conformal time from tau0 to tau1 with a = tau / tau_ref:
+    /// phi'' + (2 / tau) phi' = lap phi - a^2 (lambda / 2)(|phi|^2 - eta^2) phi (the physical equation; cores shrink).
+    #[pyo3(signature = (tau0, tau1, dt, tau_ref))]
+    fn evolve_radiation(&mut self, py: Python<'_>, tau0: f64, tau1: f64, dt: f64, tau_ref: f64) {
+        let f = &mut self.inner;
+        py.detach(|| {
+            let steps = ((tau1 - tau0) / dt).ceil().max(1.0) as usize;
+            let h = (tau1 - tau0) / steps as f64;
+            for i in 0..steps {
+                let tau = tau0 + (i as f64 + 0.5) * h;
+                let a = tau / tau_ref;
+                f.step_scaled(h, 2.0 / tau, a * a);
+            }
+        });
+    }
     fn modulus<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyArray3<f64>>> {
         let n = self.inner.n;
         let v: Vec<f64> = self.inner.re.iter().zip(&self.inner.im).map(|(a, b)| (a * a + b * b).sqrt()).collect();
