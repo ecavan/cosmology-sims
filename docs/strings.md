@@ -27,5 +27,8 @@ Tests (B6, all **PASS**):
 `s.xi(tau)` returns the scaling parameter ξ = (length/volume) t² (Hiramatsu et al. 2011, eq. 2), where
 t = τ²/(2τ_ref) and the length is (2/3) × pierced plaquettes × dx (the orientation average).
 
-On a 192³ grid (example 11) ξ settles near 0.56, below Hiramatsu et al.'s 0.87 ± 0.14 from 512³ runs. This is shown
-as a comparison, not a pass mark; the dynamic range here is short.
+At 512³ (run B6.4, `validation/v2/b6_4_strings_512.py`, the network shown in example 11; 25 min, 16 GB), ξ sits
+near 0.53 from t ≈ 25 to 45 and then rises steadily, to 0.78 at the end (t = 128). The last five outputs are 0.706,
+0.728, 0.746, 0.768 and 0.777 (the last three inside 0.73-1.01): the bottom of Hiramatsu et al.'s 0.87 ± 0.14 (from their 512³ runs), but still rising, not
+a plateau. At 192³ it settled near 0.56. This is a comparison, not a pass mark, and nothing was tuned to it.
+**Open item:** whether ξ levels off inside the band needs a longer dynamic range than 512³ gives here.

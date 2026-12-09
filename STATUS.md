@@ -22,6 +22,29 @@ Machine: Apple M-series laptop, 14 cores, 48 GB. Wall time and peak memory (max 
 Example run times (dev venv): 01 6 s, 02 32 s, 03 12 s, 04 56 s, 05 1 s (estimate only), 06 30 s, 07 35 s, 08 3 s,
 09 57 s, 10 6 s, 11 3 s, 12 19 s, 13 62 s.
 
+## Instructor fixes before release (2026-12-09, local commits only, not pushed)
+
+1. **MOG label removed.** Example 09 and docs/modified_gravity.md applied Moffat & Rahvar 2013's galaxy-fit
+   weak-field α, μ on cosmological scales (G_eff = 9.9 G on every PM scale). MOG's own structure-formation papers
+   were read:
+   - Moffat & Toth 2013, Galaxies 1, 65 (arXiv:1104.2957): G_eff(k, a) = G_N{1 + α[1 − (1 + μa/k) e^(−μa/k)]} (eq. 76)
+     in the growth equation (eq. 77), but for a baryon-only universe with no CDM, α = 19, μ = 5 h/Mpc;
+   - Moffat 2014 (arXiv:1409.0853): growth with G_N (eqs. 33, 36); a "phion" vector particle in place of CDM, with its
+     own early background (eq. 31);
+   - Jamali, Roshan & Amendola 2020, PLB 802, 135238 (arXiv:1811.04445): MOG's own background (dynamical G, no dark
+     matter), a growth coupling that depends on it (eq. 42), and η ≈ 1.04 (eq. 36); slower growth than ΛCDM.
+   None maps onto a G_eff(k, a) on our ΛCDM + CDM background, so nothing was implemented and no known-answer test
+   was needed. The option is now a generic Yukawa force with user-chosen β, μ (code comment in `gravity::mg`, Python
+   docstring, docs/modified_gravity.md with a "MOG cosmology is not covered" section citing the three papers,
+   example 09 and its caption). No code path changed; B4.1/B4.3 still cover it.
+2. **Gallery 12 shows B7.2.** `validation/v2/b7_2_emantis.py` now also writes `b7_2_emantis_pk.csv` (k, P_GR, P_fR).
+   It was rerun (19 min, 3.4 GB): every printed line identical to the 12-08 run, worst 1.32 %. Example 12 plots that
+   run against e-MANTIS 1.4.0 (within 1.3 % for k ≤ 0.5; above the tested range PM / e-MANTIS reaches at most 1.022
+   at k ≈ 0.97). The 64³ F6 discrepancy is an open item below and in docs/fofr.md, not in the gallery. (The
+   script's docstring and exit code use 3 %, the ruling in this file 2 %; the result passes both.)
+3. **Gallery 11 at 512³** (B6.4 below; example 11 reads the run's output, `--live N` runs a small one). ξ does not
+   reach Hiramatsu et al.'s band as a plateau: it is still rising at the end (open item below). Nothing was tuned.
+
 ## Polish pass: fresh-clone check of main at 012b944 (2026-12-08, not pushed)
 
 The check ran in a fresh uv venv (Python 3.13, with camb and emantis so the optional panels run); `maturin develop`
@@ -114,6 +137,7 @@ Started after Part A passed. Each module has code, a known-answer test, an examp
 | B6.1 | global string: 2D lattice relaxation (dx = 0.1/m) vs radial ODE (shooting) | within 1e-3 for 0.5 <= mr <= 8 | **PASS** | 2.0e-4 (`crates/fields/tests/strings.rs`) | 2.6 s (all B6) | 0.33 GB |
 | B6.2 | plaquette winding finder on an analytic two-string field (string along x, anti-string along z) | exact | **PASS** | 48 / 48 plaquettes, signs exact, no extras | | |
 | B6.3 | winding conserved: 4 periodic strings (+ - - +), 1 % noise, 64^3, damped evolution to t = 20/m | every z-plane keeps one string of the right sign per quadrant at t = 0, 5, 10, 15, 20 | **PASS** | conserved at all outputs | | |
+| B6.4 (instructor item 3, 2026-12-09) | the radiation-era network of example 11 at 512^3 (the largest size that runs comfortably: 16 GB peak), same parameters (dx 1, lam 2, eta 1, amp 0.1, seed 3, tau 4 → 256), vs Hiramatsu et al. 2011's xi = 0.87 +- 0.14 | comparison (criterion fixed before the run: all of the last five outputs inside 0.73-1.01) | **not reached** | xi ~ 0.53 at t = 25-45, then rising steadily: last five outputs 0.706, 0.728, 0.746, 0.768, 0.777 (t = 104-128). The last three are inside the band, but xi is still rising, not a plateau (192^3: ~0.56). Open item (`validation/v2/b6_4_strings_512.py`, output beside it) | 1490 s | 16.2 GB |
 | B5.1 | chameleon and dilaton: uniform density relaxes to the analytic phi_min, quasi-static (Newton-CG) and dynamic (damped leapfrog) | within 1e-4 | **PASS** | worst 2.4e-15 (`crates/fields/tests/scalar.rs`) | 45 s (all B5) | 0.32 GB |
 | B5.2 | small-amplitude response to a Gaussian bump (128^3, sigma 5 cells, m dx 0.15) vs the continuum Yukawa solution with mass m(rho) | within 1 % | **PASS** | chameleon 0.361 %, dilaton 0.364 % | | |
 | B5.3 | chameleon thin shell, sphere R = 24 cells, rho_c/rho_inf = 14, m_inf R = 1.2, Delta R/R = 0.073, vs Khoury & Weltman 2004 eqs. (27)-(28) (read from arXiv:astro-ph/0309411) | within 15 % (stated before the run as ~2 Delta R/R) | **FAIL** | lattice / KW04 = 0.62-0.65 near the surface (worst \|ratio - 1\| 0.39 over r in [R+3, 3R]). Diagnostic: a radial ODE solve (scipy solve_bvp; it hit its node limit and reported no convergence) gives 0.638 against the lattice's 0.640 at r = 27.5. The solver agrees with the ODE; KW04's matching assumes m_inf R << 1, and this setup has 1.2. The test is `#[ignore]`d so that `cargo test` stays green; it still fails with `cargo test -- --ignored` | | |
@@ -140,6 +164,10 @@ B5.3 (KW04 outside its validity).
 - `docs/ai_disclosure.md`: draft AI-usage paragraph (tools, nature of help, human review and decisions).
 
 ## Open items found during the gallery polish (2026-12-08)
+
+- **Strings at 512³ (B6.4, 2026-12-09): ξ is still rising at the end** (0.706 → 0.777 over the last five outputs; the
+  last three inside Hiramatsu et al.'s 0.73-1.01). Whether it levels off inside the band needs a longer dynamic range
+  than 512³ gives here (a 768³ run would need about 55 GB on this machine).
 
 - **F6 (|f_R0| = 1e-6) vs e-MANTIS: not tested, and the small run disagrees.** In example 12 (64^3, 128 Mpc/h, 2 Mpc/h
   cells), the PM F6 boost is about 3x the emulator's at k ~ 1 (0.08 against 0.027). F5 matches it in the same figure up

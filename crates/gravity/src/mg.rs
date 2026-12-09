@@ -4,10 +4,11 @@
 //!   Yukawa:     G_eff / G = 1 + beta mu_c^2 / (k^2 + mu_c^2),   mu_c = a mu   (mu: physical mass, h/Mpc)
 //!   LinearFR:   G_eff / G = 1 + (1/3) k^2 / (k^2 + a^2 m^2)      (linear f(R)-type form; m: physical mass, h/Mpc)
 //!
-//! The Yukawa form is the Fourier transform of the MOG weak-field potential of Moffat & Rahvar 2013 (MNRAS 436, 1439;
-//! arXiv:1306.6383, eq. 32): phi = -G_N int rho (1 + alpha - alpha e^{-mu r}) / r, i.e. beta = alpha. Their galaxy fits
-//! give alpha = 8.89 +- 0.34 and mu = 0.042 +- 0.004 kpc^-1 (abstract; Sec. 4.1). With mu^-1 ~ 24 kpc, far below a PM
-//! mesh cell, MOG on a cosmological mesh is effectively G -> (1 + alpha) G; its background is not modelled here.
+//! The Yukawa form is a generic fifth force with user-chosen strength beta and mass mu: a point mass has the potential
+//! -G M (1 + beta - beta e^{-mu r}) / r, Newtonian well inside 1/mu and G (1 + beta) well beyond it (stronger on large
+//! scales for beta > 0). It is not MOG cosmology: MOG's own structure-formation treatments change the background and
+//! the matter content (no cold dark matter), which a G_eff(k, a) on a LCDM background cannot represent
+//! (docs/modified_gravity.md).
 
 use crate::cosmo::Background;
 

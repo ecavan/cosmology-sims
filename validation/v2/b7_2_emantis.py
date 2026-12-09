@@ -28,6 +28,9 @@ def run(fofr):
 
 k, p_gr = run(False)
 _, p_fr = run(True)
+# the full spectra, for the gallery (example 12 plots this run against e-MANTIS)
+np.savetxt(__file__.replace(".py", "_pk.csv"), np.column_stack([k, p_gr, p_fr]), delimiter=",",
+           header="k [h/Mpc], P_GR, P_fR (|f_R0| = 1e-5); box 512, np 256, seed 1, z = 0", fmt="%.10e")
 emu = FofrBoost(verbose=False)
 sel = (k >= emu.kbins.min()) & (k <= 0.5)
 b = np.asarray(emu.predict_boost(cosmo.omega_m, cosmo.sigma8, -np.log10(fr0), 1.0, k=k[sel]))

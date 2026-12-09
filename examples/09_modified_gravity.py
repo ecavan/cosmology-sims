@@ -1,8 +1,8 @@
 """Scale-dependent modified gravity without screening (tests B4.1, B4.3, B4.4 in STATUS.md), about 1 min.
-Top: the force law G_eff(k)/G today for the MOG weak-field limit with Moffat & Rahvar 2013's galaxy fit (alpha = 8.89,
-mu = 0.042 kpc^-1; MNRAS 436, 1439, abstract and Sec. 4.1) and for linearised Hu-Sawicki f(R) with its scale-factor-
-dependent scalaron mass (|f_R0| = 1e-5, 1e-6). MOG's Compton wavelength (24 kpc) is far below a PM cell, so on PM scales
-it is just G -> (1 + alpha) G; its own cosmology is not modelled here, so it is not simulated.
+Top: the force law G_eff(k)/G today for a generic Yukawa fifth force with user-chosen strength beta and mass mu
+(B4's test case beta = 1, mu = 0.05 h/Mpc, and a weaker, shorter-range example) and for linearised Hu-Sawicki f(R)
+with its scale-factor-dependent scalaron mass (|f_R0| = 1e-5, 1e-6). The Yukawa option is not MOG cosmology
+(docs/modified_gravity.md).
 Bottom: P(k)/P_GR at z = 0 from paired PM runs (128^3, 512 Mpc/h) for the two f(R) cases, against linear theory.
 Writes 09_modified_gravity.png."""
 import matplotlib
@@ -13,16 +13,15 @@ from cosmosims.modified_gravity import g_eff, linear_growth
 from cosmosims.plotting import log_ticks, subplots
 
 cosmo = cs.Cosmology()
-H = cosmo.h
-mog = ("yukawa", 8.89, 0.042 * 1000 / H)  # mu = 0.042 kpc^-1 = 42 Mpc^-1 = 42 / h h/Mpc (physical)
 fig, (a1, a2) = subplots(2, 1, height=3.8)
 k = np.geomspace(0.01, 10, 300)
-a1.semilogx(k, g_eff(cosmo, mog, k, 1.0), color="C0", label="MOG weak field (Moffat & Rahvar 2013)")
+for (beta, mu), ls in (((1.0, 0.05), "-"), ((0.3, 0.5), ":")):
+    a1.semilogx(k, g_eff(cosmo, ("yukawa", beta, mu), k, 1.0), ls, color="C0", label=f"Yukawa, beta = {beta:g}, mu = {mu:g} h/Mpc")
 COL = {1e-5: "C1", 1e-6: "C2"}
 for fr0 in (1e-5, 1e-6):
     a1.semilogx(k, g_eff(cosmo, ("hs", fr0), k, 1.0), color=COL[fr0], label=f"Hu-Sawicki, linear, |f_R0| = {fr0:g}")
-a1.set_yscale("log"); a1.set_ylabel("G_eff / G today"); a1.legend(fontsize=10); log_ticks(a1)
-a1.set_title("MOG: 9.9 G on all PM scales. f(R): up to 4/3 G")
+a1.set_ylabel("G_eff / G today"); a1.legend(fontsize=10); log_ticks(a1)
+a1.set_xlabel("k [h/Mpc]"); a1.set_title("Yukawa: G (1 + beta) beyond 1/mu. f(R): up to 4/3 G")
 kw = dict(n=128, box=512, seed=1, steps=150)
 gr = cs.Gravity(cosmo, **kw).run_to(z=0).power_spectrum()
 for fr0 in (1e-5, 1e-6):

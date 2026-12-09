@@ -24,3 +24,8 @@ Tests (B7):
    max(2 %, 2 × reading uncertainty), which is 2 % for an emulator. Ours is within 1.32 % for 0.0385 ≤ k ≤ 0.5 h/Mpc
    (the largest absolute difference in the ratio is 0.013). **PASS.** The Winther et al. 2015 comparison is not used,
    because that paper tabulates no values.
+**Open item: |f_R0| = 10⁻⁶ (F6) is not tested, and a small run disagrees with e-MANTIS.** In a 64³ run in a
+128 Mpc/h box (2 Mpc/h cells), the F6 boost at k ≈ 1 h/Mpc is about 3 times the emulator's (0.08 against 0.027),
+while F5 in the same run follows the emulator to k ≈ 0.3. Possible causes, not checked: screening of small haloes
+unresolved at this cell size, or the small box. B7.2 tests F5 only. An F6 test at B7.2's size (256³, 512 Mpc/h) is a
+candidate for v2.1. The gallery (example 12) shows the passing F5 comparison.

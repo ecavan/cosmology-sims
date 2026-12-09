@@ -1,7 +1,7 @@
 """Scale-dependent modified gravity without screening: G_eff(k, a) / G in the particle mesh (Gravity(..., mg=...)).
 
-    ("yukawa", beta, mu): 1 + beta (a mu)^2 / (k^2 + (a mu)^2), mu the physical mass in h/Mpc. The Fourier transform of
-        the MOG weak-field potential (Moffat & Rahvar 2013, eq. 32; beta = alpha).
+    ("yukawa", beta, mu): 1 + beta (a mu)^2 / (k^2 + (a mu)^2), mu the physical mass in h/Mpc: a generic Yukawa fifth
+        force with user-chosen strength beta and range 1/mu. Not MOG cosmology (docs/modified_gravity.md).
     ("fr", m):            1 + (1/3) k^2 / (k^2 + a^2 m^2), the linear f(R)-type form.
     ("hs", fr0):          the same with the background scalaron mass of Hu-Sawicki f(R), n = 1:
                           m^2(a) = R(a) / (6 |f_R(a)|), R(a) = 3 H0^2 (Om a^-3 + 4 (1 - Om)), f_R(a) = f_R0 (R0 / R(a))^2.
