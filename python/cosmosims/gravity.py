@@ -32,8 +32,12 @@ class Gravity:
         self.cosmo, self.n, self.box, self.seed = cosmo, n, float(box), seed
         self.a_init, self.steps, self.deconv, self.smooth, self.lpt = a_init, steps, deconv, smooth, lpt
         self.threads = threads or os.cpu_count()
-        self.delta0 = _core.linear_field(n, self.box, seed, smooth, cosmo.omega_m, cosmo.omega_b, cosmo.h, cosmo.ns,
-                                         cosmo.sigma8, self.threads)
+        if cosmo.pk_table is not None:
+            self.delta0 = _core.linear_field_table(n, self.box, seed, list(cosmo.pk_table[0]), list(cosmo.pk_table[1]),
+                                                   smooth, self.threads)
+        else:
+            self.delta0 = _core.linear_field(n, self.box, seed, smooth, cosmo.omega_m, cosmo.omega_b, cosmo.h, cosmo.ns,
+                                             cosmo.sigma8, self.threads)
         if mg is not None and mg[0] not in ("yukawa", "fr"):
             raise ValueError("mg must be None, ('yukawa', beta, mu) or ('fr', m)")
         self.mg = tuple(mg) if mg is not None else None

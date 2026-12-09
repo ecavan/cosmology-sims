@@ -22,6 +22,15 @@ Machine: Apple M-series laptop, 14 cores, 48 GB. Wall time and peak memory (max 
 Example run times (dev venv): 01 6 s, 02 32 s, 03 12 s, 04 56 s, 05 1 s (estimate only), 06 30 s, 07 35 s, 08 3 s,
 09 57 s, 10 6 s, 11 3 s, 12 19 s, 13 62 s.
 
+## Input spectra (polish item 2, 2026-12-08)
+
+| Test | What | Pass mark | Result | Value | Wall | Peak mem |
+|---|---|---|---|---|---|---|
+| S1 | initial P(k) of runs started from a tabulated CAMB spectrum (with BAO; `Cosmology().with_camb()`), Gravity n 256, box 512, seeds 1-4, vs the table averaged over the same modes | within 1 % in every shell whose cosmic-variance error is <= 0.25 % | **PASS** | worst 0.58 % over the 49 marked shells (k = 0.98-1.57 h/Mpc: only those are quiet enough at this size). Extra checks, not the mark: (i) same seed, CAMB-table field vs EH field, the white noise cancels, and the measured power ratio equals the table ratio in all 128 shells to 6.7e-16, BAO wiggles included; (ii) an EH table reproduces the built-in EH field to 3e-8. Default EH path bitwise unchanged (linfield outputs, two seeds, smoothed and not, identical before and after) (`validation/v2/pk_table_input.py`) | 6 s | <1 GB |
+
+Tables are interpolated linearly in (ln k, ln P), with the end slopes continued. CAMB (2.0.5) and CLASS (classy 3.4.5)
+spectra are rescaled to the Cosmology's sigma8, and the two agree to 0.1 %.
+
 ## Release-tree check (instructor item 2, 2026-12-08)
 
 Fresh `git clone` of `v2` at 157c2bc, fresh uv venv (Python 3.13), `maturin develop --release` (10.7 s):

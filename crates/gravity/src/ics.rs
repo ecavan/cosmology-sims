@@ -73,6 +73,12 @@ impl LinearSpectrum {
 /// smooth). Returns (delta, amplitude A).
 pub fn linear_field(n: usize, boxl: f64, seed: u64, smooth: f64, spec: &LinearSpectrum, threads: usize) -> (Vec<f64>, f64) {
     let amp = spec.amplitude();
+    let pk = |k: f64| amp * k.powf(spec.ns) * transfer_eh_nowiggle(k, spec.om, spec.ob, spec.h).powi(2);
+    (linear_field_with(n, boxl, seed, smooth, pk, threads), amp)
+}
+
+/// As `linear_field`, with any spectrum: `pk(k)` in (Mpc/h)^3 for k > 0 in h/Mpc (the same white noise per seed).
+pub fn linear_field_with<P: Fn(f64) -> f64>(n: usize, boxl: f64, seed: u64, smooth: f64, pk: P, threads: usize) -> Vec<f64> {
     let mut g = NumpyNormal::new(seed);
     let mut d: Vec<C> = (0..n * n * n).map(|_| C::new(g.standard_normal(), 0.0)).collect();
     fft3(&mut d, n, false, threads);
@@ -83,14 +89,44 @@ pub fn linear_field(n: usize, boxl: f64, seed: u64, smooth: f64, spec: &LinearSp
             for x in 0..n {
                 let (kx, ky, kz) = (freq(x, n) * kf, freq(y, n) * kf, freq(z, n) * kf);
                 let k = (kx * kx + ky * ky + kz * kz).sqrt();
-                let pk = if k > 0.0 { amp * k.powf(spec.ns) * transfer_eh_nowiggle(k, spec.om, spec.ob, spec.h).powi(2) } else { 0.0 };
+                let p = if k > 0.0 { pk(k) } else { 0.0 };
                 let f = (z * n + y) * n + x;
-                d[f] = d[f].scale((pk * vol).sqrt() * (-0.5 * (k * smooth).powi(2)).exp());
+                d[f] = d[f].scale((p * vol).sqrt() * (-0.5 * (k * smooth).powi(2)).exp());
             }
         }
     }
     fft3(&mut d, n, true, threads);
-    (d.iter().map(|c| c.re).collect(), amp)
+    d.iter().map(|c| c.re).collect()
+}
+
+/// A tabulated P(k) (k in h/Mpc increasing, P in (Mpc/h)^3, e.g. CAMB or CLASS output), interpolated linearly in
+/// (ln k, ln P). Outside the table the end slopes are continued (power laws).
+#[derive(Clone, Debug)]
+pub struct TabulatedPk {
+    lk: Vec<f64>,
+    lp: Vec<f64>,
+}
+
+impl TabulatedPk {
+    pub fn new(k: &[f64], p: &[f64]) -> Result<Self, String> {
+        if k.len() != p.len() || k.len() < 2 {
+            return Err("need at least two (k, P) points of equal length".into());
+        }
+        if k.windows(2).any(|w| !(w[1] > w[0])) || k[0] <= 0.0 || p.iter().any(|v| !(*v > 0.0)) {
+            return Err("k must be positive and increasing, P positive".into());
+        }
+        Ok(TabulatedPk { lk: k.iter().map(|v| v.ln()).collect(), lp: p.iter().map(|v| v.ln()).collect() })
+    }
+    pub fn pk(&self, k: f64) -> f64 {
+        let x = k.ln();
+        let n = self.lk.len();
+        let i = match self.lk.binary_search_by(|v| v.partial_cmp(&x).unwrap()) {
+            Ok(i) => return self.lp[i].exp(),
+            Err(i) => i.clamp(1, n - 1),
+        };
+        let (x0, x1, y0, y1) = (self.lk[i - 1], self.lk[i], self.lp[i - 1], self.lp[i]);
+        (y0 + (y1 - y0) * (x - x0) / (x1 - x0)).exp()
+    }
 }
 
 /// numpy's `default_rng(seed).standard_normal()`: SeedSequence(seed) -> PCG64 (XSL-RR 128/64) -> ziggurat

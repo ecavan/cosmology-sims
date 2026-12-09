@@ -101,6 +101,21 @@ fn linear_field<'py>(py: Python<'py>, n: usize, boxl: f64, seed: u64, smooth: f6
     PyArray1::from_vec(py, g).reshape([n, n, n])
 }
 
+/// Gaussian linear density contrast today from a tabulated P(k) (k in h/Mpc, P in (Mpc/h)^3; interpolated in
+/// ln k - ln P). Same white noise per seed as `linear_field`.
+#[pyfunction]
+#[pyo3(signature = (n, boxl, seed, k, p, smooth=0.0, threads=4))]
+#[allow(clippy::too_many_arguments)]
+fn linear_field_table<'py>(py: Python<'py>, n: usize, boxl: f64, seed: u64, k: Vec<f64>, p: Vec<f64>, smooth: f64,
+                           threads: usize) -> PyResult<Bound<'py, PyArray3<f64>>> {
+    if !n.is_power_of_two() {
+        return Err(PyValueError::new_err("n must be a power of two"));
+    }
+    let t = gravity::ics::TabulatedPk::new(&k, &p).map_err(PyValueError::new_err)?;
+    let g = py.detach(|| gravity::ics::linear_field_with(n, boxl, seed, smooth, |kk| t.pk(kk), threads));
+    PyArray1::from_vec(py, g).reshape([n, n, n])
+}
+
 /// Linear P(k) today in (Mpc/h)^3 (EH no-wiggle, normalised to sigma8), k in h/Mpc.
 #[pyfunction]
 #[pyo3(signature = (k, om=0.315, ob=0.049, h=0.674, ns=0.965, sigma8=0.811))]
@@ -586,6 +601,7 @@ fn _core(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(string_profile, m)?)?;
     m.add_function(wrap_pyfunction!(linear_field, m)?)?;
     m.add_function(wrap_pyfunction!(linear_pk, m)?)?;
+    m.add_function(wrap_pyfunction!(linear_field_table, m)?)?;
     m.add_function(wrap_pyfunction!(growth, m)?)?;
     m.add_function(wrap_pyfunction!(growth2, m)?)?;
     m.add_function(wrap_pyfunction!(mg_linear_growth, m)?)?;
