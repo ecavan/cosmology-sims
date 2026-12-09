@@ -30,3 +30,20 @@ R = [Σ_i k_i sin(k_i h)/h Π_{j≠i} c(k_j)/k²] Π_j c(k_j), with c(k) = 0.75 
 O((kh)²), which leaves a large-scale growth deficit of 1.25 % in P at kh = 0.39. `deconv=3` divides by R itself. At
 σ8/10 the PM then matches linear growth to 0.13 % for k < 0.05 h/Mpc at a ≤ 0.5 (box 1024, np 128). The default
 stays 2 so that results remain bitwise equal to the validated kz3d runs.
+
+## Input spectra
+
+The default linear spectrum is Eisenstein & Hu no-wiggle, normalised to σ8, and it is bitwise unchanged. You can also
+supply your own:
+
+```python
+cosmo = cs.Cosmology().with_camb()          # CAMB linear P(k) at z = 0, rescaled to sigma8 (needs camb)
+cosmo = cs.Cosmology().with_class()         # the same with CLASS (needs classy)
+cosmo = cs.Cosmology().with_pk_file("pk.dat")  # CAMB/CLASS text output: k [h/Mpc], P [(Mpc/h)^3]
+cosmo = cs.Cosmology().with_pk_table(k, P)
+```
+
+Tables are interpolated in (ln k, ln P), with the end slopes continued. A table is used as given; CAMB and CLASS
+results are rescaled to the Cosmology's σ8, and the two agree to 0.1 %. Test S1 (STATUS.md): the initial P(k) matches
+the table within 0.58 % (mark 1 %). With the same seed, the CAMB/EH power ratio equals the table ratio to 7×10⁻¹⁶,
+BAO included. Example 02 shows the wiggles.

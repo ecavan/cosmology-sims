@@ -4,9 +4,9 @@ Writes 08_gadget_export.png and snapshot_000."""
 import struct
 import matplotlib
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 import cosmosims as cs
+from cosmosims.plotting import subplots
 
 sim = cs.Gravity(cs.Cosmology(), n=64, box=128, seed=1, steps=100).run_to(z=0)
 sim.save_gadget("snapshot_000")
@@ -19,8 +19,8 @@ with open("snapshot_000", "rb") as f:
     pos = np.frombuffer(block(), "<f4").reshape(-1, 3)
 print(f"read {sum(npart)} particles at a = {time:.3f}, box {box:.0f} kpc/h")
 s = pos[:, 2] < 10_000
-fig, ax = plt.subplots(figsize=(5, 5))
+fig, ax = subplots(height=6.6)
 ax.plot(pos[s, 0] / 1000, pos[s, 1] / 1000, ",", alpha=0.6)
-ax.set_xlabel("x [Mpc/h]"); ax.set_ylabel("y [Mpc/h]"); ax.set_title("Gadget snapshot, slab z < 10 Mpc/h")
-fig.savefig("08_gadget_export.png", dpi=120, bbox_inches="tight")
+ax.set_xlabel("x [Mpc/h]"); ax.set_ylabel("y [Mpc/h]"); ax.set_title(f"Gadget-2 snapshot read back: {sum(npart)} particles\n(slab z < 10 Mpc/h), positions in kpc/h as Gadget expects")
+fig.savefig("08_gadget_export.png")
 print("wrote 08_gadget_export.png")

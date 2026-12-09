@@ -19,3 +19,13 @@ Tests (B6, all **PASS**):
   expected plaquettes and signs.
 - Four periodic strings with 1 % noise, damped evolution to t = 20/m: every z-plane keeps one string of the right
   sign in each quadrant at all five outputs.
+
+## Radiation era and scaling
+
+`s.evolve_radiation(tau0, tau1, tau_ref)` solves the physical radiation-era equation in conformal time,
+φ'' + (2/τ)φ' = ∇²φ − a²(λ/2)(|φ|² − η²)φ with a = τ/τ_ref, so string cores shrink as 1/a in comoving units.
+`s.xi(tau)` returns the scaling parameter ξ = (length/volume) t² (Hiramatsu et al. 2011, eq. 2), where
+t = τ²/(2τ_ref) and the length is (2/3) × pierced plaquettes × dx (the orientation average).
+
+On a 192³ grid (example 11) ξ settles near 0.56, below Hiramatsu et al.'s 0.87 ± 0.14 from 512³ runs. This is shown
+as a comparison, not a pass mark; the dynamic range here is short.

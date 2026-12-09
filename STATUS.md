@@ -126,6 +126,13 @@ B5.3 (KW04 outside its validity).
 - `docs/release_checklist.md`: steps for making v2 public (merge to main, release notes, Zenodo).
 - `docs/ai_disclosure.md`: draft AI-usage paragraph (tools, nature of help, human review and decisions).
 
+## Open items found during the gallery polish (2026-12-08)
+
+- **F6 (|f_R0| = 1e-6) vs e-MANTIS: not tested, and the small run disagrees.** In example 12 (64^3, 128 Mpc/h, 2 Mpc/h
+  cells), the PM F6 boost is about 3x the emulator's at k ~ 1 (0.08 against 0.027). F5 matches it in the same figure up
+  to k ~ 0.3. B7.2 tested F5 only (256^3, 512 Mpc/h, within 1.32 %). Possible causes, not checked: unresolved
+  screening of small haloes at this cell size, or the small box. A test of F6 at B7.2's size is a candidate for v2.1.
+
 ## Open questions
 
 - Is `cosmosims` free on PyPI? Not checked; nothing is published.

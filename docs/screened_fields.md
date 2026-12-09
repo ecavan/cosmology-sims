@@ -30,3 +30,7 @@ Tests (B5):
    is a 256³ periodic box. The two agree within 0.18 % for r in [R+3, 3R] (mark 2 %). **PASS.**
 
 **Status: main API (since B5.4).** B5.3 stays a recorded FAIL: KW04's approximation does not hold at m∞R = 1.2.
+
+Fixed on 2026-12-08: the dilaton's φ_min sometimes stepped away from an exact root, returning e.g. a value 260× too
+large at ρ = 5. A regression test now checks φ_min over six decades of density for both models. The B5 test results
+are unchanged.

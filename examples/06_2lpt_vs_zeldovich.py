@@ -4,8 +4,8 @@ that. Writes 06_2lpt_vs_zeldovich.png."""
 import math
 import matplotlib
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import cosmosims as cs
+from cosmosims.plotting import log_ticks, subplots
 
 cosmo = cs.Cosmology()
 
@@ -16,11 +16,13 @@ def run(a_init, lpt):
 
 
 ref = run(0.01, 2)
-fig, ax = plt.subplots(figsize=(6, 4))
+fig, ax = subplots(height=4.6)
 for lpt, name in ((1, "Zel'dovich"), (2, "2LPT")):
     ps = run(0.1, lpt)
     ax.semilogx(ps.k, ps.P / ref.P, label=f"{name} start at z = 9")
 ax.axhline(1, color="k", lw=0.5)
 ax.set_xlabel("k [h/Mpc]"); ax.set_ylabel("P(k, z=0) / P(2LPT start at z = 99)"); ax.legend()
-fig.savefig("06_2lpt_vs_zeldovich.png", dpi=120, bbox_inches="tight")
+log_ticks(ax)
+ax.set_title("A z = 9 2LPT start matches a z = 99 start;\nZel'dovich from z = 9 loses small-scale power")
+fig.savefig("06_2lpt_vs_zeldovich.png")
 print("wrote 06_2lpt_vs_zeldovich.png")

@@ -28,7 +28,7 @@ def log_ticks(ax, axis: str = "x"):
     a = ax.xaxis if axis == "x" else ax.yaxis
     a.set_major_locator(LogLocator(base=10))
     a.set_minor_formatter(NullFormatter())
-    a.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+    a.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}".replace("e+", "e").replace("e0", "e").replace("e-0", "e-")))
 
 
 def _plt():
@@ -38,9 +38,8 @@ def _plt():
 
 def plot_slice(grid, box: float, ax=None, title: str = "", log: bool = False, cmap: str = "viridis", path=None, **kw):
     """Middle z-slice of a cubic grid."""
-    plt = _plt()
     if ax is None:
-        _, ax = plt.subplots(figsize=(5, 4.4))
+        _, ax = subplots(height=6.0)
     s = np.asarray(grid)[grid.shape[0] // 2]
     if log:
         s = np.log10(np.maximum(s, 1e-3))
@@ -48,15 +47,14 @@ def plot_slice(grid, box: float, ax=None, title: str = "", log: bool = False, cm
     ax.set_xlabel("x [Mpc/h]"); ax.set_ylabel("y [Mpc/h]"); ax.set_title(title)
     ax.figure.colorbar(im, ax=ax, shrink=0.85)
     if path:
-        ax.figure.savefig(path, dpi=120, bbox_inches="tight")
+        ax.figure.savefig(path)
     return ax
 
 
 def plot_walls(chi, eps, box: float, ax=None, title: str = "", path=None):
     """Middle slice of the field chi, with the sign-change links (walls) inside the broken region marked."""
-    plt = _plt()
     if ax is None:
-        _, ax = plt.subplots(figsize=(5, 4.4))
+        _, ax = subplots(height=6.0)
     c, e = np.asarray(chi)[chi.shape[0] // 2], np.asarray(eps)[eps.shape[0] // 2]
     im = ax.imshow(c, origin="lower", extent=[0, box, 0, box], cmap="RdBu_r", vmin=-1, vmax=1)
     wall = ((np.sign(c) != np.sign(np.roll(c, -1, 0))) | (np.sign(c) != np.sign(np.roll(c, -1, 1)))) & (e < 0)
@@ -67,18 +65,17 @@ def plot_walls(chi, eps, box: float, ax=None, title: str = "", path=None):
     ax.set_xlabel("x [Mpc/h]"); ax.set_ylabel("y [Mpc/h]"); ax.set_title(title)
     ax.figure.colorbar(im, ax=ax, shrink=0.85, label="chi")
     if path:
-        ax.figure.savefig(path, dpi=120, bbox_inches="tight")
+        ax.figure.savefig(path)
     return ax
 
 
 def plot_spectrum(ps, vs="linear", ax=None, path=None):
-    plt = _plt()
     if ax is None:
-        _, ax = plt.subplots(figsize=(5.5, 4))
+        _, ax = subplots(height=4.8)
     ax.loglog(ps.k, ps.P, label=f"simulation, z = {ps.z:g}")
     if vs == "linear" and ps.cosmo is not None:
         ax.loglog(ps.k, ps.linear(), "--", label="linear theory")
     ax.set_xlabel("k [h/Mpc]"); ax.set_ylabel("P(k) [(Mpc/h)^3]"); ax.legend()
     if path:
-        ax.figure.savefig(path, dpi=120, bbox_inches="tight")
+        ax.figure.savefig(path)
     return ax

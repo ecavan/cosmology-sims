@@ -103,10 +103,10 @@ class Gravity:
         k, p, m = power_spectrum(self.pm.deposit(self.n, 3), self.box, order=3, threads=self.threads)
         return PowerSpectrum(k, p, m, self.z, self.cosmo)
 
-    def plot_slice(self, ax=None, path=None, r_s: float = 1.0):
+    def plot_slice(self, ax=None, path=None, r_s: float = 1.0, title: str | None = None):
         from .plotting import plot_slice
         return plot_slice(self.density(self.n, r_s), self.box, ax=ax, log=True, cmap="magma",
-                          title=f"log10(1 + delta), z = {self.z:.2f}", path=path)
+                          title=title or f"log10(1 + delta), z = {self.z:.2f}", path=path)
 
     def particle_mass(self) -> float:
         """Particle mass in M_sun/h (Omega_m rho_crit box^3 / n^3)."""
