@@ -91,6 +91,9 @@ Each pass mark was fixed before its test ran. Details, diagnoses and the runs be
 | C4 | stop at z = 1 with a checkpoint, `Gravity.resume`, continue to z = 0: GR, Yukawa, user G_eff, f(R), nDGP | bitwise vs running on | **PASS**, all five (positions and momenta; the f(R) / nDGP solver fields are saved) |
 | C5 | memory and time estimates vs measurements (gravity, 2 threads, 11 steps) | — | memory: measured 0.24 / 1.71 / 10.73 GB at 128³ / 256³ / 512³; estimate 0.15 GB + 82 B per particle (−10 % / +4 % at 256³ / 512³; 1024³ ≈ 88 GB; the old 150 GB added the start-up transient to the live set; the 112 GB measured at 1024³ is the symmetron run). Time from 64³ and 128³ probes: 61 s vs 64 s measured at 256³, 542 s vs 526 s at 512³ |
 
+Fresh-clone check of cf050ad (2026-12-11, all three lists): cargo test 56 passed / 1 ignored (B5.3), pytest 47 passed +
+1 xfailed (C1b(i)), examples 01-15, A2-A6 (A3, A4 bitwise), published ΛCDM, B4.3, B4.4, S1, C1b, C1d, D1c, D4, E2a
+(instructor's criterion), E3, E4 and D5 (235 s) all pass.
 Fresh-clone check of the v2.1 commits (8b5c963, 2026-12-10): cargo test 56 passed / 1 ignored, pytest 24 passed +
 1 xfailed, examples 01-14, A2-A6 (A3, A4 bitwise), published ΛCDM, B4.3, B4.4, S1, C1b, C1d all pass.
 Last full check of v2.0: a fresh clone of 017c90f (2026-12-09): A1-A7, published ΛCDM, B4.3, B4.4 and S1 all pass; pytest 9
@@ -115,7 +118,7 @@ Marks fixed before the runs. Reference numbers only from sources opened (arXiv s
 | D4 growth (ruling 2026-12-11) | the same measurement: \|COLA error − PM error\| | 0.1 % | **PASS**: 0.036 % (COLA 0.17 %, PM 0.135 %, `d4_cola.py`) |
 | D4 growth (first mark, kept in history) | linear-regime growth error, measured as for deconv = 3 (σ8/10, 128³, 1024 Mpc/h, k < 0.05, a ≤ 0.5) | 0.1 % | **FAIL**: COLA 0.17 %; the PM control in the same measurement 0.135 % (B4.2 follow-up: 0.13 %). The mark is below the floor of this measurement (mode coupling and the start's deposit), not a COLA defect |
 | D4 | `method="pm"` unchanged | bitwise | **PASS** (A3 harness; default vs explicit "pm") |
-| D5 | the data and simulation workflows end to end on the running vacuum (docs/tutorial.md): new, fit --chain (bao, sn, cmb, fsigma8), report, simulate --n 128 --box 256 --paired --field symmetron --lc 3, report | every step exits 0 and writes its files; < 900 s | **PASS** on the second run: 377 s (fit 212 s, simulate 161 s). The first run **FAILED** at `simulate` (a bug: `Symmetron.chi` is a method; fixed) in 445 s (`validation/v2/d5_workflows.run1.out.txt`, `d5_workflows.out.txt`). RVM + f σ8: ν = −0.00051 ± 0.0003, σ8 = 0.763 ± 0.026, Δχ² vs ΛCDM 2.30, ΔAIC −0.30, ΔBIC +5.08 (a short chain: 16 walkers × 400 steps) |
+| D5 | the data and simulation workflows end to end on the running vacuum (docs/tutorial.md): new, fit --chain (bao, sn, cmb, fsigma8), report, simulate --n 128 --box 256 --paired --field symmetron --lc 3, report | every step exits 0 and writes its files; < 900 s | **PASS**, recorded run after the ruling (symmetron fix + regression test `tests/test_workflow.py`): 235 s in the fresh-clone check of cf050ad (281 s in the dev tree). Earlier: PASS on the second run: 377 s (fit 212 s, simulate 161 s). The first run **FAILED** at `simulate` (a bug: `Symmetron.chi` is a method; fixed) in 445 s (`validation/v2/d5_workflows.run1.out.txt`, `d5_workflows.out.txt`). RVM + f σ8: ν = −0.00051 ± 0.0003, σ8 = 0.763 ± 0.026, Δχ² vs ΛCDM 2.30, ΔAIC −0.30, ΔBIC +5.08 (a short chain: 16 walkers × 400 steps) |
 
 ### Third list (instructor 2026-12-11): data pack, quintessence, redshift space
 

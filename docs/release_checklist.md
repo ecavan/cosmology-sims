@@ -14,7 +14,8 @@
 - [ ] Wheel workflow (`release.yml`): abi3 wheels for Linux x86_64 / aarch64 and macOS x86_64 / arm64, plus the sdist;
       attached to the GitHub release when it is published; also runnable by hand (build only).
 - [ ] Docs site (`docs.yml`, mkdocs-material from `docs/`) on GitHub Pages, linked from the README.
-- [ ] Local tag `v2.0.0` at the final commit of the 2026-12-10 cleanup (not pushed).
+- [x] Local tag `v2.0.0` at the release-cleanup commit 71f4b50 (version 2.0.0; not pushed). Local tag `v2.1.0` at the
+      final commit (version 2.1.0; not pushed). Which one is released is the instructor's call.
 
 ## Waiting for Eli
 
