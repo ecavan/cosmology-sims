@@ -11,7 +11,7 @@ one large machine, and move to Gadget or RAMSES when the idea needs them.
 pip install "git+https://github.com/ecavan/cosmology-sims"     # builds the Rust core: needs a Rust toolchain
 ```
 
-**Docs:** [index](docs/index.md) · [gravity](docs/gravity.md) · [fields](docs/fields.md) ·
+**Docs site:** https://ecavan.github.io/cosmology-sims/ · **Docs:** [index](docs/index.md) · [gravity](docs/gravity.md) · [fields](docs/fields.md) ·
 [modified gravity](docs/modified_gravity.md) · [haloes](docs/halos.md) · [likelihoods](docs/likelihoods.md) ·
 [validation and test status](STATUS.md) · [related codes](docs/landscape.md)
 
@@ -62,7 +62,7 @@ pip install matplotlib emcee       # optional: plotting, MCMC
 | 2LPT | `Gravity(..., lpt=2)` | second-order Lagrangian initial conditions |
 | Cosmic strings | `cs.Strings` | global strings on a lattice, plaquette winding finder |
 | Gadget export | `Gravity.save_gadget` | Gadget-2 format-1 snapshots |
-| Modified gravity | `Gravity(mg=...)`, `cs.FofRGravity`, `cs.NDGPGravity` | Yukawa / MOG weak field and linear f(R); screened Hu-Sawicki f(R); nDGP with Vainshtein screening |
+| Modified gravity | `Gravity(mg=...)`, `cs.FofRGravity`, `cs.NDGPGravity` | generic Yukawa and linear f(R); screened Hu-Sawicki f(R); nDGP with Vainshtein screening |
 | Screened fields | `cs.ScreenedField` | chameleon and dilaton, quasi-static and dynamic |
 | Haloes | `cs.find_halos`, `cosmosims.halos` | friends-of-friends; Watson 2013 and Sheth-Tormen mass functions |
 | Command line | `crates/cli` | `pm`, `symm`, `linfield` |

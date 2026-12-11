@@ -1,5 +1,21 @@
 # cosmosims documentation
 
+Gravity and fields-on-gravity simulations on a laptop: particle-mesh N-body, scalar fields on the evolving matter
+density, modified gravity, haloes, background cosmology and likelihoods. Rust core, Python front.
+Source: [github.com/ecavan/cosmology-sims](https://github.com/ecavan/cosmology-sims).
+
+## Gallery
+
+| | | |
+|---|---|---|
+| ![](gallery/01_first_gravity_run.png)<br>PM density slice | ![](gallery/02_power_spectrum_vs_linear.png)<br>P(k) vs linear theory | ![](gallery/03_symmetron_walls.png)<br>symmetron domain walls |
+| ![](gallery/04_fit_w0wa_to_desi.png)<br>w0wa fit to DESI + SN + CMB | ![](gallery/06_2lpt_vs_zeldovich.png)<br>2LPT vs Zel'dovich starts | ![](gallery/07_fof_halos.png)<br>FoF haloes, mass function |
+| ![](gallery/09_modified_gravity.png)<br>Yukawa and linear f(R) | ![](gallery/10_chameleon_on_pm.png)<br>chameleon on the PM density | ![](gallery/11_cosmic_strings.png)<br>global string network |
+| ![](gallery/12_fofr.png)<br>screened Hu-Sawicki f(R) | ![](gallery/13_ndgp.png)<br>nDGP with Vainshtein | ![](gallery/08_gadget_export.png)<br>Gadget-2 snapshot |
+
+Each picture is made by the example of the same number in `examples/`; captions in [the gallery](gallery.md).
+
+## Pages
 - [Install and first run](install.md)
 - [Cosmology and background](background.md)
 - [Gravity (particle mesh)](gravity.md)
@@ -16,3 +32,5 @@
 - [nDGP with Vainshtein screening](ndgp.md)
 - [Landscape: related codes and v2.1 plan](landscape.md)
 - [Validation](validation.md)
+- [Gallery](gallery.md)
+- [Dated history of v2](history.md)

@@ -27,3 +27,6 @@ examples/*.json
 /results/
 /lean/
 /rust/
+
+# mkdocs build output
+site/

@@ -1,45 +1,42 @@
-# Making v2 public: checklist (prepared 2026-12-08; not done)
+# Releasing v2.0.0: checklist (updated 2026-12-10)
 
-Nothing here has been carried out. `v2` is a local branch; nothing is pushed.
+## Done
 
-## Before merging
+- [x] Instructor's review of `STATUS.md`; recorded FAILs (B2.2, B4.2, B5.3) kept with their diagnoses.
+- [x] Every module in the release passes its tests; `cosmosims.experimental` removed (release policy, docs/history.md).
+- [x] Fresh-clone check (017c90f): `cargo test --release` 55 passed / 1 ignored (B5.3), pytest 9, examples 01-13,
+      A1-A7, published ΛCDM, B4.3, B4.4, S1.
+- [x] `v2` merged into `main` and `main` pushed. Tags v1.0.0 and v1.0.1 untouched (v1.0.1 keeps paper one's DOI
+      10.5281/zenodo.24347604).
+- [x] `cosmosims` checked on PyPI (2026-12-10): no project of that name (404 on the JSON API and the simple index).
+      The name is only reserved by the first upload.
+- [ ] CI (`ci.yml`) green on GitHub on main.
+- [ ] Wheel workflow (`release.yml`): abi3 wheels for Linux x86_64 / aarch64 and macOS x86_64 / arm64, plus the sdist;
+      attached to the GitHub release when it is published; also runnable by hand (build only).
+- [ ] Docs site (`docs.yml`, mkdocs-material from `docs/`) on GitHub Pages, linked from the README.
+- [ ] Local tag `v2.0.0` at the final commit of the 2026-12-10 cleanup (not pushed).
 
-- [ ] Instructor's final review of `STATUS.md`. Every test has its number, pass mark and result. The recorded FAILs
-      (B2.2, B4.2, B5.3) stay recorded with their diagnoses.
-- [ ] Clean checkout: `cargo test --release` (54 passed, 1 ignored = B5.3), `pytest tests`, and
-      `validation/reproduce_published_lcdm.py`.
-- [ ] Examples 01–04 in a fresh venv after `maturin develop --release` (A7).
-- [ ] Untracked leftovers stay out of git: `crates/fields/src/lattice_src.rs` (excluded locally) and old v1 directories
-      (ignored).
-- [ ] Decide whether the experimental modules (`cosmosims.experimental`: halo mass-function predictions, Hu–Sawicki
-      f(R), nDGP) ship in 2.0 marked experimental or stay on the branch.
-- [ ] Check that `cosmosims` is free on PyPI (not checked).
-- [ ] Run the CI workflow once on GitHub; it is written but has never run.
+## Waiting for Eli
 
-## What goes to main
-
-- Merge `v2` into `main` (fast-forward is not possible; use a merge commit). Tags v1.0.0 and v1.0.1 are untouched, and
-  v1.0.1 keeps paper one's DOI 10.5281/zenodo.24347604.
-- main will then contain the Cargo workspace (`crates/`), the Python package (`python/cosmosims`), `examples/`,
-  `tests/`, `validation/`, `docs/`, `STATUS.md`, `README.md`, `CITATION.cff`, `.zenodo.json` and
-  `.github/workflows/ci.yml`.
-- Paper one's scripts, chains, CLASS patch, Lean proofs and results are no longer on main. They remain at tag v1.0.1.
-
-## Release notes (draft)
-
-> **cosmosims 2.0.0.** cosmology-sims becomes a general Python package with a Rust core. It provides particle-mesh
-> gravity with Zel'dovich or 2LPT starts; the symmetron, chameleon and dilaton fields on the evolving matter density;
-> global cosmic strings; scale-dependent modified gravity (Yukawa/MOG weak field, linear f(R)); friends-of-friends
-> haloes; Gadget-2 snapshot export; background cosmology (ΛCDM, w0wa, running vacuum); and DESI DR2 BAO, SN Ia and
-> compressed-CMB likelihoods with emcee. Experimental: Hu–Sawicki f(R) and nDGP with screening, and halo
-> mass-function predictions. Every module has a known-answer test (`STATUS.md`). The core reproduces the code of the
-> paper-two runs bitwise, and the likelihoods reproduce v1.0.1's χ² bitwise. Paper one's code remains at tag v1.0.1
-> (DOI 10.5281/zenodo.24347604).
-
-## Zenodo release
-
-- [ ] Update `CITATION.cff` (version 2.0.0, date-released) and `.zenodo.json` (description, keywords, related
-      identifier "isNewVersionOf" pointing to 10.5281/zenodo.24347604 if the instructor wants the versions linked).
-- [ ] Tag `v2.0.0` on main and create the GitHub release with the notes above. The Zenodo–GitHub integration then
-      archives it and mints a version DOI; record that DOI in the README and CITATION.cff in a follow-up commit.
+- [ ] **Zenodo:** switch on the Zenodo–GitHub integration for this repository.
+- [ ] Then: `git push origin v2.0.0` and create the GitHub release from that tag with the notes below
+      (`gh release create v2.0.0 --notes-file ...`). Publishing it starts `release.yml` (wheels attached), and Zenodo
+      archives it and mints a version DOI.
+- [ ] Record that DOI in the README and `CITATION.cff` (follow-up commit). If the versions should be linked, add
+      `isNewVersionOf` 10.5281/zenodo.24347604 to `.zenodo.json` before the release.
+- [ ] **PyPI (optional):** add a trusted publisher on PyPI for `cosmosims` (repository ecavan/cosmology-sims,
+      workflow `release.yml`, environment `pypi`), create the `pypi` environment on GitHub, and set the repository
+      variable `PYPI_TRUSTED_PUBLISHING` to `true`. Until then the publish job is skipped.
 - [ ] Do not move or delete v1.0.0 or v1.0.1.
+
+## Release notes
+
+> **cosmosims 2.0.0.** cosmology-sims becomes a general Python package with a Rust core: particle-mesh gravity with
+> Zel'dovich or 2LPT starts and tabulated / CAMB / CLASS input spectra; the symmetron, chameleon and dilaton on the
+> evolving matter density; global cosmic strings; modified gravity (generic Yukawa, linear f(R), screened Hu–Sawicki
+> f(R), nDGP with Vainshtein screening); friends-of-friends haloes with Watson 2013 and Sheth–Tormen mass functions;
+> Gadget-2 snapshot export; background cosmology (ΛCDM, w0wa, running vacuum); and DESI DR2 BAO, SN Ia and
+> compressed-CMB likelihoods with emcee. Every module has a known-answer test (`STATUS.md`); f(R) and nDGP are
+> checked against the e-MANTIS and nDGPemu emulators. The core reproduces the paper-two runs bitwise, and the
+> likelihoods reproduce v1.0.1's χ² bitwise. Paper one's code remains at tag v1.0.1 (DOI 10.5281/zenodo.24347604).
+> AI use: see `docs/ai_disclosure.md`.

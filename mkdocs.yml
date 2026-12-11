@@ -1,0 +1,41 @@
+site_name: cosmosims
+site_description: Gravity and fields-on-gravity simulations on a laptop. Rust core, Python front.
+site_url: https://ecavan.github.io/cosmology-sims/
+repo_url: https://github.com/ecavan/cosmology-sims
+docs_dir: docs
+theme:
+  name: material
+  features: [navigation.sections, content.code.copy]
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle: { icon: material/brightness-7, name: Dark mode }
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle: { icon: material/brightness-4, name: Light mode }
+markdown_extensions: [tables, admonition, toc]
+nav:
+  - Home: index.md
+  - Gallery: gallery.md
+  - Getting started:
+      - Install and first run: install.md
+      - Saving runs and memory: io_memory.md
+  - Physics:
+      - Cosmology and background: background.md
+      - Gravity (particle mesh): gravity.md
+      - 2LPT initial conditions: lpt2.md
+      - Fields - symmetron and lattice: fields.md
+      - Chameleon and dilaton: screened_fields.md
+      - Global cosmic strings: strings.md
+      - Modified gravity - Yukawa and linear f(R): modified_gravity.md
+      - Hu-Sawicki f(R) with screening: fofr.md
+      - nDGP with Vainshtein screening: ndgp.md
+      - Haloes and mass functions: halos.md
+      - Gadget-2 export: gadget.md
+      - Likelihoods and MCMC: likelihoods.md
+  - Validation: validation.md
+  - Related codes: landscape.md
+  - Project:
+      - Release checklist: release_checklist.md
+      - AI disclosure: ai_disclosure.md
+      - Dated history: history.md
