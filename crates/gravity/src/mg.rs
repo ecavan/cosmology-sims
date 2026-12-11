@@ -14,6 +14,8 @@ use crate::cosmo::Background;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum ModGravity {
+    /// A user G_eff(k, a) / G, tabulated (see MgTable).
+    Table(&'static MgTable),
     Yukawa { beta: f64, mu: f64 },
     LinearFR { m: f64 },
     /// Linearised Hu-Sawicki f(R) (n = 1): the LinearFR form with the scalaron mass of the background,
@@ -28,6 +30,7 @@ impl ModGravity {
     #[inline]
     pub fn ratio(&self, k: f64, a: f64) -> f64 {
         match *self {
+            ModGravity::Table(t) => t.eval(k, a),
             ModGravity::Yukawa { beta, mu } => {
                 let mc2 = (a * mu) * (a * mu);
                 1.0 + beta * mc2 / (k * k + mc2)
@@ -49,9 +52,43 @@ impl ModGravity {
     }
 }
 
+/// A user G_eff(k, a) / G: the values of G_eff / G - 1 on a grid uniform in ln k (nk points from lnk0, step dlnk) and
+/// in ln a (na points from lna0, step dlna), flat index ia * nk + ik, interpolated with 4-point Lagrange polynomials in
+/// both directions (clamped to the grid outside it). A table of zeros (G_eff = 1) is exactly GR: 1 + 0 = 1.
+#[derive(Debug, PartialEq)]
+pub struct MgTable {
+    pub lnk0: f64,
+    pub dlnk: f64,
+    pub nk: usize,
+    pub lna0: f64,
+    pub dlna: f64,
+    pub na: usize,
+    pub v: Vec<f64>,
+}
+
+impl MgTable {
+    pub fn eval(&self, k: f64, a: f64) -> f64 {
+        use crate::cosmo::lagr4;
+        let (ia, wa) = lagr4((a.ln() - self.lna0) / self.dlna, self.na);
+        let (ik, wk) = lagr4((k.ln() - self.lnk0) / self.dlnk, self.nk);
+        let mut s = 0.0;
+        for (j, wj) in wa.iter().enumerate() {
+            let row = &self.v[(ia + j) * self.nk + ik..][..4];
+            s += wj * (wk[0] * row[0] + wk[1] * row[1] + wk[2] * row[2] + wk[3] * row[3]);
+        }
+        1.0 + s
+    }
+    /// Leaked so ModGravity stays Copy (one table per simulation; a few MB).
+    // ponytail: leaked; an Arc if many tables are made in one process
+    pub fn leak(self) -> &'static MgTable {
+        assert!(self.nk >= 4 && self.na >= 4 && self.v.len() == self.nk * self.na, "table shape");
+        Box::leak(Box::new(self))
+    }
+}
+
 /// Linear growth D(k, a) / D(k, a_init) with G_eff(k, a), by RK4 in ln a:
 ///   D'' + (2 + dlnE/dlna) D' - 3/2 Om(a) [G_eff/G](k, a) D = 0,
-/// starting from the GR growing mode at a_init (D' = f_GR D). Flat LCDM background.
+/// starting from the GR growing mode at a_init (D' = f_GR D). Flat LCDM, or the user background of `bg`.
 pub fn linear_growth(bg: &Background, mg: Option<ModGravity>, k: f64, a_init: f64, a: f64) -> f64 {
     let f0 = crate::pm::growth_rate(bg, a_init);
     let n = 4000;
@@ -59,9 +96,15 @@ pub fn linear_growth(bg: &Background, mg: Option<ModGravity>, k: f64, a_init: f6
     let h = (x1 - x0) / n as f64;
     let rhs = |x: f64, y: [f64; 2]| {
         let a = x.exp();
+        let g = mg.map_or(1.0, |m| m.ratio(k, a));
+        if bg.ext.is_some() {
+            let (e, eps) = (bg.e(a), 1e-5);
+            let dlne = (bg.e(a * (1.0 + eps)).ln() - bg.e(a * (1.0 - eps)).ln()) / ((1.0 + eps).ln() - (1.0 - eps).ln());
+            let om_a = bg.om * bg.matter(a) / (a * a * a * e * e);
+            return [y[1], -(2.0 + dlne) * y[1] + 1.5 * om_a * g * y[0]];
+        }
         let e2 = bg.om / (a * a * a) + 1.0 - bg.om;
         let om_a = bg.om / (a * a * a) / e2;
-        let g = mg.map_or(1.0, |m| m.ratio(k, a));
         [y[1], -(2.0 - 1.5 * om_a) * y[1] + 1.5 * om_a * g * y[0]]
     };
     let mut y = [1.0, f0];

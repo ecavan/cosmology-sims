@@ -1,0 +1,23 @@
+deconv 2, w0wa w0=-0.75 wa=-0.8   : worst |(P/P_LCDM) / linear - 1| = 0.00003 (59 s)
+deconv 2, running vacuum nu=0.02  : worst |(P/P_LCDM) / linear - 1| = 0.00023 (unmarked) (46 s)
+deconv 3, w0wa w0=-0.75 wa=-0.8   : worst |(P/P_LCDM) / linear - 1| = 0.00001 (45 s)
+deconv 3, running vacuum nu=0.02  : worst |(P/P_LCDM) / linear - 1| = 0.00003 (unmarked) (46 s)
+C1b PASS
+      308.96 real       680.74 user        10.08 sys
+           669433856  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              482475  page reclaims
+                 411  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 111  voluntary context switches
+              725570  involuntary context switches
+       6528837465275  instructions retired
+       1487674597409  cycles elapsed
+           658375592  peak memory footprint

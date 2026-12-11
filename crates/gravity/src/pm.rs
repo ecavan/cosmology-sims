@@ -118,6 +118,9 @@ fn simpson<F: Fn(f64) -> f64>(f: F, a0: f64, a1: f64) -> f64 {
 
 /// d ln D / d ln a
 pub fn growth_rate(bg: &Background, a: f64) -> f64 {
+    if let Some(x) = bg.ext {
+        return x.rate(a);
+    }
     let e = 1e-4;
     (bg.growth(a * (1.0 + e)).ln() - bg.growth(a * (1.0 - e)).ln()) / ((1.0 + e).ln() - (1.0 - e).ln())
 }
@@ -296,7 +299,10 @@ impl Pm {
     pub fn compute_force(&mut self) {
         let (nm, threads) = (self.nm, self.threads);
         let kf = 2.0 * PI / self.boxl;
-        let pref = 1.5 * self.bg.om * self.bg.h0 * self.bg.h0;
+        let mut pref = 1.5 * self.bg.om * self.bg.h0 * self.bg.h0;
+        if self.bg.ext.is_some() {
+            pref *= self.bg.matter(self.a); // the source is a^3 rho_m(a) delta (running vacuum: rho_m a^3 not constant)
+        }
         let len = nm * nm * nm;
         let (mut dk, mut w) = (std::mem::take(&mut self.buf), std::mem::take(&mut self.buf2));
         dk.clear();

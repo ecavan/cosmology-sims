@@ -15,13 +15,13 @@ class FofRGravity(Gravity):
             raise ValueError("fr0 is |f_R0| > 0")
         self.fr0 = fr0
 
-    @property
-    def pm(self):
-        new = self._pm is None
-        pm = super().pm
-        if new:
-            pm.set_hu_sawicki(self.fr0)
-        return pm
+    def _attach(self, pm, compute: bool = True):
+        super()._attach(pm, compute)
+        pm.set_hu_sawicki(self.fr0, compute)
+
+    @classmethod
+    def _from_settings(cls, cosmo, st, kw):
+        return cls(cosmo, st["fofr"]["fr0"], **kw)
 
     @property
     def settings(self) -> dict:

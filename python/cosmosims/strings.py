@@ -6,6 +6,7 @@ import os
 import numpy as np
 
 from . import _core
+from .constants import default_threads
 
 
 class Strings:
@@ -16,7 +17,7 @@ class Strings:
     def __init__(self, n: int, dx: float = 0.5, lam: float = 2.0, eta: float = 1.0, amp: float = 0.1, seed: int = 1,
                  threads: int | None = None):
         self.n, self.dx = n, dx
-        self._core = _core.Strings(n, dx, lam, eta, amp, seed, threads or os.cpu_count())
+        self._core = _core.Strings(n, dx, lam, eta, amp, seed, threads or default_threads())
         self.t = 0.0
 
     def evolve(self, t: float, dt: float | None = None, damping: float = 0.0):

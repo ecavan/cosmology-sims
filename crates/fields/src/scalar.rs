@@ -20,6 +20,52 @@ pub enum Model {
     /// Hu-Sawicki f(R), n = 1, quasi-static, in phi = -f_R > 0 and rho = 1 + delta (see crate::fofr):
     /// lap phi = (a^2 / 3) [3 H0^2 (Om a^-3 rho + 4 (1 - Om)) - R0 (|f_R0| / phi)^(1/2)], R0 = 3 H0^2 (Om + 4 (1 - Om)).
     HuSawicki { a: f64, om: f64, fr0: f64, h0: f64 },
+    /// A user model from tables: dV_eff/dphi = V'(phi) + A'(phi) rho (see CustomPot).
+    Custom(&'static CustomPot),
+}
+
+/// A user potential and coupling, tabulated: V'(phi) and A'(phi) at increasing nodes phi (any spacing), so that
+/// dV_eff/dphi = V'(phi) + A'(phi) rho. Interpolated with the 4-point Lagrange polynomial through the nearest nodes;
+/// V'' and A'' are that polynomial's derivative. If phi[0] > 0 the field is kept positive (as the chameleon's).
+#[derive(Debug, PartialEq)]
+pub struct CustomPot {
+    pub phi: Vec<f64>,
+    pub dv: Vec<f64>,
+    pub da: Vec<f64>,
+}
+
+impl CustomPot {
+    /// Leaked so Model stays Copy (one table per field).
+    // ponytail: leaked; an Arc if many models are made in one process
+    pub fn leak(self) -> &'static CustomPot {
+        assert!(self.phi.len() >= 4 && self.dv.len() == self.phi.len() && self.da.len() == self.phi.len(), "table shape");
+        assert!(self.phi.windows(2).all(|w| w[1] > w[0]), "phi must increase");
+        Box::leak(Box::new(self))
+    }
+    /// (V', V'', A', A'') at phi.
+    #[inline]
+    pub fn eval(&self, x: f64) -> (f64, f64, f64, f64) {
+        let n = self.phi.len();
+        let i = self.phi.partition_point(|&p| p <= x).clamp(2, n - 2) - 2;
+        let p = &self.phi[i..i + 4];
+        let (mut v, mut dv, mut a, mut da) = (0.0, 0.0, 0.0, 0.0);
+        for j in 0..4 {
+            // L_j(x) and L_j'(x)
+            let (mut l, mut dl) = (1.0, 0.0);
+            for m in 0..4 {
+                if m != j {
+                    let den = p[j] - p[m];
+                    dl = dl * (x - p[m]) / den + l / den;
+                    l *= (x - p[m]) / den;
+                }
+            }
+            v += l * self.dv[i + j];
+            dv += dl * self.dv[i + j];
+            a += l * self.da[i + j];
+            da += dl * self.da[i + j];
+        }
+        (v, dv, a, da)
+    }
 }
 
 impl Model {
@@ -28,6 +74,10 @@ impl Model {
     pub fn dv(&self, phi: f64, rho: f64) -> f64 {
         match *self {
             Model::Chameleon { n, lam, kappa } => -n * lam * phi.powf(-(n + 1.0)) + kappa * rho,
+            Model::Custom(t) => {
+                let (v, _, a, _) = t.eval(phi);
+                v + a * rho
+            }
             Model::Dilaton { vc, a2, s } => {
                 let e = vc * (-phi).exp();
                 s * (-e + (rho + 4.0 * e) * a2 * phi)
@@ -43,6 +93,10 @@ impl Model {
     pub fn d2v(&self, phi: f64, rho: f64) -> f64 {
         match *self {
             Model::Chameleon { n, lam, .. } => n * (n + 1.0) * lam * phi.powf(-(n + 2.0)),
+            Model::Custom(t) => {
+                let (_, v2, _, a2) = t.eval(phi);
+                v2 + a2 * rho
+            }
             Model::Dilaton { vc, a2, s } => {
                 let e = vc * (-phi).exp();
                 s * (e + a2 * (rho + 4.0 * e) - 4.0 * e * a2 * phi)
@@ -57,6 +111,7 @@ impl Model {
     pub fn drho(&self, phi: f64) -> f64 {
         match *self {
             Model::Chameleon { kappa, .. } => kappa,
+            Model::Custom(t) => t.eval(phi).2,
             Model::Dilaton { a2, s, .. } => s * a2 * phi,
             Model::HuSawicki { a, om, h0, .. } => h0 * h0 * om / a,
         }
@@ -70,10 +125,16 @@ impl Model {
                 let r = 3.0 * h0 * h0 * (om / (a * a * a) * rho + 4.0 * (1.0 - om));
                 fr0 * (r0 / r) * (r0 / r)
             }
-            Model::Dilaton { .. } => {
-                // dv < 0 at 0 and increasing (for A2 > 0): bracket [lo, hi] and safeguarded Newton
-                let (mut lo, mut hi) = (0.0f64, 1.0f64);
+            Model::Dilaton { .. } | Model::Custom(_) => {
+                // dv < 0 at lo and increasing: bracket [lo, hi] and safeguarded Newton (custom: within the table)
+                let (mut lo, mut hi) = match self {
+                    Model::Custom(t) => (t.phi[0], t.phi[t.phi.len() - 1]),
+                    _ => (0.0f64, 1.0f64),
+                };
                 while self.dv(hi, rho) < 0.0 {
+                    if matches!(self, Model::Custom(_)) {
+                        return hi;
+                    }
                     lo = hi;
                     hi *= 2.0;
                 }
@@ -106,7 +167,10 @@ impl Model {
         self.d2v(self.phi_min(rho), rho)
     }
     fn positive(&self) -> bool {
-        matches!(self, Model::Chameleon { .. } | Model::HuSawicki { .. })
+        match self {
+            Model::Custom(t) => t.phi[0] > 0.0,
+            _ => matches!(self, Model::Chameleon { .. } | Model::HuSawicki { .. }),
+        }
     }
 }
 

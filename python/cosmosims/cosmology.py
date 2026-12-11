@@ -1,7 +1,8 @@
 """One cosmology object shared by the background, the likelihoods and the simulations."""
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, replace
+import math
+from dataclasses import dataclass, fields, replace
 
 import numpy as np
 
@@ -12,9 +13,12 @@ from . import _core
 class Cosmology:
     """Flat cosmology. omega_m, omega_b are today's density fractions (Omega, not omega = Omega h^2).
 
-    model: "lcdm", "cpl" (w0, wa), "rvm" (nu) or "flipped" (nu, z1, z2) for the background. The simulations
-    (Gravity, Symmetron) use flat LCDM with this omega_m; they refuse other models.
-    The background includes photons and neutrinos (n_eff, m_nu); the simulations' background is matter + Lambda.
+    model: "lcdm", "cpl" (w0, wa), "rvm" (nu) or "flipped" (nu, z1, z2) for the background. A user expansion history:
+    Cosmology(E=f) with f(a) = H(a) / H0 (model becomes "custom"), and optionally matter=m with m(a) = a^3 rho_m(a) /
+    rho_m0 when matter is not conserved (default 1).
+    The background includes photons and neutrinos (n_eff, m_nu); the simulations' background is matter + dark energy:
+    Gravity takes lcdm, cpl (w0wa), rvm (running vacuum, matter diluting as a^-3(1-nu)) and custom E (see
+    `pm_background`); Symmetron takes lcdm only.
 
     Linear spectrum: Eisenstein & Hu no-wiggle normalised to sigma8 (default), or a table set with `with_pk_table`,
     `with_pk_file` (CAMB / CLASS text output: first two columns k [h/Mpc], P [(Mpc/h)^3] at z = 0) or computed with
@@ -36,6 +40,32 @@ class Cosmology:
     t_cmb: float = 2.7255
     pk_table: tuple | None = None   # (k [h/Mpc], P [(Mpc/h)^3]) at z = 0, or None for EH no-wiggle
     pk_source: str = "eh-nowiggle"
+    e_func: object = None           # user E(a) = H / H0 (set with Cosmology(E=...))
+    matter_func: object = None      # user a^3 rho_m(a) / rho_m0 (Cosmology(matter=...))
+
+    def __post_init__(self):
+        if self.e_func is not None:
+            self.model = "custom"
+            if abs(self.e_func(1.0) - 1) > 1e-10:
+                raise ValueError("E(a = 1) must be 1")
+
+    def pm_background(self):
+        """(E(a), m(a)) for the simulations, or None for flat LCDM (the built-in, bitwise path). No radiation.
+        cpl: E^2 = Om a^-3 + (1 - Om) a^(-3 (1 + w0 + wa)) e^(-3 wa (1 - a)).
+        rvm: rho_vac = rho_vac0 + nu (rho_crit(H) - rho_crit0) exchanging energy with matter, so rho_m ~ a^(-3 (1 - nu))
+             and E^2 = (Om a^(-3 (1 - nu)) + 1 - Om - nu) / (1 - nu); m(a) = a^(3 nu)."""
+        om = self.omega_m
+        if self.e_func is not None:
+            return self.e_func, self.matter_func
+        if self.model == "lcdm":
+            return None
+        if self.model == "cpl":
+            w0, wa = self.w0, self.wa
+            return (lambda a: math.sqrt(om / a**3 + (1 - om) * a ** (-3 * (1 + w0 + wa)) * math.exp(-3 * wa * (1 - a)))), None
+        if self.model == "rvm":
+            nu = self.nu
+            return (lambda a: math.sqrt((om * a ** (-3 * (1 - nu)) + 1 - om - nu) / (1 - nu))), (lambda a: a ** (3 * nu))
+        raise ValueError(f"the simulations take lcdm, cpl, rvm or a custom E; this Cosmology has model={self.model!r}")
 
     @property
     def background(self) -> "_core.Background":
@@ -46,14 +76,22 @@ class Cosmology:
 
     def E(self, z):
         """H(z) / H0"""
+        if self.e_func is not None:
+            return np.array([self.e_func(1 / (1 + x)) for x in np.atleast_1d(z).astype(float)])
         return np.array(self.background.e_of_z(list(np.atleast_1d(z).astype(float))))
 
     def comoving_distance(self, z):
         """Mpc (not Mpc/h)"""
+        if self.e_func is not None:
+            from scipy.integrate import quad
+            dh = 299792.458 / (100 * self.h)
+            return np.array([dh * quad(lambda x: 1 / self.E(x)[0], 0, zz, epsabs=0, epsrel=1e-10)[0] for zz in np.atleast_1d(z)])
         return np.array(self.background.d_m(list(np.atleast_1d(z).astype(float))))
 
     def luminosity_distance(self, z):
         """Mpc"""
+        if self.e_func is not None:
+            return self.comoving_distance(z) * (1 + np.atleast_1d(z))
         return np.array(self.background.d_l(list(np.atleast_1d(z).astype(float))))
 
     def angular_diameter_distance(self, z):
@@ -124,12 +162,30 @@ class Cosmology:
         c.struct_cleanup(); c.empty()
         return out
 
+    def require_custom_ok(self):
+        self.pm_background()
+
     def require_lcdm(self):
         if self.model != "lcdm":
             raise ValueError("the simulations use flat LCDM; this Cosmology has model=%r" % self.model)
 
     def to_dict(self) -> dict:
-        d = asdict(self)
+        d = {f.name: getattr(self, f.name) for f in fields(self)}
+        d["e_func"] = d["matter_func"] = None  # callables are not saved: pass the Cosmology again to resume
         if self.pk_table is not None:
             d["pk_table"] = [list(map(float, self.pk_table[0])), list(map(float, self.pk_table[1]))]
         return d
+
+
+_dataclass_init = Cosmology.__init__
+
+
+def _init(self, *args, E=None, matter=None, **kw):
+    if E is not None:
+        kw["e_func"] = E
+    if matter is not None:
+        kw["matter_func"] = matter
+    _dataclass_init(self, *args, **kw)
+
+
+Cosmology.__init__ = _init

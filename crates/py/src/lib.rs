@@ -175,6 +175,26 @@ struct PyPm {
     inner: Pm,
     fofr: Option<fields::fofr::FofRStats>,
     ndgp: Option<fields::ndgp::NdgpStats>,
+    hook_state: Option<fields::fofr::HookState>,
+}
+
+/// A Python callable of one float as a Rust closure (the GIL is taken for each call; the PM releases it).
+fn py_fn(f: Py<PyAny>, what: &'static str) -> Box<dyn Fn(f64) -> f64 + Send + Sync> {
+    Box::new(move |a: f64| {
+        Python::attach(|py| f.call1(py, (a,)).and_then(|v| v.extract::<f64>(py)))
+            .unwrap_or_else(|e| panic!("user {what}({a}) failed: {e}"))
+    })
+}
+
+/// The PM background: flat LCDM, or a user E(a) (and matter dilution m(a); default 1).
+fn pm_background(om: f64, e_fn: Option<Py<PyAny>>, m_fn: Option<Py<PyAny>>) -> PmBackground {
+    match e_fn {
+        None => PmBackground::lcdm(om),
+        Some(e) => {
+            let m = m_fn.map_or_else(|| Box::new(|_: f64| 1.0) as Box<dyn Fn(f64) -> f64 + Send + Sync>, |m| py_fn(m, "matter"));
+            PmBackground::custom(om, gravity::cosmo::BgExt::new(om, py_fn(e, "E"), m))
+        }
+    }
 }
 
 #[pymethods]
@@ -182,18 +202,71 @@ impl PyPm {
     /// Particles on the np^3 grid of `delta0` (linear contrast today), displaced to a_init with the Zel'dovich
     /// approximation (lpt = 1) or 2LPT (lpt = 2). Force mesh = np^3.
     #[new]
-    #[pyo3(signature = (delta0, boxl, om=0.315, a_init=0.02, threads=4, deconv=2, lpt=1))]
+    /// e_fn, m_fn: optional user background E(a) and matter dilution a^3 rho_m(a) / rho_m0 (gravity::cosmo::BgExt).
+    #[pyo3(signature = (delta0, boxl, om=0.315, a_init=0.02, threads=4, deconv=2, lpt=1, e_fn=None, m_fn=None))]
     #[allow(clippy::too_many_arguments)]
-    fn new(py: Python<'_>, delta0: PyReadonlyArray3<f64>, boxl: f64, om: f64, a_init: f64, threads: usize, deconv: i32, lpt: u8) -> PyResult<Self> {
+    fn new(py: Python<'_>, delta0: PyReadonlyArray3<f64>, boxl: f64, om: f64, a_init: f64, threads: usize, deconv: i32, lpt: u8,
+           e_fn: Option<Py<PyAny>>, m_fn: Option<Py<PyAny>>) -> PyResult<Self> {
         let np = delta0.shape()[0];
         let d = contiguous(&delta0, "delta0")?;
-        let bg = PmBackground::lcdm(om);
+        let bg = pm_background(om, e_fn, m_fn);
         let inner = match lpt {
             1 => py.detach(|| Pm::zeldovich(np, np, boxl, bg, &d, a_init, threads, deconv)),
             2 => py.detach(|| Pm::lpt2(np, np, boxl, bg, &d, a_init, threads, deconv)),
             _ => return Err(PyValueError::new_err("lpt must be 1 (Zel'dovich) or 2 (2LPT)")),
         };
-        Ok(PyPm { inner, fofr: None, ndgp: None })
+        Ok(PyPm { inner, fofr: None, ndgp: None, hook_state: None })
+    }
+    /// A particle set from a saved state (positions, momenta, forces for those positions, a): continues bitwise.
+    #[staticmethod]
+    #[pyo3(signature = (x, p, g, a, boxl, om=0.315, threads=4, deconv=2, e_fn=None, m_fn=None))]
+    #[allow(clippy::too_many_arguments)]
+    fn from_state(x: numpy::PyReadonlyArray2<f32>, p: numpy::PyReadonlyArray2<f32>, g: numpy::PyReadonlyArray2<f32>, a: f64, boxl: f64,
+                  om: f64, threads: usize, deconv: i32, e_fn: Option<Py<PyAny>>, m_fn: Option<Py<PyAny>>) -> PyResult<Self> {
+        let (x, p, g) = (contiguous(&x, "x")?, contiguous(&p, "p")?, contiguous(&g, "g")?);
+        let np = ((x.len() / 3) as f64).cbrt().round() as usize;
+        if 3 * np * np * np != x.len() || p.len() != x.len() || g.len() != x.len() {
+            return Err(PyValueError::new_err("x, p, g must be (np^3, 3) arrays"));
+        }
+        let inner = Pm::from_parts(np, np, boxl, pm_background(om, e_fn, m_fn), a, x, p, g, threads, deconv);
+        Ok(PyPm { inner, fofr: None, ndgp: None, hook_state: None })
+    }
+    /// Forces g = -grad(phi~) at the particles (N, 3), f32: part of the state for a bitwise restart.
+    fn forces<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyArray2<f32>>> {
+        PyArray1::from_slice(py, &self.inner.g).reshape([self.inner.g.len() / 3, 3])
+    }
+    /// D(a) of this run's background (D(1) = 1) and its rate dlnD/dlna.
+    fn growth(&self, a: f64) -> (f64, f64) {
+        (self.inner.bg.growth(a), gravity::pm::growth_rate(&self.inner.bg, a))
+    }
+    /// The screened-gravity solver's state (field on the mesh, a of its last solve; NaN before the first), or None.
+    fn hook_state<'py>(&self, py: Python<'py>) -> Option<(Bound<'py, PyArray1<f64>>, f64)> {
+        self.hook_state.as_ref().map(|s| {
+            let g = s.lock().unwrap();
+            (PyArray1::from_slice(py, &g.0), g.1)
+        })
+    }
+    fn set_hook_state(&mut self, field: PyReadonlyArray1<f64>, last_a: f64) -> PyResult<()> {
+        let s = self.hook_state.as_ref().ok_or_else(|| PyValueError::new_err("no screened-gravity solver"))?;
+        let mut g = s.lock().unwrap();
+        let f = field.as_slice()?;
+        if f.len() != g.0.len() {
+            return Err(PyValueError::new_err("field size"));
+        }
+        g.0.copy_from_slice(f);
+        g.1 = last_a;
+        Ok(())
+    }
+    /// A user G_eff(k, a) / G: values of G_eff / G - 1 on a grid uniform in ln k and ln a, shape (na, nk), flattened.
+    #[allow(clippy::too_many_arguments)]
+    fn set_mod_gravity_table(&mut self, py: Python<'_>, lnk0: f64, dlnk: f64, nk: usize, lna0: f64, dlna: f64, na: usize, v: Vec<f64>) -> PyResult<()> {
+        if nk < 4 || na < 4 || v.len() != nk * na {
+            return Err(PyValueError::new_err("table must be (na, nk) with na, nk >= 4"));
+        }
+        let t = gravity::mg::MgTable { lnk0, dlnk, nk, lna0, dlna, na, v }.leak();
+        let p = &mut self.inner;
+        py.detach(|| p.set_mod_gravity(Some(gravity::mg::ModGravity::Table(t))));
+        Ok(())
     }
     #[getter]
     fn a(&self) -> f64 {
@@ -247,22 +320,31 @@ impl PyPm {
         Ok(())
     }
     /// Screened Hu-Sawicki f(R) (n = 1): f_R solved on the force mesh at every force calculation (fields::fofr).
-    fn set_hu_sawicki(&mut self, py: Python<'_>, fr0: f64) {
+    /// compute: recompute the force now (False when restoring a saved state, whose forces are kept).
+    #[pyo3(signature = (fr0, compute=true))]
+    fn set_hu_sawicki(&mut self, py: Python<'_>, fr0: f64, compute: bool) {
         let p = &mut self.inner;
-        let (hook, stats) = fields::fofr::hu_sawicki_hook(fr0, p.bg.om, p.bg.h0, p.nm, p.boxl, p.threads);
+        let (hook, stats, state) = fields::fofr::hu_sawicki_hook(fr0, p.bg.om, p.bg.h0, p.nm, p.boxl, p.threads);
         p.source = Some(hook);
         self.fofr = Some(stats);
+        self.hook_state = Some(state);
         let p = &mut self.inner;
-        py.detach(|| p.compute_force());
+        if compute {
+            py.detach(|| p.compute_force());
+        }
     }
     /// Normal-branch DGP with Vainshtein screening (fields::ndgp), crossover scale rc_h0 = r_c H0.
-    fn set_ndgp(&mut self, py: Python<'_>, rc_h0: f64) {
+    #[pyo3(signature = (rc_h0, compute=true))]
+    fn set_ndgp(&mut self, py: Python<'_>, rc_h0: f64, compute: bool) {
         let p = &mut self.inner;
-        let (hook, stats) = fields::ndgp::ndgp_hook(rc_h0, p.bg.om, p.bg.h0, p.nm, p.boxl, p.threads);
+        let (hook, stats, state) = fields::ndgp::ndgp_hook(rc_h0, p.bg.om, p.bg.h0, p.nm, p.boxl, p.threads);
         p.source = Some(hook);
         self.ndgp = Some(stats);
+        self.hook_state = Some(state);
         let p = &mut self.inner;
-        py.detach(|| p.compute_force());
+        if compute {
+            py.detach(|| p.compute_force());
+        }
     }
     /// nDGP solver statistics per force calculation: (a, Newton steps, Krylov iterations, residual).
     fn ndgp_stats(&self) -> Vec<(f64, usize, usize, f64)> {
@@ -482,6 +564,16 @@ impl PyScreened {
     #[allow(clippy::too_many_arguments)]
     fn new(n: usize, dx: f64, kind: &str, p1: f64, p2: f64, p3: f64, threads: usize) -> PyResult<Self> {
         Ok(PyScreened { inner: fields::scalar::ScalarLattice::new(n, dx, screened_model(kind, (p1, p2, p3))?, threads) })
+    }
+    /// A user model: dV_eff/dphi = V'(phi) + A'(phi) rho, tabulated at increasing phi (fields::scalar::CustomPot).
+    #[staticmethod]
+    #[pyo3(signature = (n, dx, phi, dv, da, threads=4))]
+    fn custom(n: usize, dx: f64, phi: Vec<f64>, dv: Vec<f64>, da: Vec<f64>, threads: usize) -> PyResult<Self> {
+        if phi.len() < 4 || dv.len() != phi.len() || da.len() != phi.len() || phi.windows(2).any(|w| w[1] <= w[0]) {
+            return Err(PyValueError::new_err("need >= 4 increasing phi with V' and A' of the same length"));
+        }
+        let t = fields::scalar::CustomPot { phi, dv, da }.leak();
+        Ok(PyScreened { inner: fields::scalar::ScalarLattice::new(n, dx, fields::scalar::Model::Custom(t), threads) })
     }
     fn phi_min(&self, rho: f64) -> f64 {
         self.inner.model.phi_min(rho)

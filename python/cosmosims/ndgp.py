@@ -15,13 +15,13 @@ class NDGPGravity(Gravity):
             raise ValueError("rc_h0 must be > 0")
         self.rc_h0 = rc_h0
 
-    @property
-    def pm(self):
-        new = self._pm is None
-        pm = super().pm
-        if new:
-            pm.set_ndgp(self.rc_h0)
-        return pm
+    def _attach(self, pm, compute: bool = True):
+        super()._attach(pm, compute)
+        pm.set_ndgp(self.rc_h0, compute)
+
+    @classmethod
+    def _from_settings(cls, cosmo, st, kw):
+        return cls(cosmo, st["ndgp"]["rc_h0"], **kw)
 
     @property
     def settings(self) -> dict:

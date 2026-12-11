@@ -226,12 +226,18 @@ pub fn beta(a: f64, om: f64, rc_h0: f64) -> f64 {
 pub type NdgpStats = Arc<Mutex<Vec<(f64, usize, usize, f64)>>>;
 
 /// PM source hook for nDGP: S = delta + lap psi / ((3/2) Om H0^2).
-pub fn ndgp_hook(rc_h0: f64, om: f64, h0: f64, nm: usize, boxl: f64, threads: usize) -> (SourceHook, NdgpStats) {
+/// Also returns the hook's state (the brane-bending field, its warm start; see fields::fofr::HookState).
+pub fn ndgp_hook(rc_h0: f64, om: f64, h0: f64, nm: usize, boxl: f64, threads: usize) -> (SourceHook, NdgpStats, crate::fofr::HookState) {
     let stats: NdgpStats = Arc::new(Mutex::new(Vec::new()));
     let st = stats.clone();
     let mut g = Galileon::new(nm, boxl / nm as f64, threads);
     let rc = rc_h0 / h0;
+    let state: crate::fofr::HookState = Arc::new(Mutex::new((std::mem::take(&mut g.psi), f64::NAN)));
+    let shared = state.clone();
     let hook = move |delta: &[f64], a: f64| -> Vec<f64> {
+        let mut guard = shared.lock().unwrap();
+        std::mem::swap(&mut g.psi, &mut guard.0);
+        guard.1 = a;
         let b = beta(a, om, rc_h0);
         let alpha = 2.0 * rc * rc / (3.0 * b * a * a * a);
         let s: Vec<f64> = delta.iter().map(|d| h0 * h0 * om * d / (2.0 * b)).collect();
@@ -240,7 +246,8 @@ pub fn ndgp_hook(rc_h0: f64, om: f64, h0: f64, nm: usize, boxl: f64, threads: us
         st.lock().unwrap().push((a, it, kr, res));
         let lap = g.laplacian();
         let k = 1.0 / (1.5 * om * h0 * h0);
+        std::mem::swap(&mut g.psi, &mut guard.0);
         delta.iter().zip(&lap).map(|(d, l)| d + k * l).collect()
     };
-    (Box::new(hook), stats)
+    (Box::new(hook), stats, state)
 }

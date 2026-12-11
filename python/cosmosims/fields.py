@@ -6,6 +6,7 @@ import os
 import numpy as np
 
 from . import _core, memory
+from .constants import default_threads
 
 
 class Symmetron:
@@ -51,6 +52,8 @@ class Symmetron:
                 self.z_end = z
             memory.check("symmetron", self.n, self.sim.n)
             s = self.sim
+            if s.cosmo.pm_background() is not None or s.mg is not None:
+                raise ValueError("the symmetron runs on flat LCDM GR gravity")
             self._core = _core.SymmetronPm(s.delta0, s.box, self.n, self.L_C, self.z_star, self.z_end, self.smooth,
                                            om=s.cosmo.omega_m, pmsteps=self.steps, pm_a_init=s.a_init,
                                            deconv=s.deconv, cap=self.cap, refresh=self.refresh, amp=self.amp,
@@ -91,7 +94,7 @@ class Lattice:
 
     def __init__(self, n: int, dt: float = 0.1, temp: float = 0.0, seed: int = 1, threads: int | None = None):
         self.n = n
-        self._core = _core.Lattice(n, dt, temp, seed, threads or os.cpu_count())
+        self._core = _core.Lattice(n, dt, temp, seed, threads or default_threads())
 
     def step(self, eps, steps: int = 1):
         e = np.broadcast_to(np.asarray(eps, dtype=float), (self.n,) * 3)

@@ -6,7 +6,7 @@ use std::f64::consts::PI;
 fn model(n: usize, dx: f64, dt: f64, lc: f64, a_star: f64, bg: Background) -> Model {
     Model { n, dx, dt, lc, a_star, eps_cap: 30.0, threads: 2, bg }
 }
-const STATIC: Background = Background { om: 1.0, h0: 0.0 };
+const STATIC: Background = Background { om: 1.0, h0: 0.0, ext: None };
 
 /// Static box, uniform density above rho_*: a small ripple oscillates with the exact leapfrog-lattice frequency
 /// sin^2(w dt / 2) = (dt^2 / 4) [ k_lat^2 + a^2 mu^2 eps ], k_lat^2 = sum (2 - 2 cos(k_i dx)) / dx^2.
@@ -83,7 +83,7 @@ fn energy_is_conserved_without_expansion() {
 #[test]
 fn hubble_friction_scales_as_a_minus_two() {
     let n = 4usize;
-    let bg = Background { om: 1.0, h0: 1.0 / HUBBLE_LENGTH };
+    let bg = Background { om: 1.0, h0: 1.0 / HUBBLE_LENGTH, ext: None };
     let mut m = model(n, 1.0, 0.5, 1e9, 1.0, bg); // huge L_C: no potential
     m.eps_cap = 0.0;
     let mut s = Symmetron::new(m, vec![0.0; n * n * n], 0.2);
@@ -99,7 +99,7 @@ fn hubble_friction_scales_as_a_minus_two() {
 /// Growth factor: equals a in a matter-only universe, and solves the growth equation in LCDM.
 #[test]
 fn growth_factor() {
-    let eds = Background { om: 1.0, h0: 1.0 };
+    let eds = Background { om: 1.0, h0: 1.0, ext: None };
     for a in [0.1, 0.5, 0.9] {
         assert!((eds.growth(a) / a - 1.0).abs() < 1e-4);
     }
