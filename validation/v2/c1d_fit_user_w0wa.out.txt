@@ -1,0 +1,10 @@
+The chain is shorter than 50 times the integrated autocorrelation time for 5 parameter(s). Use this estimate with caution and run a longer chain!
+N/50 = 8;
+tau: [25.70463799 26.07329459 29.75875959 26.18755783 29.71098706]
+h          0.674250  paper one  0.674249  diff  1.96e-07  (tol 0.002)
+omega_b    0.022295  paper one  0.022295  diff -8.10e-10  (tol 5e-05)
+omega_bc   0.140568  paper one  0.140568  diff  1.00e-08  (tol 0.0005)
+w0        -0.856169  paper one -0.856168  diff -1.24e-06  (tol 0.02)
+wa        -0.485787  paper one -0.485789  diff  1.61e-06  (tol 0.08)
+chi2 1396.0985 (paper one 1396.0985); delta chi2 vs LCDM 7.1671 (paper one 7.1671); delta AIC -3.167; 76 s
+C1d PASS
