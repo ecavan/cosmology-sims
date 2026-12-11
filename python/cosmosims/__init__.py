@@ -10,6 +10,7 @@ Lengths are comoving Mpc/h. Paper one's archived code is at tag v1.0.1 of this r
 """
 from . import _core
 from .cosmology import Cosmology
+from .compare import compare
 from .fields import Lattice, Symmetron
 from .fofr import FofRGravity
 from .gravity import Gravity
@@ -25,4 +26,4 @@ __version__ = _core.__version__
 __git_hash__ = _core.__git_hash__
 
 __all__ = ["Cosmology", "Gravity", "FofRGravity", "NDGPGravity", "Halos", "find_halos", "Symmetron", "Lattice", "Strings", "ScreenedField", "PowerSpectrum", "power_spectrum", "save", "load",
-           "memory_estimate", "__version__", "__git_hash__"]
+           "memory_estimate", "compare", "__version__", "__git_hash__"]

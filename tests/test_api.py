@@ -43,7 +43,7 @@ def test_gravity_run_and_save(tmp_path):
     npz, js = sim.save(tmp_path / "run")
     arrays, meta = cs.load(tmp_path / "run")
     assert np.array_equal(arrays["positions"], x)
-    assert meta["settings"]["n"] == 16 and meta["git_hash"] == cs.__git_hash__ and meta["cosmosims_version"] == "2.0.0"
+    assert meta["settings"]["n"] == 16 and meta["git_hash"] == cs.__git_hash__ and meta["cosmosims_version"] == cs.__version__
 
 
 def test_memory_estimate_prints_over_4gb(capsys):
