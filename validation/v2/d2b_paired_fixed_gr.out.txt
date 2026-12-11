@@ -1,0 +1,36 @@
+seed 1 done (62 s)
+seed 2 done (121 s)
+seed 3 done (175 s)
+seed 4 done (227 s)
+seed 5 done (272 s)
+seed 6 done (321 s)
+seed 7 done (369 s)
+seed 8 done (421 s)
+k = 0.0157: scatter reduction  772.0x, |mean difference| = 0.54 SE
+k = 0.0274: scatter reduction   84.8x, |mean difference| = 0.88 SE
+k = 0.0385: scatter reduction   34.4x, |mean difference| = 2.54 SE
+k = 0.0498: scatter reduction   25.6x, |mean difference| = 0.28 SE
+k = 0.0626: scatter reduction    5.2x, |mean difference| = 1.68 SE
+k = 0.0751: scatter reduction   10.4x, |mean difference| = 1.20 SE
+k = 0.0868: scatter reduction    8.2x, |mean difference| = 1.50 SE
+k = 0.0985: scatter reduction    2.8x, |mean difference| = 0.63 SE
+worst: reduction 2.8x (mark >= 3), mean difference 2.54 SE (mark <= 2)
+D2b FAIL
+      435.89 real      1402.29 user        23.88 sys
+           461111296  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              836847  page reclaims
+                  83  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 317  voluntary context switches
+             2803074  involuntary context switches
+      18622491945468  instructions retired
+       3347777795811  cycles elapsed
+           464536344  peak memory footprint

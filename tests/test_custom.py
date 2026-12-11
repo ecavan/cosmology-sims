@@ -45,14 +45,26 @@ def test_mg_user_table_resampled():
     assert np.abs(got - want)[ag <= 1.0].max() < 1e-6
 
 
-@pytest.mark.xfail(strict=True, reason="C1b(i) FAIL, recorded: a user E(a) takes its growth from the ODE, which agrees "
-                   "with LCDM's closed form to ~2e-10, not bitwise (STATUS.md)")
+@pytest.mark.xfail(strict=True, reason="C1b(i) original mark (bitwise), FAIL kept in history; replaced by the ruling of "
+                   "2026-12-11 (test_lcdm_callable_matches_builtin)")
 def test_lcdm_callable_is_bitwise_lcdm():
     om = COSMO.omega_m
     user = cs.Cosmology(E=lambda a: math.sqrt(om / (a * a * a) + 1.0 - om))
     ref = cs.Gravity(COSMO, **KW).run_to(z=0)
     got = cs.Gravity(user, **KW).run_to(z=0)
     assert np.array_equal(ref.positions(), got.positions())
+
+
+def test_lcdm_callable_matches_builtin():
+    """C1b(i), instructor's ruling 2026-12-11 (replaces bitwise): D and f within 1e-8, P(k, z = 0) within 1e-6 per shell."""
+    om = COSMO.omega_m
+    user = cs.Cosmology(E=lambda a: math.sqrt(om / (a * a * a) + 1.0 - om))
+    g0, g1 = cs.Gravity(COSMO, **KW), cs.Gravity(user, **KW)
+    for a in np.geomspace(0.01, 1, 30):
+        (d0, f0), (d1, f1) = g0.pm.growth(a), g1.pm.growth(a)
+        assert abs(d1 / d0 - 1) < 1e-8 and abs(f1 / f0 - 1) < 1e-8
+    p0, p1 = g0.run_to(z=0).power_spectrum(), g1.run_to(z=0).power_spectrum()
+    assert np.abs(p1.P / p0.P - 1).max() < 1e-6
 
 
 def test_user_lcdm_growth_matches_closed_form():

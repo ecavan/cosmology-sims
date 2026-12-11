@@ -42,8 +42,12 @@ class Cosmology:
     pk_source: str = "eh-nowiggle"
     e_func: object = None           # user E(a) = H / H0 (set with Cosmology(E=...))
     matter_func: object = None      # user a^3 rho_m(a) / rho_m0 (Cosmology(matter=...))
+    quintessence: object = None     # a solved scalar-field background (Cosmology(V=, dV=, phi_i=); cosmosims.quintessence)
 
     def __post_init__(self):
+        if self.quintessence is not None and self.e_func is None:
+            q = self.quintessence
+            self.e_func = lambda a: float(q.E(a))
         if self.e_func is not None:
             self.model = "custom"
             if abs(self.e_func(1.0) - 1) > 1e-10:
@@ -171,7 +175,7 @@ class Cosmology:
 
     def to_dict(self) -> dict:
         d = {f.name: getattr(self, f.name) for f in fields(self)}
-        d["e_func"] = d["matter_func"] = None  # callables are not saved: pass the Cosmology again to resume
+        d["e_func"] = d["matter_func"] = d["quintessence"] = None  # callables are not saved: pass the Cosmology again
         if self.pk_table is not None:
             d["pk_table"] = [list(map(float, self.pk_table[0])), list(map(float, self.pk_table[1]))]
         return d
@@ -180,7 +184,12 @@ class Cosmology:
 _dataclass_init = Cosmology.__init__
 
 
-def _init(self, *args, E=None, matter=None, **kw):
+def _init(self, *args, E=None, matter=None, V=None, dV=None, phi_i=None, dphi_i=0.0, **kw):
+    if V is not None:
+        if dV is None or phi_i is None:
+            raise ValueError("quintessence needs V, dV and phi_i")
+        from .quintessence import Quintessence
+        kw["quintessence"] = Quintessence(V, dV, phi_i, kw.get("omega_m", 0.315), dphi_i)
     if E is not None:
         kw["e_func"] = E
     if matter is not None:

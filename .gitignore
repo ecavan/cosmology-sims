@@ -30,3 +30,6 @@ examples/*.json
 
 # mkdocs build output
 site/
+
+# example logs
+examples/*.log

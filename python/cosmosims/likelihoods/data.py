@@ -125,9 +125,16 @@ def load_pantheon_plus(z_min: float = 0.01) -> SnData:
 
 
 SN_LOADERS = {"pantheon+": load_pantheon_plus, "desy5": load_desy5, "union3": load_union3, "dovekie": load_des_dovekie}
+SN_ALIASES = {"des5y": "desy5", "des-y5": "desy5", "des-sn5yr": "desy5", "des-dovekie": "dovekie"}
+# Sources: Pantheon+ (Brout et al. 2022, ApJ 938, 110; Scolnic et al. 2022); Union3/UNITY1.5 (Rubin et al. 2023,
+# arXiv:2311.12098: 22 spline-node distances); DES-SN5YR (DES Collaboration 2024, ApJL 973, L14, arXiv:2401.02929);
+# DES-Dovekie (the DES-SN5YR recalibration, as packaged for Cobaya). Reproduced: validation/v2/e2a_sn_sets.py.
 
 
 def load_sn(name: str) -> SnData:
+    name = SN_ALIASES.get(name.lower(), name.lower())
+    if name not in SN_LOADERS:
+        raise ValueError(f"unknown SN set {name!r}: pantheon+, union3, des5y, dovekie")
     return SN_LOADERS[name]()
 
 

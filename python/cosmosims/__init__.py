@@ -13,6 +13,7 @@ from .cosmology import Cosmology
 from .compare import compare
 from .growth import Growth, growth
 from .voids import Voids, find_voids
+from .rsd import Multipoles, rsd_multipoles
 from .fields import Lattice, Symmetron
 from .fofr import FofRGravity
 from .gravity import Gravity, PairedResult, run_paired
@@ -28,4 +29,4 @@ __version__ = _core.__version__
 __git_hash__ = _core.__git_hash__
 
 __all__ = ["Cosmology", "Gravity", "FofRGravity", "NDGPGravity", "Halos", "find_halos", "Symmetron", "Lattice", "Strings", "ScreenedField", "PowerSpectrum", "power_spectrum", "save", "load",
-           "memory_estimate", "compare", "run_paired", "PairedResult", "growth", "Growth", "find_voids", "Voids", "__version__", "__git_hash__"]
+           "memory_estimate", "compare", "run_paired", "PairedResult", "growth", "Growth", "find_voids", "Voids", "rsd_multipoles", "Multipoles", "__version__", "__git_hash__"]

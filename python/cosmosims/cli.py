@@ -142,8 +142,10 @@ def cmd_new(a):
 
 def cmd_fit(a):
     from cosmosims.workflow import fit_model
-    res = fit_model(a.model, data=a.data, chain=a.chain, nsteps=a.nsteps, nwalkers=a.nwalkers, burn=a.burn)
+    res = fit_model(a.model, data=a.data, chain=a.chain, nsteps=a.nsteps, nwalkers=a.nwalkers, burn=a.burn,
+                    priors=a.priors)
     print(res.summary())
+    print("data and priors used:\n  " + "\n  ".join(res.extra.get("citations", [])))
 
 
 def cmd_simulate(a):
@@ -199,7 +201,10 @@ def main(argv=None):
     nw.set_defaults(f=cmd_new)
     ft = sub.add_parser("fit", help="fit a model file to data")
     ft.add_argument("model")
-    ft.add_argument("--data", nargs="+", default=["bao", "sn", "cmb", "fsigma8"])
+    ft.add_argument("--data", nargs="+", default=["bao", "sn", "cmb", "fsigma8"],
+                    help="any of bao, sn (Pantheon+) or pantheon+ / union3 / des5y, cmb, fsigma8")
+    ft.add_argument("--priors", nargs="*", default=[], choices=["h0_shoes", "bbn"],
+                    help="optional Gaussian priors (off by default): SH0ES H0, BBN omega_b")
     ft.add_argument("--chain", action="store_true", help="also an emcee chain (for the report's constraints)")
     ft.add_argument("--nsteps", type=int, default=400)
     ft.add_argument("--nwalkers", type=int, default=16)

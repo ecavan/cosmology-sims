@@ -26,3 +26,12 @@ arXiv:1703.10538) with the WiggleZ covariance and their fiducial-cosmology corre
 `cosmosims/data/fsigma8_gold2017.csv`). f σ8 needs a `sigma8` parameter; the growth is the linear ODE for the model's
 E(z), matter dilution and an optional scale-independent G_eff(a). Their ΛCDM numbers are reproduced (χ² 11.8 at the
 best fit, 22.8 at Planck15; STATUS.md D1b). `cs.growth` gives D, f and f σ8 for scale-dependent models.
+
+## Supernova sets and optional priors
+
+`data=[..., "pantheon+" | "union3" | "des5y" | "dovekie"]` picks the SN sample (Pantheon+, Union3/UNITY1.5 of Rubin et
+al. 2023, DES-SN5YR of DES Collaboration 2024; M profiled). Each reproduces its paper's SN-only flat-ΛCDM result
+(STATUS.md E2a). Optional Gaussian priors, off by default: `priors=["h0_shoes"]` (H0 = 73.04 ± 1.04, Riess et al. 2022)
+and `priors=["bbn"]` (ω_b = 0.02218 ± 0.00055, Schöneberg 2024 as used by DESI DR2; see STATUS.md E2c for its check).
+`fit` and the `cosmosims` report list every data set and prior used with its source. Cosmic chronometers are not
+included: the published CC-only fit was not reproduced (E2b).

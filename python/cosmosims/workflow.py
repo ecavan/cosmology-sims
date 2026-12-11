@@ -102,7 +102,7 @@ def _omega_bc(p):
     return p.get("omega_bc", p.get("omega_bc_star"))
 
 
-def fit_model(path, data=("bao", "sn", "cmb", "fsigma8"), chain=False, nsteps=400, nwalkers=16, burn=150):
+def fit_model(path, data=("bao", "sn", "cmb", "fsigma8"), chain=False, nsteps=400, nwalkers=16, burn=150, priors=()):
     """Fit the model file to the data; writes NAME_fit.json (and NAME_chain.npy). Returns the FitResult."""
     from . import likelihoods as L
     m = load_model(path)
@@ -118,11 +118,13 @@ def fit_model(path, data=("bao", "sn", "cmb", "fsigma8"), chain=False, nsteps=40
             return out
         model.__name__ = getattr(m, "NAME", Path(path).stem)
     t = time.time()
-    res = L.fit(model, dict(m.PARAMS), data=list(data), chain=chain, nsteps=nsteps, nwalkers=nwalkers, burn=burn)
+    res = L.fit(model, dict(m.PARAMS), data=list(data), chain=chain, nsteps=nsteps, nwalkers=nwalkers, burn=burn,
+                priors=tuple(priors))
     s = _stem(path)
     out = {"model": getattr(m, "NAME", s.name), "data": list(data), "names": res.names, "best": res.best, "chi2": res.chi2,
            "parts": res.parts, "n_data": res.n_data, "chi2_lcdm": res.chi2_lcdm, "best_lcdm": res.best_lcdm,
-           "dchi2": res.dchi2, "aic": res.aic, "bic": res.bic, "daic": res.daic, "dbic": res.dbic, "seconds": time.time() - t}
+           "dchi2": res.dchi2, "aic": res.aic, "bic": res.bic, "daic": res.daic, "dbic": res.dbic, "seconds": time.time() - t,
+           "priors": list(priors), "citations": res.extra.get("citations", [])}
     if res.chain is not None:
         np.save(str(s) + "_chain.npy", res.chain)
         out["chain"] = str(s) + "_chain.npy"
@@ -252,7 +254,7 @@ def report(path):
     for n_ in fit["names"]:
         e = f" +- {fit['std'][n_]:.4f}" if "std" in fit else ""
         lines.append(f"{n_:>13s} = {p[n_]:.5f}{e}")
-    lines += ["", f"chi2 = {fit['chi2']:.2f} (LCDM {fit['chi2_lcdm']:.2f})", f"delta chi2 = {fit['dchi2']:.2f}",
+    lines += ["", "data: " + ", ".join(fit["data"]), f"chi2 = {fit['chi2']:.2f} (LCDM {fit['chi2_lcdm']:.2f})", f"delta chi2 = {fit['dchi2']:.2f}",
               f"delta AIC = {fit['daic']:.2f}   delta BIC = {fit['dbic']:.2f}", "(negative AIC/BIC: model preferred)"]
     ax[0, 2].text(0, 1, "\n".join(lines), va="top", family="monospace", fontsize=9, transform=ax[0, 2].transAxes)
     # row 2: w(z), E/E_LCDM, f sigma8
@@ -324,6 +326,7 @@ def report(path):
 <style>body{{font-family:system-ui,sans-serif;max-width:1100px;margin:2em auto;padding:0 16px}}td,th{{padding:2px 10px}}
 img{{max-width:100%}}</style></head><body><h1>{fit['model']}</h1>
 <p>Data: {', '.join(fit['data'])} ({fit['n_data']} points). Fit in {fit['seconds']:.0f} s.</p>
+<p>Sources:</p><ul>{''.join(f"<li>{c}</li>" for c in fit.get('citations', []))}</ul>
 <table><tr><th>parameter</th><th>best fit</th><th>chain std</th></tr>{rows}</table>
 <p>chi2 = {fit['chi2']:.2f}; LCDM on the same data {fit['chi2_lcdm']:.2f}: delta chi2 = {fit['dchi2']:.2f},
 delta AIC = {fit['daic']:.2f}, delta BIC = {fit['dbic']:.2f} (negative: the model is preferred).</p>{html_sim}

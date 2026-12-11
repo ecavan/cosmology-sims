@@ -23,6 +23,9 @@ paired-and-fixed method of Angulo & Pontzen 2016 (MNRAS 462, L1), with `cs.run_p
 the cosmic variance of the largest-scale modes; for ratios of two models from the same start (P_MG/P_GR), which already
 cancel most of it, it gave no further reduction at k < 0.2 in our test (D2, FAIL).
 
+Redshift space: `cs.rsd_multipoles(sim, los=2)` returns P0, P2 (plane-parallel, particles moved by v/(aH)) and the
+real-space P, with `kaiser(f)` the linear prediction over the same modes (STATUS.md E4: within 0.7 % at σ8/10).
+
 Long runs: `run_to(z, progress=True, checkpoint_dir="ck", checkpoint_every=10)` and `cs.Gravity.resume("ck")`
 (bitwise, all gravity classes). Threads: all cores by default, or `threads=` / `COSMOSIMS_THREADS`.
 

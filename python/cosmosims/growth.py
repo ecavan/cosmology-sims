@@ -28,12 +28,17 @@ class Growth:
     D: np.ndarray        # (nk, nz): D(k, z) / D(k, 0)
     f: np.ndarray        # (nk, nz): dlnD / dln a
     sigma8: np.ndarray   # (nz,)
-    f_fs8: np.ndarray    # (nz,): f(k_f, z)
+    f_kf: np.ndarray     # (nz,): f(k_f, z), the growth rate used for f sigma8
     k_f: float
 
     @property
     def fsigma8(self) -> np.ndarray:
-        return self.f_fs8 * self.sigma8
+        return self.f_kf * self.sigma8
+
+    @property
+    def f_fs8(self) -> np.ndarray:
+        """Old name of f_kf (it is f at k_f, not f sigma8); kept as an alias."""
+        return self.f_kf
 
 
 def _mg_args(cosmo, mg):
@@ -67,6 +72,12 @@ def growth(cosmo, k=0.1, z=0.0, mg=None, k_f: float = 0.1, sigma8_k=None) -> Gro
         raise ValueError("z >= 0")
     order = np.argsort(-z)                       # increasing a
     a_out = np.append(1 / (1 + z[order]), 1.0)   # and a = 1 for the normalisation
+    if mg is None:   # scale-independent: one integration, sigma8(z) = sigma8 D(z) / D(0)
+        D1, f1 = _path(cosmo, None, [k_f], a_out)
+        D1 = D1[:, :-1] / D1[:, -1:]
+        inv = np.argsort(order)
+        D1, f1 = D1[:, inv], f1[:, :-1][:, inv]
+        return Growth(k, z, np.repeat(D1, len(k), 0), np.repeat(f1, len(k), 0), cosmo.sigma8 * D1[0], f1[0], k_f)
     ks = sigma8_k if sigma8_k is not None else np.geomspace(1e-4, 10, 300)
     allk = np.concatenate([k, ks, [k_f]])
     D, f = _path(cosmo, mg, allk, a_out)

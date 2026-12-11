@@ -19,7 +19,7 @@ them); with f sigma8 data also sigma8 (today's), and Omega_m0 = omega_m if given
 Distances: D_M = (c / H0) int_0^z dz' / E, D_H = c / (H0 E), D_V = (z D_M^2 D_H)^(1/3), D_L = (1 + z) D_M.
 Early universe: r_*, z_*, r_d, z_d from the CAMB table on (omega_b, omega_bc), as for the built-in models; this
 assumes your E(z) is LCDM's (with radiation and neutrinos: use `lcdm_E`) before recombination.
-Data names: "bao" (or "desi"), "sn" (Pantheon+; or a sample name "pantheon+", "des-y5", "union3", "des-dovekie"),
+Data names: "bao" (or "desi"), "sn" (Pantheon+; or a sample name "pantheon+", "union3", "des5y" (DES-SN5YR), "dovekie"),
 "cmb", "fsigma8" (Gold-2017, likelihoods.fsigma8).
 """
 from __future__ import annotations
@@ -34,8 +34,26 @@ from .models import PARAMS, PRIORS, in_prior, theory
 from .models import cosmology as _bg
 
 C_KMS = 299792.458
+# Optional Gaussian priors (off by default; fit(..., priors=["h0_shoes", "bbn"])):
+PRIORS_GAUSS = {
+    # SH0ES baseline, Riess et al. 2022, ApJL 934, L7 (arXiv:2112.04510), abstract: H0 = 73.04 +- 1.04 km/s/Mpc
+    "h0_shoes": ("h", 0.7304, 0.0104),
+    # BBN, Schoeneberg 2024 (PRyMordial), as used by DESI DR2 (arXiv:2503.14738, eq. BBN_LCDM): omega_b = 0.02218 +- 0.00055
+    "bbn": ("omega_b", 0.02218, 0.00055),
+}
+CITATIONS = {
+    "bao": "DESI DR2 BAO (DESI Collaboration 2025, arXiv:2503.14738), Cobaya bao_data commit bb0c1c9",
+    "pantheon+": "Pantheon+ (Scolnic et al. 2022; Brout et al. 2022, ApJ 938, 110)",
+    "union3": "Union3/UNITY1.5 (Rubin et al. 2023, arXiv:2311.12098)",
+    "desy5": "DES-SN5YR (DES Collaboration 2024, ApJL 973, L14, arXiv:2401.02929)",
+    "dovekie": "DES-SN5YR with the Dovekie recalibration (as packaged for Cobaya)",
+    "cmb": "compressed CMB (theta_*, omega_b, omega_bc), DESI DR2 App. A (arXiv:2503.14738)",
+    "fsigma8": "f sigma8 Gold-2017 (Nesseris, Pantazis & Perivolaropoulos 2017, PRD 96, 023542, arXiv:1703.10538)",
+    "h0_shoes": "H0 prior 73.04 +- 1.04 (Riess et al. 2022, ApJL 934, L7)",
+    "bbn": "BBN omega_b prior 0.02218 +- 0.00055 (Schoeneberg 2024, as in DESI DR2)",
+}
 REQUIRED = ("h", "omega_b", "omega_bc")
-SN_NAMES = ("pantheon+", "des-y5", "union3", "des-dovekie")
+SN_NAMES = ("pantheon+", "union3", "des5y", "desy5", "des-y5", "dovekie", "des-dovekie")
 START = {"lcdm": [0.677, 0.02223, 0.1414], "cpl": [0.675, 0.02223, 0.1414, -0.85, -0.6],
          "rvm": [0.677, 0.02223, 0.1414, 0.0], "flipped": [0.68, 0.02223, 0.1414, 0.03, 1.2, 2.2]}
 SIGMA8 = (0.4, 1.3, 0.8)
@@ -85,6 +103,14 @@ class _UserBackground:
     def d_l(self, zs):
         z = np.asarray(zs, float)
         return (1 + z) * self.d_m(z)
+
+
+def citations(data, priors=()) -> list:
+    """The sources of the data sets and priors used (for reports)."""
+    use, sn = _parse_data(data)
+    keys = [k for k in ("bao",) if k in use] + ([{"des5y": "desy5", "des-y5": "desy5", "des-dovekie": "dovekie"}.get(sn, sn)]
+                                               if "sn" in use else []) + [k for k in ("cmb", "fsigma8") if k in use]
+    return [CITATIONS[k] for k in keys] + [CITATIONS[p] for p in priors]
 
 
 def _parse_data(data):
@@ -266,13 +292,16 @@ def _builtin_params(model, use):
 
 def fit(model, params: dict | None = None, data=("bao", "sn", "cmb"), chain: bool = False, nwalkers: int = 24,
         nsteps: int = 2000, burn: int = 500, seed: int = 1, restarts: int = 4, d: Data | None = None,
-        compare_lcdm: bool = True) -> FitResult:
+        compare_lcdm: bool = True, priors=()) -> FitResult:
     """Best fit (Nelder-Mead from `restarts` jittered starts), optional emcee chain, and LCDM on the same data.
 
     model: a built-in name or a factory (module docstring). params: {name: (lo, hi, start)} flat priors (start
     optional, default the middle); for a built-in model the default is its own parameters and priors (plus sigma8 with
-    f sigma8 data)."""
+    f sigma8 data). priors: any of "h0_shoes", "bbn" (Gaussian priors added to chi2; off by default)."""
     from scipy.optimize import minimize
+    for pr in priors:
+        if pr not in PRIORS_GAUSS:
+            raise ValueError(f"unknown prior {pr!r}: {', '.join(PRIORS_GAUSS)}")
     use, sn = _parse_data(data)
     builtin = isinstance(model, str)
     if builtin and model not in PARAMS:
@@ -299,7 +328,11 @@ def fit(model, params: dict | None = None, data=("bao", "sn", "cmb"), chain: boo
         if np.any(x < lo) or np.any(x > hi):
             return np.inf
         try:
-            s = sum(parts_of(dict(zip(names, x))).values())
+            q = dict(zip(names, x))
+            s = sum(parts_of(q).values())
+            for pr in priors:
+                name, mu, sd = PRIORS_GAUSS[pr]
+                s += ((q[name] - mu) / sd) ** 2
         except (ValueError, FloatingPointError, ZeroDivisionError, OverflowError):
             return np.inf
         return s if np.isfinite(s) else np.inf
@@ -315,12 +348,16 @@ def fit(model, params: dict | None = None, data=("bao", "sn", "cmb"), chain: boo
     pb = dict(zip(names, best.x))
     parts = parts_of(pb)
     if compare_lcdm and not (builtin and model == "lcdm"):
-        ref = fit("lcdm", None, data=data, d=d, restarts=restarts, seed=seed, compare_lcdm=False)
+        ref = fit("lcdm", None, data=data, d=d, restarts=restarts, seed=seed, compare_lcdm=False, priors=priors)
         cl, bl = ref.chi2, ref.best
     else:
         cl, bl = float(best.fun), pb
+    for pr in priors:
+        name, mu, sd = PRIORS_GAUSS[pr]
+        parts[pr] = ((pb[name] - mu) / sd) ** 2
     res = FitResult(model if builtin else getattr(model, "__name__", "user"), names, pb, float(best.fun), parts,
-                    _n_points(d, use), float(cl), bl, data=tuple(data))
+                    _n_points(d, use) + len(priors), float(cl), bl, data=tuple(data) + tuple(priors))
+    res.extra["citations"] = citations(data, priors)
     if chain:
         import emcee
         p0 = np.clip(best.x + 1e-3 * (hi - lo) * rng.normal(size=(nwalkers, len(best.x))), lo, hi)

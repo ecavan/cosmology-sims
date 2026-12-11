@@ -57,3 +57,10 @@ def test_gold2017_lcdm_best_fit():
                  method="Nelder-Mead", options={"xatol": 1e-7, "fatol": 1e-9})
     assert abs(r.fun - 11.8) < 0.05
     assert abs(r.x[0] - 0.21) < 0.005
+
+
+def test_fit_lists_data_and_priors():
+    from cosmosims.likelihoods.fit import citations
+    c = citations(["bao", "union3", "cmb", "fsigma8"], ["bbn"])
+    assert any("DESI DR2 BAO" in x for x in c) and any("Union3" in x for x in c) and any("Gold-2017" in x for x in c)
+    assert any("BBN" in x for x in c) and len(c) == 5

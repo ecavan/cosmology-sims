@@ -1,23 +1,24 @@
-(1) COLA 20 steps vs PM 200 steps, k <= 0.5: worst 0.0201 (mark 0.01); vs 2LPT PM 200: 0.0026; PM 20 steps vs PM 200: 0.0836; wall COLA 10 s, two PM-200 runs 118 s
-(2) COLA 20 steps: worst linear growth error 0.00173 for a <= 0.5 (mark 0.001 for COLA), 0.00297 including a = 1
-(2) PM 120 steps per ln(25) (B4.2 control): worst linear growth error 0.00135 for a <= 0.5 (mark 0.001 for COLA), 0.00262 including a = 1
+(1) COLA 20 steps vs PM 200 steps, same (Zel'dovich) start, k <= 0.5: worst 0.0052 (mark 0.01). Notes: COLA 2LPT vs ZA PM-200 0.0201, vs 2LPT PM-200 0.0026; PM 20 steps vs PM 200: 0.0836; wall COLA 4 s, two PM-200 runs 78 s
+(2) COLA 20 steps: worst linear growth error 0.00171 for a <= 0.5, 0.00295 including a = 1
+(2) PM 120 steps per ln(25) (B4.2 control): worst linear growth error 0.00135 for a <= 0.5, 0.00262 including a = 1
+(2) |COLA - PM| = 0.00036 (mark 0.001)
 (3) method='pm' equals the default bitwise: True
-D4 FAIL
-      192.08 real       453.05 user         4.11 sys
-           515883008  maximum resident set size
+D4 PASS
+      128.76 real       402.76 user         8.55 sys
+           551092224  maximum resident set size
                    0  average shared memory size
                    0  average unshared data size
                    0  average unshared stack size
-              135825  page reclaims
-                 411  page faults
+              255062  page reclaims
+                 490  page faults
                    0  swaps
                    0  block input operations
                    0  block output operations
                    0  messages sent
                    0  messages received
                    0  signals received
-                 161  voluntary context switches
-              202008  involuntary context switches
-       4567748407897  instructions retired
-       1013306794507  cycles elapsed
-           506561280  peak memory footprint
+                 333  voluntary context switches
+              928292  involuntary context switches
+       4730893063131  instructions retired
+        890517446195  cycles elapsed
+           547767112  peak memory footprint

@@ -56,6 +56,20 @@ function is **not bitwise** ΛCDM (recorded FAIL, C1b(i)): your E(a) takes its g
 
 2LPT starts and the symmetron take flat ΛCDM only.
 
+### Quintessence
+
+```python
+lam = 0.8
+cosmo = cs.Cosmology(omega_m=0.3, V=lambda p: np.exp(-lam * p), dV=lambda p: -lam * np.exp(-lam * p), phi_i=0.0)
+cosmo.quintessence.w(a), cosmo.E(z)          # then Gravity, cs.growth, compare as for any E(a)
+```
+
+The background scalar field is solved from a = 1e-4 (frozen there unless `dphi_i` is given) with matter, in units
+M_pl = H0 = 1; your V is rescaled so that E(1) = 1, so only its shape matters. A constant V is ΛCDM to 1e-15; the
+thawing case above follows Scherrer & Sen's (2008) analytic w(a) to 0.003 (STATUS.md E3). For a fit, write the model
+file's E(z) as `sqrt(L.lcdm_E(h, omega_b, omega_bc)(z)**2 + E_q(z)**2 - (om (1+z)^3 + 1 - om))` so the early universe
+keeps its radiation and neutrinos.
+
 ## A screened scalar field: V'(φ) and A'(φ)
 
 ```python

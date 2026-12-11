@@ -1,0 +1,3 @@
+z = 1.0: f = 0.8767; worst |P0/Pr / Kaiser - 1| = 0.0016, |P2/Pr / Kaiser - 1| = 0.0050 (8 shells); continuum Kaiser P0/Pr 1.7382, P2/Pr 1.6081; measured (mode-weighted mean over shells) P0/Pr 1.7265, P2/Pr 1.5626
+z = 0.0: f = 0.5271; worst |P0/Pr / Kaiser - 1| = 0.0009, |P2/Pr / Kaiser - 1| = 0.0068 (8 shells); continuum Kaiser P0/Pr 1.4070, P2/Pr 0.8616; measured (mode-weighted mean over shells) P0/Pr 1.4003, P2/Pr 0.8180
+E4 PASS

@@ -1,20 +1,20 @@
 cosmosims new rvm_demo --from rvm: exit 0, files ok, 0 s
    wrote rvm_demo.py: edit E(z), PARAMS (and BUILTIN, G_eff); then `cosmosims fit rvm_demo.py`
-cosmosims fit rvm_demo.py --data bao sn cmb fsigma8 --chain: exit 0, files ok, 212 s
-     omega_b         0.02223    0.02223 +- 0.00015
-     omega_bc_star   0.14132    0.14141 +- 0.00119
-     nu             -0.00051   -0.00053 +- 0.00031
-     sigma8          0.76323    0.75966 +- 0.02637
-     chi2 1413.680 (bao 10.64, sn 1390.39, cmb 0.01, fsigma8 12.64)
+cosmosims fit rvm_demo.py --data bao sn cmb fsigma8 --chain: exit 0, files ok, 127 s
      vs LCDM: delta chi2 2.302, delta AIC -0.302, delta BIC 5.084
+   data and priors used:
+     DESI DR2 BAO (DESI Collaboration 2025, arXiv:2503.14738), Cobaya bao_data commit bb0c1c9
+     Pantheon+ (Scolnic et al. 2022; Brout et al. 2022, ApJ 938, 110)
+     compressed CMB (theta_*, omega_b, omega_bc), DESI DR2 App. A (arXiv:2503.14738)
+     f sigma8 Gold-2017 (Nesseris, Pantazis & Perivolaropoulos 2017, PRD 96, 023542, arXiv:1703.10538)
    The chain is shorter than 50 times the integrated autocorrelation time for 5 parameter(s). Use this estimate with caution and run a longer chain!
    N/50 = 5;
-   tau: [20.42075172 18.54623546 19.91293781 18.96782651 16.51689998]
+   tau: [19.75981052 19.28311638 20.52333997 19.85492834 20.0410675 ]
 cosmosims report rvm_demo.py: exit 0, files ok, 1 s
    wrote rvm_demo_report.html and rvm_demo_report.png
-cosmosims simulate rvm_demo.py --n 128 --box 256 --paired --field symmetron --lc 3: exit 0, files ok, 161 s
-   simulated in 161 s; symmetron: {'L_C': 3.0, 'z_star': -0.3, 'z': -0.2001910921000375, 'minima_below': 47368.0, 'domains_condensed': 25.0, 'a': 1.2502986527440336, 'void_pieces': 15.0, 'wall_links': 19344.0, 'wall_links_condensed': 19296.0, 'mean_abs_chi': 0.36184420795856986, 'largest_piece_frac': 0.9988943740264477, 'pieces_condensed': 1.0, 'domains': 40.0, 'broken_frac': 0.6578922271728516, 'wall_area_per_volume': 0.00460052490234375, 'basin_links': 1337810.0}
-cosmosims report rvm_demo.py: exit 0, files ok, 3 s
+cosmosims simulate rvm_demo.py --n 128 --box 256 --paired --field symmetron --lc 3: exit 0, files ok, 150 s
+   simulated in 150 s; symmetron: {'L_C': 3.0, 'z_star': -0.3, 'z': -0.2001910921000375, 'void_pieces': 15.0, 'basin_links': 1337810.0, 'wall_links_condensed': 19296.0, 'domains': 40.0, 'pieces_condensed': 1.0, 'domains_condensed': 25.0, 'wall_links': 19344.0, 'broken_frac': 0.6578922271728516, 'a': 1.2502986527440336, 'minima_below': 47368.0, 'wall_area_per_volume': 0.00460052490234375, 'largest_piece_frac': 0.9988943740264477, 'mean_abs_chi': 0.36184420795856986}
+cosmosims report rvm_demo.py: exit 0, files ok, 2 s
    wrote rvm_demo_report.html and rvm_demo_report.png
-total 377 s (mark < 900 s)
+total 281 s (mark < 900 s)
 D5 PASS
