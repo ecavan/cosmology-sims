@@ -91,6 +91,8 @@ Each pass mark was fixed before its test ran. Details, diagnoses and the runs be
 | C4 | stop at z = 1 with a checkpoint, `Gravity.resume`, continue to z = 0: GR, Yukawa, user G_eff, f(R), nDGP | bitwise vs running on | **PASS**, all five (positions and momenta; the f(R) / nDGP solver fields are saved) |
 | C5 | memory and time estimates vs measurements (gravity, 2 threads, 11 steps) | — | memory: measured 0.24 / 1.71 / 10.73 GB at 128³ / 256³ / 512³; estimate 0.15 GB + 82 B per particle (−10 % / +4 % at 256³ / 512³; 1024³ ≈ 88 GB; the old 150 GB added the start-up transient to the live set; the 112 GB measured at 1024³ is the symmetron run). Time from 64³ and 128³ probes: 61 s vs 64 s measured at 256³, 542 s vs 526 s at 512³ |
 
+Fresh-clone check of 198044c (2026-12-11, after the rename to cosmology-sims / cosmology_sims): cargo test 56 passed / 1 ignored (B5.3), pytest 47 passed + 1 xfailed (C1b(i)), examples 01-15 (15 PNGs), D5 277 s (`validation/v2/d5_workflows.out.txt`); entry points `cosmology-sims` and `csims`; the old name survives only in docs/history.md and the recorded D5 first-run log.
+
 Fresh-clone check of cf050ad (2026-12-11, all three lists): cargo test 56 passed / 1 ignored (B5.3), pytest 47 passed +
 1 xfailed (C1b(i)), examples 01-15, A2-A6 (A3, A4 bitwise), published ΛCDM, B4.3, B4.4, S1, C1b, C1d, D1c, D4, E2a
 (instructor's criterion), E3, E4 and D5 (235 s) all pass.
