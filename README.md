@@ -9,10 +9,18 @@ one large machine, and move to Gadget or RAMSES when the idea needs them.
 
 ```bash
 pip install "git+https://github.com/ecavan/cosmology-sims"     # builds the Rust core: needs a Rust toolchain
+cosmosims demo                                                  # a 64^3 run in a few seconds
+cosmosims compare --models gr,yukawa,fofr,ndgp --out compare.png
+cosmosims estimate --model fofr --n 512                         # memory and time on this machine
 ```
+
+Plug in your own model ([how](docs/custom_models.md)): a force law `Gravity(cosmo, mg=lambda k, a: ...)`, an
+expansion history `Cosmology(E=lambda a: ...)`, a scalar potential `ScreenedField(n, dx, "custom", (phi, dV, dA))`, or
+a background to fit to DESI + SN + CMB with `likelihoods.fit(factory, params)`.
 
 **Docs site:** https://ecavan.github.io/cosmology-sims/ · **Docs:** [index](docs/index.md) · [gravity](docs/gravity.md) · [fields](docs/fields.md) ·
 [modified gravity](docs/modified_gravity.md) · [haloes](docs/halos.md) · [likelihoods](docs/likelihoods.md) ·
+[which model does what](docs/models.md) · [write your own model](docs/custom_models.md) ·
 [validation and test status](STATUS.md) · [related codes](docs/landscape.md)
 
 | | | |
@@ -21,6 +29,8 @@ pip install "git+https://github.com/ecavan/cosmology-sims"     # builds the Rust
 | <img src="docs/gallery/04_fit_w0wa_to_desi.png" width="260"><br>w0wa fit to DESI + SN + CMB | <img src="docs/gallery/06_2lpt_vs_zeldovich.png" width="260"><br>2LPT vs Zel'dovich starts | <img src="docs/gallery/07_fof_halos.png" width="260"><br>FoF haloes, mass function |
 | <img src="docs/gallery/09_modified_gravity.png" width="260"><br>Yukawa and linear f(R) | <img src="docs/gallery/10_chameleon_on_pm.png" width="260"><br>chameleon on the PM density | <img src="docs/gallery/11_cosmic_strings.png" width="260"><br>global string network |
 | <img src="docs/gallery/12_fofr.png" width="260"><br>screened Hu-Sawicki f(R) | <img src="docs/gallery/13_ndgp.png" width="260"><br>nDGP with Vainshtein | <img src="docs/gallery/08_gadget_export.png" width="260"><br>Gadget-2 snapshot |
+
+<img src="docs/gallery/14_compare_models.png" width="790"><br>Four laws of gravity from the same start: `cs.compare` (example 14; [which model does what](docs/models.md)).
 
 Each picture is made by the example of the same number in `examples/` (each about a minute or less on a laptop); captions in [docs/gallery.md](docs/gallery.md).
 
@@ -54,7 +64,7 @@ pip install matplotlib emcee       # optional: plotting, MCMC
 
 | Part | Where | What |
 |---|---|---|
-| Background | `crates/background`, `cs.Cosmology` | E(z), distances, sound horizon for ΛCDM, w0wa, running vacuum; the observer's effective w(z) and its CPL fit |
+| Background | `crates/background`, `cs.Cosmology` | E(z), distances, sound horizon for ΛCDM, w0wa, running vacuum or your own E(a), also in the simulations; the observer's effective w(z) and its CPL fit |
 | Gravity | `crates/gravity`, `cs.Gravity` | own FFT; Zel'dovich starts from a Gaussian field with the Eisenstein–Hu spectrum; kick-drift-kick PM, TSC; checkpoints |
 | Fields | `crates/fields`, `cs.Symmetron`, `cs.Lattice` | the symmetron on the PM density; a noisy φ⁴ lattice |
 | Analysis | `crates/analysis` | power spectra; pieces, walls and domains of a field |
@@ -62,10 +72,11 @@ pip install matplotlib emcee       # optional: plotting, MCMC
 | 2LPT | `Gravity(..., lpt=2)` | second-order Lagrangian initial conditions |
 | Cosmic strings | `cs.Strings` | global strings on a lattice, plaquette winding finder |
 | Gadget export | `Gravity.save_gadget` | Gadget-2 format-1 snapshots |
-| Modified gravity | `Gravity(mg=...)`, `cs.FofRGravity`, `cs.NDGPGravity` | generic Yukawa and linear f(R); screened Hu-Sawicki f(R); nDGP with Vainshtein screening |
+| Modified gravity | `Gravity(mg=...)`, `cs.FofRGravity`, `cs.NDGPGravity` | your own G_eff(k, a); generic Yukawa and linear f(R); screened Hu-Sawicki f(R); nDGP with Vainshtein screening |
 | Screened fields | `cs.ScreenedField` | chameleon and dilaton, quasi-static and dynamic |
 | Haloes | `cs.find_halos`, `cosmosims.halos` | friends-of-friends; Watson 2013 and Sheth-Tormen mass functions |
-| Command line | `crates/cli` | `pm`, `symm`, `linfield` |
+| Command line | `cosmosims`, `crates/cli` | `cosmosims demo / run / compare / estimate`; `pm`, `symm`, `linfield` |
+| Comparison | `cs.compare` | runs side by side: density, density relative to the first, P/P_first |
 
 Examples (`examples/`, each under 5 minutes on a laptop, each writes a PNG): first gravity run, power spectrum
 against linear theory, symmetron walls, a w0wa fit to DESI, and a pod-sized run (memory estimate; runs with `--go`).

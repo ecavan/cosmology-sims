@@ -10,18 +10,18 @@ checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
 
 [[package]]
 name = "cosmosims-analysis"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "cosmosims-gravity",
 ]
 
 [[package]]
 name = "cosmosims-background"
-version = "2.0.0"
+version = "2.1.0"
 
 [[package]]
 name = "cosmosims-cli"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "cosmosims-analysis",
  "cosmosims-fields",
@@ -30,7 +30,7 @@ dependencies = [
 
 [[package]]
 name = "cosmosims-fields"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "cosmosims-analysis",
  "cosmosims-gravity",
@@ -38,11 +38,11 @@ dependencies = [
 
 [[package]]
 name = "cosmosims-gravity"
-version = "2.0.0"
+version = "2.1.0"
 
 [[package]]
 name = "cosmosims-py"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "cosmosims-analysis",
  "cosmosims-background",

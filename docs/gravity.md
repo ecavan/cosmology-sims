@@ -4,7 +4,8 @@
 sim = cs.Gravity(cosmo, n=128, box=256, seed=1, a_init=0.02, steps=200, deconv=2).run_to(z=0)
 ```
 
-- n³ particles, force mesh n³, periodic box of side `box` Mpc/h, flat ΛCDM with `cosmo.omega_m`.
+- n³ particles, force mesh n³, periodic box of side `box` Mpc/h, flat ΛCDM with `cosmo.omega_m` (or w0wa, the
+  running vacuum or your own E(a): [Write your own model](custom_models.md)).
 - Initial conditions: a Gaussian linear field today with `cosmo`'s spectrum (`seed`; the same draws as numpy's
   `default_rng(seed).standard_normal`, so the Python script `make_density.py` of paper two gives the same field),
   displaced with the Zel'dovich approximation to `a_init`.
@@ -12,6 +13,9 @@ sim = cs.Gravity(cosmo, n=128, box=256, seed=1, a_init=0.02, steps=200, deconv=2
   a = 1, uniform in ln a.
 - TSC deposit and interpolation, FFT Poisson solve; `deconv` divides the force by that power of the TSC window.
 - Positions, momenta and forces are stored in f32 (arithmetic in f64).
+
+Long runs: `run_to(z, progress=True, checkpoint_dir="ck", checkpoint_every=10)` and `cs.Gravity.resume("ck")`
+(bitwise, all gravity classes). Threads: all cores by default, or `threads=` / `COSMOSIMS_THREADS`.
 
 Output: `positions()`, `density(n, r_s)` (1 + δ, Gaussian-filtered), `power_spectrum()` (TSC window divided out),
 `plot_slice()`, `save(path)`.

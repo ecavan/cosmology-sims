@@ -13,9 +13,15 @@ Source: [github.com/ecavan/cosmology-sims](https://github.com/ecavan/cosmology-s
 | ![](gallery/09_modified_gravity.png)<br>Yukawa and linear f(R) | ![](gallery/10_chameleon_on_pm.png)<br>chameleon on the PM density | ![](gallery/11_cosmic_strings.png)<br>global string network |
 | ![](gallery/12_fofr.png)<br>screened Hu-Sawicki f(R) | ![](gallery/13_ndgp.png)<br>nDGP with Vainshtein | ![](gallery/08_gadget_export.png)<br>Gadget-2 snapshot |
 
+![](gallery/14_compare_models.png)
+Four laws of gravity from the same start (`cs.compare`, example 14): [which model does what](models.md).
+
 Each picture is made by the example of the same number in `examples/`; captions in [the gallery](gallery.md).
 
 ## Pages
+
+- [Which model does what](models.md)
+- [Write your own model](custom_models.md)
 - [Install and first run](install.md)
 - [Cosmology and background](background.md)
 - [Gravity (particle mesh)](gravity.md)
