@@ -43,3 +43,11 @@ def test_console_script_demo(tmp_path):
                        capture_output=True, text=True, timeout=600)
     assert r.returncode == 0, r.stderr
     assert out.exists()
+
+
+def test_compare_void_panel(tmp_path):
+    c = cs.Cosmology()
+    sims = [cs.Gravity(c, n=32, box=128, steps=20, threads=2).run_to(z=0),
+            cs.NDGPGravity(c, 1.0, n=32, box=128, steps=20, threads=2).run_to(z=0)]
+    fig = cs.compare(sims, ["GR", "nDGP"], voids=True, path=tmp_path / "v.png")
+    assert len(fig.axes) >= 7 and (tmp_path / "v.png").exists()

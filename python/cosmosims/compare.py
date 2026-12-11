@@ -73,7 +73,10 @@ def compare(sims, labels=None, path=None, r_s: float = 1.0, slab: float = 16.0, 
             col = "0.2" if j == 0 else colors[(j - 1) % len(colors)]
             ax.errorbar(rc[sel] * (1 + 0.015 * j), nf[sel], err[sel], color=col, lw=1.5, capsize=2,
                         label=f"{lab} ({len(v.R)} voids)")
-        ax.set_xscale("log"); ax.set_yscale("log")
+        if any(len(v.R) for v in found):
+            ax.set_xscale("log"); ax.set_yscale("log")
+        else:
+            ax.text(0.5, 0.5, f"no voids with Delta < {kw['delta_v']}", ha="center", transform=ax.transAxes)
         ax.set_xlabel("void radius R (Mpc/h)")
         ax.set_ylabel("dn/dlnR [(h/Mpc)^3]")
         ax.legend(frameon=False, fontsize=8)

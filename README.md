@@ -12,6 +12,8 @@ pip install "git+https://github.com/ecavan/cosmology-sims"     # builds the Rust
 cosmosims demo                                                  # a 64^3 run in a few seconds
 cosmosims compare --models gr,yukawa,fofr,ndgp --out compare.png
 cosmosims estimate --model fofr --n 512                         # memory and time on this machine
+cosmosims new mymodel; cosmosims fit mymodel.py --data bao sn cmb fsigma8 --chain
+cosmosims simulate mymodel.py --n 128 --box 256 --paired; cosmosims report mymodel.py   # docs/tutorial.md
 ```
 
 Plug in your own model ([how](docs/custom_models.md)): a force law `Gravity(cosmo, mg=lambda k, a: ...)`, an
@@ -20,7 +22,7 @@ a background to fit to DESI + SN + CMB with `likelihoods.fit(factory, params)`.
 
 **Docs site:** https://ecavan.github.io/cosmology-sims/ · **Docs:** [index](docs/index.md) · [gravity](docs/gravity.md) · [fields](docs/fields.md) ·
 [modified gravity](docs/modified_gravity.md) · [haloes](docs/halos.md) · [likelihoods](docs/likelihoods.md) ·
-[which model does what](docs/models.md) · [write your own model](docs/custom_models.md) ·
+[which model does what](docs/models.md) · [write your own model](docs/custom_models.md) · [tutorial](docs/tutorial.md) ·
 [validation and test status](STATUS.md) · [related codes](docs/landscape.md)
 
 | | | |

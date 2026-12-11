@@ -19,6 +19,7 @@ nav:
   - Gallery: gallery.md
   - Which model does what: models.md
   - Write your own model: custom_models.md
+  - Tutorial - model to data to simulation: tutorial.md
   - Getting started:
       - Install and first run: install.md
       - Saving runs and memory: io_memory.md

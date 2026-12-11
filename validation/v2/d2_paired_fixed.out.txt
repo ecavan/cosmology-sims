@@ -1,0 +1,30 @@
+seed 1: R unpaired 1.068987, paired 1.068940 (149 s)
+seed 2: R unpaired 1.069904, paired 1.069067 (328 s)
+seed 3: R unpaired 1.069672, paired 1.069668 (445 s)
+seed 4: R unpaired 1.069070, paired 1.069600 (613 s)
+seed 5: R unpaired 1.069565, paired 1.069236 (772 s)
+seed 6: R unpaired 1.069981, paired 1.070319 (962 s)
+seed 7: R unpaired 1.069449, paired 1.069341 (1141 s)
+seed 8: R unpaired 1.069335, paired 1.068811 (1305 s)
+std unpaired 3.60e-04, paired 4.86e-04: reduction 0.7x (mark >= 3)
+mean unpaired 1.069495 +- 1.27e-04, paired 1.069373: |diff| = 1.22e-04 (0.96 SE; mark <= 1)
+per-shell scatter reduction (diagnostic): [6.1 3.8 1.8 1.  1.2 1.2 1.9 2.2 1.8 0.8 1.  0.7 1.  0.8 1.1 1.3]
+D2 FAIL
+     1305.57 real      3122.66 user        23.59 sys
+           324108288  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              736592  page reclaims
+                  94  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  76  voluntary context switches
+             1200043  involuntary context switches
+      35949417178797  instructions retired
+       6912335132075  cycles elapsed
+           312771256  peak memory footprint

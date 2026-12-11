@@ -1,0 +1,28 @@
+cosmosims new rvm_demo --from rvm: exit 0, files ok, 1 s
+   wrote rvm_demo.py: edit E(z), PARAMS (and BUILTIN, G_eff); then `cosmosims fit rvm_demo.py`
+cosmosims fit rvm_demo.py --data bao sn cmb fsigma8 --chain: exit 0, files ok, 210 s
+     omega_b         0.02223    0.02225 +- 0.00014
+     omega_bc_star   0.14132    0.14139 +- 0.00104
+     nu             -0.00051   -0.00049 +- 0.00031
+     sigma8          0.76323    0.76310 +- 0.03062
+     chi2 1413.680 (bao 10.64, sn 1390.39, cmb 0.01, fsigma8 12.64)
+     vs LCDM: delta chi2 2.302, delta AIC -0.302, delta BIC 5.084
+   The chain is shorter than 50 times the integrated autocorrelation time for 5 parameter(s). Use this estimate with caution and run a longer chain!
+   N/50 = 5;
+   tau: [19.0105074  18.74714653 19.44410102 21.55153937 17.93098703]
+cosmosims report rvm_demo.py: exit 0, files ok, 1 s
+   wrote rvm_demo_report.html and rvm_demo_report.png
+cosmosims simulate rvm_demo.py --n 128 --box 256 --paired --field symmetron --lc 3: exit 1, files MISSING, 230 s
+     File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmosims/cli.py", line 151, in cmd_simulate
+       _, info = simulate_model(a.model, n=a.n, box=a.box, z=a.z, seed=a.seed, steps=a.steps, paired=a.paired, field=a.field,
+                 ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                lc=a.lc, zstar=a.zstar, z_field=a.z_field, threads=a.threads)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmosims/workflow.py", line 202, in simulate_model
+       out["symmetron_chi_slice"] = sy.chi[:, :, 0].astype("f4")
+                                    ~~~~~~^^^^^^^^^
+   TypeError: 'method' object is not subscriptable
+cosmosims report rvm_demo.py: exit 0, files ok, 3 s
+   wrote rvm_demo_report.html and rvm_demo_report.png
+total 445 s (mark < 900 s)
+D5 FAIL

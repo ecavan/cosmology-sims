@@ -21,4 +21,6 @@ largest scales, f(R) grows towards small scales until screening stops it, and nD
 
 Fields that live on the matter but do not act on it: the symmetron (`cs.Symmetron`, domain walls), the chameleon and
 dilaton (`cs.ScreenedField`, or your own potential), global strings (`cs.Strings`).
-See [Write your own model](custom_models.md) to add your own.
+See [Write your own model](custom_models.md) to add your own, and the [tutorial](tutorial.md) for the whole loop from a
+model to data to simulations. Example 15 compares the void size function of GR, f(R) and nDGP (`cs.find_voids`;
+`cs.compare(..., voids=True)` adds the panel).

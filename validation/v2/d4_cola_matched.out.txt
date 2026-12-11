@@ -1,0 +1,5 @@
+D4 (1) diagnostic, run 2026-12-11 after d4_cola.py (not part of the recorded run): 128^3, 256 Mpc/h, seed 1, deconv 2;
+reference: the 200-step PM run from the default (Zel'dovich) start.
+COLA lpt 1 (the default start: Gravity(method="cola", steps=20) as the instructor specified) vs ZA PM200: worst 0.0052 at k 0.467
+COLA lpt 2 (the configuration in d4_cola.py)                                                 vs ZA PM200: worst 0.0201 at k 0.491
+(and from d4_cola.py: COLA lpt 2 vs 2LPT PM200: 0.0026; PM 20 steps vs PM 200: 0.0836)

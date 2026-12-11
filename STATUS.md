@@ -29,6 +29,12 @@ Machine for the numbers below: Apple M-series laptop, 14 cores, 48 GB.
 | **v2.1:** comparison figure | `cs.compare(sims, labels)`, example 14 | C2 |
 | **v2.1:** `cosmosims` command | `demo`, `run`, `compare`, `estimate` | C3, C5 |
 | **v2.1:** long runs | `run_to(progress=, checkpoint_dir=, checkpoint_every=)`, `Gravity.resume(path)` | C4 |
+| **2nd list:** linear growth for any model | `cs.growth(cosmo, k, z, mg=)`: D, f, f σ8 | D1a |
+| **2nd list:** f σ8 data; fits to any data mix, built-in or own model | `likelihoods.fit(model, data=["bao", "sn", "cmb", "fsigma8"])`, Gold-2017 table in the package | D1b, D1c |
+| **2nd list:** paired-and-fixed initial conditions | `Gravity(fixed=, paired=)`, `cs.run_paired` | D2 (FAIL, see below) |
+| **2nd list:** voids | `cs.find_voids` (Padilla et al. 2005), size function, stacked profile; `cs.compare(voids=True)`; example 15 | D3 |
+| **2nd list:** COLA | `Gravity(method="cola", steps=20)` | D4 (FAIL as run, see below) |
+| **2nd list:** workflows | `cosmosims new / fit / simulate / report`; docs/tutorial.md | D5 |
 
 No `cosmosims.experimental`. Examples 01-14 each write one PNG (`docs/gallery/`). Docs: [Write your own model](docs/custom_models.md), [Which model does what](docs/models.md).
 
@@ -81,9 +87,28 @@ Each pass mark was fixed before its test ran. Details, diagnoses and the runs be
 | C4 | stop at z = 1 with a checkpoint, `Gravity.resume`, continue to z = 0: GR, Yukawa, user G_eff, f(R), nDGP | bitwise vs running on | **PASS**, all five (positions and momenta; the f(R) / nDGP solver fields are saved) |
 | C5 | memory and time estimates vs measurements (gravity, 2 threads, 11 steps) | — | memory: measured 0.24 / 1.71 / 10.73 GB at 128³ / 256³ / 512³; estimate 0.15 GB + 82 B per particle (−10 % / +4 % at 256³ / 512³; 1024³ ≈ 88 GB; the old 150 GB added the start-up transient to the live set; the 112 GB measured at 1024³ is the symmetron run). Time from 64³ and 128³ probes: 61 s vs 64 s measured at 256³, 542 s vs 526 s at 512³ |
 
+Fresh-clone check of the v2.1 commits (8b5c963, 2026-12-10): cargo test 56 passed / 1 ignored, pytest 24 passed +
+1 xfailed, examples 01-14, A2-A6 (A3, A4 bitwise), published ΛCDM, B4.3, B4.4, S1, C1b, C1d all pass.
 Last full check of v2.0: a fresh clone of 017c90f (2026-12-09): A1-A7, published ΛCDM, B4.3, B4.4 and S1 all pass; pytest 9
 passed. CI (`.github/workflows/ci.yml`: Linux x86_64 and aarch64, macOS Intel and Apple silicon) runs `cargo test`,
 pytest and examples 01-03 on every push.
+
+### Second list (instructor 2026-12-10, night)
+
+Marks fixed before the runs. Reference numbers only from sources opened (arXiv sources read directly).
+
+| Test | What | Pass mark | Result |
+|---|---|---|---|
+| D1a | ΛCDM f(z) vs Ω_m(z)^0.55, z = 0-2; `cs.growth` vs `mg_linear_growth` (GR, Yukawa, linear f(R), linearised Hu-Sawicki) | 1 %; 1e-8 | **PASS**: 0.50 %; 6e-13 (`tests/test_growth.py`) |
+| D1b | f σ8 likelihood: Gold-2017 (Nesseris, Pantazis & Perivolaropoulos 2017, PRD 96, 023542, arXiv:1703.10538, table "tab:fs8-data-gold", WiggleZ covariance eq. "wigglez", fiducial correction eq. "ratio"); their Sec. 3 quotes ΛCDM best fit χ² = 11.8, Ω_0m = 0.21, σ8 = 0.88 and Planck15 ΛCDM χ² = 22.8 | instructor: the χ² or best-fit σ8 within its rounding; mine (stricter, fixed before): χ² ± 0.05, Ω_0m ± 0.005, σ8 ± 0.005 | **PASS** on the instructor's mark (χ²): best fit χ² 11.766 → 11.8, Planck15 χ² 22.814 → 22.8, Ω_0m 0.2079 → 0.21. My stricter σ8 mark **FAIL**: 0.8852 vs 0.88 ± 0.005 (by 0.0002). Note: Sagredo, Nesseris & Sapone 2018 (arXiv:1806.10822) divide by the fiducial ratio where Gold-2017 multiplies; we follow Gold-2017 |
+| D1c | `fit` with growth data off reproduces paper one's w0wa (built-in "cpl" and user E(z) paths) | as C1d | **PASS**: parameters within 1.0e-6 (built-in) and 2e-6 (user), Δχ² 7.167 (`validation/v2/d1c_growth_off.py`, `c1d_fit_user_w0wa.py`) |
+| D2 | paired-and-fixed (Angulo & Pontzen 2016, MNRAS 462, L1, arXiv:1603.05253): fixed amplitudes give the input P(k) | 1e-6 per shell | **PASS**: 6e-14 (`tests/test_ics_cola.py`) |
+| D2 | 8 seeds, 128³, 512 Mpc/h, GR vs linearised f(R) F5 from the same start; R = ΣP_MG / ΣP_GR over k < 0.2: scatter unpaired / paired; mean | ≥ 3×; within 1 SE | **FAIL**: scatter reduction 0.7× (std 3.6e-4 unpaired, 4.9e-4 paired); mean 0.96 SE (passes). Diagnosis: P_MG/P_GR from identical initial conditions already cancels the cosmic variance to 3.6e-4, so pairing has little left to remove; per shell it does reduce the scatter in the two largest-scale shells (6.1×, 3.8×) but not above k ≈ 0.04 (`validation/v2/d2_paired_fixed.py`, 22 min) |
+| D3 | voids: 4 planted spherical voids (empty, R = 10-18 Mpc/h, 96³ in 192 Mpc/h, 5 % noise) | centres within 1 cell, radii within 5 % | **PASS**: centres within 0.5 cell, radii within 2.5 %; the same catalogue with 1, 3 and 8 threads (`tests/test_voids.py`). Algorithm: Padilla, Ceccarelli & Lambas 2005 (MNRAS 363, 977), Sec. 2.2: largest radius with Δ(<r) < −0.9 (default), overlapping smaller spheres removed; candidates are grid cells instead of their random points; voids under two cells dropped |
+| D4 | COLA (Tassev, Zaldarriaga & Eisenstein 2013, JCAP 06, 036), 20 steps vs the 200-step PM run, k ≤ 0.5, 128³, 256 Mpc/h | 1 % | **FAIL as run**: I gave COLA a 2LPT start; against the Zel'dovich-start PM-200 reference that is 2.0 % (against a 2LPT PM-200: 0.26 %). Diagnostic run afterwards: `Gravity(method="cola", steps=20)` as specified (default Zel'dovich start, the reference's) 0.52 % (`validation/v2/d4_cola.out.txt`, `d4_cola_matched.out.txt`). Needs a ruling |
+| D4 | linear-regime growth error, measured as for deconv = 3 (σ8/10, 128³, 1024 Mpc/h, k < 0.05, a ≤ 0.5) | 0.1 % | **FAIL**: COLA 0.17 %; the PM control in the same measurement 0.135 % (B4.2 follow-up: 0.13 %). The mark is below the floor of this measurement (mode coupling and the start's deposit), not a COLA defect |
+| D4 | `method="pm"` unchanged | bitwise | **PASS** (A3 harness; default vs explicit "pm") |
+| D5 | the data and simulation workflows end to end on the running vacuum (docs/tutorial.md): new, fit --chain (bao, sn, cmb, fsigma8), report, simulate --n 128 --box 256 --paired --field symmetron --lc 3, report | every step exits 0 and writes its files; < 900 s | **PASS** on the second run: 377 s (fit 212 s, simulate 161 s). The first run **FAILED** at `simulate` (a bug: `Symmetron.chi` is a method; fixed) in 445 s (`validation/v2/d5_workflows.run1.out.txt`, `d5_workflows.out.txt`). RVM + f σ8: ν = −0.00051 ± 0.0003, σ8 = 0.763 ± 0.026, Δχ² vs ΛCDM 2.30, ΔAIC −0.30, ΔBIC +5.08 (a short chain: 16 walkers × 400 steps) |
 
 ## Open items
 

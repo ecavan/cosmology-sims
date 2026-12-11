@@ -14,6 +14,15 @@ sim = cs.Gravity(cosmo, n=128, box=256, seed=1, a_init=0.02, steps=200, deconv=2
 - TSC deposit and interpolation, FFT Poisson solve; `deconv` divides the force by that power of the TSC window.
 - Positions, momenta and forces are stored in f32 (arithmetic in f64).
 
+Stepping: `method="cola"` (Tassev, Zaldarriaga & Eisenstein 2013, JCAP 06, 036) keeps the LPT displacements and
+steps only the motion relative to them (steps uniform in a); with the default Zel'dovich start, 20 COLA steps are
+within 0.52 % of the 200-step PM run for k ≤ 0.5 h/Mpc at 128³ in 256 Mpc/h (STATUS.md D4, which records a FAIL
+for the 2LPT-start configuration I first ran: 2.0 % against the Zel'dovich-start reference).
+Initial conditions: `fixed=True` sets every Fourier mode to the mean power, `paired=True` flips all phases; together the
+paired-and-fixed method of Angulo & Pontzen 2016 (MNRAS 462, L1), with `cs.run_paired` running the pair. It removes
+the cosmic variance of the largest-scale modes; for ratios of two models from the same start (P_MG/P_GR), which already
+cancel most of it, it gave no further reduction at k < 0.2 in our test (D2, FAIL).
+
 Long runs: `run_to(z, progress=True, checkpoint_dir="ck", checkpoint_every=10)` and `cs.Gravity.resume("ck")`
 (bitwise, all gravity classes). Threads: all cores by default, or `threads=` / `COSMOSIMS_THREADS`.
 

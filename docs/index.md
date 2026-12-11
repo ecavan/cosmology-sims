@@ -22,6 +22,7 @@ Each picture is made by the example of the same number in `examples/`; captions 
 
 - [Which model does what](models.md)
 - [Write your own model](custom_models.md)
+- [Tutorial: model to data to simulation](tutorial.md)
 - [Install and first run](install.md)
 - [Cosmology and background](background.md)
 - [Gravity (particle mesh)](gravity.md)

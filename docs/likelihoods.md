@@ -14,3 +14,15 @@ shipped with the package. Models and parameters: `L.PARAMS`; flat priors: `L.PRI
 
 This is paper one's code (tag v1.0.1, python/p1); test A6 checks that χ² at paper one's best fits is unchanged
 (bitwise).
+
+## Any model, any data: `likelihoods.fit`
+
+`L.fit(model, params=None, data=["bao", "sn", "cmb", "fsigma8"], chain=False)`: `model` is a built-in name ("lcdm",
+"cpl", "rvm", "flipped") or your own E(z) factory ([Write your own model](custom_models.md)). It returns the best fit,
+χ² by data set, ΛCDM on the same data, Δχ², ΔAIC, ΔBIC, the chain and `corner()`.
+
+`fsigma8`: the 18-point "Gold-2017" compilation (Nesseris, Pantazis & Perivolaropoulos 2017, PRD 96, 023542,
+arXiv:1703.10538) with the WiggleZ covariance and their fiducial-cosmology correction (`likelihoods.fsigma8`; table in
+`cosmosims/data/fsigma8_gold2017.csv`). f σ8 needs a `sigma8` parameter; the growth is the linear ODE for the model's
+E(z), matter dilution and an optional scale-independent G_eff(a). Their ΛCDM numbers are reproduced (χ² 11.8 at the
+best fit, 22.8 at Planck15; STATUS.md D1b). `cs.growth` gives D, f and f σ8 for scale-dependent models.

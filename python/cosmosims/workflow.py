@@ -199,7 +199,7 @@ def simulate_model(path, n=128, box=256.0, z=0.0, seed=1, steps=100, paired=Fals
         if tag == "lcdm" and field == "symmetron":
             sy = cs.Symmetron(cs.Gravity(cos, **kw), L_C=lc, z_star=zstar).run_to(z=z_field)
             info["symmetron"] = {"L_C": lc, "z_star": zstar, "z": sy.z, **{k: float(v) for k, v in sy.measure().items()}}
-            out["symmetron_chi_slice"] = sy.chi[:, :, 0].astype("f4")
+            out["symmetron_chi_slice"] = sy.chi()[:, :, 0].astype("f4")
     info["seconds"] = time.time() - t0
     s = _stem(path)
     np.savez_compressed(str(s) + "_sim.npz", **out)
