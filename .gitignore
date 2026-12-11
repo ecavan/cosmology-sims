@@ -7,9 +7,9 @@ __pycache__/
 .pytest_cache/
 
 # built extension (maturin develop)
-python/cosmosims/*.so
+python/cosmology_sims/*.so
 
-# downloaded datasets (python3 -m cosmosims.likelihoods.data; default ~/.cache/cosmosims/data)
+# downloaded datasets (python3 -m cosmology_sims.likelihoods.data; default ~/.cache/cosmology-sims/data)
 data/
 
 # example and test outputs

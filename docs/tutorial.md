@@ -4,11 +4,11 @@ The whole loop in four commands, on paper one's running vacuum (RVM): the vacuum
 ρ_vac = ρ_vac0 + ν (ρ_crit(H) − ρ_crit0), and exchanges energy with matter, so matter dilutes as a^(−3(1−ν)).
 
 ```bash
-cosmosims new rvm_demo --from rvm                                  # 1. the model file
-cosmosims fit rvm_demo.py --data bao sn cmb fsigma8 --chain        # 2. fit to DESI DR2 + Pantheon+ + CMB + f sigma8
-cosmosims simulate rvm_demo.py --n 128 --box 256 --paired \
+cosmology-sims new rvm_demo --from rvm                                  # 1. the model file
+cosmology-sims fit rvm_demo.py --data bao sn cmb fsigma8 --chain        # 2. fit to DESI DR2 + Pantheon+ + CMB + f sigma8
+cosmology-sims simulate rvm_demo.py --n 128 --box 256 --paired \
                   --field symmetron --lc 3                         # 3. simulate the best fit and LCDM
-cosmosims report rvm_demo.py                                       # 4. rvm_demo_report.html / .png
+cosmology-sims report rvm_demo.py                                       # 4. rvm_demo_report.html / .png
 ```
 
 On an Apple M-series laptop the four steps take about 10 minutes together (test D5 in STATUS.md, mark 15 minutes).
@@ -16,7 +16,7 @@ On an Apple M-series laptop the four steps take about 10 minutes together (test 
 
 ## 1. The model file
 
-`cosmosims new NAME` writes `NAME.py`. With `--from rvm` it is set up for paper one's model:
+`cosmology-sims new NAME` writes `NAME.py`. With `--from rvm` it is set up for paper one's model:
 
 - `BUILTIN = "rvm"`: the fits use the built-in theory (paper one's code, including its early-universe treatment);
 - `PARAMS`: flat priors `(low, high, start)` for h, ω_b, ω_bc* (the CMB-era matter density), ν and σ8;
@@ -24,14 +24,14 @@ On an Apple M-series laptop the four steps take about 10 minutes together (test 
   `BUILTIN = None` they define the model);
 - `G_eff = None`: optionally a force law G_eff(k, a)/G for the simulation and the growth.
 
-For your own model start from `cosmosims new mymodel` (a w0wa written by hand), set `BUILTIN = None`, and edit `E`.
+For your own model start from `cosmology-sims new mymodel` (a w0wa written by hand), set `BUILTIN = None`, and edit `E`.
 Write it as a change to `L.lcdm_E(h, omega_b, omega_bc)` (ΛCDM with photons and neutrinos), so the early universe stays
 ΛCDM's: the CMB and BAO sound horizons come from a CAMB table that assumes it. See
 [Write your own model](custom_models.md) for the pieces.
 
 ## 2. Fit
 
-`cosmosims fit` runs `likelihoods.fit`: a Nelder–Mead best fit, ΛCDM on the same data for comparison, and with
+`cosmology-sims fit` runs `likelihoods.fit`: a Nelder–Mead best fit, ΛCDM on the same data for comparison, and with
 `--chain` a short emcee chain (16 walkers × 400 steps by default; raise `--nsteps` for real constraints). Data:
 
 | name | what | source |
@@ -48,11 +48,11 @@ general, scale-dependent case).
 
 ## 3. Simulate
 
-`cosmosims simulate` reads the best fits and runs the model and ΛCDM (its own best fit on the same data) from the same
+`cosmology-sims simulate` reads the best fits and runs the model and ΛCDM (its own best fit on the same data) from the same
 seed: `--paired` uses paired-and-fixed initial conditions (Angulo & Pontzen 2016), which cancels most of the cosmic
 variance in model/ΛCDM ratios. For each run it keeps a density slab, P(k), FoF haloes (b = 0.2) and spherical voids
 (`cs.find_voids`). `--field symmetron` also runs the symmetron on the ΛCDM matter (needs box/n ≤ 0.75 L_C) and reports
-its broken fraction, domains and wall area. Larger runs: `cosmosims estimate --n 256` first.
+its broken fraction, domains and wall area. Larger runs: `cosmology-sims estimate --n 256` first.
 
 ## 4. Report
 
@@ -63,8 +63,8 @@ P/P_ΛCDM, the halo mass function and the void size function of both runs.
 ## The same in Python
 
 ```python
-import cosmosims as cs
-from cosmosims import likelihoods as L
+import cosmology_sims as cs
+from cosmology_sims import likelihoods as L
 
 res = L.fit("rvm", data=["bao", "sn", "cmb", "fsigma8"], chain=True)
 print(res.summary())

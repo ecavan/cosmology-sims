@@ -1,5 +1,5 @@
 {
- "title": "cosmosims: gravity and fields-on-gravity simulations, background cosmology and likelihoods",
+ "title": "cosmology-sims: gravity and fields-on-gravity simulations, background cosmology and likelihoods",
  "upload_type": "software",
  "creators": [
   {
@@ -14,6 +14,16 @@
   "dark energy",
   "running vacuum",
   "DESI",
-  "N-body", "scalar fields"
+  "N-body",
+  "scalar fields"
+ ],
+ "version": "2.1.0",
+ "related_identifiers": [
+  {
+   "identifier": "10.5281/zenodo.24347604",
+   "relation": "isNewVersionOf",
+   "scheme": "doi",
+   "resource_type": "software"
+  }
  ]
 }

@@ -10,9 +10,9 @@ Marks (fixed 2026-12-11 before the run): Union3 median 0.356 +- 0.0005 and chi2_
 0.352 +- 0.0005. (The instructor's criterion: one published number within its rounding per data set.)"""
 import sys
 import numpy as np
-from cosmosims._core import Background
-from cosmosims.likelihoods.data import fetch_all, load_sn
-from cosmosims.likelihoods.core import SnLikelihood
+from cosmology_sims._core import Background
+from cosmology_sims.likelihoods.data import fetch_all, load_sn
+from cosmology_sims.likelihoods.core import SnLikelihood
 
 fetch_all()
 H, OB = 0.6736, 0.02237

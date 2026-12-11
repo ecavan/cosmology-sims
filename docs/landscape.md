@@ -1,4 +1,4 @@
-# Landscape: cosmosims and related codes (checked 2026-12-08)
+# Landscape: cosmology-sims and related codes (checked 2026-12-08)
 
 Sources:
 - **Repositories:** licence and activity come from the GitHub API (`gh api repos/…`: `license.spdx_id`, `pushed_at`,
@@ -23,17 +23,17 @@ Sources:
 | [FML](https://github.com/HAWinther/FML) | C++17, make + FFTW/GSL (MPI, OpenMP, HDF5, Lua optional) | serial → MPI | PM/COLA with f(R), DGP, symmetron, dilaton, JBD, Galileons, Horndeski, coupled DE (quasi-static; exact multigrid or approximate screening), massive neutrinos, lightcones, halo/void finders, Boltzmann solver; Gadget/RAMSES I/O ([README](https://github.com/HAWinther/FML)) | GPL-3.0 | no GitHub release (tags); push 2026-12-08 |
 | [Hi-COLA](https://github.com/Hi-COLACode/Hi-COLA) | Python front (`pip install hicola-frontend`) + C++17 back end from FML; conda `hi-cola` | serial, MPI optional | reduced-Horndeski Lagrangian in, screened fifth force out (Vainshtein, K-mouflage) ([paper](https://arxiv.org/abs/2209.01666)) | GPL-3.0 | release first_release (2023-04-18); push 2026-12-07 |
 
-**Where cosmosims sits.**
+**Where cosmology-sims sits.**
 - Among the public codes found, none evolves a **dynamic** (second order in time) scalar field on an **evolving N-body
   density**. ISIS's non-static version does, but its code is not public, and the other modified-gravity codes are
   quasi-static.
 - CosmoLattice is fully dynamic but has no matter particles.
-- cosmosims' closest neighbours for students and laptops are JaxPM, pmwd (Python, differentiable, GPU) and FML /
+- cosmology-sims' closest neighbours for students and laptops are JaxPM, pmwd (Python, differentiable, GPU) and FML /
   Hi-COLA (broad modified-gravity sets, C++).
 
-## a) What others have that cosmosims lacks
+## a) What others have that cosmology-sims lacks
 
-Ranked by usefulness to cosmosims' audience (laptop users, students, quick tests before cluster runs), with a rough
+Ranked by usefulness to cosmology-sims' audience (laptop users, students, quick tests before cluster runs), with a rough
 effort estimate.
 
 | # | Feature | Who has it | Usefulness | Effort |
@@ -45,9 +45,9 @@ effort estimate.
 | 5 | Differentiable simulation / GPU | pmwd, JaxPM | medium (inference users) | high (a different architecture) |
 | 6 | Subhaloes / merger trees | Gadget-4 | low–medium (PM resolution limits it) | high |
 | 7 | AMR / tree gravity, hydro | RAMSES, Gadget-4 | low for this audience (that is what the big codes are for) | very high; not a goal |
-| 8 | MPI clusters | FastPM, RAMSES, Gadget-4, FML, CosmoLattice | low (cosmosims targets one machine) | high |
+| 8 | MPI clusters | FastPM, RAMSES, Gadget-4, FML, CosmoLattice | low (cosmology-sims targets one machine) | high |
 
-## b) What cosmosims has that each lacks
+## b) What cosmology-sims has that each lacks
 
 - **CosmoLattice:** matter particles / PM gravity; fields on an evolving matter density; halo finding; likelihoods.
 - **pmwd, JaxPM:**
@@ -70,7 +70,7 @@ effort estimate.
 
 ## c) Possible upstream contributions
 
-| cosmosims piece | Candidate upstream | Maintainer (from their pages) | Contribution policy |
+| cosmology-sims piece | Candidate upstream | Maintainer (from their pages) | Contribution policy |
 |---|---|---|---|
 | Dynamic (non-quasi-static) scalar field on a PM density, with wall/domain measurements | FML ([repo](https://github.com/HAWinther/FML)) | Hans Winther | CONTRIBUTING.md: "Contributions are welcome!"; outside PRs merged |
 | Same, as a particle coupling for lattice fields | CosmoLattice ([repo](https://github.com/cosmolattice/cosmolattice)) | Figueroa, Florio, Torrentí et al. | no CONTRIBUTING; merged PRs from core members only: ask first |

@@ -1,6 +1,6 @@
 # Saving runs and memory
 
-`cs.save(path, arrays, settings)` writes `path.npz` and `path.json`. The JSON holds the settings, the cosmosims
+`cs.save(path, arrays, settings)` writes `path.npz` and `path.json`. The JSON holds the settings, the cosmology-sims
 version, the git commit of the build (`cs.__git_hash__`) and the time. `cs.load(path)` returns `(arrays, meta)`.
 `Gravity.save` and `Symmetron.save` call it.
 

@@ -3,7 +3,7 @@ import math
 
 import numpy as np
 
-import cosmosims as cs
+import cosmology_sims as cs
 
 
 def test_constant_potential_runs_as_lcdm():

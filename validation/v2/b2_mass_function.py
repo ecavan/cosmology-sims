@@ -4,8 +4,8 @@ d log10 N = 0.25 starting at N = 100 particles, among bins with at least 25 halo
 A PM code with a 1 Mpc/h mesh under-resolves small haloes, so this is a sanity check, not a precision test."""
 import sys, time
 import numpy as np
-import cosmosims as cs
-from cosmosims.halos import find_halos, sheth_tormen
+import cosmology_sims as cs
+from cosmology_sims.halos import find_halos, sheth_tormen
 
 t = time.time()
 cosmo = cs.Cosmology()

@@ -4,7 +4,7 @@ strictly as the start moves earlier. np = 128, box 256 Mpc/h, seed 1, steps of e
 Diagnostic (not a pass mark): each start against a 2LPT reference started at z = 99."""
 import math, sys, time
 import numpy as np
-import cosmosims as cs
+import cosmology_sims as cs
 
 cosmo, n, box = cs.Cosmology(), 128, 256.0
 kmax = math.pi * n / box / 2

@@ -7,8 +7,8 @@ Pass mark (fixed before the run): within 2 % in every such shell at a = 0.1, 0.2
 GR (beta = 0) is run as a control and reported, not part of the mark."""
 import sys, time
 import numpy as np
-import cosmosims as cs
-from cosmosims import _core
+import cosmology_sims as cs
+from cosmology_sims import _core
 
 n, box, a0, outs = 128, 1024.0, 0.02, [0.1, 0.25, 0.5]
 # force deconvolution: 2 (default; the original B4.2 run) or 3 (exact linear response, added after B4.2 failed)

@@ -1,4 +1,4 @@
-"""Compare the background crate's (cosmosims-background, bg_table) distances with astropy and CLASS for flat ΛCDM and CPL; exits non-zero on a mismatch."""
+"""Compare the background crate's (cosmology-sims-background, bg_table) distances with astropy and CLASS for flat ΛCDM and CPL; exits non-zero on a mismatch."""
 import io
 import subprocess
 import sys

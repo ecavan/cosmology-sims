@@ -11,4 +11,4 @@ matter anchored at high z), `fit_cpl()`. Models: `lcdm`, `cpl` (w0, wa), `rvm` (
 For the simulations: `growth(a)` (flat ΛCDM, D(1) = 1) and `linear_pk(k, z)` (Eisenstein & Hu 1998 no-wiggle
 transfer function, normalised to σ8).
 
-The raw binding is `cosmosims._core.Background`, with the same methods as paper one's `cosmo_bg.Cosmology`.
+The raw binding is `cosmology_sims._core.Background`, with the same methods as paper one's `cosmo_bg.Cosmology`.

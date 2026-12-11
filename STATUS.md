@@ -13,8 +13,8 @@ Machine for the numbers below: Apple M-series laptop, 14 cores, 48 GB.
 | Particle-mesh gravity | `cs.Gravity` (Zel'dovich or 2LPT starts), `cs.power_spectrum` | A3, B1 |
 | Symmetron on the PM density; φ⁴ lattice | `cs.Symmetron`, `cs.Lattice` | A4 |
 | Linear fields | `crates/fields`, `linfield` | A5 |
-| Likelihoods | `cosmosims.likelihoods` (DESI DR2 BAO, SN Ia, compressed CMB; emcee) | A6, published ΛCDM |
-| Haloes | `cs.find_halos`, `cosmosims.halos` (Watson 2013, Sheth-Tormen) | B2.1, B2.3 |
+| Likelihoods | `cosmology_sims.likelihoods` (DESI DR2 BAO, SN Ia, compressed CMB; emcee) | A6, published ΛCDM |
+| Haloes | `cs.find_halos`, `cosmology_sims.halos` (Watson 2013, Sheth-Tormen) | B2.1, B2.3 |
 | Gadget-2 export | `Gravity.save_gadget` | B3 |
 | Modified gravity, linear | `Gravity(mg=...)`: generic Yukawa, linear f(R), linearised Hu-Sawicki | B4.1, B4.3, B4.4 |
 | Chameleon and dilaton | `cs.ScreenedField` | B5.1, B5.2, B5.4 |
@@ -27,19 +27,19 @@ Machine for the numbers below: Apple M-series laptop, 14 cores, 48 GB.
 | **v2.1:** your own screened potential | `ScreenedField(n, dx, "custom", (phi, dV, dA))` | C1c |
 | **v2.1:** fit your own E(z) | `likelihoods.fit(factory, params, data=...)` | C1d |
 | **v2.1:** comparison figure | `cs.compare(sims, labels)`, example 14 | C2 |
-| **v2.1:** `cosmosims` command | `demo`, `run`, `compare`, `estimate` | C3, C5 |
+| **v2.1:** `cosmology-sims` command | `demo`, `run`, `compare`, `estimate` | C3, C5 |
 | **v2.1:** long runs | `run_to(progress=, checkpoint_dir=, checkpoint_every=)`, `Gravity.resume(path)` | C4 |
 | **2nd list:** linear growth for any model | `cs.growth(cosmo, k, z, mg=)`: D, f, f σ8 | D1a |
 | **2nd list:** f σ8 data; fits to any data mix, built-in or own model | `likelihoods.fit(model, data=["bao", "sn", "cmb", "fsigma8"])`, Gold-2017 table in the package | D1b, D1c |
 | **2nd list:** paired-and-fixed initial conditions | `Gravity(fixed=, paired=)`, `cs.run_paired` | D2 (FAIL, see below) |
 | **2nd list:** voids | `cs.find_voids` (Padilla et al. 2005), size function, stacked profile; `cs.compare(voids=True)`; example 15 | D3 |
 | **2nd list:** COLA | `Gravity(method="cola", steps=20)` | D4 (FAIL as run, see below) |
-| **2nd list:** workflows | `cosmosims new / fit / simulate / report`; docs/tutorial.md | D5 |
+| **2nd list:** workflows | `cosmology-sims new / fit / simulate / report`; docs/tutorial.md | D5 |
 | **3rd list:** SN sets, optional priors, citations | `sn="pantheon+" \| "union3" \| "des5y"`; `fit(priors=["h0_shoes", "bbn"])` (off by default); sources listed by `fit` and the report | E2a, E2c, E2d |
 | **3rd list:** quintessence | `Cosmology(V=, dV=, phi_i=)`: background field, w(z), E(z), growth, simulations | E3 |
 | **3rd list:** redshift space | `cs.rsd_multipoles(sim)`: P0, P2 (plane-parallel), Kaiser prediction | E4 |
 
-No `cosmosims.experimental`. Examples 01-14 each write one PNG (`docs/gallery/`). Docs: [Write your own model](docs/custom_models.md), [Which model does what](docs/models.md).
+No `cosmology_sims.experimental`. Examples 01-14 each write one PNG (`docs/gallery/`). Docs: [Write your own model](docs/custom_models.md), [Which model does what](docs/models.md).
 
 ## Tests
 
@@ -87,7 +87,7 @@ Each pass mark was fixed before its test ran. Details, diagnoses and the runs be
 | C1c | chameleon (n 1, λ 1, κ 1) given as tables of V′, A′ vs built-in, Gaussian bump on 32³ | 1e-6 | **PASS** (`tests/test_custom.py`) |
 | C1d | `likelihoods.fit` with a user-written w0wa E(z) vs paper one's w0wa best fit (v1.0.1 results/flipped_fit_pantheon+.json), DESI DR2 + Pantheon+ + CMB | χ² within 0.02, Δχ² vs ΛCDM within 0.05, each parameter within ~0.3σ (fixed before the run) | **PASS**: parameters within 2e-6, χ² 1396.0985 (paper one 1396.0985), Δχ² 7.1671 (7.1671); ΔAIC −3.17 (`validation/v2/c1d_fit_user_w0wa.py`, 76 s with a short chain) |
 | C2 | `cs.compare` writes the figure; refuses runs of different size | runs | **PASS** (`tests/test_cli.py`; example 14) |
-| C3 | `cosmosims demo`, `run`, `compare`, `estimate` | run, write their files | **PASS** (`tests/test_cli.py`) |
+| C3 | `cosmology-sims demo`, `run`, `compare`, `estimate` | run, write their files | **PASS** (`tests/test_cli.py`) |
 | C4 | stop at z = 1 with a checkpoint, `Gravity.resume`, continue to z = 0: GR, Yukawa, user G_eff, f(R), nDGP | bitwise vs running on | **PASS**, all five (positions and momenta; the f(R) / nDGP solver fields are saved) |
 | C5 | memory and time estimates vs measurements (gravity, 2 threads, 11 steps) | — | memory: measured 0.24 / 1.71 / 10.73 GB at 128³ / 256³ / 512³; estimate 0.15 GB + 82 B per particle (−10 % / +4 % at 256³ / 512³; 1024³ ≈ 88 GB; the old 150 GB added the start-up transient to the live set; the 112 GB measured at 1024³ is the symmetron run). Time from 64³ and 128³ probes: 61 s vs 64 s measured at 256³, 542 s vs 526 s at 512³ |
 
@@ -127,8 +127,8 @@ Marks fixed before the runs. Reference numbers only from sources opened (arXiv s
 | E2a | Union3 and DES-SN5YR (`sn="union3"`, `"des5y"`). Our compressed CMB is not the DESI DR2 paper's full CMB (its BAO+CMB+SN w0wa rows, arXiv:2503.14738 tab:cosmo_constraints), so each SN paper's own SN-only flat-ΛCDM Ω_m: Union3 (Rubin et al. 2023, arXiv:2311.12098, tab:cosmoconstraints) Ω_m = 0.356 +0.028 −0.026, χ² = 24.0; DES-SN5YR (arXiv:2401.02929, Sec. 1) 0.352 ± 0.017 | instructor: one number per set within its rounding; mine (fixed before): Union3 median ± 0.0005 **and** χ² ± 0.05, DES mean ± 0.0005 | **PASS** (ruling 2026-12-11) on the instructor's criterion: Union3 χ²_min 23.96 (24.0), best fit Ω_m 0.3560; DES-SN5YR mean 0.3524 ± 0.0169. My combined mark **FAIL**: Union3 median 0.3567 (+0.0276 −0.0265) vs 0.356 (`validation/v2/e2a_sn_sets.py`) |
 | E2b | cosmic chronometers H(z) | reproduce a published number | **not shipped**: Moresco et al. 2022 (Living Rev. Rel., arXiv:2201.07241) table tab:CC1 (32 points, diagonal errors) and tab:CC2 (CC-only flat ΛCDM H0 = 66.5 ± 5.4, Ω_m = 0.34 +0.08 −0.06). The full covariance is not printed; built from the public CCcovariance repository (gitlab.com/mmoresco/CCcovariance, commit 8814133, 15 D4000 points) in four variants, our grid posterior gives H0 = 65.6-69.0, Ω_m 0.38-0.41: not reproduced, so not shipped. Unfinished |
 | E2c | optional priors (off by default): SH0ES H0 = 73.04 ± 1.04 (Riess et al. 2022, ApJL 934, L7, abstract); BBN ω_b = 0.02218 ± 0.00055 (Schöneberg 2024, as in DESI DR2 eq. BBN_LCDM). Reproduction: DESI DR2 + BBN flat ΛCDM H0 = 68.51 ± 0.58 (DESI DR2 eq. H0_BAO+BBN) | H0 mean within 0.005, σ within 0.005 (fixed before) | **FAIL**: 68.545 ± 0.595 (0.06σ off). Found afterwards (not the mark): Ω_m 0.29772 ± 0.00863 vs the table's DESI+BBN 0.2977 ± 0.0086. Ruling 2026-12-11: BBN and SH0ES priors ship, off by default; the H0-mark FAIL stays recorded and the **recorded check is Ω_m 0.29772 vs 0.2977** (`validation/v2/e2c_bbn_prior.py`) |
-| E2d | `cosmosims fit --data ... --priors ...` and the report list the data and priors used with citations | listed | **PASS** (`tests/test_growth.py::test_fit_lists_data_and_priors`; fit JSON `citations`; report "Sources") |
-| E3 | quintessence `Cosmology(V=, dV=, phi_i=)` (cosmosims.quintessence): (a) constant V vs ΛCDM; (b) thawing V = e^(−λφ), Ω_φ0 = 0.7, w0 = −0.9, vs Scherrer & Sen 2008 (PRD 77, 083515, arXiv:0712.3450) eq. (wpred), whose stated error is δw ≲ 0.005 | (a) E within 1e-8; (b) \|Δw\| ≤ 0.005 for 0.3 ≤ a ≤ 1 (fixed before) | **PASS**: (a) 1.3e-15; (b) λ = 0.803, max \|Δw\| = 0.0029 at a = 0.64 (`validation/v2/e3_quintessence.py`). Runs in Gravity and growth (`tests/test_quintessence.py`) |
+| E2d | `cosmology-sims fit --data ... --priors ...` and the report list the data and priors used with citations | listed | **PASS** (`tests/test_growth.py::test_fit_lists_data_and_priors`; fit JSON `citations`; report "Sources") |
+| E3 | quintessence `Cosmology(V=, dV=, phi_i=)` (cosmology_sims.quintessence): (a) constant V vs ΛCDM; (b) thawing V = e^(−λφ), Ω_φ0 = 0.7, w0 = −0.9, vs Scherrer & Sen 2008 (PRD 77, 083515, arXiv:0712.3450) eq. (wpred), whose stated error is δw ≲ 0.005 | (a) E within 1e-8; (b) \|Δw\| ≤ 0.005 for 0.3 ≤ a ≤ 1 (fixed before) | **PASS**: (a) 1.3e-15; (b) λ = 0.803, max \|Δw\| = 0.0029 at a = 0.64 (`validation/v2/e3_quintessence.py`). Runs in Gravity and growth (`tests/test_quintessence.py`) |
 | E4 | redshift-space P0, P2 (`cs.rsd_multipoles`, plane-parallel) vs Kaiser (1987) with f from `cs.growth`, σ8/10, 128³, 1024 Mpc/h, k < 0.05, z = 0 | 2 % every shell (prediction averaged over the same modes, fixed before) | **PASS**: P0 0.09 %, P2 0.68 % (z = 1: 0.16 %, 0.50 %) (`validation/v2/e4_rsd.py`) |
 | E5 | `Growth.f_fs8` renamed `f_kf` (f at k_f), alias kept | — | done |
 
@@ -141,7 +141,6 @@ Marks fixed before the runs. Reference numbers only from sources opened (arXiv s
 - **Recorded FAILs** stay recorded with their diagnoses: B2.2, B4.2, B5.3, C1b(i), D2, D2b, the first D4 runs, E2c (the
   BBN H0 mark), and my stricter E2a mark.
 - **Cosmic chronometers** (E2b) not shipped (ruling 2026-12-11: stays unshipped): the published CC-only result was not reproduced.
-- **Release:** tag v2.0.0 (local only) waits for Zenodo; PyPI publishing waits for trusted publishing
-  ([docs/release_checklist.md](docs/release_checklist.md)).
+- **Release:** v2.1.0, released as `cosmology-sims` (renamed 2026-12-11: PyPI has an active "CosmoSim"; import `cosmology_sims`, command `cosmology-sims` / `csims`). PyPI publishing waits for trusted publishing ([docs/release_checklist.md](docs/release_checklist.md)).
 - `crates/fields/src/lattice_src.rs`: an untracked scratch copy, excluded locally (`.git/info/exclude`), not part of
   the build.

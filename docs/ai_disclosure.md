@@ -1,6 +1,6 @@
 # AI usage disclosure (draft for the instructor's review)
 
-**Tools used.** cosmosims v2 was developed with Claude, a large language model by Anthropic, used through Claude Code
+**Tools used.** cosmology-sims v2 was developed with Claude, a large language model by Anthropic, used through Claude Code
 (an agentic command-line tool that reads and edits files and runs commands in the repository). The model versions
 are recorded in the commit trailers ("Co-Authored-By: Claude …").
 

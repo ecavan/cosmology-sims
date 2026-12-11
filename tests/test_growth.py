@@ -3,11 +3,11 @@ import numpy as np
 import pytest
 from scipy.optimize import minimize
 
-import cosmosims as cs
-from cosmosims import _core
-from cosmosims.gravity import _core_mg
-from cosmosims.growth import A_INIT, _path
-from cosmosims.likelihoods.fsigma8 import chi2_fs8, growth_fs8
+import cosmology_sims as cs
+from cosmology_sims import _core
+from cosmology_sims.gravity import _core_mg
+from cosmology_sims.growth import A_INIT, _path
+from cosmology_sims.likelihoods.fsigma8 import chi2_fs8, growth_fs8
 
 
 def test_lcdm_growth_rate_vs_omega_m_055():
@@ -60,7 +60,7 @@ def test_gold2017_lcdm_best_fit():
 
 
 def test_fit_lists_data_and_priors():
-    from cosmosims.likelihoods.fit import citations
+    from cosmology_sims.likelihoods.fit import citations
     c = citations(["bao", "union3", "cmb", "fsigma8"], ["bbn"])
     assert any("DESI DR2 BAO" in x for x in c) and any("Union3" in x for x in c) and any("Gold-2017" in x for x in c)
     assert any("BBN" in x for x in c) and len(c) == 5

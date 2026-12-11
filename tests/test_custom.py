@@ -5,7 +5,7 @@ import math
 import numpy as np
 import pytest
 
-import cosmosims as cs
+import cosmology_sims as cs
 
 KW = dict(n=32, box=64, seed=1, steps=40, threads=2)
 COSMO = cs.Cosmology()
@@ -36,7 +36,7 @@ def test_mg_table_reproduces_yukawa():
 def test_mg_user_table_resampled():
     """A ("table", k, a, G) input is resampled to the core's grid within 1e-6 of the formula for a_init <= a <= 1.
     (A run's positions amplify such differences in the nonlinear regime, so they are not the mark here.)"""
-    from cosmosims.gravity import mg_table, MG_NA, MG_NK
+    from cosmology_sims.gravity import mg_table, MG_NA, MG_NK
     k = np.geomspace(1e-3, 20, 2000)
     a = np.geomspace(0.01, 1.5, 1000)
     got = np.array(mg_table(("table", k, a, np.array([_yukawa(k, x) for x in a])), 32, 64, 0.02)[6]).reshape(MG_NA, MG_NK)

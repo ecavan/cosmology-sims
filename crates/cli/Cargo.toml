@@ -1,11 +1,11 @@
 [package]
-name = "cosmosims-cli"
+name = "cosmology-sims-cli"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 description = "Command-line runs: pm (particle mesh), symm (symmetron on PM or lognormal density)"
 
 [dependencies]
-gravity = { package = "cosmosims-gravity", path = "../gravity" }
-analysis = { package = "cosmosims-analysis", path = "../analysis" }
-fields = { package = "cosmosims-fields", path = "../fields" }
+gravity = { package = "cosmology-sims-gravity", path = "../gravity" }
+analysis = { package = "cosmology-sims-analysis", path = "../analysis" }
+fields = { package = "cosmology-sims-fields", path = "../fields" }

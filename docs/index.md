@@ -1,4 +1,4 @@
-# cosmosims documentation
+# cosmology-sims documentation
 
 Gravity and fields-on-gravity simulations on a laptop: particle-mesh N-body, scalar fields on the evolving matter
 density, modified gravity, haloes, background cosmology and likelihoods. Rust core, Python front.

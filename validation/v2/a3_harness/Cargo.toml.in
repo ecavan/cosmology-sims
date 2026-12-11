@@ -4,8 +4,8 @@ version = "0.1.0"
 edition = "2021"
 [dependencies]
 kz3d = { path = "KZ3D_PATH" }
-gravity = { package = "cosmosims-gravity", path = "../../../crates/gravity" }
-analysis = { package = "cosmosims-analysis", path = "../../../crates/analysis" }
+gravity = { package = "cosmology-sims-gravity", path = "../../../crates/gravity" }
+analysis = { package = "cosmology-sims-analysis", path = "../../../crates/analysis" }
 [workspace]
 [profile.release]
 opt-level = 3

@@ -7,11 +7,11 @@ Mark (fixed 2026-12-11 before the run): posterior mean H0 within 0.005 of 68.51 
 (The SH0ES H0 prior, Riess et al. 2022, 73.04 +- 1.04, is a stored number only; it needs no reproduction.)"""
 import sys, time
 import numpy as np
-from cosmosims.likelihoods.data import fetch_all, load_desi_dr2
-from cosmosims.likelihoods.core import bao_theory
-from cosmosims.likelihoods.early import early
-from cosmosims.likelihoods.models import cosmology as bg
-from cosmosims.likelihoods.fit import PRIORS_GAUSS
+from cosmology_sims.likelihoods.data import fetch_all, load_desi_dr2
+from cosmology_sims.likelihoods.core import bao_theory
+from cosmology_sims.likelihoods.early import early
+from cosmology_sims.likelihoods.models import cosmology as bg
+from cosmology_sims.likelihoods.fit import PRIORS_GAUSS
 
 fetch_all()
 bao = load_desi_dr2()

@@ -200,3 +200,5 @@ B5.3 (KW04 outside its validity).
 - Is `cosmosims` free on PyPI? Not checked; nothing is published.
 - Paper one's DOI: 10.5281/zenodo.24347604 (given by the instructor 2026-12-08), now in the README.
 - Python 3.14 (the Homebrew default) was not used for the tests. The venvs use 3.13 (uv). The wheel is abi3 (≥ 3.9).
+
+**Rename (2026-12-11, v2.1.0):** PyPI already has an active "CosmoSim", so the package is now distributed as `cosmology-sims`, imported as `cosmology_sims` (`import cosmology_sims as cs`), with the command `cosmology-sims` (alias `csims`); the text above keeps the old name as written.

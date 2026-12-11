@@ -1,13 +1,13 @@
-"""The `cosmosims` command: demo, run, compare, estimate.
+"""The `cosmology-sims` command: demo, run, compare, estimate.
 
-    cosmosims demo                                  # 64^3 GR run; a window if there is a display, else a PNG
-    cosmosims run --model fofr --n 128 --box 256 --z 0 --out runs/f5
-    cosmosims compare --models gr,yukawa,fofr,ndgp --n 64 --box 128 --out compare.png
-    cosmosims estimate --model ndgp --n 512          # memory and time for this machine
-    cosmosims new mymodel [--from rvm]               # a model file to edit (docs/tutorial.md)
-    cosmosims fit mymodel.py --data bao sn cmb fsigma8 [--chain]
-    cosmosims simulate mymodel.py --n 128 --box 256 [--paired] [--field symmetron]
-    cosmosims report mymodel.py                      # mymodel_report.html / .png
+    cosmology-sims demo                                  # 64^3 GR run; a window if there is a display, else a PNG
+    cosmology-sims run --model fofr --n 128 --box 256 --z 0 --out runs/f5
+    cosmology-sims compare --models gr,yukawa,fofr,ndgp --n 64 --box 128 --out compare.png
+    cosmology-sims estimate --model ndgp --n 512          # memory and time for this machine
+    cosmology-sims new mymodel [--from rvm]               # a model file to edit (docs/tutorial.md)
+    cosmology-sims fit mymodel.py --data bao sn cmb fsigma8 [--chain]
+    cosmology-sims simulate mymodel.py --n 128 --box 256 [--paired] [--field symmetron]
+    cosmology-sims report mymodel.py                      # mymodel_report.html / .png
 """
 from __future__ import annotations
 
@@ -16,14 +16,14 @@ import math
 import os
 import sys
 import time
-from cosmosims.constants import default_threads
+from cosmology_sims.constants import default_threads
 
 MODELS = {"gr": (), "yukawa": (0.3, 0.05), "fofr": (1e-5,), "ndgp": (1.0,)}
 HELP_PARAM = "model parameters: yukawa beta,mu (default 0.3,0.05); fofr |f_R0| (1e-5); ndgp r_c H0 (1)"
 
 
 def make(model: str, cosmo, param=None, **kw):
-    import cosmosims as cs
+    import cosmology_sims as cs
     p = tuple(param) if param else MODELS[model]
     if model == "gr":
         return cs.Gravity(cosmo, **kw)
@@ -57,7 +57,7 @@ def _show_or_save(fig, out, default):
 
 
 def cmd_demo(a):
-    import cosmosims as cs
+    import cosmology_sims as cs
     t = time.time()
     sim = cs.Gravity(cs.Cosmology(), n=64, box=128, seed=a.seed, steps=60, threads=a.threads).run_to(z=0, progress=True)
     print(f"64^3 particles, 128 Mpc/h, z = 49 -> 0 in {time.time() - t:.1f} s")
@@ -66,12 +66,12 @@ def cmd_demo(a):
     sim.plot_slice(ax=ax[0])
     sim.power_spectrum().plot(vs="linear", ax=ax[1])
     fig.tight_layout()
-    _show_or_save(fig, a.out, "cosmosims_demo.png")
+    _show_or_save(fig, a.out, "cosmology_sims_demo.png")
 
 
 def cmd_run(a):
     import numpy as np
-    import cosmosims as cs
+    import cosmology_sims as cs
     sim = make(a.model, cs.Cosmology(), a.param, n=a.n, box=a.box, seed=a.seed, steps=a.steps, threads=a.threads)
     sim.run_to(z=a.z, progress=True, checkpoint_dir=a.checkpoint_dir, checkpoint_every=a.checkpoint_every)
     npz, js = sim.save(a.out)
@@ -81,7 +81,7 @@ def cmd_run(a):
 
 
 def cmd_compare(a):
-    import cosmosims as cs
+    import cosmology_sims as cs
     models = a.models.split(",")
     cosmo = cs.Cosmology()
     sims = []
@@ -90,14 +90,14 @@ def cmd_compare(a):
         sims.append(make(m, cosmo, None, n=a.n, box=a.box, seed=a.seed, steps=a.steps, threads=a.threads).run_to(z=a.z))
         print(f"{m}: {time.time() - t:.1f} s")
     fig = cs.compare(sims, [_label(m) for m in models])
-    _show_or_save(fig, a.out, "cosmosims_compare.png")
+    _show_or_save(fig, a.out, "cosmology_sims_compare.png")
 
 
 def estimate(model: str, n: int, steps: int = 200, z: float = 0.0, threads: int | None = None, param=None) -> dict:
-    """Peak memory (the measured model in cosmosims.memory) and wall time from two short timed probes on this machine
+    """Peak memory (the measured model in cosmology_sims.memory) and wall time from two short timed probes on this machine
     (64^3 and 128^3 particles, the start and a few steps each): time = fixed + c N log N, fitted to the probes, for the
     start and per step, times the number of steps to z."""
-    import cosmosims as cs
+    import cosmology_sims as cs
     mem = cs.memory_estimate("gravity", n, quiet=True)
     if model in ("fofr", "ndgp"):  # the screened solvers keep a field and solver work arrays on the mesh
         mem += 48 * n**3
@@ -135,13 +135,13 @@ def cmd_estimate(a):
 
 
 def cmd_new(a):
-    from cosmosims.workflow import new_model
+    from cosmology_sims.workflow import new_model
     p = new_model(a.name, a.preset)
-    print(f"wrote {p}: edit E(z), PARAMS (and BUILTIN, G_eff); then `cosmosims fit {p}`")
+    print(f"wrote {p}: edit E(z), PARAMS (and BUILTIN, G_eff); then `cosmology-sims fit {p}`")
 
 
 def cmd_fit(a):
-    from cosmosims.workflow import fit_model
+    from cosmology_sims.workflow import fit_model
     res = fit_model(a.model, data=a.data, chain=a.chain, nsteps=a.nsteps, nwalkers=a.nwalkers, burn=a.burn,
                     priors=a.priors)
     print(res.summary())
@@ -149,20 +149,20 @@ def cmd_fit(a):
 
 
 def cmd_simulate(a):
-    from cosmosims.workflow import simulate_model
+    from cosmology_sims.workflow import simulate_model
     _, info = simulate_model(a.model, n=a.n, box=a.box, z=a.z, seed=a.seed, steps=a.steps, paired=a.paired, field=a.field,
                              lc=a.lc, zstar=a.zstar, z_field=a.z_field, threads=a.threads)
     print(f"simulated in {info['seconds']:.0f} s" + (f"; symmetron: {info['symmetron']}" if "symmetron" in info else ""))
 
 
 def cmd_report(a):
-    from cosmosims.workflow import report
+    from cosmology_sims.workflow import report
     html, png = report(a.model)
     print(f"wrote {html} and {png}")
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="cosmosims", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(prog="cosmology-sims", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--seed", type=int, default=1)

@@ -1,8 +1,8 @@
 # Likelihoods and MCMC
 
 ```python
-from cosmosims import likelihoods as L
-L.fetch_all()                       # downloads pinned public data to $COSMOSIMS_DATA (default ~/.cache/cosmosims/data)
+from cosmology_sims import likelihoods as L
+L.fetch_all()                       # downloads pinned public data to $COSMOLOGY_SIMS_DATA (default ~/.cache/cosmology-sims/data)
 d = L.load_data("pantheon+")        # or "desy5", "union3", "dovekie"
 x, chi2 = L.best_fit("cpl", d)      # Nelder–Mead with restarts
 chain, x0, tau = L.sample("cpl", d, nwalkers=24, nsteps=3000)   # emcee
@@ -23,7 +23,7 @@ This is paper one's code (tag v1.0.1, python/p1); test A6 checks that χ² at pa
 
 `fsigma8`: the 18-point "Gold-2017" compilation (Nesseris, Pantazis & Perivolaropoulos 2017, PRD 96, 023542,
 arXiv:1703.10538) with the WiggleZ covariance and their fiducial-cosmology correction (`likelihoods.fsigma8`; table in
-`cosmosims/data/fsigma8_gold2017.csv`). f σ8 needs a `sigma8` parameter; the growth is the linear ODE for the model's
+`cosmology_sims/data/fsigma8_gold2017.csv`). f σ8 needs a `sigma8` parameter; the growth is the linear ODE for the model's
 E(z), matter dilution and an optional scale-independent G_eff(a). Their ΛCDM numbers are reproduced (χ² 11.8 at the
 best fit, 22.8 at Planck15; STATUS.md D1b). `cs.growth` gives D, f and f σ8 for scale-dependent models.
 
@@ -33,5 +33,5 @@ best fit, 22.8 at Planck15; STATUS.md D1b). `cs.growth` gives D, f and f σ8 for
 al. 2023, DES-SN5YR of DES Collaboration 2024; M profiled). Each reproduces its paper's SN-only flat-ΛCDM result
 (STATUS.md E2a). Optional Gaussian priors, off by default: `priors=["h0_shoes"]` (H0 = 73.04 ± 1.04, Riess et al. 2022)
 and `priors=["bbn"]` (ω_b = 0.02218 ± 0.00055, Schöneberg 2024 as used by DESI DR2; see STATUS.md E2c for its check).
-`fit` and the `cosmosims` report list every data set and prior used with its source. Cosmic chronometers are not
+`fit` and the `cosmology-sims` report list every data set and prior used with its source. Cosmic chronometers are not
 included: the published CC-only fit was not reproduced (E2b).

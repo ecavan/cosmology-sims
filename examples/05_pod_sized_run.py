@@ -6,8 +6,8 @@ estimate against grid size); with --go it runs.
 import sys
 import matplotlib
 matplotlib.use("Agg")
-import cosmosims as cs
-from cosmosims.plotting import subplots
+import cosmology_sims as cs
+from cosmology_sims.plotting import subplots
 
 N, BOX = 1024, 512.0
 ns = [64, 128, 256, 512, 1024]

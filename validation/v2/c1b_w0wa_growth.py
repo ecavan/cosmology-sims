@@ -7,7 +7,7 @@ Pass mark (fixed by the instructor before the run): within 0.5 % in every shell,
 Unmarked diagnostic: the same for the running vacuum, nu = 0.02 (matter diluting as a^-3(1 - nu))."""
 import sys, time
 import numpy as np
-import cosmosims as cs
+import cosmology_sims as cs
 
 n, box, a0, outs = 128, 1024.0, 0.02, [0.25, 0.5, 1.0]
 lcdm = cs.Cosmology(sigma8=0.0811)

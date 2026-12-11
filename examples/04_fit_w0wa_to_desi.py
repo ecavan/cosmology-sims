@@ -1,11 +1,11 @@
 """Fit w0wa (CPL) and LCDM to DESI DR2 BAO + Pantheon+ + the compressed CMB prior, then a short emcee run
-(about 2 min; downloads the public data once, about 30 MB, to $COSMOSIMS_DATA or ~/.cache/cosmosims/data).
+(about 2 min; downloads the public data once, about 30 MB, to $COSMOLOGY_SIMS_DATA or ~/.cache/cosmology-sims/data).
 Writes 04_fit_w0wa_to_desi.png: the w0-wa posterior samples and the best-fit w(z)."""
 import matplotlib
 matplotlib.use("Agg")
 import numpy as np
-from cosmosims.plotting import subplots
-from cosmosims import likelihoods as L
+from cosmology_sims.plotting import subplots
+from cosmology_sims import likelihoods as L
 
 L.fetch_all()
 d = L.load_data("pantheon+")

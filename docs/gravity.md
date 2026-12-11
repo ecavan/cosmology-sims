@@ -35,7 +35,7 @@ Redshift space: `cs.rsd_multipoles(sim, los=2)` returns P0, P2 (plane-parallel, 
 real-space P, with `kaiser(f)` the linear prediction over the same modes (STATUS.md E4: within 0.7 % at σ8/10).
 
 Long runs: `run_to(z, progress=True, checkpoint_dir="ck", checkpoint_every=10)` and `cs.Gravity.resume("ck")`
-(bitwise, all gravity classes). Threads: all cores by default, or `threads=` / `COSMOSIMS_THREADS`.
+(bitwise, all gravity classes). Threads: all cores by default, or `threads=` / `COSMOLOGY_SIMS_THREADS`.
 
 Output: `positions()`, `density(n, r_s)` (1 + δ, Gaussian-filtered), `power_spectrum()` (TSC window divided out),
 `plot_slice()`, `save(path)`.

@@ -8,8 +8,8 @@ matplotlib.use("Agg")
 import importlib.util
 from pathlib import Path
 import numpy as np
-import cosmosims as cs
-from cosmosims.plotting import log_ticks, subplots
+import cosmology_sims as cs
+from cosmology_sims.plotting import log_ticks, subplots
 
 FR0 = 1e-5
 csv = Path(__file__).resolve().parents[1] / "validation" / "v2" / "b7_2_emantis_pk.csv"

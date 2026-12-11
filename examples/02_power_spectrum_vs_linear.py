@@ -5,8 +5,8 @@ free of cosmic variance (same white noise), against the input ratio. Writes 02_p
 import importlib.util
 import matplotlib
 matplotlib.use("Agg")
-import cosmosims as cs
-from cosmosims.plotting import log_ticks, subplots
+import cosmology_sims as cs
+from cosmology_sims.plotting import log_ticks, subplots
 
 cosmo = cs.Cosmology()
 kw = dict(n=128, box=512, seed=2, steps=150)

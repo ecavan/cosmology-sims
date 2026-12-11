@@ -1,10 +1,10 @@
-"""A2: cosmosims._core.Background against cosmo-bg from cosmology-sims main (the `cosmo_bg` module built from it).
+"""A2: cosmology_sims._core.Background against cosmo-bg from cosmology-sims main (the `cosmo_bg` module built from it).
 Pass mark (fixed before the run): max relative difference < 1e-12 for E(z), D_M, D_H, D_L, D_V, w_eff and the CPL fit,
 200 redshifts, 4 models.    python3 a2_background.py   (needs both modules importable)"""
 import sys
 import numpy as np
 import cosmo_bg
-from cosmosims import _core
+from cosmology_sims import _core
 
 zs = list(np.concatenate([np.geomspace(1e-3, 1100.0, 199), [0.0]]))
 zw = [z for z in zs if 0 < z <= 10]

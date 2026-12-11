@@ -4,8 +4,8 @@ r_c H0 = 1 and 5, 64^3 particles in a 128 Mpc/h box from the same initial condit
 import matplotlib
 matplotlib.use("Agg")
 import numpy as np
-import cosmosims as cs
-from cosmosims.plotting import log_ticks, subplots
+import cosmology_sims as cs
+from cosmology_sims.plotting import log_ticks, subplots
 
 
 cosmo = cs.Cosmology()

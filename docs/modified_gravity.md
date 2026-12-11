@@ -1,7 +1,7 @@
 # Modified gravity: Yukawa and linear f(R)
 
 ```python
-from cosmosims.modified_gravity import linear_growth
+from cosmology_sims.modified_gravity import linear_growth
 sim = cs.Gravity(cosmo, n=128, box=512, mg=("yukawa", 1.0, 0.05)).run_to(z=0)
 ```
 
@@ -22,7 +22,7 @@ instructor). B4.3 (σ8/10, paired P_MG/P_GR vs the linear-theory ratio, k < 0.05
 
 Also available: `mg=("hs", fr0)`, the linearised Hu–Sawicki form with its scale-factor-dependent scalaron mass,
 m²(a) = R̄(a)/(6|f̄_R(a)|) (test B4.4). Screened Hu–Sawicki is `cs.FofRGravity`.
-`cosmosims.modified_gravity.g_eff(cosmo, mg, k, a)` returns G_eff/G. Example 09 draws the Yukawa force law for two choices of (β, μ)
+`cosmology_sims.modified_gravity.g_eff(cosmo, mg, k, a)` returns G_eff/G. Example 09 draws the Yukawa force law for two choices of (β, μ)
 and simulates the two Hu–Sawicki cases.
 
 ## MOG cosmology is not covered

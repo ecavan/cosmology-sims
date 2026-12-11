@@ -5,9 +5,9 @@ Box 1024 Mpc/h, np 128, seed 1, Zel'dovich start at a = 0.02, 120 steps to a = 0
 Pass mark (B4.3's, fixed before this run): within 0.5 % in every shell, all cases."""
 import sys, time
 import numpy as np
-import cosmosims as cs
-from cosmosims import _core
-from cosmosims.modified_gravity import linear_growth
+import cosmology_sims as cs
+from cosmology_sims import _core
+from cosmology_sims.modified_gravity import linear_growth
 
 n, box, a0, outs = 128, 1024.0, 0.02, [0.1, 0.25, 0.5]
 cosmo = cs.Cosmology(sigma8=0.0811)

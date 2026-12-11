@@ -15,7 +15,7 @@ import time
 from pathlib import Path
 
 import numpy as np
-import cosmosims as cs
+import cosmology_sims as cs
 
 n = int(sys.argv[1]) if len(sys.argv) > 1 else 512
 here = Path(__file__).resolve().parent

@@ -7,7 +7,7 @@ Also writes the corner plot of a short chain (c1d_corner.png; not part of the ma
 import json, subprocess, sys, time
 from pathlib import Path
 import numpy as np
-from cosmosims import likelihoods as L
+from cosmology_sims import likelihoods as L
 
 here = Path(__file__).resolve().parent
 ref = json.loads(subprocess.check_output(["git", "-C", str(here.parents[1]), "show", "v1.0.1:results/flipped_fit_pantheon+.json"]))

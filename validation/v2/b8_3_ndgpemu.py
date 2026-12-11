@@ -7,8 +7,8 @@ emulator's k range (k >= 0.01566 h/Mpc)."""
 import importlib.metadata as md
 import sys, time
 import numpy as np
-import cosmosims as cs
-from cosmosims import _core
+import cosmology_sims as cs
+from cosmology_sims import _core
 from nDGPemu import BoostPredictor
 
 n, box, rc = 256, 512.0, 1.0

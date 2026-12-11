@@ -1,9 +1,9 @@
 [package]
-name = "cosmosims-gravity"
+name = "cosmology-sims-gravity"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "Particle-mesh gravity, FFT and initial conditions for cosmosims"
+description = "Particle-mesh gravity, FFT and initial conditions for cosmology-sims"
 
 [lib]
 name = "gravity"

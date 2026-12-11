@@ -4,9 +4,9 @@ Writes 07_fof_halos.png."""
 import matplotlib
 matplotlib.use("Agg")
 import numpy as np
-import cosmosims as cs
-from cosmosims.halos import sheth_tormen, watson13
-from cosmosims.plotting import log_ticks, subplots
+import cosmology_sims as cs
+from cosmology_sims.halos import sheth_tormen, watson13
+from cosmology_sims.plotting import log_ticks, subplots
 
 cosmo = cs.Cosmology()
 sim = cs.Gravity(cosmo, n=128, box=256, seed=1, steps=150).run_to(z=0)

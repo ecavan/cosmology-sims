@@ -1,4 +1,4 @@
-site_name: cosmosims
+site_name: cosmology-sims
 site_description: Gravity and fields-on-gravity simulations on a laptop. Rust core, Python front.
 site_url: https://ecavan.github.io/cosmology-sims/
 repo_url: https://github.com/ecavan/cosmology-sims

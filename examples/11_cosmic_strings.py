@@ -12,8 +12,8 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import numpy as np
-import cosmosims as cs
-from cosmosims.plotting import style, WIDTH_IN
+import cosmology_sims as cs
+from cosmology_sims.plotting import style, WIDTH_IN
 
 if "--live" in sys.argv:
     n = int(sys.argv[sys.argv.index("--live") + 1])

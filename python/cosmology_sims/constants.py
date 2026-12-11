@@ -10,6 +10,6 @@ RHO_CRIT = 3 * (1e5 / MPC_M) ** 2 / (8 * math.pi * G_SI) * MPC_M**3 / MSUN_KG
 
 
 def default_threads() -> int:
-    """Threads when none are given: $COSMOSIMS_THREADS if set (e.g. to leave cores free on a shared machine), else all."""
+    """Threads when none are given: $COSMOLOGY_SIMS_THREADS if set (e.g. to leave cores free on a shared machine), else all."""
     import os
-    return int(os.environ.get("COSMOSIMS_THREADS", 0)) or os.cpu_count() or 1
+    return int(os.environ.get("COSMOLOGY_SIMS_THREADS", 0)) or os.cpu_count() or 1

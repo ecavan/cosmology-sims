@@ -10,4 +10,4 @@ maturin develop --release
 python examples/01_first_gravity_run.py      # ~10 s, writes 01_first_gravity_run.png
 ```
 
-The import name is `cosmosims`; the compiled part is `cosmosims._core`.
+The import name is `cosmology_sims`; the compiled part is `cosmology_sims._core`.

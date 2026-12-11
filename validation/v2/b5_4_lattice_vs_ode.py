@@ -11,8 +11,8 @@ import sys, time
 import numpy as np
 import scipy.sparse as sp
 import scipy.sparse.linalg as spla
-import cosmosims as cs
-from cosmosims.screened import ScreenedField
+import cosmology_sims as cs
+from cosmology_sims.screened import ScreenedField
 
 R, C, m_inf = 24.0, 14.0, 0.05
 rho_inf = m_inf ** 2 / 2; lam = rho_inf; rho_c = C * rho_inf

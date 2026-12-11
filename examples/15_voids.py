@@ -4,8 +4,8 @@ their size function and stacked profile. 128^3 particles in 256 Mpc/h at z = 0 (
 import matplotlib
 matplotlib.use("Agg")
 import numpy as np
-import cosmosims as cs
-from cosmosims.plotting import subplots
+import cosmology_sims as cs
+from cosmology_sims.plotting import subplots
 
 cosmo = cs.Cosmology()
 kw = dict(n=128, box=256, seed=1, steps=60)

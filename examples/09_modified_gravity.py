@@ -8,9 +8,9 @@ Writes 09_modified_gravity.png."""
 import matplotlib
 matplotlib.use("Agg")
 import numpy as np
-import cosmosims as cs
-from cosmosims.modified_gravity import g_eff, linear_growth
-from cosmosims.plotting import log_ticks, subplots
+import cosmology_sims as cs
+from cosmology_sims.modified_gravity import g_eff, linear_growth
+from cosmology_sims.plotting import log_ticks, subplots
 
 cosmo = cs.Cosmology()
 fig, (a1, a2) = subplots(2, 1, height=3.8)

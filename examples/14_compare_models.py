@@ -6,7 +6,7 @@ built-in Yukawa. Writes 14_compare_models.png."""
 import matplotlib
 matplotlib.use("Agg")
 import numpy as np
-import cosmosims as cs
+import cosmology_sims as cs
 
 cosmo = cs.Cosmology()
 kw = dict(n=64, box=128, seed=1, steps=60)

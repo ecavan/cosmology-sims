@@ -1,6 +1,6 @@
-"""cosmosims: gravity and fields-on-gravity simulations on a laptop (Rust core, Python front).
+"""cosmology-sims: gravity and fields-on-gravity simulations on a laptop (Rust core, Python front).
 
-    import cosmosims as cs
+    import cosmology_sims as cs
     cosmo = cs.Cosmology(h=0.674, omega_m=0.315, sigma8=0.811)
     sim = cs.Gravity(cosmo, n=128, box=256, seed=1).run_to(z=0)
     sim.power_spectrum().plot(vs="linear")

@@ -4,7 +4,7 @@
 h = cs.find_halos(sim.positions(), box=256, b=0.2, min_members=20)
 h.members, h.mass, h.centre                      # members, M_sun/h, Mpc/h
 dn, err, counts = h.mass_function(edges)         # dn/dlnM [(h/Mpc)^3], Poisson error
-from cosmosims.halos import watson13, sheth_tormen, delta_c
+from cosmology_sims.halos import watson13, sheth_tormen, delta_c
 ```
 
 The FoF groups (Davis et al. 1985) use a linking length of b times the mean interparticle spacing, with periodic

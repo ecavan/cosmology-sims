@@ -6,8 +6,8 @@ import matplotlib
 
 matplotlib.use("Agg")
 
-import cosmosims as cs
-from cosmosims.cli import estimate, main
+import cosmology_sims as cs
+from cosmology_sims.cli import estimate, main
 
 
 def test_run_writes_files(tmp_path):
@@ -39,7 +39,7 @@ def test_estimate_positive():
 
 def test_console_script_demo(tmp_path):
     out = tmp_path / "demo.png"
-    r = subprocess.run([sys.executable, "-m", "cosmosims.cli", "demo", "--threads", "2", "--out", str(out)],
+    r = subprocess.run([sys.executable, "-m", "cosmology_sims.cli", "demo", "--threads", "2", "--out", str(out)],
                        capture_output=True, text=True, timeout=600)
     assert r.returncode == 0, r.stderr
     assert out.exists()

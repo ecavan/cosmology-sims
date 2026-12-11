@@ -1,7 +1,7 @@
 # Chameleon and dilaton fields
 
 ```python
-from cosmosims import ScreenedField
+from cosmology_sims import ScreenedField
 f = ScreenedField.on_gravity(sim, "chameleon", (n, lam, kappa))
 f.solve(rho, tol)            # quasi-static: lap phi = dV_eff/dphi (Newton steps, CG inner solves)
 f.step(rho, dt, damping)     # dynamic: phi'' = lap phi - dV_eff/dphi - damping phi'

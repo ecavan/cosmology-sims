@@ -1,4 +1,4 @@
-"""CAMB early-universe quantities (r_*, z_*, r_d, z_d) tabulated on (ω_b, ω_bc): python3 -m cosmosims.likelihoods.early rebuilds the table (needs camb).
+"""CAMB early-universe quantities (r_*, z_*, r_d, z_d) tabulated on (ω_b, ω_bc): python3 -m cosmology_sims.likelihoods.early rebuilds the table (needs camb).
 
 CAMB, not CLASS, because the Planck PR4 θ* behind the CMB prior uses CAMB's z* (CLASS's differs by ≈5).
 Neutrinos: one 0.06 eV species plus N_ur = 3.044 − 1.01317, as in the DESI/Planck baseline.

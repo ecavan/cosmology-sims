@@ -1,4 +1,6 @@
-# cosmosims
+# cosmology-sims
+
+**Documentation: https://ecavan.github.io/cosmology-sims/** · `pip` name `cosmology-sims`, import `cosmology_sims`, command `cosmology-sims` (short: `csims`)
 
 Gravity and fields-on-gravity simulations on a laptop: particle-mesh N-body, scalar fields evolving on the
 particle-mesh density (with walls and domains measured), background cosmology and BAO / SN / CMB likelihoods.
@@ -9,18 +11,18 @@ one large machine, and move to Gadget or RAMSES when the idea needs them.
 
 ```bash
 pip install "git+https://github.com/ecavan/cosmology-sims"     # builds the Rust core: needs a Rust toolchain
-cosmosims demo                                                  # a 64^3 run in a few seconds
-cosmosims compare --models gr,yukawa,fofr,ndgp --out compare.png
-cosmosims estimate --model fofr --n 512                         # memory and time on this machine
-cosmosims new mymodel; cosmosims fit mymodel.py --data bao sn cmb fsigma8 --chain
-cosmosims simulate mymodel.py --n 128 --box 256 --paired; cosmosims report mymodel.py   # docs/tutorial.md
+cosmology-sims demo                                                  # a 64^3 run in a few seconds
+cosmology-sims compare --models gr,yukawa,fofr,ndgp --out compare.png
+cosmology-sims estimate --model fofr --n 512                         # memory and time on this machine
+cosmology-sims new mymodel; cosmology-sims fit mymodel.py --data bao sn cmb fsigma8 --chain
+cosmology-sims simulate mymodel.py --n 128 --box 256 --paired; cosmology-sims report mymodel.py   # docs/tutorial.md
 ```
 
 Plug in your own model ([how](docs/custom_models.md)): a force law `Gravity(cosmo, mg=lambda k, a: ...)`, an
 expansion history `Cosmology(E=lambda a: ...)`, a scalar potential `ScreenedField(n, dx, "custom", (phi, dV, dA))`, or
 a background to fit to DESI + SN + CMB with `likelihoods.fit(factory, params)`.
 
-**Docs site:** https://ecavan.github.io/cosmology-sims/ · **Docs:** [index](docs/index.md) · [gravity](docs/gravity.md) · [fields](docs/fields.md) ·
+**Docs:** [index](docs/index.md) · [gravity](docs/gravity.md) · [fields](docs/fields.md) ·
 [modified gravity](docs/modified_gravity.md) · [haloes](docs/halos.md) · [likelihoods](docs/likelihoods.md) ·
 [which model does what](docs/models.md) · [write your own model](docs/custom_models.md) · [tutorial](docs/tutorial.md) ·
 [validation and test status](STATUS.md) · [related codes](docs/landscape.md)
@@ -37,7 +39,7 @@ a background to fit to DESI + SN + CMB with `likelihoods.fit(factory, params)`.
 Each picture is made by the example of the same number in `examples/` (each about a minute or less on a laptop); captions in [docs/gallery.md](docs/gallery.md).
 
 ```python
-import cosmosims as cs
+import cosmology_sims as cs
 
 cosmo = cs.Cosmology(h=0.674, omega_m=0.315, sigma8=0.811)
 sim = cs.Gravity(cosmo, n=128, box=256, seed=1).run_to(z=0)
@@ -58,7 +60,7 @@ From source (needs Rust and Python ≥ 3.9):
 
 ```bash
 pip install maturin
-maturin develop --release          # builds cosmosims._core into the current environment
+maturin develop --release          # builds cosmology_sims._core into the current environment
 pip install matplotlib emcee       # optional: plotting, MCMC
 ```
 
@@ -70,14 +72,14 @@ pip install matplotlib emcee       # optional: plotting, MCMC
 | Gravity | `crates/gravity`, `cs.Gravity` | own FFT; Zel'dovich starts from a Gaussian field with the Eisenstein–Hu spectrum; kick-drift-kick PM, TSC; checkpoints |
 | Fields | `crates/fields`, `cs.Symmetron`, `cs.Lattice` | the symmetron on the PM density; a noisy φ⁴ lattice |
 | Analysis | `crates/analysis` | power spectra; pieces, walls and domains of a field |
-| Likelihoods | `cosmosims.likelihoods` | DESI DR2 BAO, Pantheon+ / DES-Y5 / Union3 / DES-Dovekie, compressed CMB; best fits and emcee |
+| Likelihoods | `cosmology_sims.likelihoods` | DESI DR2 BAO, Pantheon+ / DES-Y5 / Union3 / DES-Dovekie, compressed CMB; best fits and emcee |
 | 2LPT | `Gravity(..., lpt=2)` | second-order Lagrangian initial conditions |
 | Cosmic strings | `cs.Strings` | global strings on a lattice, plaquette winding finder |
 | Gadget export | `Gravity.save_gadget` | Gadget-2 format-1 snapshots |
 | Modified gravity | `Gravity(mg=...)`, `cs.FofRGravity`, `cs.NDGPGravity` | your own G_eff(k, a); generic Yukawa and linear f(R); screened Hu-Sawicki f(R); nDGP with Vainshtein screening |
 | Screened fields | `cs.ScreenedField` | chameleon and dilaton, quasi-static and dynamic |
-| Haloes | `cs.find_halos`, `cosmosims.halos` | friends-of-friends; Watson 2013 and Sheth-Tormen mass functions |
-| Command line | `cosmosims`, `crates/cli` | `cosmosims demo / run / compare / estimate`; `pm`, `symm`, `linfield` |
+| Haloes | `cs.find_halos`, `cosmology_sims.halos` | friends-of-friends; Watson 2013 and Sheth-Tormen mass functions |
+| Command line | `cosmology-sims`, `crates/cli` | `cosmology-sims demo / run / compare / estimate`; `pm`, `symm`, `linfield` |
 | Comparison | `cs.compare` | runs side by side: density, density relative to the first, P/P_first |
 
 Examples (`examples/`, each under 5 minutes on a laptop, each writes a PNG): first gravity run, power spectrum

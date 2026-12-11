@@ -4,8 +4,8 @@ that. Writes 06_2lpt_vs_zeldovich.png."""
 import math
 import matplotlib
 matplotlib.use("Agg")
-import cosmosims as cs
-from cosmosims.plotting import log_ticks, subplots
+import cosmology_sims as cs
+from cosmology_sims.plotting import log_ticks, subplots
 
 cosmo = cs.Cosmology()
 

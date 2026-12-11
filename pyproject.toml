@@ -3,7 +3,7 @@ requires = ["maturin>=1.5,<2"]
 build-backend = "maturin"
 
 [project]
-name = "cosmosims"
+name = "cosmology-sims"
 version = "2.1.0"
 description = "Gravity and fields-on-gravity simulations on a laptop: particle mesh, scalar fields, background cosmology and likelihoods. Rust core, Python front."
 readme = "README.md"
@@ -14,7 +14,8 @@ dependencies = ["numpy>=1.22", "scipy>=1.8"]
 classifiers = ["Programming Language :: Rust", "Programming Language :: Python :: 3", "Topic :: Scientific/Engineering :: Astronomy", "License :: OSI Approved :: MIT License"]
 
 [project.scripts]
-cosmosims = "cosmosims.cli:main"
+cosmology-sims = "cosmology_sims.cli:main"
+csims = "cosmology_sims.cli:main"
 
 [project.optional-dependencies]
 mcmc = ["emcee>=3"]
@@ -25,6 +26,6 @@ test = ["pytest", "emcee>=3", "matplotlib>=3.5"]
 [tool.maturin]
 manifest-path = "crates/py/Cargo.toml"
 python-source = "python"
-module-name = "cosmosims._core"
+module-name = "cosmology_sims._core"
 features = ["pyo3/extension-module"]
-include = [{ path = "python/cosmosims/data/*.npz", format = ["sdist", "wheel"] }, { path = "python/cosmosims/data/*.csv", format = ["sdist", "wheel"] }]
+include = [{ path = "python/cosmology_sims/data/*.npz", format = ["sdist", "wheel"] }, { path = "python/cosmology_sims/data/*.csv", format = ["sdist", "wheel"] }]

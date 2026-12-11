@@ -32,7 +32,7 @@ def memory_estimate(kind: str, n: int, np: int | None = None, quiet: bool = Fals
         raise ValueError(kind)
     est = float(live)
     if not quiet:
-        print(f"cosmosims memory estimate: {kind} n={n} np={np}: about {est / 1e9:.1f} GB "
+        print(f"cosmology-sims memory estimate: {kind} n={n} np={np}: about {est / 1e9:.1f} GB "
               f"(Linux; macOS may show up to 1.45x)")
     return est
 

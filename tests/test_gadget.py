@@ -8,8 +8,8 @@ import struct
 import numpy as np
 import pytest
 
-import cosmosims as cs
-from cosmosims.constants import C_KMS
+import cosmology_sims as cs
+from cosmology_sims.constants import C_KMS
 
 
 def read_gadget2_format1(path):

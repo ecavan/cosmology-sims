@@ -6,7 +6,7 @@ Marks (fixed by the instructor before the run): (1) at least 3x smaller with pai
 ensemble means agree within 2 SE of the Gaussian ensemble (SE = std / sqrt(8)) in every shell."""
 import sys, time
 import numpy as np
-import cosmosims as cs
+import cosmology_sims as cs
 
 cosmo = cs.Cosmology()
 kw = dict(n=128, box=512.0, steps=100)

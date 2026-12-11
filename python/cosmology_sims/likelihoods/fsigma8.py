@@ -1,5 +1,5 @@
 """f sigma8(z) likelihood: the "Gold-2017" compilation (Nesseris, Pantazis & Perivolaropoulos 2017, PRD 96, 023542,
-arXiv:1703.10538; 18 points, WiggleZ covariance; table and source notes in cosmosims/data/fsigma8_gold2017.csv).
+arXiv:1703.10538; 18 points, WiggleZ covariance; table and source notes in cosmology_sims/data/fsigma8_gold2017.csv).
 
 Following that paper (their eqs. "ratio" and "chi2growth"), the model is corrected for each measurement's fiducial
 cosmology: V_i = fs8_i - ratio(z_i) fs8_model(z_i), ratio = H d_A / (H_fid d_A,fid) with flat LCDM fiducials

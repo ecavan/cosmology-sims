@@ -6,7 +6,7 @@ cosmic-variance error sqrt(2 / (N_modes x 4)) is <= 0.25 % ("cosmic variance asi
 (EH no-wiggle) path is untouched by the table code (same seed, EH table vs built-in: identical to 1e-12)."""
 import sys, time
 import numpy as np
-import cosmosims as cs
+import cosmology_sims as cs
 
 n, box = 256, 512.0
 cosmo = cs.Cosmology().with_camb()

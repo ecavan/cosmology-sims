@@ -6,9 +6,9 @@ from pathlib import Path
 
 import numpy as np
 
-from cosmosims._core import Background  # noqa: E402
-from cosmosims.likelihoods.data import fetch_all, load_desi_dr2, load_pantheon_plus  # noqa: E402
-from cosmosims.likelihoods.core import SnLikelihood, bao_theory  # noqa: E402
+from cosmology_sims._core import Background  # noqa: E402
+from cosmology_sims.likelihoods.data import fetch_all, load_desi_dr2, load_pantheon_plus  # noqa: E402
+from cosmology_sims.likelihoods.core import SnLikelihood, bao_theory  # noqa: E402
 
 H_FID, OMBH2 = 0.6736, 0.02237
 

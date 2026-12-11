@@ -4,8 +4,8 @@ the ratio, which isolates the modified force. Same setup as b4_mg_linear_growth.
 k < 0.05 h/Mpc); argument: deconv (default 3)."""
 import sys
 import numpy as np
-import cosmosims as cs
-from cosmosims import _core
+import cosmology_sims as cs
+from cosmology_sims import _core
 
 DECONV = int(sys.argv[1]) if len(sys.argv) > 1 else 3
 n, box, a0, outs = 128, 1024.0, 0.02, [0.1, 0.25, 0.5]

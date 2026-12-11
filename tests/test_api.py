@@ -8,8 +8,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-import cosmosims as cs
-from cosmosims import _core
+import cosmology_sims as cs
+from cosmology_sims import _core
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -43,7 +43,7 @@ def test_gravity_run_and_save(tmp_path):
     npz, js = sim.save(tmp_path / "run")
     arrays, meta = cs.load(tmp_path / "run")
     assert np.array_equal(arrays["positions"], x)
-    assert meta["settings"]["n"] == 16 and meta["git_hash"] == cs.__git_hash__ and meta["cosmosims_version"] == cs.__version__
+    assert meta["settings"]["n"] == 16 and meta["git_hash"] == cs.__git_hash__ and meta["cosmology_sims_version"] == cs.__version__
 
 
 def test_memory_estimate_prints_over_4gb(capsys):
@@ -83,6 +83,6 @@ def test_symmetron_matches_symm_command(tmp_path):
 
 def test_delta_c_spherical_collapse():
     """delta_c for Omega = 1 equals the value Sheth & Tormen 1999 quote (1.68647, Sec. 2) to 1e-5."""
-    from cosmosims.halos import delta_c, DELTA_C_EDS
+    from cosmology_sims.halos import delta_c, DELTA_C_EDS
     assert abs(delta_c(1.0) / DELTA_C_EDS - 1) < 1e-5
     assert 1.66 < delta_c(0.315) < 1.686

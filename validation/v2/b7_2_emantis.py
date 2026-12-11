@@ -6,8 +6,8 @@ k <= 0.5 h/Mpc, restricted to the emulator's k range (k >= 0.0288 h/Mpc, its low
 import importlib.metadata as md
 import sys, time
 import numpy as np
-import cosmosims as cs
-from cosmosims import _core
+import cosmology_sims as cs
+from cosmology_sims import _core
 from emantis import FofrBoost
 
 n, box, fr0 = 256, 512.0, 1e-5

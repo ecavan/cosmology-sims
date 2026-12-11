@@ -6,7 +6,7 @@ import numpy as np
 from .data import BaoData, SnData
 
 
-def bao_theory(c: "cosmosims._core.Background", data: BaoData, r_d: float) -> np.ndarray:
+def bao_theory(c: "cosmology_sims._core.Background", data: BaoData, r_d: float) -> np.ndarray:
     """Predicted D/r_d in the data's ordering."""
     out = np.empty(len(data.z))
     for kind, f in (("DM_over_rs", c.d_m), ("DH_over_rs", c.d_h), ("DV_over_rs", c.d_v)):

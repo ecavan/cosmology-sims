@@ -7,8 +7,8 @@
     Sheth & Tormen 1999 (delta_c from flat-LCDM spherical collapse) is reported beside it, not part of the mark."""
 import sys, time
 import numpy as np
-import cosmosims as cs
-from cosmosims.halos import sheth_tormen, watson13
+import cosmology_sims as cs
+from cosmology_sims.halos import sheth_tormen, watson13
 
 t = time.time()
 cosmo = cs.Cosmology()

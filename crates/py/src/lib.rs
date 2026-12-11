@@ -1,4 +1,4 @@
-//! cosmosims._core: the Rust crates exposed to Python. The friendly API is in python/cosmosims.
+//! cosmology_sims._core: the Rust crates exposed to Python. The friendly API is in python/cosmology_sims.
 
 use ::background as bgcore;
 use bgcore::effective::{anchored_omega_m, fit_cpl, w_eff, Z_STAR};
@@ -782,6 +782,6 @@ fn _core(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(fof, m)?)?;
     m.add_function(wrap_pyfunction!(landscape, m)?)?;
     m.add("__version__", env!("CARGO_PKG_VERSION"))?;
-    m.add("__git_hash__", env!("COSMOSIMS_GIT_HASH"))?;
+    m.add("__git_hash__", env!("COSMOLOGY_SIMS_GIT_HASH"))?;
     Ok(())
 }

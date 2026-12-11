@@ -1,6 +1,6 @@
 """Fit a built-in or your own model to DESI DR2 BAO, SN Ia, the compressed CMB prior and f sigma8 (any combination).
 
-    from cosmosims import likelihoods as L
+    from cosmology_sims import likelihoods as L
 
     def w0wa(h, omega_b, omega_bc, w0, wa):
         e_lcdm, ode = L.lcdm_E(h, omega_b, omega_bc), L.omega_de(h, omega_b, omega_bc)

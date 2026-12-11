@@ -2,7 +2,7 @@
 Writes 01_first_gravity_run.png (a density slice) and 01_first_gravity_run.{npz,json} (particles + settings)."""
 import matplotlib
 matplotlib.use("Agg")
-import cosmosims as cs
+import cosmology_sims as cs
 
 cosmo = cs.Cosmology(h=0.674, omega_m=0.315, sigma8=0.811)
 sim = cs.Gravity(cosmo, n=64, box=128, seed=1, steps=100).run_to(z=0)

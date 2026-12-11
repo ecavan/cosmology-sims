@@ -2,7 +2,7 @@
 5 %), and the catalogue is the same for any thread count. Marks fixed before the runs (STATUS.md D3)."""
 import numpy as np
 
-import cosmosims as cs
+import cosmology_sims as cs
 
 N, BOX = 96, 192.0
 PLANTED = [((40.3, 50.1, 60.7), 14.0), ((140.0, 130.0, 40.0), 18.0), ((100.0, 30.0, 150.0), 10.0), ((20.0, 170.0, 170.0), 12.0)]

@@ -5,8 +5,8 @@ Pass mark (fixed before the run): P_screened / P_linear within 2 % in every shel
 GR is run too, to show the size of the f(R) effect (not part of the mark)."""
 import sys, time
 import numpy as np
-import cosmosims as cs
-from cosmosims import _core
+import cosmology_sims as cs
+from cosmology_sims import _core
 
 n, box, fr0 = 128, 512.0, 1e-4
 cosmo = cs.Cosmology()

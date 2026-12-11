@@ -7,7 +7,7 @@ reproduce (STATUS.md, tests C1a-C1d).
 ## A force law: G_eff(k, a) / G
 
 ```python
-import cosmosims as cs
+import cosmology_sims as cs
 
 def my_g(k, a):              # k: numpy array (comoving h/Mpc), a: float
     return 1 + 0.3 * (a * 0.05) ** 2 / (k**2 + (a * 0.05) ** 2)
@@ -23,7 +23,7 @@ held at its edge values outside them).
 
 - `lambda k, a: 1.0` gives GR **bitwise** (the table holds G − 1, all zeros).
 - The built-in Yukawa written as a function reproduces `mg=("yukawa", 1, 0.05)` to 3e-8 of the particle spacing (C1a).
-- Linear growth for your G_eff: `cosmosims.modified_gravity.linear_growth` takes the built-in forms; for your own,
+- Linear growth for your G_eff: `cosmology_sims.modified_gravity.linear_growth` takes the built-in forms; for your own,
   integrate D'' + (2 + dlnE/dlna) D' − (3/2) Ω_m(a) G_eff/G D = 0 (the ODE in `gravity::mg::linear_growth`).
 
 Screened theories (f(R), nDGP) need a field solved on the mesh; those are `cs.FofRGravity` and `cs.NDGPGravity`.
@@ -87,7 +87,7 @@ A chameleon given this way reproduces the built-in one to 1e-6 (C1c).
 ## A background model to fit: E(z) against DESI, SN and the CMB
 
 ```python
-from cosmosims import likelihoods as L
+from cosmology_sims import likelihoods as L
 
 def w0wa(h, omega_b, omega_bc, w0, wa):
     e, ode = L.lcdm_E(h, omega_b, omega_bc), L.omega_de(h, omega_b, omega_bc)
@@ -115,5 +115,5 @@ sim = cs.Gravity.resume("ck")      # any gravity class; pass cosmo= / mg= again 
 ```
 
 A resumed run continues bitwise as if it had not stopped, for GR, built-in and user G_eff, f(R) and nDGP (the
-screened solvers' fields are saved with the particles) (C4). `cosmosims estimate --model fofr --n 512` prints the
-memory and a time measured on your machine; `COSMOSIMS_THREADS=8` limits the default number of threads.
+screened solvers' fields are saved with the particles) (C4). `cosmology-sims estimate --model fofr --n 512` prints the
+memory and a time measured on your machine; `COSMOLOGY_SIMS_THREADS=8` limits the default number of threads.

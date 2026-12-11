@@ -1,4 +1,4 @@
-"""E3 (instructor 2026-12-11): quintessence background (cosmosims.quintessence).
+"""E3 (instructor 2026-12-11): quintessence background (cosmology_sims.quintessence).
 (a) A constant V reproduces flat LCDM: E(a) within 1e-8 for 1e-3 <= a <= 1 (Omega_m = 0.3).
 (b) Thawing quintessence vs Scherrer & Sen 2008 (PRD 77, 083515; arXiv:0712.3450), eq. (wpred): w(a) for thawing
     models with w near -1, a function of w_0 and Omega_phi0 only. Their Fig. 4 compares it with V = exp(-lambda phi) at
@@ -8,7 +8,7 @@ Marks (fixed 2026-12-11 before the run): (a) 1e-8; (b) |w_ours - w_SS08| <= 0.00
 import sys
 import numpy as np
 from scipy.optimize import brentq
-from cosmosims.quintessence import Quintessence
+from cosmology_sims.quintessence import Quintessence
 
 ok = True
 om = 0.3

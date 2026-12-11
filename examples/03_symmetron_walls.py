@@ -5,8 +5,8 @@ broken region) as a black overlay, the edge of the broken region (eps = 0) in gr
 import matplotlib
 matplotlib.use("Agg")
 import numpy as np
-import cosmosims as cs
-from cosmosims.plotting import subplots
+import cosmology_sims as cs
+from cosmology_sims.plotting import subplots
 
 cosmo = cs.Cosmology()
 sim = cs.Gravity(cosmo, n=128, box=128, seed=1, steps=211)

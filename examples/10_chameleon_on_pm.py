@@ -6,8 +6,8 @@ Left: the field relative to its value at the mean density. Right: relative to th
 import matplotlib
 matplotlib.use("Agg")
 import numpy as np
-import cosmosims as cs
-from cosmosims.plotting import subplots
+import cosmology_sims as cs
+from cosmology_sims.plotting import subplots
 
 sim = cs.Gravity(cs.Cosmology(), n=64, box=128, seed=1, steps=100).run_to(z=0)
 m_bg = 1 / 4.0

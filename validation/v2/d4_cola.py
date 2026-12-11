@@ -12,7 +12,7 @@
 Marks fixed before the run."""
 import sys, time
 import numpy as np
-import cosmosims as cs
+import cosmology_sims as cs
 
 ok = True
 c = cs.Cosmology()

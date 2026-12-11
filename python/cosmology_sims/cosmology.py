@@ -42,7 +42,7 @@ class Cosmology:
     pk_source: str = "eh-nowiggle"
     e_func: object = None           # user E(a) = H / H0 (set with Cosmology(E=...))
     matter_func: object = None      # user a^3 rho_m(a) / rho_m0 (Cosmology(matter=...))
-    quintessence: object = None     # a solved scalar-field background (Cosmology(V=, dV=, phi_i=); cosmosims.quintessence)
+    quintessence: object = None     # a solved scalar-field background (Cosmology(V=, dV=, phi_i=); cosmology_sims.quintessence)
 
     def __post_init__(self):
         if self.quintessence is not None and self.e_func is None:

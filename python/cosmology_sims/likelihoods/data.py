@@ -1,6 +1,6 @@
-"""Download (pinned upstream versions) and load the public datasets: python3 -m cosmosims.likelihoods.data.
+"""Download (pinned upstream versions) and load the public datasets: python3 -m cosmology_sims.likelihoods.data.
 
-Data go to $COSMOSIMS_DATA, default ~/.cache/cosmosims/data (copied from cosmology-sims v1.0.1 python/p1/data.py)."""
+Data go to $COSMOLOGY_SIMS_DATA, default ~/.cache/cosmology-sims/data (copied from cosmology-sims v1.0.1 python/p1/data.py)."""
 from __future__ import annotations
 
 import os
@@ -10,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
-DATA_DIR = Path(os.environ.get("COSMOSIMS_DATA", Path.home() / ".cache" / "cosmosims" / "data"))
+DATA_DIR = Path(os.environ.get("COSMOLOGY_SIMS_DATA", Path.home() / ".cache" / "cosmology-sims" / "data"))
 
 # DESI DR2 BAO (Gaussian), as packaged for Cobaya.
 DESI_COMMIT = "bb0c1c9009dc76d1391300e169e8df38fd1096db"

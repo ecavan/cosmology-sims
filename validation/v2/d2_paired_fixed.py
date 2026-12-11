@@ -8,7 +8,7 @@ Marks (fixed before the run): (1) std(R_unpaired) / std(R_paired) >= 3; (2) |mea
 std(R_unpaired) / sqrt(8)."""
 import sys, time
 import numpy as np
-import cosmosims as cs
+import cosmology_sims as cs
 
 cosmo = cs.Cosmology()
 kw = dict(n=128, box=512.0, steps=100)

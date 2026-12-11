@@ -1,4 +1,4 @@
-"""Matplotlib helpers (matplotlib is optional: pip install cosmosims[plot])."""
+"""Matplotlib helpers (matplotlib is optional: pip install cosmology-sims[plot])."""
 from __future__ import annotations
 
 import numpy as np

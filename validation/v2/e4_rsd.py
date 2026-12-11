@@ -6,7 +6,7 @@ snapshot's z. For every shell with k < 0.05 h/Mpc: P0 / P_real and P2 / P_real a
 Mark (fixed by the instructor; mode averaging fixed by me before the run): within 2 % in every shell, P0 and P2, z = 0."""
 import sys
 import numpy as np
-import cosmosims as cs
+import cosmology_sims as cs
 
 c = cs.Cosmology(sigma8=0.0811)
 sim = cs.Gravity(c, n=128, box=1024.0, seed=1, steps=120, deconv=3)

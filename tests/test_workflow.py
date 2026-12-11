@@ -3,7 +3,7 @@ import json
 
 import numpy as np
 
-from cosmosims.workflow import new_model, simulate_model
+from cosmology_sims.workflow import new_model, simulate_model
 
 
 def test_simulate_with_symmetron(tmp_path):

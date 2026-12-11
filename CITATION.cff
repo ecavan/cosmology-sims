@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite it as below."
-title: "cosmosims: gravity and fields-on-gravity simulations, background cosmology and likelihoods"
+title: "cosmology-sims: gravity and fields-on-gravity simulations, background cosmology and likelihoods"
 type: software
 authors:
   - family-names: Cavan
     given-names: Elijah
     affiliation: "Independent researcher, Montréal, QC, Canada"
-version: 2.0.0
-date-released: 2026-12-08
+version: 2.1.0
+date-released: 2026-12-11
 license: MIT
 repository-code: "https://github.com/ecavan/cosmology-sims"
 abstract: "A Python package with a Rust core for particle-mesh gravity, scalar fields on the evolving matter density (with walls and domains measured), background cosmology (LCDM, w0wa, running vacuum) and BAO, supernova and compressed-CMB likelihoods. Paper one's archived code is at tag v1.0.1."

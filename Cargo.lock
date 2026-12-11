@@ -9,45 +9,45 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
 
 [[package]]
-name = "cosmosims-analysis"
+name = "cosmology-sims-analysis"
 version = "2.1.0"
 dependencies = [
- "cosmosims-gravity",
+ "cosmology-sims-gravity",
 ]
 
 [[package]]
-name = "cosmosims-background"
+name = "cosmology-sims-background"
 version = "2.1.0"
 
 [[package]]
-name = "cosmosims-cli"
+name = "cosmology-sims-cli"
 version = "2.1.0"
 dependencies = [
- "cosmosims-analysis",
- "cosmosims-fields",
- "cosmosims-gravity",
+ "cosmology-sims-analysis",
+ "cosmology-sims-fields",
+ "cosmology-sims-gravity",
 ]
 
 [[package]]
-name = "cosmosims-fields"
+name = "cosmology-sims-fields"
 version = "2.1.0"
 dependencies = [
- "cosmosims-analysis",
- "cosmosims-gravity",
+ "cosmology-sims-analysis",
+ "cosmology-sims-gravity",
 ]
 
 [[package]]
-name = "cosmosims-gravity"
+name = "cosmology-sims-gravity"
 version = "2.1.0"
 
 [[package]]
-name = "cosmosims-py"
+name = "cosmology-sims-py"
 version = "2.1.0"
 dependencies = [
- "cosmosims-analysis",
- "cosmosims-background",
- "cosmosims-fields",
- "cosmosims-gravity",
+ "cosmology-sims-analysis",
+ "cosmology-sims-background",
+ "cosmology-sims-fields",
+ "cosmology-sims-gravity",
  "numpy",
  "pyo3",
 ]

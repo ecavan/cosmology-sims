@@ -1,9 +1,9 @@
 """The two workflows: a model file -> fit to data -> simulate -> one report page (docs/tutorial.md).
 
-    cosmosims new mymodel [--from rvm]          # writes mymodel.py (commented template)
-    cosmosims fit mymodel.py --data bao sn cmb fsigma8 [--chain]
-    cosmosims simulate mymodel.py --n 128 --box 256 [--paired] [--field symmetron --lc 2 --zstar -0.3]
-    cosmosims report mymodel.py                 # mymodel_report.html and mymodel_report.png
+    cosmology-sims new mymodel [--from rvm]          # writes mymodel.py (commented template)
+    cosmology-sims fit mymodel.py --data bao sn cmb fsigma8 [--chain]
+    cosmology-sims simulate mymodel.py --n 128 --box 256 [--paired] [--field symmetron --lc 2 --zstar -0.3]
+    cosmology-sims report mymodel.py                 # mymodel_report.html and mymodel_report.png
 
 Files next to the model: NAME_fit.json (+ NAME_chain.npy), NAME_sim.npz (+ NAME_sim.json).
 """
@@ -19,10 +19,10 @@ from pathlib import Path
 
 import numpy as np
 
-TEMPLATE = '''"""cosmosims model file: {name}. Edit E(z) (and, if you like, matter(a) and G_eff(k, a)), PARAMS and BUILTIN.
-Used by: cosmosims fit {name}.py; cosmosims simulate {name}.py; cosmosims report {name}.py  (docs/tutorial.md)."""
+TEMPLATE = '''"""cosmology-sims model file: {name}. Edit E(z) (and, if you like, matter(a) and G_eff(k, a)), PARAMS and BUILTIN.
+Used by: cosmology-sims fit {name}.py; cosmology-sims simulate {name}.py; cosmology-sims report {name}.py  (docs/tutorial.md)."""
 import numpy as np
-from cosmosims import likelihoods as L
+from cosmology_sims import likelihoods as L
 
 NAME = "{name}"
 
@@ -137,13 +137,13 @@ def fit_model(path, data=("bao", "sn", "cmb", "fsigma8"), chain=False, nsteps=40
 def _read_fit(path):
     f = Path(str(_stem(path)) + "_fit.json")
     if not f.exists():
-        raise FileNotFoundError(f"{f}: run `cosmosims fit {path}` first")
+        raise FileNotFoundError(f"{f}: run `cosmology-sims fit {path}` first")
     return json.loads(f.read_text())
 
 
 def _cosmologies(m, fit):
     """(model Cosmology, LCDM Cosmology) for the simulations from the best fits (no radiation in the PM background)."""
-    import cosmosims as cs
+    import cosmology_sims as cs
     p, pl = fit["best"], fit["best_lcdm"]
     s8 = p.get("sigma8", 0.811)
     s8l = pl.get("sigma8", s8)
@@ -175,7 +175,7 @@ def simulate_model(path, n=128, box=256.0, z=0.0, seed=1, steps=100, paired=Fals
                    z_field=-0.2, threads=None):
     """Run the model (best fit) and LCDM (its best fit on the same data) from the same seed; measure P(k), haloes,
     voids, density slices; with field="symmetron" also the symmetron on the LCDM run. Writes NAME_sim.npz/json."""
-    import cosmosims as cs
+    import cosmology_sims as cs
     m = load_model(path)
     fit = _read_fit(path)
     mc, lcos = _cosmologies(m, fit)
@@ -222,7 +222,7 @@ def report(path):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    import cosmosims as cs
+    import cosmology_sims as cs
     from .likelihoods.fsigma8 import gold2017, growth_fs8
     m = load_model(path)
     fit = _read_fit(path)
@@ -247,7 +247,7 @@ def report(path):
             ax[0, j].set_xlabel(names[a_]); ax[0, j].set_ylabel(names[b_])
         ax[0, 0].set_title("posterior samples (emcee)")
     else:
-        ax[0, 0].text(0.5, 0.5, "no chain: cosmosims fit --chain", ha="center", transform=ax[0, 0].transAxes)
+        ax[0, 0].text(0.5, 0.5, "no chain: cosmology-sims fit --chain", ha="center", transform=ax[0, 0].transAxes)
         ax[0, 1].axis("off")
     ax[0, 2].axis("off")
     lines = [f"{fit['model']}: {', '.join(fit['data'])} ({fit['n_data']} points)"]
