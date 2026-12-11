@@ -1,0 +1,15 @@
+h          0.674250  paper one  0.674249  diff  1.8e-07
+omega_b    0.022295  paper one  0.022295  diff -5.9e-09
+omega_bc   0.140568  paper one  0.140568  diff  3.1e-08
+w0        -0.856169  paper one -0.856168  diff -9.4e-07
+wa        -0.485790  paper one -0.485789  diff -1.0e-06
+cpl: data bao, pantheon+, cmb (1596 points)
+  h               0.67425
+  omega_b         0.02230
+  omega_bc        0.14057
+  w0             -0.85617
+  wa             -0.48579
+  chi2 1396.098 (bao 9.20, sn 1386.37, cmb 0.53)
+  vs LCDM: delta chi2 7.167, delta AIC -3.167, delta BIC 7.583
+paper one: chi2 1396.0985, delta chi2 7.1671
+D1c PASS

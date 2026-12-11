@@ -96,7 +96,7 @@ pub fn write_snapshot(path: &str, pm: &Pm, particle_mass: f64, h: f64) -> std::i
     drop(pos);
     // p = a^2 dx/dt (c = 1) -> peculiar v = p / a (units of c) -> u = v / sqrt(a), km/s
     let fac = C_KMS / (a * a.sqrt());
-    let vel: Vec<u8> = pm.p.iter().flat_map(|&v| ((v as f64 * fac) as f32).to_le_bytes()).collect();
+    let vel: Vec<u8> = pm.momenta().iter().flat_map(|&v| ((v as f64 * fac) as f32).to_le_bytes()).collect();
     block(&mut w, &vel)?;
     drop(vel);
     let ids: Vec<u8> = (1..=n as u32).flat_map(|i| i.to_le_bytes()).collect();

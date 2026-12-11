@@ -121,3 +121,45 @@ pub fn linear_growth(bg: &Background, mg: Option<ModGravity>, k: f64, a_init: f6
     }
     y[0]
 }
+
+/// D(k, a) / D(k, a_init) and f = dlnD/dln a at each of the increasing scale factors `a_out`, from one integration of
+/// the same ODE and RK4 scheme as `linear_growth` (4000 steps per ln(a_end / a_init), split over the outputs).
+pub fn linear_growth_path(bg: &Background, mg: Option<ModGravity>, k: f64, a_init: f64, a_out: &[f64]) -> Vec<(f64, f64)> {
+    let f0 = crate::pm::growth_rate(bg, a_init);
+    let rhs = |x: f64, y: [f64; 2]| {
+        let a = x.exp();
+        let g = mg.map_or(1.0, |m| m.ratio(k, a));
+        if bg.ext.is_some() {
+            let (e, eps) = (bg.e(a), 1e-5);
+            let dlne = (bg.e(a * (1.0 + eps)).ln() - bg.e(a * (1.0 - eps)).ln()) / ((1.0 + eps).ln() - (1.0 - eps).ln());
+            let om_a = bg.om * bg.matter(a) / (a * a * a * e * e);
+            return [y[1], -(2.0 + dlne) * y[1] + 1.5 * om_a * g * y[0]];
+        }
+        let e2 = bg.om / (a * a * a) + 1.0 - bg.om;
+        let om_a = bg.om / (a * a * a) / e2;
+        [y[1], -(2.0 - 1.5 * om_a) * y[1] + 1.5 * om_a * g * y[0]]
+    };
+    let mut y = [1.0, f0];
+    let mut x = a_init.ln();
+    let mut out = Vec::with_capacity(a_out.len());
+    let span = a_out.last().map_or(1.0, |a| (a.ln() - x).max(1e-12));
+    for &a in a_out {
+        let x1 = a.ln();
+        assert!(x1 >= x, "a_out must increase from a_init");
+        let n = ((4000.0 * (x1 - x) / span).ceil() as usize).max(1);
+        let h = (x1 - x) / n as f64;
+        for _ in 0..n {
+            let k1 = rhs(x, y);
+            let k2 = rhs(x + 0.5 * h, [y[0] + 0.5 * h * k1[0], y[1] + 0.5 * h * k1[1]]);
+            let k3 = rhs(x + 0.5 * h, [y[0] + 0.5 * h * k2[0], y[1] + 0.5 * h * k2[1]]);
+            let k4 = rhs(x + h, [y[0] + h * k3[0], y[1] + h * k3[1]]);
+            for i in 0..2 {
+                y[i] += h / 6.0 * (k1[i] + 2.0 * k2[i] + 2.0 * k3[i] + k4[i]);
+            }
+            x += h;
+        }
+        x = x1;
+        out.push((y[0], y[1] / y[0]));
+    }
+    out
+}

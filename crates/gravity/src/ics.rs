@@ -79,9 +79,25 @@ pub fn linear_field(n: usize, boxl: f64, seed: u64, smooth: f64, spec: &LinearSp
 
 /// As `linear_field`, with any spectrum: `pk(k)` in (Mpc/h)^3 for k > 0 in h/Mpc (the same white noise per seed).
 pub fn linear_field_with<P: Fn(f64) -> f64>(n: usize, boxl: f64, seed: u64, smooth: f64, pk: P, threads: usize) -> Vec<f64> {
+    linear_field_opts(n, boxl, seed, smooth, pk, threads, false)
+}
+
+/// As `linear_field_with`; `fixed` sets every Fourier mode of the white noise to its expected modulus sqrt(n^3), keeping
+/// its phase, so each mode's power is the ensemble mean ("fixed" initial conditions, Angulo & Pontzen 2016, MNRAS 462,
+/// L1, arXiv:1603.05253). The pair partner of a run is the same field with the sign flipped (all phases + pi).
+pub fn linear_field_opts<P: Fn(f64) -> f64>(n: usize, boxl: f64, seed: u64, smooth: f64, pk: P, threads: usize, fixed: bool) -> Vec<f64> {
     let mut g = NumpyNormal::new(seed);
     let mut d: Vec<C> = (0..n * n * n).map(|_| C::new(g.standard_normal(), 0.0)).collect();
     fft3(&mut d, n, false, threads);
+    if fixed {
+        let m = ((n * n * n) as f64).sqrt();
+        for v in d.iter_mut() {
+            let a = (v.re * v.re + v.im * v.im).sqrt();
+            if a > 0.0 {
+                *v = v.scale(m / a);
+            }
+        }
+    }
     let kf = 2.0 * PI / boxl;
     let vol = (n as f64).powi(3) / boxl.powi(3);
     for z in 0..n {

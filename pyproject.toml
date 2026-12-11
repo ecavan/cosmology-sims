@@ -27,4 +27,4 @@ manifest-path = "crates/py/Cargo.toml"
 python-source = "python"
 module-name = "cosmosims._core"
 features = ["pyo3/extension-module"]
-include = [{ path = "python/cosmosims/data/*.npz", format = ["sdist", "wheel"] }]
+include = [{ path = "python/cosmosims/data/*.npz", format = ["sdist", "wheel"] }, { path = "python/cosmosims/data/*.csv", format = ["sdist", "wheel"] }]

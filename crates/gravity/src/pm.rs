@@ -50,6 +50,9 @@ pub struct Pm {
     /// source hook for screened modified gravity: given delta on the force mesh and a, returns S such that
     /// lap(phi~) = (3/2) Om H0^2 S (None = GR, S = delta). Used by f(R) (fields::fofr).
     pub source: Option<SourceHook>,
+    /// COLA stepping (Tassev, Zaldarriaga & Eisenstein 2013, JCAP 06, 036): the LPT displacements, and `p` then holds
+    /// the momentum relative to the LPT trajectory (None = plain PM)
+    pub cola: Option<Cola>,
     /// mesh buffers of compute_force (density / potential in k-space, one force component), kept between steps
     buf: Vec<C>,
     buf2: Vec<C>,
@@ -216,7 +219,7 @@ impl Pm {
     ) -> Self {
         assert!((0..=3).contains(&deconv), "deconv must be 0, 1, 2 or 3");
         assert!(x.len() == 3 * np * np * np && p.len() == x.len() && g.len() == x.len());
-        Pm { np, nm, boxl, bg, a, x, p, g, threads, deconv, mg: None, source: None, buf: Vec::new(), buf2: Vec::new() }
+        Pm { np, nm, boxl, bg, a, x, p, g, threads, deconv, mg: None, source: None, cola: None, buf: Vec::new(), buf2: Vec::new() }
     }
 
     /// Switch on modified gravity (or back to GR with None) and recompute the force for the current positions.
@@ -418,6 +421,9 @@ impl Pm {
 
     /// One kick-drift-kick step to scale factor a1.
     pub fn step_to(&mut self, a1: f64) {
+        if self.cola.is_some() {
+            return self.cola_step(a1);
+        }
         let a0 = self.a;
         assert!(a1 > a0);
         let mid = (a0 * a1).sqrt();
@@ -448,6 +454,116 @@ impl Pm {
             }
         }
         [s[0] / t[0].max(1e-300), s[1] / t[1].max(1e-300), s[2] / t[2].max(1e-300)]
+    }
+}
+
+/// The LPT trajectory of a COLA run: x_LPT(q, a) = q + D1(a) psi1(q) + D2(a) psi2(q) (psi2 empty for a Zel'dovich
+/// start). Its momentum is p_LPT = a^2 H (f1 D1 psi1 + f2 D2 psi2).
+pub struct Cola {
+    pub psi1: Vec<f32>,
+    pub psi2: Vec<f32>,
+}
+
+impl Pm {
+    /// Particles started as `zeldovich` (lpt = 1) or `lpt2` (lpt = 2), set up for COLA stepping: the LPT displacements
+    /// are kept (+12 or +24 bytes per particle) and the relative momentum starts at 0.
+    #[allow(clippy::too_many_arguments)]
+    pub fn cola_start(np: usize, nm: usize, boxl: f64, bg: Background, delta0: &[f64], a_init: f64, threads: usize, deconv: i32, lpt: u8) -> Self {
+        assert!(bg.h0 > 0.0, "PM needs an expanding background");
+        assert!(lpt == 1 || lpt == 2);
+        let psi1 = zeldovich_displacement(delta0, np, boxl, threads);
+        let psi2 = if lpt == 2 { crate::lpt2::second_order_displacement(delta0, np, boxl, threads) } else { Vec::new() };
+        let len = np * np * np;
+        let cola = Cola { psi1: psi1.iter().map(|&v| v as f32).collect(), psi2: psi2.iter().map(|&v| v as f32).collect() };
+        let dq = boxl / np as f64;
+        let mut pm = Pm::from_parts(np, nm, boxl, bg, a_init, vec![0.0; 3 * len], vec![0.0; 3 * len], vec![0.0; 3 * len], threads, deconv);
+        let (d1, d2) = pm.lpt_growth(a_init);
+        for f in 0..len {
+            let q = [(f % np) as f64 * dq, ((f / np) % np) as f64 * dq, (f / (np * np)) as f64 * dq];
+            for j in 0..3 {
+                let s2 = if cola.psi2.is_empty() { 0.0 } else { d2.0 * cola.psi2[3 * f + j] as f64 };
+                pm.x[3 * f + j] = (q[j] + d1.0 * cola.psi1[3 * f + j] as f64 + s2).rem_euclid(boxl) as f32;
+            }
+        }
+        pm.cola = Some(cola);
+        pm.compute_force();
+        pm
+    }
+
+    /// ((D1, f1), (D2, f2)) of the LPT trajectory at a (D2 from the 2LPT growth ODE, LCDM).
+    fn lpt_growth(&self, a: f64) -> ((f64, f64), (f64, f64)) {
+        let d1 = (self.bg.growth(a), growth_rate(&self.bg, a));
+        let two = self.cola.as_ref().is_none_or(|c| !c.psi2.is_empty());
+        let d2 = if two && self.bg.ext.is_none() {
+            let (_, _, d2, f2) = crate::lpt2::growth2(&self.bg, a);
+            (d2, f2)
+        } else {
+            (0.0, 0.0)
+        };
+        (d1, d2)
+    }
+
+    /// p_LPT per particle at a, in f64 (3 per particle).
+    fn p_lpt(&self, a: f64) -> Vec<f64> {
+        let c = self.cola.as_ref().unwrap();
+        let ((d1, f1), (d2, f2)) = self.lpt_growth(a);
+        let h = a * a * self.bg.h0 * self.bg.e(a);
+        let (c1, c2) = (h * f1 * d1, h * f2 * d2);
+        (0..c.psi1.len()).map(|i| c1 * c.psi1[i] as f64 + if c.psi2.is_empty() { 0.0 } else { c2 * c.psi2[i] as f64 }).collect()
+    }
+
+    /// The momenta p = a^2 dx/dt (for COLA: the relative momentum plus p_LPT).
+    pub fn momenta(&self) -> std::borrow::Cow<'_, [f32]> {
+        if self.cola.is_none() {
+            return std::borrow::Cow::Borrowed(&self.p);
+        }
+        let pl = self.p_lpt(self.a);
+        std::borrow::Cow::Owned(self.p.iter().zip(pl).map(|(v, l)| (*v as f64 + l) as f32).collect())
+    }
+
+    /// The LPT force at a: g_LPT = a^2 H dp_LPT/da (central difference in a), 3 per particle.
+    fn g_lpt(&self, a: f64) -> Vec<f64> {
+        let e = 1e-4;
+        let (lo, hi) = (self.p_lpt(a * (1.0 - e)), self.p_lpt(a * (1.0 + e)));
+        let c = a * a * self.bg.h0 * self.bg.e(a) / (2.0 * a * e);
+        lo.iter().zip(hi).map(|(l, h)| c * (h - l)).collect()
+    }
+
+    /// Kick of the relative momentum: v += [int da / (a^2 H)] (g - g_LPT), both at the time of the force (self.a), so
+    /// in the linear regime (g = g_LPT) v stays 0 and the motion is the exact LPT one (Tassev et al. 2013, Sec. 3).
+    fn cola_kick(&mut self, a0: f64, a1: f64) {
+        let bg = self.bg;
+        let k = simpson(|a| 1.0 / (a * a * bg.h0 * bg.e(a)), a0, a1);
+        let gl = self.g_lpt(self.a);
+        for (i, (p, g)) in self.p.iter_mut().zip(&self.g).enumerate() {
+            *p = (*p as f64 + k * (*g as f64 - gl[i])) as f32;
+        }
+    }
+
+    fn cola_drift(&mut self, a0: f64, a1: f64) {
+        let bg = self.bg;
+        let d = simpson(|a| 1.0 / (a * a * a * bg.h0 * bg.e(a)), a0, a1);
+        let ((d10, _), (d20, _)) = self.lpt_growth(a0);
+        let ((d11, _), (d21, _)) = self.lpt_growth(a1);
+        let (dd1, dd2) = (d11 - d10, d21 - d20);
+        let boxl = self.boxl;
+        let c = self.cola.as_ref().unwrap();
+        for (i, (x, p)) in self.x.iter_mut().zip(&self.p).enumerate() {
+            let s2 = if c.psi2.is_empty() { 0.0 } else { dd2 * c.psi2[i] as f64 };
+            *x = (*x as f64 + dd1 * c.psi1[i] as f64 + s2 + d * *p as f64).rem_euclid(boxl) as f32;
+        }
+    }
+
+    /// One COLA kick-drift-kick step: the LPT part of the motion is exact, the residual is stepped as in the PM.
+    fn cola_step(&mut self, a1: f64) {
+        let a0 = self.a;
+        assert!(a1 > a0);
+        let mid = (a0 * a1).sqrt();
+        self.cola_kick(a0, mid);
+        self.cola_drift(a0, a1);
+        self.a = a1;
+        self.compute_force();
+        self.cola_kick(mid, a1);
     }
 }
 

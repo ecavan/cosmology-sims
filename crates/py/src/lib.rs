@@ -89,30 +89,36 @@ fn contiguous<T: numpy::Element + Clone, D: numpy::ndarray::Dimension>(a: &numpy
 
 /// Gaussian linear density contrast today on an n^3 grid (gravity::ics; same draws as make_density.py).
 #[pyfunction]
-#[pyo3(signature = (n, boxl, seed, smooth=0.0, om=0.315, ob=0.049, h=0.674, ns=0.965, sigma8=0.811, threads=4))]
+#[pyo3(signature = (n, boxl, seed, smooth=0.0, om=0.315, ob=0.049, h=0.674, ns=0.965, sigma8=0.811, threads=4, fixed=false))]
 #[allow(clippy::too_many_arguments)]
 fn linear_field<'py>(py: Python<'py>, n: usize, boxl: f64, seed: u64, smooth: f64, om: f64, ob: f64, h: f64, ns: f64,
-                     sigma8: f64, threads: usize) -> PyResult<Bound<'py, PyArray3<f64>>> {
+                     sigma8: f64, threads: usize, fixed: bool) -> PyResult<Bound<'py, PyArray3<f64>>> {
     if !n.is_power_of_two() {
         return Err(PyValueError::new_err("n must be a power of two"));
     }
     let s = spec(om, ob, h, ns, sigma8);
-    let (g, _) = py.detach(|| lin_field(n, boxl, seed, smooth, &s, threads));
+    let g = if fixed {
+        let amp = s.amplitude();
+        let pk = |k: f64| amp * k.powf(s.ns) * transfer_eh_nowiggle(k, s.om, s.ob, s.h).powi(2);
+        py.detach(|| gravity::ics::linear_field_opts(n, boxl, seed, smooth, pk, threads, true))
+    } else {
+        py.detach(|| lin_field(n, boxl, seed, smooth, &s, threads)).0
+    };
     PyArray1::from_vec(py, g).reshape([n, n, n])
 }
 
 /// Gaussian linear density contrast today from a tabulated P(k) (k in h/Mpc, P in (Mpc/h)^3; interpolated in
 /// ln k - ln P). Same white noise per seed as `linear_field`.
 #[pyfunction]
-#[pyo3(signature = (n, boxl, seed, k, p, smooth=0.0, threads=4))]
+#[pyo3(signature = (n, boxl, seed, k, p, smooth=0.0, threads=4, fixed=false))]
 #[allow(clippy::too_many_arguments)]
 fn linear_field_table<'py>(py: Python<'py>, n: usize, boxl: f64, seed: u64, k: Vec<f64>, p: Vec<f64>, smooth: f64,
-                           threads: usize) -> PyResult<Bound<'py, PyArray3<f64>>> {
+                           threads: usize, fixed: bool) -> PyResult<Bound<'py, PyArray3<f64>>> {
     if !n.is_power_of_two() {
         return Err(PyValueError::new_err("n must be a power of two"));
     }
     let t = gravity::ics::TabulatedPk::new(&k, &p).map_err(PyValueError::new_err)?;
-    let g = py.detach(|| gravity::ics::linear_field_with(n, boxl, seed, smooth, |kk| t.pk(kk), threads));
+    let g = py.detach(|| gravity::ics::linear_field_opts(n, boxl, seed, smooth, |kk| t.pk(kk), threads, fixed));
     PyArray1::from_vec(py, g).reshape([n, n, n])
 }
 
@@ -156,6 +162,34 @@ fn mg_linear_growth(om: f64, kind: &str, ks: Vec<f64>, a_init: f64, a: f64, p1: 
     let mg = mod_gravity(kind, p1, p2)?;
     let bg = PmBackground::lcdm(om);
     Ok(ks.iter().map(|&k| gravity::mg::linear_growth(&bg, mg, k, a_init, a)).collect())
+}
+
+/// D(k, a) / D(k, a_init) and f(k, a) at increasing scale factors `a_out`, per k, for a background (LCDM or a user
+/// E(a), m(a)) and a G_eff: kind as `mg_linear_growth`, or "table" with `table` = (lnk0, dlnk, nk, lna0, dlna, na, v).
+/// Returns a list over k of lists over a of (D, f).
+#[pyfunction]
+#[pyo3(signature = (om, kind, ks, a_init, a_out, p1=0.0, p2=0.0, table=None, e_fn=None, m_fn=None))]
+#[allow(clippy::too_many_arguments, clippy::type_complexity)]
+fn growth_path(py: Python<'_>, om: f64, kind: &str, ks: Vec<f64>, a_init: f64, a_out: Vec<f64>, p1: f64, p2: f64,
+               table: Option<(f64, f64, usize, f64, f64, usize, Vec<f64>)>, e_fn: Option<Py<PyAny>>, m_fn: Option<Py<PyAny>>)
+               -> PyResult<Vec<Vec<(f64, f64)>>> {
+    let mg = match table {
+        Some((lnk0, dlnk, nk, lna0, dlna, na, v)) => {
+            if nk < 4 || na < 4 || v.len() != nk * na {
+                return Err(PyValueError::new_err("table shape"));
+            }
+            Some(gravity::mg::ModGravity::Table(gravity::mg::MgTable { lnk0, dlnk, nk, lna0, dlna, na, v }.leak()))
+        }
+        None => mod_gravity(kind, p1, p2)?,
+    };
+    if a_out.windows(2).any(|w| w[1] < w[0]) || a_out.first().is_some_and(|&a| a < a_init) {
+        return Err(PyValueError::new_err("a_out must increase from a_init"));
+    }
+    let bg = pm_background(om, e_fn, m_fn);
+    let custom = bg.ext.is_some();
+    let run = || ks.iter().map(|&k| gravity::mg::linear_growth_path(&bg, mg, k, a_init, &a_out)).collect();
+    // a user E(a) calls back into Python, so the GIL stays held
+    Ok(if custom { run() } else { py.detach(run) })
 }
 
 /// Power spectrum of a grid in shells one fundamental wide: (k, P, modes). `order` divides out the assignment window.
@@ -203,13 +237,25 @@ impl PyPm {
     /// approximation (lpt = 1) or 2LPT (lpt = 2). Force mesh = np^3.
     #[new]
     /// e_fn, m_fn: optional user background E(a) and matter dilution a^3 rho_m(a) / rho_m0 (gravity::cosmo::BgExt).
-    #[pyo3(signature = (delta0, boxl, om=0.315, a_init=0.02, threads=4, deconv=2, lpt=1, e_fn=None, m_fn=None))]
+    /// cola: COLA stepping (gravity::pm::Cola) from the same start.
+    #[pyo3(signature = (delta0, boxl, om=0.315, a_init=0.02, threads=4, deconv=2, lpt=1, e_fn=None, m_fn=None, cola=false))]
     #[allow(clippy::too_many_arguments)]
     fn new(py: Python<'_>, delta0: PyReadonlyArray3<f64>, boxl: f64, om: f64, a_init: f64, threads: usize, deconv: i32, lpt: u8,
-           e_fn: Option<Py<PyAny>>, m_fn: Option<Py<PyAny>>) -> PyResult<Self> {
+           e_fn: Option<Py<PyAny>>, m_fn: Option<Py<PyAny>>, cola: bool) -> PyResult<Self> {
         let np = delta0.shape()[0];
         let d = contiguous(&delta0, "delta0")?;
         let bg = pm_background(om, e_fn, m_fn);
+        if cola {
+            if lpt != 1 && lpt != 2 {
+                return Err(PyValueError::new_err("lpt must be 1 or 2"));
+            }
+            let inner = if bg.ext.is_some() {
+                Pm::cola_start(np, np, boxl, bg, &d, a_init, threads, deconv, lpt)
+            } else {
+                py.detach(|| Pm::cola_start(np, np, boxl, bg, &d, a_init, threads, deconv, lpt))
+            };
+            return Ok(PyPm { inner, fofr: None, ndgp: None, hook_state: None });
+        }
         let inner = match lpt {
             1 => py.detach(|| Pm::zeldovich(np, np, boxl, bg, &d, a_init, threads, deconv)),
             2 => py.detach(|| Pm::lpt2(np, np, boxl, bg, &d, a_init, threads, deconv)),
@@ -290,9 +336,27 @@ impl PyPm {
     fn positions<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyArray2<f32>>> {
         PyArray1::from_slice(py, &self.inner.x).reshape([self.inner.x.len() / 3, 3])
     }
-    /// Momenta p = a^2 dx/dt (N, 3), f32.
+    /// Momenta p = a^2 dx/dt (N, 3), f32 (for COLA: the relative momentum plus the LPT one).
     fn momenta<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyArray2<f32>>> {
+        let m = self.inner.momenta();
+        PyArray1::from_slice(py, &m).reshape([m.len() / 3, 3])
+    }
+    /// The stored momentum array as is (for COLA the momentum relative to the LPT trajectory): checkpoint state.
+    fn raw_momenta<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyArray2<f32>>> {
         PyArray1::from_slice(py, &self.inner.p).reshape([self.inner.p.len() / 3, 3])
+    }
+    /// The COLA LPT displacements (psi1, psi2; psi2 empty for a Zel'dovich start), or None for plain PM.
+    fn cola_state<'py>(&self, py: Python<'py>) -> Option<(Bound<'py, PyArray1<f32>>, Bound<'py, PyArray1<f32>>)> {
+        self.inner.cola.as_ref().map(|c| (PyArray1::from_slice(py, &c.psi1), PyArray1::from_slice(py, &c.psi2)))
+    }
+    /// Restore COLA stepping on a particle set made with from_state (whose p is then the relative momentum).
+    fn set_cola_state(&mut self, psi1: PyReadonlyArray1<f32>, psi2: PyReadonlyArray1<f32>) -> PyResult<()> {
+        let (a, b) = (psi1.as_slice()?.to_vec(), psi2.as_slice()?.to_vec());
+        if a.len() != self.inner.p.len() || !(b.is_empty() || b.len() == a.len()) {
+            return Err(PyValueError::new_err("psi sizes"));
+        }
+        self.inner.cola = Some(gravity::pm::Cola { psi1: a, psi2: b });
+        Ok(())
     }
     /// 1 + delta on an n^3 grid (TSC), Gaussian-filtered with radius r_s (Mpc/h; 0 = none).
     #[pyo3(signature = (n, r_s=0.0))]
@@ -712,6 +776,7 @@ fn _core(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(growth, m)?)?;
     m.add_function(wrap_pyfunction!(growth2, m)?)?;
     m.add_function(wrap_pyfunction!(mg_linear_growth, m)?)?;
+    m.add_function(wrap_pyfunction!(growth_path, m)?)?;
     m.add_function(wrap_pyfunction!(power_spectrum, m)?)?;
     m.add_function(wrap_pyfunction!(measure, m)?)?;
     m.add_function(wrap_pyfunction!(fof, m)?)?;

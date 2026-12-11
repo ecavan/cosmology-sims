@@ -4,6 +4,10 @@
     cosmosims run --model fofr --n 128 --box 256 --z 0 --out runs/f5
     cosmosims compare --models gr,yukawa,fofr,ndgp --n 64 --box 128 --out compare.png
     cosmosims estimate --model ndgp --n 512          # memory and time for this machine
+    cosmosims new mymodel [--from rvm]               # a model file to edit (docs/tutorial.md)
+    cosmosims fit mymodel.py --data bao sn cmb fsigma8 [--chain]
+    cosmosims simulate mymodel.py --n 128 --box 256 [--paired] [--field symmetron]
+    cosmosims report mymodel.py                      # mymodel_report.html / .png
 """
 from __future__ import annotations
 
@@ -130,6 +134,31 @@ def cmd_estimate(a):
           f"from 64^3 and {e['probe_n']}^3 probes on this machine, threads = {a.threads or default_threads()}; rough, +-50 %)")
 
 
+def cmd_new(a):
+    from cosmosims.workflow import new_model
+    p = new_model(a.name, a.preset)
+    print(f"wrote {p}: edit E(z), PARAMS (and BUILTIN, G_eff); then `cosmosims fit {p}`")
+
+
+def cmd_fit(a):
+    from cosmosims.workflow import fit_model
+    res = fit_model(a.model, data=a.data, chain=a.chain, nsteps=a.nsteps, nwalkers=a.nwalkers, burn=a.burn)
+    print(res.summary())
+
+
+def cmd_simulate(a):
+    from cosmosims.workflow import simulate_model
+    _, info = simulate_model(a.model, n=a.n, box=a.box, z=a.z, seed=a.seed, steps=a.steps, paired=a.paired, field=a.field,
+                             lc=a.lc, zstar=a.zstar, z_field=a.z_field, threads=a.threads)
+    print(f"simulated in {info['seconds']:.0f} s" + (f"; symmetron: {info['symmetron']}" if "symmetron" in info else ""))
+
+
+def cmd_report(a):
+    from cosmosims.workflow import report
+    html, png = report(a.model)
+    print(f"wrote {html} and {png}")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="cosmosims", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -163,6 +192,34 @@ def main(argv=None):
     e.add_argument("--z", type=float, default=0.0)
     e.add_argument("--steps", type=int, default=200)
     e.set_defaults(f=cmd_estimate)
+    nw = sub.add_parser("new", help="write a model file to edit")
+    nw.add_argument("name")
+    nw.add_argument("--from", dest="preset", choices=["w0wa", "rvm"], default="w0wa",
+                    help="w0wa: your own E(z) (default); rvm: paper one's running vacuum")
+    nw.set_defaults(f=cmd_new)
+    ft = sub.add_parser("fit", help="fit a model file to data")
+    ft.add_argument("model")
+    ft.add_argument("--data", nargs="+", default=["bao", "sn", "cmb", "fsigma8"])
+    ft.add_argument("--chain", action="store_true", help="also an emcee chain (for the report's constraints)")
+    ft.add_argument("--nsteps", type=int, default=400)
+    ft.add_argument("--nwalkers", type=int, default=16)
+    ft.add_argument("--burn", type=int, default=150)
+    ft.set_defaults(f=cmd_fit)
+    sm = sub.add_parser("simulate", parents=[common], help="simulate the best fit and LCDM from the same seed")
+    sm.add_argument("model")
+    sm.add_argument("--n", type=int, default=128)
+    sm.add_argument("--box", type=float, default=256.0)
+    sm.add_argument("--z", type=float, default=0.0)
+    sm.add_argument("--steps", type=int, default=100)
+    sm.add_argument("--paired", action="store_true", help="paired-and-fixed initial conditions (Angulo & Pontzen 2016)")
+    sm.add_argument("--field", choices=["symmetron"], help="also a field on the LCDM run")
+    sm.add_argument("--lc", type=float, default=2.0, help="symmetron Compton length L_C (Mpc/h)")
+    sm.add_argument("--zstar", type=float, default=-0.3, help="symmetron transition redshift")
+    sm.add_argument("--z-field", dest="z_field", type=float, default=-0.2, help="redshift the field is run to")
+    sm.set_defaults(f=cmd_simulate)
+    rp = sub.add_parser("report", help="one page: constraints, comparison with LCDM, simulation")
+    rp.add_argument("model")
+    rp.set_defaults(f=cmd_report)
     a = ap.parse_args(argv)
     a.f(a)
 

@@ -1,0 +1,59 @@
+"""Growth in the fits (instructor's second list, item 1; marks fixed before the runs, STATUS.md D1a, D1b)."""
+import numpy as np
+import pytest
+from scipy.optimize import minimize
+
+import cosmosims as cs
+from cosmosims import _core
+from cosmosims.gravity import _core_mg
+from cosmosims.growth import A_INIT, _path
+from cosmosims.likelihoods.fsigma8 import chi2_fs8, growth_fs8
+
+
+def test_lcdm_growth_rate_vs_omega_m_055():
+    """D1a: LCDM f(z) within 1 % of Omega_m(z)^0.55 for z in [0, 2]."""
+    c = cs.Cosmology()
+    z = np.linspace(0, 2, 41)
+    g = cs.growth(c, k=0.1, z=z)
+    om = c.omega_m * (1 + z) ** 3 / (c.omega_m * (1 + z) ** 3 + 1 - c.omega_m)
+    assert np.abs(g.f[0] / om**0.55 - 1).max() < 0.01
+
+
+@pytest.mark.parametrize("mg", [None, ("yukawa", 1.0, 0.05), ("fr", 0.05), ("hs", 1e-5)])
+def test_growth_matches_mg_linear_growth(mg):
+    """D1a: the built-in models agree with mg_linear_growth to 1e-8."""
+    c = cs.Cosmology()
+    ks, zs = [0.003, 0.03, 0.1, 1.0], [3.0, 1.0, 0.5, 0.0]
+    D, _ = _path(c, mg, ks, [1 / (1 + z) for z in zs])
+    kind, *p = _core_mg(mg, c) if mg else ("gr",)
+    ref = np.array([_core.mg_linear_growth(c.omega_m, kind, ks, A_INIT, 1 / (1 + z), *p) for z in zs]).T
+    assert np.abs(D / ref - 1).max() < 1e-8
+
+
+def test_growth_custom_models_run():
+    c = cs.Cosmology(E=lambda a: (0.3 / a**3 + 0.7 * a ** (-0.3)) ** 0.5, omega_m=0.3)
+    g = cs.growth(c, k=[0.01, 0.1], z=[0, 1], mg=lambda k, a: 1 + 0.1 * a)
+    assert np.all(np.isfinite(g.fsigma8)) and g.D[0, 0] == pytest.approx(1.0)
+
+
+def _E(om):
+    return lambda z: np.sqrt(om * (1 + np.asarray(z)) ** 3 + 1 - om)
+
+
+def test_fast_growth_matches_cs_growth():
+    z = np.array([0.0, 0.5, 1.4])
+    g = cs.growth(cs.Cosmology(omega_m=0.3, sigma8=0.8), z=z)
+    assert np.abs(growth_fs8(_E(0.3), 0.3, 0.8, z) / g.fsigma8 - 1).max() < 1e-5
+
+
+def test_gold2017_planck15_chi2():
+    """D1b: Nesseris et al. 2017 (arXiv:1703.10538) Sec. 3: Planck15 LCDM (Omega_m 0.3156, sigma8 0.831) chi2 = 22.8."""
+    assert abs(chi2_fs8(_E(0.3156), 0.3156, 0.831) - 22.8) < 0.05
+
+
+def test_gold2017_lcdm_best_fit():
+    """D1b: their LCDM best fit chi2 = 11.8, Omega_0m = 0.21 (sigma8 = 0.88: see STATUS.md, D1b)."""
+    r = minimize(lambda p: chi2_fs8(_E(p[0]), p[0], p[1]) if 0.05 < p[0] < 0.9 else 1e30, [0.3, 0.8],
+                 method="Nelder-Mead", options={"xatol": 1e-7, "fatol": 1e-9})
+    assert abs(r.fun - 11.8) < 0.05
+    assert abs(r.x[0] - 0.21) < 0.005

@@ -1,4 +1,4 @@
-"""Fit your own expansion history E(z) to DESI DR2 BAO, SN Ia and the compressed CMB prior.
+"""Fit a built-in or your own model to DESI DR2 BAO, SN Ia, the compressed CMB prior and f sigma8 (any combination).
 
     from cosmosims import likelihoods as L
 
@@ -7,14 +7,20 @@
         return lambda z: np.sqrt(e_lcdm(z) ** 2 + ode * ((1 + z) ** (3 * (1 + w0 + wa)) * np.exp(-3 * wa * z / (1 + z)) - 1))
 
     res = L.fit(w0wa, {"h": (0.5, 0.9, 0.675), "omega_b": (0.0206, 0.0239, 0.02223), "omega_bc": (0.121, 0.164, 0.1414),
-                       "w0": (-3, 1, -0.85), "wa": (-3, 2, -0.6)})
-    res.best, res.chi2, res.dchi2, res.daic; res.corner("corner.png")
+                       "w0": (-3, 1, -0.85), "wa": (-3, 2, -0.6)}, data=["bao", "sn", "cmb"])
+    res = L.fit("rvm", data=["bao", "sn", "cmb", "fsigma8"], chain=True)   # a built-in model
+    res.best, res.chi2, res.dchi2, res.daic, res.dbic; res.corner("corner.png")
 
-The factory gets the parameters by name and returns E(z) = H(z) / H0 (numpy in, numpy out). Required parameters: h,
-omega_b and omega_bc (physical baryon and baryon + CDM densities, as the CMB sees them). Everything else is yours.
+A model is a built-in name ("lcdm", "cpl", "rvm", "flipped"; parameters and priors as in likelihoods.models) or a
+factory: it gets the parameters by name and returns E(z) = H(z) / H0 (numpy in, numpy out), or a dict
+{"E": E(z), "matter": m(a), "g_eff": G(a)} with m(a) = a^3 rho_m(a) / rho_m0 (default 1) and a scale-independent
+G_eff(a)/G for the growth (default 1). Required parameters: h, omega_b, omega_bc (physical densities, as the CMB sees
+them); with f sigma8 data also sigma8 (today's), and Omega_m0 = omega_m if given, else omega_bc / h^2.
 Distances: D_M = (c / H0) int_0^z dz' / E, D_H = c / (H0 E), D_V = (z D_M^2 D_H)^(1/3), D_L = (1 + z) D_M.
 Early universe: r_*, z_*, r_d, z_d from the CAMB table on (omega_b, omega_bc), as for the built-in models; this
 assumes your E(z) is LCDM's (with radiation and neutrinos: use `lcdm_E`) before recombination.
+Data names: "bao" (or "desi"), "sn" (Pantheon+; or a sample name "pantheon+", "des-y5", "union3", "des-dovekie"),
+"cmb", "fsigma8" (Gold-2017, likelihoods.fsigma8).
 """
 from __future__ import annotations
 
@@ -23,11 +29,16 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from .early import early
-from .inference import Data, best_fit, load_data
+from .inference import Data, load_data
+from .models import PARAMS, PRIORS, in_prior, theory
 from .models import cosmology as _bg
 
 C_KMS = 299792.458
 REQUIRED = ("h", "omega_b", "omega_bc")
+SN_NAMES = ("pantheon+", "des-y5", "union3", "des-dovekie")
+START = {"lcdm": [0.677, 0.02223, 0.1414], "cpl": [0.675, 0.02223, 0.1414, -0.85, -0.6],
+         "rvm": [0.677, 0.02223, 0.1414, 0.0], "flipped": [0.68, 0.02223, 0.1414, 0.03, 1.2, 2.2]}
+SIGMA8 = (0.4, 1.3, 0.8)
 
 
 def lcdm_E(h: float, omega_b: float, omega_bc: float):
@@ -52,7 +63,6 @@ class _UserBackground:
             raise ValueError("E(z) must map an array of z to positive finite values")
         f = (1 + z) / ez
         dx = x[1] - x[0]
-        # cumulative Simpson on pairs of intervals, trapezoid-free: integral at even nodes, odd nodes by quadratic
         ce = np.concatenate([[0.0], np.cumsum(dx / 3 * (f[0:-2:2] + 4 * f[1:-1:2] + f[2::2]))])
         co = ce[:-1] + dx / 12 * (5 * f[0:-2:2] + 8 * f[1:-1:2] - f[2::2])
         cum = np.empty(n)
@@ -77,29 +87,99 @@ class _UserBackground:
         return (1 + z) * self.d_m(z)
 
 
-def _chi2_parts(d: Data, use, bg, wb, wbc):
+def _parse_data(data):
+    use, sn = set(), None
+    for x in data:
+        x = x.lower()
+        if x in ("bao", "desi"):
+            use.add("bao")
+        elif x == "sn" or x in SN_NAMES:
+            use.add("sn")
+            sn = x if x in SN_NAMES else (sn or "pantheon+")
+        elif x in ("cmb", "fsigma8"):
+            use.add(x)
+        else:
+            raise ValueError(f"unknown data {x!r}: use bao, sn (or {', '.join(SN_NAMES)}), cmb, fsigma8")
+    return use, sn or "pantheon+"
+
+
+def _n_points(d: Data, use) -> int:
+    from .fsigma8 import gold2017
+    return (len(d.bao.value) if "bao" in use else 0) + (len(d.sn.d.mu_obs) if "sn" in use else 0) + \
+           (3 if "cmb" in use else 0) + (len(gold2017()[0]) if "fsigma8" in use else 0)
+
+
+def _background_parts(d: Data, use, bg, wb, wbc, theta=None, r_d=None):
+    """chi2 of BAO / SN / CMB for distances `bg`; theta, r_d default to the LCDM early table with D_M from bg."""
     from .core import bao_theory
-    e = early(wb, wbc)
     out = {}
-    if "desi" in use:
-        r = d.bao.value - bao_theory(bg, d.bao, e["rs_d"])
+    if use & {"bao", "cmb"} and (theta is None or r_d is None):
+        e = early(wb, wbc)
+        r_d = e["rs_d"] if r_d is None else r_d
+        theta = e["rs_star"] / bg.d_m([e["z_star"]])[0] if theta is None else theta
+    if "bao" in use:
+        r = d.bao.value - bao_theory(bg, d.bao, r_d)
         out["bao"] = float(r @ d.bao.inv_cov @ r)
     if "sn" in use:
         out["sn"] = d.sn.chi2(bg)
     if "cmb" in use:
-        rc = d.cmb_mean - np.array([e["rs_star"] / bg.d_m([e["z_star"]])[0], wb, wbc])
+        rc = d.cmb_mean - np.array([theta, wb, wbc])
         out["cmb"] = float(rc @ d.cmb_icov @ rc)
     return out
 
 
+def _builtin_model(model, p, use, d):
+    """chi2 parts of a built-in model (the paper-one theory) plus f sigma8 from its background."""
+    names = PARAMS[model]
+    x = [p[n] for n in names]
+    if not in_prior(model, x):
+        raise ValueError("outside the prior")
+    t = theory(model, x)
+    parts = {}
+    if use & {"bao", "sn", "cmb"}:
+        from .inference import chi2_parts
+        allp = chi2_parts(d, t)
+        parts = {k: v for k, v in allp.items() if k in use}
+    if "fsigma8" in use:
+        from .fsigma8 import chi2_fs8
+        c = t.cosmo
+        o = c.omegas()
+        e = lambda z: np.array(c.e_of_z(list(np.atleast_1d(np.asarray(z, float)))))
+        om0 = o["b"] + o["c"]
+        matter = None
+        if model == "rvm":
+            nu = p["nu"]
+            k = 4 * nu / (1 + 3 * nu)
+            big_a = o["c"] + o["b"] + k * o["r"]
+            matter = lambda a: (big_a * a ** (3 * nu) - k * o["r"] / a) / om0
+        elif model == "flipped":
+            raise ValueError("f sigma8 for the flipped model is not implemented")
+        parts["fsigma8"] = chi2_fs8(e, om0, p["sigma8"], matter=matter)
+    return parts
+
+
+def _user_model(factory, p, use, d):
+    out = factory(**p)
+    spec = out if isinstance(out, dict) else {"E": out}
+    parts = _background_parts(d, use, _UserBackground(spec["E"], p["h"]), p["omega_b"], p["omega_bc"]) \
+        if use & {"bao", "sn", "cmb"} else {}
+    if "fsigma8" in use:
+        from .fsigma8 import chi2_fs8
+        om0 = p.get("omega_m", p["omega_bc"] / p["h"] ** 2)
+        parts["fsigma8"] = chi2_fs8(spec["E"], om0, p["sigma8"], matter=spec.get("matter"), g_eff=spec.get("g_eff"))
+    return parts
+
+
 @dataclass
 class FitResult:
+    model: str
     names: list
     best: dict
     chi2: float
     parts: dict
+    n_data: int
     chi2_lcdm: float
-    x_lcdm: list
+    best_lcdm: dict
     chain: np.ndarray | None = None
     tau: np.ndarray | None = None
     data: tuple = ()
@@ -107,7 +187,7 @@ class FitResult:
 
     @property
     def dchi2(self) -> float:
-        """chi2_LCDM - chi2 (positive: your model fits better)."""
+        """chi2_LCDM - chi2 (positive: the model fits better)."""
         return self.chi2_lcdm - self.chi2
 
     @property
@@ -115,9 +195,30 @@ class FitResult:
         return self.chi2 + 2 * len(self.names)
 
     @property
+    def bic(self) -> float:
+        return self.chi2 + len(self.names) * np.log(self.n_data)
+
+    @property
     def daic(self) -> float:
-        """AIC - AIC_LCDM (negative: your model is preferred after the penalty for its extra parameters)."""
-        return self.aic - (self.chi2_lcdm + 2 * 3)
+        """AIC - AIC_LCDM (negative: the model is preferred after the penalty for its extra parameters)."""
+        return self.aic - (self.chi2_lcdm + 2 * len(self.best_lcdm))
+
+    @property
+    def dbic(self) -> float:
+        """BIC - BIC_LCDM (BIC = chi2 + k ln N)."""
+        return self.bic - (self.chi2_lcdm + len(self.best_lcdm) * np.log(self.n_data))
+
+    def summary(self) -> str:
+        lines = [f"{self.model}: data {', '.join(self.data)} ({self.n_data} points)"]
+        for n in self.names:
+            s = f"  {n:14s} {self.best[n]: .5f}"
+            if self.chain is not None:
+                i = self.names.index(n)
+                s += f"   {np.mean(self.chain[:, i]): .5f} +- {np.std(self.chain[:, i]):.5f}"
+            lines.append(s)
+        lines.append(f"  chi2 {self.chi2:.3f} ({', '.join(f'{k} {v:.2f}' for k, v in self.parts.items())})")
+        lines.append(f"  vs LCDM: delta chi2 {self.dchi2:.3f}, delta AIC {self.daic:.3f}, delta BIC {self.dbic:.3f}")
+        return "\n".join(lines)
 
     def corner(self, path=None, truths=True):
         """Corner plot of the chain (histograms and 2D scatter), the best fit marked. Returns the figure."""
@@ -148,41 +249,58 @@ class FitResult:
                     ax.set_ylabel(self.names[i])
                 elif j > 0:
                     ax.set_yticklabels([])
-        fig.suptitle(f"chi2 = {self.chi2:.2f}, delta chi2 vs LCDM = {self.dchi2:.2f}, delta AIC = {self.daic:.2f}")
+        fig.suptitle(f"chi2 = {self.chi2:.2f}; vs LCDM: delta chi2 = {self.dchi2:.2f}, delta AIC = {self.daic:.2f}, "
+                     f"delta BIC = {self.dbic:.2f}")
         fig.tight_layout()
         if path:
             fig.savefig(path, dpi=120)
         return fig
 
 
-def fit(cosmology_factory, params: dict, data=("desi", "pantheon+", "cmb"), chain: bool = False, nwalkers: int = 24,
-        nsteps: int = 2000, burn: int = 500, seed: int = 1, restarts: int = 4, d: Data | None = None) -> FitResult:
-    """Best fit (Nelder-Mead from `restarts` jittered starts) of a user E(z); optional emcee chain; LCDM for comparison.
+def _builtin_params(model, use):
+    ps = {n: (*PRIORS[n], s) for n, s in zip(PARAMS[model], START[model])}
+    if "fsigma8" in use:
+        ps["sigma8"] = SIGMA8
+    return ps
 
-    params: {name: (lo, hi, start)} (flat priors; start optional, default the middle). Must include h, omega_b, omega_bc.
-    data: any of "desi" (DR2 BAO), an SN sample name ("pantheon+", "des-y5", "union3", "des-dovekie"; M profiled)
-    and "cmb" (compressed prior). LCDM is fitted to the same data with the built-in model."""
+
+def fit(model, params: dict | None = None, data=("bao", "sn", "cmb"), chain: bool = False, nwalkers: int = 24,
+        nsteps: int = 2000, burn: int = 500, seed: int = 1, restarts: int = 4, d: Data | None = None,
+        compare_lcdm: bool = True) -> FitResult:
+    """Best fit (Nelder-Mead from `restarts` jittered starts), optional emcee chain, and LCDM on the same data.
+
+    model: a built-in name or a factory (module docstring). params: {name: (lo, hi, start)} flat priors (start
+    optional, default the middle); for a built-in model the default is its own parameters and priors (plus sigma8 with
+    f sigma8 data)."""
     from scipy.optimize import minimize
+    use, sn = _parse_data(data)
+    builtin = isinstance(model, str)
+    if builtin and model not in PARAMS:
+        raise ValueError(f"built-in models: {', '.join(PARAMS)}")
+    params = params or (_builtin_params(model, use) if builtin else None)
+    if params is None:
+        raise ValueError("a factory needs params")
     names = list(params)
-    for r in REQUIRED:
-        if r not in names:
-            raise ValueError(f"params must include {REQUIRED}")
+    if not builtin:
+        need = REQUIRED + (("sigma8",) if "fsigma8" in use else ())
+        for r in need:
+            if r not in names:
+                raise ValueError(f"params must include {need}")
+    elif "fsigma8" in use and "sigma8" not in names:
+        raise ValueError("f sigma8 data need a sigma8 parameter")
     lo = np.array([params[n][0] for n in names], float)
     hi = np.array([params[n][1] for n in names], float)
     x0 = np.array([params[n][2] if len(params[n]) > 2 else 0.5 * (params[n][0] + params[n][1]) for n in names], float)
-    sn = [s for s in data if s not in ("desi", "cmb")]
-    use = {k for k in ("desi", "cmb") if k in data} | ({"sn"} if sn else set())
     if d is None:
-        d = load_data(sn[0] if sn else "pantheon+")
+        d = load_data(sn)
+    parts_of = (lambda p: _builtin_model(model, p, use, d)) if builtin else (lambda p: _user_model(model, p, use, d))
 
     def chi2(x):
         if np.any(x < lo) or np.any(x > hi):
             return np.inf
-        p = dict(zip(names, x))
         try:
-            bg = _UserBackground(cosmology_factory(**p), p["h"])
-            s = sum(_chi2_parts(d, use, bg, p["omega_b"], p["omega_bc"]).values())
-        except (ValueError, FloatingPointError, ZeroDivisionError):
+            s = sum(parts_of(dict(zip(names, x))).values())
+        except (ValueError, FloatingPointError, ZeroDivisionError, OverflowError):
             return np.inf
         return s if np.isfinite(s) else np.inf
 
@@ -194,24 +312,23 @@ def fit(cosmology_factory, params: dict, data=("desi", "pantheon+", "cmb"), chai
                      options={"xatol": 1e-7, "fatol": 1e-6, "maxiter": 20000, "maxfev": 20000, "adaptive": True})
         if best is None or r.fun < best.fun:
             best = r
-    xb = best.x
-    pb = dict(zip(names, xb))
-    parts = _chi2_parts(d, use, _UserBackground(cosmology_factory(**pb), pb["h"]), pb["omega_b"], pb["omega_bc"])
-    if use == {"desi", "sn", "cmb"}:
-        xl, cl = best_fit("lcdm", d)
-    else:  # LCDM through the same user path, so the comparison uses the same data
-        xl_full = fit(lambda h, omega_b, omega_bc: lcdm_E(h, omega_b, omega_bc),
-                      {n: params[n] for n in REQUIRED}, data=data, d=d, restarts=restarts)
-        xl, cl = [xl_full.best[n] for n in REQUIRED], xl_full.chi2
-    res = FitResult(names, pb, float(best.fun), parts, float(cl), list(map(float, xl)), data=tuple(data))
+    pb = dict(zip(names, best.x))
+    parts = parts_of(pb)
+    if compare_lcdm and not (builtin and model == "lcdm"):
+        ref = fit("lcdm", None, data=data, d=d, restarts=restarts, seed=seed, compare_lcdm=False)
+        cl, bl = ref.chi2, ref.best
+    else:
+        cl, bl = float(best.fun), pb
+    res = FitResult(model if builtin else getattr(model, "__name__", "user"), names, pb, float(best.fun), parts,
+                    _n_points(d, use), float(cl), bl, data=tuple(data))
     if chain:
         import emcee
-        p0 = np.clip(xb + 1e-3 * (hi - lo) * rng.normal(size=(nwalkers, len(xb))), lo, hi)
-        s = emcee.EnsembleSampler(nwalkers, len(xb), lambda q: -0.5 * chi2(q))
+        p0 = np.clip(best.x + 1e-3 * (hi - lo) * rng.normal(size=(nwalkers, len(best.x))), lo, hi)
+        s = emcee.EnsembleSampler(nwalkers, len(best.x), lambda q: -0.5 * chi2(q))
         s.run_mcmc(p0, nsteps, progress=False)
         res.chain = s.get_chain(discard=burn, flat=True)
         try:
             res.tau = s.get_autocorr_time(discard=burn, quiet=True)
         except Exception:
-            res.tau = np.full(len(xb), np.nan)
+            res.tau = np.full(len(best.x), np.nan)
     return res

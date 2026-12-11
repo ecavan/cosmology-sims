@@ -67,6 +67,11 @@ class Gravity:
         3 = the exact linear response of deposit + interpolation (best large-scale growth).
     smooth: optional Gaussian filter (Mpc/h) on the linear field.
     lpt: 1 = Zel'dovich start (default; the validated runs), 2 = second-order LPT start (LCDM only).
+    method: "pm" (default) or "cola": COLA stepping (Tassev, Zaldarriaga & Eisenstein 2013, JCAP 06, 036) from the
+        same start; the LPT motion is exact and the residual is stepped, so ~20 steps (uniform in a) suffice.
+    fixed: every initial Fourier mode at the mean power (random phases); paired: the same field with all phases
+        shifted by pi (delta -> -delta). Together, the paired-and-fixed method of Angulo & Pontzen 2016 (MNRAS 462, L1;
+        arXiv:1603.05253): see `run_paired`.
     mg: modified gravity in the Poisson equation, G_eff(k, a) / G, no screening: None (GR), ("yukawa", beta, mu):
         1 + beta (a mu)^2 / (k^2 + (a mu)^2) with mu the physical mass in h/Mpc, ("fr", m): 1 + (1/3) k^2 / (k^2 + a^2 m^2),
         ("hs", fr0): the same form with the scale-factor-dependent mass of linearised Hu-Sawicki f(R) (n = 1),
@@ -76,7 +81,10 @@ class Gravity:
 
     def __init__(self, cosmo, n: int = 128, box: float = 256.0, seed: int = 1, a_init: float = 0.02,
                  steps: int = 200, deconv: int = 2, smooth: float = 0.0, threads: int | None = None,
-                 lpt: int = 1, mg=None):
+                 lpt: int = 1, mg=None, fixed: bool = False, paired: bool = False, method: str = "pm"):
+        if method not in ("pm", "cola"):
+            raise ValueError("method is 'pm' or 'cola'")
+        self.method = method
         self._bg = cosmo.pm_background()
         if self._bg is not None and lpt != 1:
             raise ValueError("2LPT starts are for LCDM only")
@@ -88,6 +96,7 @@ class Gravity:
         self.cosmo, self.n, self.box, self.seed = cosmo, n, float(box), seed
         self.a_init, self.steps, self.deconv, self.smooth, self.lpt = a_init, steps, deconv, smooth, lpt
         self.threads = threads or default_threads()
+        self.fixed, self.paired = bool(fixed), bool(paired)
         self.mg = mg if _is_custom_mg(mg) else (tuple(mg) if mg is not None else None)
         self._delta0 = None
         self._pm = None
@@ -102,18 +111,21 @@ class Gravity:
 
     def _linear_field(self):
         c = self.cosmo
+        fx = {"fixed": True} if self.fixed else {}
         if c.pk_table is not None:
-            return _core.linear_field_table(self.n, self.box, self.seed, list(c.pk_table[0]), list(c.pk_table[1]),
-                                            self.smooth, self.threads)
-        return _core.linear_field(self.n, self.box, self.seed, self.smooth, c.omega_m, c.omega_b, c.h, c.ns, c.sigma8,
-                                  self.threads)
+            d = _core.linear_field_table(self.n, self.box, self.seed, list(c.pk_table[0]), list(c.pk_table[1]),
+                                         self.smooth, self.threads, **fx)
+        else:
+            d = _core.linear_field(self.n, self.box, self.seed, self.smooth, c.omega_m, c.omega_b, c.h, c.ns, c.sigma8,
+                                   self.threads, **fx)
+        return -d if self.paired else d
 
     @property
     def settings(self) -> dict:
         mg = "custom" if _is_custom_mg(self.mg) else self.mg
         return {"kind": "gravity", "class": type(self).__name__, "n": self.n, "box": self.box, "seed": self.seed,
                 "a_init": self.a_init, "steps": self.steps, "deconv": self.deconv, "smooth": self.smooth, "lpt": self.lpt,
-                "mg": mg, "a": self.a, "cosmology": self.cosmo.to_dict()}
+                "mg": mg, "fixed": self.fixed, "paired": self.paired, "method": self.method, "a": self.a, "cosmology": self.cosmo.to_dict()}
 
     def _bg_args(self):
         return {} if self._bg is None else {"e_fn": self._bg[0], "m_fn": self._bg[1]}
@@ -131,8 +143,9 @@ class Gravity:
     def pm(self) -> "_core.Pm":
         if self._pm is None:
             memory.check("gravity", self.n)
+            cola = {"cola": True} if self.method == "cola" else {}
             self._pm = _core.Pm(self.delta0, self.box, self.cosmo.omega_m, self.a_init, self.threads, self.deconv, self.lpt,
-                                **self._bg_args())
+                                **self._bg_args(), **cola)
             self._attach(self._pm)
         return self._pm
 
@@ -159,12 +172,18 @@ class Gravity:
         pm = self.pm
         if a <= pm.a:
             return self
-        span = math.log(1 / self.a_init)
-        target = max(round(self.steps * math.log(a / self.a_init) / span), self._done + 1)
-        r = (a / pm.a) ** (1 / (target - self._done))
+        if self.method == "cola":  # steps uniform in a (COLA's usual schedule)
+            target = max(round(self.steps * (a - self.a_init) / (1 - self.a_init)), self._done + 1)
+            da = (a - pm.a) / (target - self._done)
+            nxt = lambda: pm.a + da
+        else:
+            span = math.log(1 / self.a_init)
+            target = max(round(self.steps * math.log(a / self.a_init) / span), self._done + 1)
+            r = (a / pm.a) ** (1 / (target - self._done))
+            nxt = lambda: pm.a * r
         t0, first = time.time(), self._done
         for i in range(self._done, target):
-            pm.step_to(a if i + 1 == target else pm.a * r)
+            pm.step_to(a if i + 1 == target else nxt())
             self._done = i + 1
             if progress:
                 el = time.time() - t0
@@ -182,8 +201,11 @@ class Gravity:
         d = Path(directory)
         d.mkdir(parents=True, exist_ok=True)
         pm = self.pm
-        arrays = {"x": pm.positions(), "p": pm.momenta(), "g": pm.forces(), "a": pm.a, "done": self._done,
+        arrays = {"x": pm.positions(), "p": pm.raw_momenta(), "g": pm.forces(), "a": pm.a, "done": self._done,
                   "settings": json.dumps(self.settings, default=float), "version": _core.__version__}
+        cs_ = pm.cola_state()
+        if cs_ is not None:
+            arrays["psi1"], arrays["psi2"] = np.asarray(cs_[0]), np.asarray(cs_[1])
         hs = pm.hook_state()
         if hs is not None:
             arrays["hook_field"], arrays["hook_a"] = np.asarray(hs[0]), hs[1]
@@ -204,6 +226,7 @@ class Gravity:
             st = json.loads(str(z["settings"]))
             x, pp, g, a, done = z["x"], z["p"], z["g"], float(z["a"]), int(z["done"])
             hook = (z["hook_field"], float(z["hook_a"])) if "hook_field" in z.files else None
+            psi = (z["psi1"], z["psi2"]) if "psi1" in z.files else None
         klass = {c.__name__: c for c in _gravity_classes()}[st["class"]]
         if cosmo is None:
             cd = {k: v for k, v in st["cosmology"].items() if k not in ("e_func", "matter_func")}
@@ -216,9 +239,12 @@ class Gravity:
         if smg == "custom" and mg is None:
             raise ValueError("this run used a user G_eff(k, a): pass mg=")
         kw = dict(n=st["n"], box=st["box"], seed=st["seed"], a_init=st["a_init"], steps=st["steps"], deconv=st["deconv"],
-                  smooth=st["smooth"], threads=threads, lpt=st["lpt"], mg=mg if smg == "custom" else smg)
+                  smooth=st["smooth"], threads=threads, lpt=st["lpt"], mg=mg if smg == "custom" else smg,
+                  fixed=st.get("fixed", False), paired=st.get("paired", False), method=st.get("method", "pm"))
         sim = klass._from_settings(cosmo, st, kw)
         sim._pm = _core.Pm.from_state(x, pp, g, a, sim.box, cosmo.omega_m, sim.threads, sim.deconv, **sim._bg_args())
+        if psi is not None:
+            sim._pm.set_cola_state(psi[0], psi[1])
         sim._attach(sim._pm, compute=False)
         if hook is not None:
             sim._pm.set_hook_state(hook[0], hook[1])
@@ -265,3 +291,26 @@ def _gravity_classes():
     from .fofr import FofRGravity
     from .ndgp import NDGPGravity
     return [Gravity, FofRGravity, NDGPGravity]
+
+
+class PairedResult:
+    """The two runs of a paired-and-fixed pair and their mean power spectrum."""
+
+    def __init__(self, sims):
+        self.sims = sims
+
+    def power_spectrum(self) -> PowerSpectrum:
+        a, b = (s.power_spectrum() for s in self.sims)
+        return PowerSpectrum(a.k, 0.5 * (a.P + b.P), a.modes, a.z, a.cosmo)
+
+    def density(self, n=None, r_s: float = 0.0):
+        return self.sims[0].density(n, r_s)
+
+
+def run_paired(make, z: float = 0.0, fixed: bool = True, **kw) -> PairedResult:
+    """Run a pair (Angulo & Pontzen 2016): make(fixed=..., paired=False) and make(fixed=..., paired=True), both to z.
+    `make` is a class (Gravity, FofRGravity, ...) with its arguments in kw, or a callable taking fixed= and paired=.
+        pair = cs.run_paired(cs.Gravity, cosmo=cosmo, n=128, box=512)
+        pair.power_spectrum()      # the mean of the two"""
+    sims = [make(fixed=fixed, paired=p, **kw).run_to(z=z) for p in (False, True)]
+    return PairedResult(sims)
