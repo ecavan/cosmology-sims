@@ -20,8 +20,16 @@ within 0.52 % of the 200-step PM run for k ≤ 0.5 h/Mpc at 128³ in 256 Mpc/h (
 for the 2LPT-start configuration I first ran: 2.0 % against the Zel'dovich-start reference).
 Initial conditions: `fixed=True` sets every Fourier mode to the mean power, `paired=True` flips all phases; together the
 paired-and-fixed method of Angulo & Pontzen 2016 (MNRAS 462, L1), with `cs.run_paired` running the pair. It removes
-the cosmic variance of the largest-scale modes; for ratios of two models from the same start (P_MG/P_GR), which already
-cancel most of it, it gave no further reduction at k < 0.2 in our test (D2, FAIL).
+the cosmic variance of the largest-scale modes, and the reduction fades with k as nonlinear mode coupling grows. Measured
+(STATUS.md D2b: GR, 8 seeds, 128³, 512 Mpc/h, z = 0; std of P(k) over seeds, Gaussian / paired-and-fixed):
+
+| k (h/Mpc) | 0.016 | 0.027 | 0.039 | 0.050 | 0.063 | 0.075 | 0.087 | 0.099 |
+|---|---|---|---|---|---|---|---|---|
+| reduction | 772× | 85× | 34× | 26× | 5.2× | 10× | 8.2× | 2.8× |
+
+By k ≈ 0.1 at z = 0 it is down to about 3× (the pre-set mark, ≥ 3× in every shell, failed there: D2b FAIL, recorded).
+For ratios of two models from the same start (P_MG/P_GR), which already cancel most of the variance, it gave no further
+reduction at k < 0.2 (D2, FAIL).
 
 Redshift space: `cs.rsd_multipoles(sim, los=2)` returns P0, P2 (plane-parallel, particles moved by v/(aH)) and the
 real-space P, with `kaiser(f)` the linear prediction over the same modes (STATUS.md E4: within 0.7 % at σ8/10).
