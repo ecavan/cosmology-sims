@@ -1,0 +1,10 @@
+rvm: data bao, sn, cmb, fsigma8 (1614 points)
+  h               0.68765    0.68766 +- 0.00433
+  omega_b         0.02223    0.02223 +- 0.00015
+  omega_bc_star   0.14132    0.14132 +- 0.00122
+  nu             -0.00051   -0.00051 +- 0.00033
+  sigma8          0.76398    0.76316 +- 0.02968
+  chi2 1413.688 (bao 10.64, sn 1390.39, cmb 0.01, fsigma8 12.65)
+  vs LCDM: delta chi2 2.295, delta AIC -0.295, delta BIC 5.092
+rvm_bao+sn+cmb+fsigma8_homogeneous_velocity: 208000 samples, tau max 59.9, (N-burn)/tau 109, Omega_m 0.2970 +- 0.0046, wall 3466 s
+exit 0

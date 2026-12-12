@@ -141,7 +141,7 @@ def _background_parts(d: Data, use, bg, wb, wbc, theta=None, r_d=None):
     return out
 
 
-def _builtin_model(model, p, use, d, rvm_growth="homogeneous"):
+def _builtin_model(model, p, use, d, rvm_growth="homogeneous", growth_rate="velocity"):
     """chi2 parts of a built-in model (the built-in theory) plus f sigma8 from its background."""
     names = PARAMS[model]
     x = [p[n] for n in names]
@@ -172,7 +172,7 @@ def _builtin_model(model, p, use, d, rvm_growth="homogeneous"):
             if rvm_growth == "homogeneous":   # psi piecewise constant: psi' only at the two switches (the jumps)
                 psi, jumps = flipped_psi(p["nu_f"], p["z1"], p["z2"])
                 flip = {"psi": psi, "jumps": jumps}
-        parts["fsigma8"] = chi2_fs8(e, om0, p["sigma8"], matter=matter, decay_nu=decay, **flip)
+        parts["fsigma8"] = chi2_fs8(e, om0, p["sigma8"], matter=matter, decay_nu=decay, growth_rate=growth_rate, **flip)
     return parts
 
 
@@ -284,7 +284,8 @@ def _builtin_params(model, use):
 
 def fit(model, params: dict | None = None, data=("bao", "sn", "cmb"), chain: bool = False, nwalkers: int = 24,
         nsteps: int = 2000, burn: int = 500, seed: int = 1, restarts: int = 4, d: Data | None = None,
-        compare_lcdm: bool = True, priors=(), rvm_growth: str = "homogeneous", fixed: dict | None = None) -> FitResult:
+        compare_lcdm: bool = True, priors=(), rvm_growth: str = "homogeneous", fixed: dict | None = None,
+        growth_rate: str = "velocity") -> FitResult:
     """Best fit, optional emcee chain, and LCDM on the same data for comparison.
 
     params: {name: (lo, hi, start)} flat priors; built-in models have defaults.
@@ -293,6 +294,9 @@ def fit(model, params: dict | None = None, data=("bao", "sn", "cmb"), chain: boo
         Psi = 3 nu H) or "local" (the matter equation without the nu terms, as in the simulations; the only option up
         to 2.1.3). For "flipped", "homogeneous" uses the general exchange equation with the jumps at the switches.
     fixed: {name: value} held fixed (removed from the free parameters; e.g. the flipped switches z1, z2).
+    growth_rate: the growth rate compared with f sigma8 under homogeneous exchange: "velocity" (default; f_theta =
+        f_delta + psi, what redshift-space distortions measure) or "density" (f_delta = dlnD/dlna; the only one up
+        to Part 2 of the paper-one growth test). No effect for "local" growth or models without exchange.
     """
     from scipy.optimize import minimize
     for pr in priors:
@@ -322,7 +326,9 @@ def fit(model, params: dict | None = None, data=("bao", "sn", "cmb"), chain: boo
         d = load_data(sn)
     if rvm_growth not in ("homogeneous", "local"):
         raise ValueError(f"rvm_growth must be 'homogeneous' or 'local', not {rvm_growth!r}")
-    parts_of = (lambda p: _builtin_model(model, {**fixed, **p}, use, d, rvm_growth)) if builtin else \
+    if growth_rate not in ("velocity", "density"):
+        raise ValueError(f"growth_rate must be 'velocity' or 'density', not {growth_rate!r}")
+    parts_of = (lambda p: _builtin_model(model, {**fixed, **p}, use, d, rvm_growth, growth_rate)) if builtin else \
         (lambda p: _user_model(model, {**fixed, **p}, use, d))
 
     def chi2(x):

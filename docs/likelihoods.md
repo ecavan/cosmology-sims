@@ -28,7 +28,12 @@ E(z), matter dilution and an optional scale-independent G_eff(a). Their ΛCDM nu
 best fit, 22.8 at Planck15; STATUS.md D1b). `cs.growth` gives D, f and f σ8 for scale-dependent models.
 For "rvm", f σ8 uses homogeneous vacuum decay by default (Ψ = 3νH); `fit(..., rvm_growth="local")` gives the
 equation without the ν terms, the one the simulations follow and the only one up to 2.1.3
-([custom_models.md](custom_models.md)).
+([custom_models.md](custom_models.md)). "flipped" uses the same homogeneous exchange with ψ = dln m/dln a, which
+jumps at the switches; D' jumps by −Δψ D there.
+Under homogeneous exchange the matter velocity and density grow at different rates, f_θ = −θ/δ = f_δ + ψ
+(ψ = dln m/dln a, 3ν for "rvm"). Redshift-space distortions measure f_θ, so f σ8 uses it by default
+(`growth_rate="velocity"`); `growth_rate="density"` gives f_δ = dlnD/dlna. Without exchange (ΛCDM, w0wa, "local") the
+two are the same. `cs.growth` exposes both (`Growth.f`, `Growth.f_theta`).
 
 ## Supernova sets and optional priors
 

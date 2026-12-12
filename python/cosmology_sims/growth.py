@@ -33,12 +33,20 @@ class Growth:
     D: np.ndarray        # (nk, nz): D(k, z) / D(k, 0)
     f: np.ndarray        # (nk, nz): dlnD / dln a
     sigma8: np.ndarray   # (nz,)
-    f_kf: np.ndarray     # (nz,): f(k_f, z), the growth rate used for f sigma8
+    f_kf: np.ndarray     # (nz,): f(k_f, z) = dlnD/dlna at k_f
     k_f: float
+    psi: float = 0.0     # dln m/dln a of homogeneous exchange (3 nu for "rvm", rvm_growth "homogeneous"; else 0)
+    growth_rate: str = "velocity"   # the rate in fsigma8: "velocity" (f_theta) or "density" (f)
+
+    @property
+    def f_theta(self) -> np.ndarray:
+        """(nk, nz): the velocity growth rate -theta/delta = f + psi (equal to f without homogeneous exchange)."""
+        return self.f + self.psi
 
     @property
     def fsigma8(self) -> np.ndarray:
-        return self.f_kf * self.sigma8
+        """f sigma8 at k_f with the chosen growth_rate: (f + psi) sigma8 for "velocity", f sigma8 for "density"."""
+        return (self.f_kf + (self.psi if self.growth_rate == "velocity" else 0.0)) * self.sigma8
 
     @property
     def f_fs8(self) -> np.ndarray:
@@ -84,11 +92,17 @@ def _path(cosmo, mg, ks, a_out, decay_nu: float = 0.0):
     return r[..., 0], r[..., 1]
 
 
-def growth(cosmo, k=0.1, z=0.0, mg=None, k_f: float = 0.1, sigma8_k=None, rvm_growth=None) -> Growth:
+def growth(cosmo, k=0.1, z=0.0, mg=None, k_f: float = 0.1, sigma8_k=None, rvm_growth=None,
+           growth_rate: str = "velocity") -> Growth:
     """D(k, z) / D(k, 0), f(k, z) and f sigma8(z); `mg` as in Gravity. k in h/Mpc.
 
     rvm_growth (model "rvm" only): "homogeneous" (default) or "local"; see the module docstring.
+    growth_rate: the rate used in `fsigma8`. "velocity" (default): f_theta = -theta/delta = f + psi, what
+    redshift-space distortions measure (psi = 3 nu under homogeneous decay, 0 otherwise); "density": f = dlnD/dlna.
+    `Growth.f` is always dlnD/dlna and `Growth.f_theta` the velocity rate.
     """
+    if growth_rate not in ("velocity", "density"):
+        raise ValueError(f"growth_rate must be 'velocity' or 'density', not {growth_rate!r}")
     nu = _decay_nu(cosmo, rvm_growth)
     k = np.atleast_1d(np.asarray(k, float))
     z = np.atleast_1d(np.asarray(z, float))
@@ -101,7 +115,8 @@ def growth(cosmo, k=0.1, z=0.0, mg=None, k_f: float = 0.1, sigma8_k=None, rvm_gr
         D1 = D1[:, :-1] / D1[:, -1:]
         inv = np.argsort(order)
         D1, f1 = D1[:, inv], f1[:, :-1][:, inv]
-        return Growth(k, z, np.repeat(D1, len(k), 0), np.repeat(f1, len(k), 0), cosmo.sigma8 * D1[0], f1[0], k_f)
+        return Growth(k, z, np.repeat(D1, len(k), 0), np.repeat(f1, len(k), 0), cosmo.sigma8 * D1[0], f1[0], k_f,
+                      3 * nu, growth_rate)
     ks = sigma8_k if sigma8_k is not None else np.geomspace(1e-4, 10, 300)
     allk = np.concatenate([k, ks, [k_f]])
     D, f = _path(cosmo, mg, allk, a_out, nu)
@@ -119,4 +134,4 @@ def growth(cosmo, k=0.1, z=0.0, mg=None, k_f: float = 0.1, sigma8_k=None, rvm_gr
     s2 = np.trapezoid(integrand, lk, axis=0) if hasattr(np, "trapezoid") else np.trapz(integrand, lk, axis=0)
     s2_0 = np.trapezoid(ks**3 * p0 * w**2, lk) if hasattr(np, "trapezoid") else np.trapz(ks**3 * p0 * w**2, lk)
     sigma8 = cosmo.sigma8 * np.sqrt(s2 / s2_0)
-    return Growth(k, z, D[:nk], f[:nk], sigma8, f[-1], k_f)
+    return Growth(k, z, D[:nk], f[:nk], sigma8, f[-1], k_f, 3 * nu, growth_rate)

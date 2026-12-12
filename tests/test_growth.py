@@ -221,3 +221,60 @@ def test_flipped_nu_zero_fsigma8_is_lcdm():
         p = {"h": 0.677, "omega_b": 0.02223, "omega_bc_star": 0.1414, "nu_f": 0.0, "z1": 1.22, "z2": 2.16,
              "sigma8": 0.8}
         assert abs(F._builtin_model("flipped", p, {"fsigma8"}, None, g)["fsigma8"] / lc["fsigma8"] - 1) < 5e-6
+
+
+# Part 3: redshift-space distortions measure the velocity growth rate f_theta = -theta/delta = f_delta + psi.
+@pytest.mark.parametrize("nu", [0.029, 0.074])
+def test_f_theta_minus_f_delta_is_psi_on_both_sides_of_each_switch(nu):
+    from cosmology_sims.likelihoods.fsigma8 import growth_rates
+    E, om0, m, psi, jumps = _flipped(nu)
+    eps = 1e-7
+    z = np.array([1 / (aj * np.exp(s * eps)) - 1 for aj, _ in jumps for s in (-1, 1)])   # just before, just after
+    r = growth_rates(E, om0, z, m, psi, None, jumps)
+    assert np.abs(r["f_theta"] - r["f_delta"] - r["psi"]).max() < 1e-10
+    assert np.allclose(r["psi"], [0.0, -3 * nu, -3 * nu, 3 * nu])          # psi takes the side's value
+    # theta is continuous across each switch, f_delta is not: D f_theta matches on both sides
+    vt, vd = r["D"] * r["f_theta"], r["D"] * r["f_delta"]
+    assert np.abs(vt[::2] - vt[1::2]).max() < 1e-5
+    assert np.abs(vd[::2] - vd[1::2]).min() > 0.02   # 0.036 at z2 for nu = 0.029
+
+
+def test_velocity_rate_with_psi_zero_is_identical():
+    import sys
+    F = sys.modules["cosmology_sims.likelihoods.fit"]
+    lc = {"h": 0.677, "omega_b": 0.02223, "omega_bc": 0.1414, "sigma8": 0.8}
+    assert F._builtin_model("lcdm", lc, {"fsigma8"}, None, "homogeneous", "velocity") == \
+        F._builtin_model("lcdm", lc, {"fsigma8"}, None, "homogeneous", "density")
+    for g in ("homogeneous", "local"):   # nu = 0: psi = 0
+        p = {"h": 0.677, "omega_b": 0.02223, "omega_bc_star": 0.1414, "nu_f": 0.0, "z1": 1.22, "z2": 2.16,
+             "sigma8": 0.8}
+        assert F._builtin_model("flipped", p, {"fsigma8"}, None, g, "velocity") == \
+            F._builtin_model("flipped", p, {"fsigma8"}, None, g, "density")
+    p = {"h": 0.677, "omega_b": 0.02223, "omega_bc_star": 0.1414, "nu": 0.004, "sigma8": 0.8}   # local: psi absent
+    assert F._builtin_model("rvm", p, {"fsigma8"}, None, "local", "velocity") == \
+        F._builtin_model("rvm", p, {"fsigma8"}, None, "local", "density")
+    c = cs.Cosmology(model="rvm", nu=0.01, omega_m=0.3)
+    g = cs.growth(c, z=[0, 1], rvm_growth="homogeneous")
+    assert np.abs(g.f_theta - g.f - 0.03).max() < 1e-12
+    gl = cs.growth(c, z=[0, 1], rvm_growth="local")
+    assert np.array_equal(gl.fsigma8, cs.growth(c, z=[0, 1], rvm_growth="local", growth_rate="density").fsigma8)
+
+
+def test_density_rate_reproduces_part2_chi2():
+    # best fits and chi2_fsigma8 of the paper-one growth test, Part 2 (density rate, homogeneous growth)
+    import sys
+    F = sys.modules["cosmology_sims.likelihoods.fit"]
+    cases = [("rvm", {"h": 0.6876372810094213, "omega_b": 0.022234069871211827, "omega_bc_star": 0.14131556558426595,
+                      "nu": -0.0005038609325795176, "sigma8": 0.7621560422869011}, 12.663188334148849),
+             ("flipped", {"z1": 1.22, "z2": 2.16, "h": 0.6808790730753135, "omega_b": 0.022268509681855727,
+                          "omega_bc_star": 0.1408597912983341, "nu_f": 0.05255481375484789,
+                          "sigma8": 0.9174527428301673}, 12.016814550696399),
+             ("flipped", {"h": 0.6754790341168624, "omega_b": 0.022272974004800886,
+                          "omega_bc_star": 0.14084519711182716, "nu_f": 0.07404491228692797,
+                          "z1": 1.4000000003273905, "z2": 2.327881765543239, "sigma8": 0.995233822140094},
+              12.240264701798072)]
+    for model, p, ref in cases:
+        got = F._builtin_model(model, p, {"fsigma8"}, None, "homogeneous", "density")["fsigma8"]
+        assert abs(got / ref - 1) < 1e-8, (model, got, ref)
+        vel = F._builtin_model(model, p, {"fsigma8"}, None, "homogeneous", "velocity")["fsigma8"]
+        assert abs(vel - ref) > 1e-3   # the default changed

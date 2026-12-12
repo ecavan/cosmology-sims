@@ -437,3 +437,137 @@ quoted ν = 0.029 is marked.
   not take it), so the general equation lives in the likelihood integrator only.
 - **The no-f σ8 flipped fits were run for both growth options** as asked; they are identical up to emcee's unseeded
   noise, because growth does not enter.
+
+---
+
+# Part 3: velocity growth rate (ruling on P2.3)
+
+**Ruling:** redshift-space distortions measure the velocity growth rate. Under homogeneous exchange the f σ8
+likelihood therefore uses f_θ = −θ/δ = f_δ + ψ.
+
+**Run:** 2026-12-12, on `main` after d4dc0c9 plus this change. Version string 2.1.3; no release.
+
+**Conventions:** same as Parts 1-2.
+- Every fit: emcee, 32 × 8000, burn 1500, so n = 208 000 samples.
+- Posteriors are mean ± sd. Ω_m and S8 are over a random subsample of n = 4000.
+- Δ values are model − reference.
+
+## P3.1 Code and tests
+
+**Code:**
+- `growth_fs8`, `chi2_fs8` and `fit(..., growth_rate=)` take `growth_rate="velocity" | "density"`. **"velocity" is the
+  default.** It returns σ8 D (f_δ + ψ)/D(1): f + 3ν for the RVM (`decay_nu` path), and f + ψ(a) on the general ψ path
+  (flipped).
+- With ψ = 0 the two rates coincide: ΛCDM, w0wa, `rvm_growth="local"`, and the flipped model's "local" option, where
+  ψ does not enter.
+- `cs.growth(..., growth_rate=)`: `Growth.f` is still dlnD/dlna. The new `Growth.f_theta` is f + ψ, with ψ = 3ν for
+  rvm-homogeneous and 0 otherwise. `Growth.fsigma8` uses the chosen rate (default velocity).
+- `likelihoods.fsigma8.growth_rates(...)` returns D, f_δ, f_θ and ψ at any z, with the values on each side of a switch.
+- `p1_growth_fit.py` takes `homogeneous:velocity`. Velocity fits get the suffix `_velocity`; the Part 1-2 density
+  results keep their names.
+
+**Tests** (`tests/test_growth.py`; full Python suite 64 passed, 1 skipped, 1 xfailed, as before plus 4 new):
+
+| test | mark | result |
+|---|---|---|
+| f_θ − f_δ = ψ at a_j e^(±1e-7), both switches, ν = 0.029 and 0.074; ψ takes each side's value (0 / −3ν / +3ν) | 1e-10 | pass; max 4e-17 |
+| θ is continuous across each switch: D f_θ matches on both sides; D f_δ does not (so the check can fail) | 1e-5; > 0.02 | pass; ≤ 7.7e-8; f_δ jump 0.036-0.30 |
+| ψ = 0 gives identical results (ΛCDM; flipped ν = 0, both options; rvm "local"; `cs.growth` local) | bitwise | pass |
+| `cs.growth` rvm-homogeneous: f_θ − f = 3ν | 1e-12 | pass |
+| density option reproduces the Part 2 χ²_fσ8 at three best fits (rvm; flipped fixed; flipped free) | 1e-8 relative | pass; the velocity default differs by > 1e-3 |
+
+The Rust code is unchanged (56 passed, 1 ignored, from Part 1).
+
+## P3.2 Refits with the velocity rate (with f σ8)
+
+Both chains converged. The Part 2 density results and the reused fits are shown for comparison. N = 1614 points.
+
+| fit | rate | ν | σ8 | S8 | Ω_m | H0 | (N−b)/τ |
+|---|---|---|---|---|---|---|---|
+| RVM, +fσ8 | **velocity** | 10³ν = −0.51 ± 0.33 | 0.763 ± 0.030 | 0.759 ± 0.029 | 0.2970 ± 0.0046 | 68.77 ± 0.43 | 109 |
+| RVM, +fσ8 | density (Part 1) | 10³ν = −0.51 ± 0.33 | 0.762 ± 0.029 | 0.758 ± 0.029 | 0.2969 ± 0.0046 | 68.78 ± 0.43 | 114 |
+| flipped fixed, +fσ8 | **velocity** | **0.0871 ± 0.0311** | **0.677 ± 0.038** | **0.726 ± 0.030** | 0.3462 ± 0.0176 | 67.99 ± 0.32 | 113 |
+| flipped fixed, +fσ8 | density (Part 2) | 0.0514 ± 0.0169 | 0.917 ± 0.070 | 0.959 ± 0.085 | 0.3271 ± 0.0097 | 68.09 ± 0.30 | 110 |
+| flipped fixed, B+S+C (no growth) | — | 0.0882 ± 0.0310 | — | — | 0.3465 ± 0.0176 | 67.97 ± 0.32 | 131 |
+
+Other parameters (mean ± sd):
+- **RVM, velocity:** h 0.68766 ± 0.00433; 10² ω_b 2.223 ± 0.015; ω_bc* 0.14132 ± 0.00122.
+- **Flipped fixed, velocity:** h 0.67988 ± 0.00322; 10² ω_b 2.222 ± 0.013; ω_bc* 0.14149 ± 0.00089.
+- The Monte Carlo SE of each mean is ≤ 2 % of its sd. For example, σ8 has MC SE 5.8e-4 (flipped).
+
+### Best fits
+
+| fit | rate | best fit | χ²_BAO | χ²_SN | χ²_CMB | χ²_fσ8 | χ² | k | vs ΛCDM Δχ² / ΔAIC / ΔBIC | vs w0wa Δχ² / ΔAIC / ΔBIC |
+|---|---|---|---|---|---|---|---|---|---|---|
+| ΛCDM, +fσ8 | — | σ8 0.759 | 11.739 | 1389.500 | 2.028 | 12.716 | 1415.982 | 4 | 0 | +6.96 / +2.96 / −7.81 |
+| w0wa, +fσ8 | — | σ8 0.756 | 9.233 | 1386.328 | 0.541 | 12.915 | 1409.018 | 6 | −6.96 / −2.96 / +7.81 | 0 |
+| RVM, +fσ8 | **velocity** | 10³ν −0.51, σ8 0.764 | 10.641 | 1390.386 | 0.013 | 12.648 | 1413.688 | 5 | −2.30 / −0.30 / +5.09 | +4.67 / +2.67 / −2.72 |
+| flipped fixed, +fσ8 | **velocity** | ν 0.0880, σ8 0.675 | 9.154 | 1386.053 | 0.013 | 12.742 | 1407.962 | 5 | **−8.02 / −6.02 / −0.63** | **−1.06 / −3.06 / −8.44** |
+| flipped fixed, +fσ8 | density (Part 2) | ν 0.0526, σ8 0.917 | 9.401 | 1386.903 | 0.238 | 12.017 | 1408.558 | 5 | −7.43 / −5.43 / −0.04 | −0.46 / −2.46 / −7.85 |
+| flipped fixed, B+S+C | — | ν 0.0883 | 9.158 | 1386.043 | 0.017 | — | 1395.218 | 4 | −8.05 / −6.05 / −0.67 | −0.88 / −2.88 / −8.26 |
+
+**Free switches (not rerun, per instruction):** the Part 2 free-switch chains did **not** converge, with
+(N − burn)/τ = 13-14 against a mark of 50. Their posteriors are not results, and they were fitted with the density
+rate only.
+
+### Reading
+
+**With the velocity rate the growth data are neutral for the flipped model.** They neither rescue it nor cut it down
+relative to ΛCDM.
+- **ν barely moves:** 0.0882 ± 0.0310 without f σ8, 0.0871 ± 0.0311 with it, a shift of 0.04 sd. The Part 2 pull to
+  0.051 came from the density rate.
+- **χ²_fσ8 = 12.742,** against 12.716 for ΛCDM, so the model pays 0.03 for the 18 points. It is 0.17 better than
+  w0wa's 12.915.
+- **The overall gain over ΛCDM is Δχ² = −8.02** (ΔAIC −6.02 for one extra parameter, ΔBIC −0.63). Without growth
+  data it was −8.05.
+- **Against w0wa** (one fewer parameter): Δχ² −1.06, ΔAIC −3.06, ΔBIC −8.44.
+- **What hurts the model is σ8.** To fit the points with velocity growth it needs σ8 = 0.677 ± 0.038
+  (S8 = 0.726 ± 0.030), against 0.759 ± 0.029 for ΛCDM on the same points. The model's growth from z ≈ 1.2 to 0 is
+  faster (Ω_m = 0.346 today), so the same f σ8 needs a lower σ8. Whether that is a problem depends on the
+  CMB-normalised σ8 of this model (P3.3).
+- **The RVM is unaffected:** 3|ν| ≈ 1.5e-3. χ²_fσ8 is 12.648 (velocity) against 12.663 (density), and Δχ² vs ΛCDM
+  is −2.30.
+
+## P3.3 σ8 preferred by the growth data (no fitting), for comparison with a CMB-normalised value
+
+**Method:** `p1c_sigma8.py`, output in `p1c_sigma8.json`.
+- The background is drawn from the flipped fixed-switch posterior **without** growth data (B+S+C), n = 2000 random
+  samples. The growth data therefore enter once.
+- For each sample the f σ8 likelihood in σ8 is exactly Gaussian, because the model is linear in σ8 and the prior is
+  flat. That gives σ8* = gC⁻¹d / gC⁻¹g with sd (gC⁻¹g)^(−1/2).
+- The growth-data σ8 is the mixture over the background posterior (50 draws per sample).
+
+| model, rate | σ8 from growth data | of which: statistical sd (mean) | of which: sd of σ8* over the background | S8 = σ8 √(Ω_m/0.3) | Ω_m |
+|---|---|---|---|---|---|
+| **flipped fixed (1.22, 2.16), velocity** | **0.675 ± 0.038** | 0.026 | 0.028 | **0.725 ± 0.030** | 0.347 ± 0.018 |
+| flipped fixed, density (for the record) | 1.09 ± 0.16 | 0.042 | 0.149 | 1.17 ± 0.20 | 0.347 ± 0.018 |
+| ΛCDM, reference | 0.759 ± 0.029 | 0.029 | 0.004 | 0.760 ± 0.029 | 0.301 ± 0.004 |
+
+(n = 2000 background samples each.)
+
+**Checks:**
+- This agrees with the σ8 posterior of the velocity fit in P3.2, 0.677 ± 0.038, so the background shift caused by
+  the growth data is negligible.
+- **The flipped σ8 is uncertain mainly because of ν, not the data:** the background spread (0.028) is larger than the
+  statistical one (0.026). Higher ν means faster late growth and a lower preferred σ8.
+
+**For your comparison:** a CMB-normalised σ8 for this model above 0.675 + 2 × 0.038 = 0.75 would be in tension with
+the growth data at more than 2σ. The value is for you to supply from the paper; I have not looked it up.
+
+## P3.4 Figure
+
+`fig_p1_growth3.pdf`, `.png` and `.csv` (`fig_p1_growth3.py`). The Part 2 figure stays as the record of the density
+rate.
+
+**Left panel:**
+- Solid: f σ8 with the velocity rate at the velocity-rate best fits of ΛCDM, w0wa, RVM and flipped (fixed switches).
+- Dashed: the density rate at the same parameters, for the two models with exchange. The flipped density curve jumps
+  at z1 and sits far below the data, because its σ8 = 0.675 is fitted for the velocity rate.
+- The 18 points are plotted as published; the fiducial ratios are in the CSV.
+
+**Right panel:** the flipped ν posterior:
+- without growth data;
+- with f σ8, velocity rate (solid);
+- with f σ8, density rate from Part 2 (dashed).
+
+The quoted ν = 0.029 is marked.

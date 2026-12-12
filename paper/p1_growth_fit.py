@@ -2,7 +2,9 @@
     python p1_growth_fit.py MODEL DATA GROWTH [NWALKERS NSTEPS BURN [FIXED]]
     e.g.  rvm bao,sn,cmb,fsigma8 homogeneous 32 8000 1500;   flipped bao,sn,cmb homogeneous 32 8000 1500 z1=1.22,z2=2.16
 GROWTH: "homogeneous" (the default for rvm and flipped) or "local" (the only option up to 2.1.3); used by rvm and
-flipped. FIXED: name=value pairs held fixed (fit(fixed=...)); the tag gets "_fixed".
+flipped. "homogeneous:velocity" / "homogeneous:density" also sets fit(growth_rate=...) (the package default is velocity;
+Parts 1-2 used density). With f sigma8 data and homogeneous growth the tag gets "_velocity" for the velocity rate, so the
+Part 1-2 (density) results keep their names. FIXED: name=value pairs held fixed (fit(fixed=...)); the tag gets "_fixed".
 Writes out/chain_p1_TAG.npy (flat chain after burn-in; not in git) and p1_results/TAG.json: best fit, chi2 by data set,
 LCDM on the same data (delta chi2, AIC, BIC), posterior mean, sd and Monte Carlo SE of every parameter, derived
 Omega_m (= omega_b + omega_c + massive nu, from the model's Background), H0, sigma8, S8 = sigma8 sqrt(Omega_m / 0.3),
@@ -18,10 +20,14 @@ import cosmology_sims.likelihoods as L
 from cosmology_sims.likelihoods.models import PARAMS, theory
 
 HERE = Path(__file__).parent
-model, data, growth = sys.argv[1], sys.argv[2].split(","), sys.argv[3]
+model, data = sys.argv[1], sys.argv[2].split(",")
+growth, _, rate = sys.argv[3].partition(":")
+rate = rate or "velocity"
 nw, ns, burn = (int(v) for v in sys.argv[4:7]) if len(sys.argv) > 6 else (32, 8000, 1500)
 fixed = {k: float(v) for k, v in (kv.split("=") for kv in sys.argv[7].split(","))} if len(sys.argv) > 7 else {}
 tag = f"{model}{'_fixed' if fixed else ''}_{'+'.join(data)}" + (f"_{growth}" if model in ("rvm", "flipped") else "")
+if model in ("rvm", "flipped") and growth == "homogeneous" and "fsigma8" in data and rate == "velocity":
+    tag += "_velocity"
 
 
 def omega_m(p):
@@ -31,7 +37,7 @@ def omega_m(p):
 
 
 t0 = time.time()
-r = L.fit(model, data=data, chain=True, nwalkers=nw, nsteps=ns, burn=burn, seed=1, rvm_growth=growth, fixed=fixed)
+r = L.fit(model, data=data, chain=True, nwalkers=nw, nsteps=ns, burn=burn, seed=1, rvm_growth=growth, fixed=fixed, growth_rate=rate)
 wall = time.time() - t0
 ch = r.chain
 (HERE / "out").mkdir(exist_ok=True)
@@ -57,7 +63,7 @@ best_om = omega_m(r.best)
 best = dict(r.best, Omega_m=best_om, H0=100 * r.best["h"])
 if "sigma8" in r.best:
     best["S8"] = r.best["sigma8"] * np.sqrt(best_om / 0.3)
-out = {"model": model, "data": data, "rvm_growth": growth if model in ("rvm", "flipped") else None, "fixed": fixed,
+out = {"model": model, "data": data, "rvm_growth": growth if model in ("rvm", "flipped") else None, "fixed": fixed, "growth_rate": rate,
        "nwalkers": nw, "nsteps": ns,
        "burn": burn, "n_samples": int(len(ch)), "wall_s": wall, "best": best, "chi2": r.chi2, "parts": r.parts,
        "n_data": r.n_data, "k_params": len(r.names), "chi2_lcdm": r.chi2_lcdm, "best_lcdm": r.best_lcdm,
