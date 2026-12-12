@@ -29,4 +29,4 @@ sim.power_spectrum().plot(path="pk.png")                      # P(k) against lin
 | know how far to trust it | [Validation](validation.md) |
 
 Source: [github.com/ecavan/cosmology-sims](https://github.com/ecavan/cosmology-sims).
-Cite: DOI [10.5281/zenodo.25109114](https://doi.org/10.5281/zenodo.25109114).
+Cite: DOI [10.5281/zenodo.24347604](https://doi.org/10.5281/zenodo.24347604) (always the latest version).

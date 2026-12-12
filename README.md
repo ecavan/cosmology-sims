@@ -3,7 +3,7 @@
 Cosmology experiments on a laptop: write a model, fit it to data, simulate it, compare it with ΛCDM.
 Rust core, Python front, no MPI.
 
-**Docs:** https://ecavan.github.io/cosmology-sims/ · **DOI:** [10.5281/zenodo.25109114](https://doi.org/10.5281/zenodo.25109114)
+**Docs:** https://ecavan.github.io/cosmology-sims/ · **DOI (all versions):** [10.5281/zenodo.24347604](https://doi.org/10.5281/zenodo.24347604)
 
 ## Install
 
@@ -60,6 +60,9 @@ cargo test --release && pytest tests
 ## Cite
 
 See [`CITATION.cff`](CITATION.cff), or cite the DOI above.
+
+The code for the paper *The fingerprint of a running vacuum in DESI's w0–wa plane* is tag
+[`v1.0.1`](https://github.com/ecavan/cosmology-sims/tree/v1.0.1), DOI [10.5281/zenodo.24347605](https://doi.org/10.5281/zenodo.24347605).
 
 ## Licence
 
