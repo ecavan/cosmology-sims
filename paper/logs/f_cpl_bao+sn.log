@@ -1,0 +1,27 @@
+cpl: data bao, sn (1593 points)
+  h               0.67571    0.67412 +- 0.01465
+  omega_b         0.02303    0.02234 +- 0.00095
+  omega_bc        0.13881    0.13969 +- 0.00997
+  w0             -0.88706   -0.87828 +- 0.06101
+  wa             -0.22796   -0.34026 +- 0.35961
+  chi2 1394.734 (bao 8.66, sn 1386.07)
+  vs LCDM: delta chi2 5.097, delta AIC -1.097, delta BIC 9.650
+cpl_bao+sn: 160000 samples, tau max 88.5, (N-burn)/tau 57, Omega_m 0.3572 +- 0.0110, wall 904 s
+      905.06 real       721.14 user         4.41 sys
+           200654848  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               31438  page reclaims
+                  61  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 142  voluntary context switches
+              598797  involuntary context switches
+       6200856965600  instructions retired
+       1434436954662  cycles elapsed
+           187515480  peak memory footprint

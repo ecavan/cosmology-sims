@@ -1,0 +1,40 @@
+02:59:28 stage G2 start
+02:59:33 g_pm200_n64_r1: run 4.2 s, setup 0.0 s, peak RSS 0.06 GB rc=0
+02:59:33 g_cola20_n64_r1: run 0.6 s, setup 0.0 s, peak RSS 0.08 GB rc=0
+03:00:13 g_pm200_n128_r1: run 39.7 s, setup 0.0 s, peak RSS 0.29 GB rc=0
+03:00:18 g_cola20_n128_r1: run 4.6 s, setup 0.0 s, peak RSS 0.42 GB rc=0
+03:05:51 g_pm200_n256_r1: run 332.5 s, setup 0.0 s, peak RSS 2.11 GB rc=0
+03:06:30 g_cola20_n256_r1: run 38.2 s, setup 0.0 s, peak RSS 3.12 GB rc=0
+03:06:35 g_pm200_n64_r2: run 4.9 s, setup 0.0 s, peak RSS 0.06 GB rc=0
+03:06:36 g_cola20_n64_r2: run 0.6 s, setup 0.0 s, peak RSS 0.08 GB rc=0
+03:07:15 g_pm200_n128_r2: run 38.7 s, setup 0.0 s, peak RSS 0.29 GB rc=0
+03:07:20 g_cola20_n128_r2: run 4.6 s, setup 0.0 s, peak RSS 0.42 GB rc=0
+03:12:45 g_pm200_n256_r2: run 324.0 s, setup 0.0 s, peak RSS 2.11 GB rc=0
+03:13:25 g_cola20_n256_r2: run 39.4 s, setup 0.0 s, peak RSS 3.12 GB rc=0
+03:13:30 g_pm200_n64_r3: run 4.9 s, setup 0.0 s, peak RSS 0.06 GB rc=0
+03:13:31 g_cola20_n64_r3: run 0.6 s, setup 0.0 s, peak RSS 0.08 GB rc=0
+03:14:09 g_pm200_n128_r3: run 38.5 s, setup 0.0 s, peak RSS 0.29 GB rc=0
+03:14:14 g_cola20_n128_r3: run 4.7 s, setup 0.0 s, peak RSS 0.42 GB rc=0
+03:19:42 g_pm200_n256_r3: run 326.6 s, setup 0.0 s, peak RSS 2.11 GB rc=0
+03:20:21 g_cola20_n256_r3: run 38.9 s, setup 0.0 s, peak RSS 3.12 GB rc=0
+03:20:21 stage G2 done
+03:20:21 QUEUE DONE g_cola20_n256_r3 gr 256 256 1 20 cola
+03:20:21 stage C256 start
+03:25:48 c256_gr_s1: run 326.1 s, setup 0.0 s, peak RSS 2.11 GB rc=0
+03:31:16 c256_gr_s2: run 327.1 s, setup 0.0 s, peak RSS 2.11 GB rc=0
+03:36:42 c256_gr_s3: run 324.9 s, setup 0.0 s, peak RSS 2.11 GB rc=0
+03:42:12 c256_yukawa_s1: run 328.7 s, setup 0.0 s, peak RSS 2.11 GB rc=0
+03:47:40 c256_yukawa_s2: run 327.7 s, setup 0.0 s, peak RSS 2.11 GB rc=0
+03:53:08 c256_yukawa_s3: run 327.3 s, setup 0.0 s, peak RSS 2.11 GB rc=0
+03:58:39 c256_linfr_s1: run 329.8 s, setup 0.0 s, peak RSS 2.11 GB rc=0
+04:04:52 c256_linfr_s2: run 372.4 s, setup 0.0 s, peak RSS 1.85 GB rc=0
+04:11:25 c256_linfr_s3: run 391.3 s, setup 0.0 s, peak RSS 1.71 GB rc=0
+04:11:25 stage C256 done
+04:11:25 QUEUE DONE c256_linfr_s3 linfr 256 256 3 200 pm
+04:11:25 stage G512 start
+04:19:28 g_cola20_n512_r1: run 474.1 s, setup 0.0 s, peak RSS 20.41 GB rc=0
+04:26:07 g_cola20_n512_r2: run 392.0 s, setup 0.0 s, peak RSS 24.72 GB rc=0
+04:32:24 g_cola20_n512_r3: run 370.0 s, setup 0.0 s, peak RSS 24.73 GB rc=0
+04:32:24 stage G512 done
+04:32:24 QUEUE DONE g_cola20_n512_r3 gr 512 256 1 20 cola
+04:32:24 REST DONE

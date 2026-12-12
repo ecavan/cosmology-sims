@@ -1,0 +1,7 @@
+d_lcdm_s1 gr 256 512 1 200 pm
+d_cpl_s1 cpl 256 512 1 200 pm sigma8=0.8156467195761473
+d_lcdm_s2 gr 256 512 2 200 pm
+d_cpl_s2 cpl 256 512 2 200 pm sigma8=0.8156467195761473
+d_lcdm_s3 gr 256 512 3 200 pm
+d_cpl_s3 cpl 256 512 3 200 pm sigma8=0.8156467195761473
+d_symm gr 256 256 1 200 pm symm=1

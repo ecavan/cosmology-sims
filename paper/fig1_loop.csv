@@ -1,0 +1,6 @@
+step,box,functions
+1,model,"cs.Cosmology(E=..., V=...) | Gravity(mg=...) | cosmology-sims new"
+2,growth,"cs.growth(cosmo, mg=...) | D(k, z), f, f σ8"
+3,simulation,"cs.Gravity(...).run_to(z) | FofRGravity, NDGPGravity | cs.Symmetron"
+4,observables,"sim.power_spectrum() | cs.find_halos, cs.find_voids | cs.rsd_multipoles"
+5,fit,"likelihoods.fit(model, | data=[bao, sn, cmb, | fsigma8])"

@@ -1,0 +1,9 @@
+c256_gr_s1 gr 256 256 1 200 pm
+c256_gr_s2 gr 256 256 2 200 pm
+c256_gr_s3 gr 256 256 3 200 pm
+c256_yukawa_s1 yukawa 256 256 1 200 pm
+c256_yukawa_s2 yukawa 256 256 2 200 pm
+c256_yukawa_s3 yukawa 256 256 3 200 pm
+c256_linfr_s1 linfr 256 256 1 200 pm
+c256_linfr_s2 linfr 256 256 2 200 pm
+c256_linfr_s3 linfr 256 256 3 200 pm

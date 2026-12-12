@@ -1,0 +1,30 @@
+The chain is shorter than 50 times the integrated autocorrelation time for 1 parameter(s). Use this estimate with caution and run a longer chain!
+N/50 = 100;
+tau: [ 66.8200767   88.9728237   92.60651961  92.49723405 103.69303222]
+cpl: data bao (13 points)
+  h               0.61985    0.64676 +- 0.02123
+  omega_b         0.02060    0.02223 +- 0.00095
+  omega_bc        0.14774    0.14808 +- 0.00885
+  w0             -0.17980   -0.45036 +- 0.24850
+  wa             -2.71138   -1.76444 +- 0.84367
+  chi2 5.618 (bao 5.62)
+  vs LCDM: delta chi2 4.663, delta AIC -0.663, delta BIC 0.467
+cpl_bao: 160000 samples, tau max 103.7, (N-burn)/tau 48, Omega_m 0.4092 +- 0.0308, wall 820 s
+      820.96 real       678.92 user         4.25 sys
+           199180288  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               30306  page reclaims
+                  72  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 171  voluntary context switches
+              573758  involuntary context switches
+       5786828966138  instructions retired
+       1353753127360  cycles elapsed
+           184435264  peak memory footprint

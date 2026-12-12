@@ -33,3 +33,6 @@ site/
 
 # example logs
 examples/*.log
+
+# paper: large outputs (snapshots, fields, chains)
+paper/out/

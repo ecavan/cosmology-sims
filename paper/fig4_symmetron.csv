@@ -1,0 +1,17 @@
+quantity,value
+void_pieces,31.0
+mean_abs_chi,0.3664382657238737
+minima_below,12782.0
+a,1.2501103785956287
+wall_links_condensed,53284.0
+largest_piece_frac,0.9994741268448285
+wall_links,53840.0
+broken_frac,0.5913286805152893
+wall_area_per_volume,0.003175973892211914
+domains_condensed,35.0
+basin_links,3390414.0
+pieces_condensed,1.0
+domains,78.0
+z,-0.20007063606383468
+wall_run_s,657.6372167076916
+maxrss_bytes,2678145024

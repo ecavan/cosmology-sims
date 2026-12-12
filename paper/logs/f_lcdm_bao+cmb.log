@@ -1,0 +1,25 @@
+lcdm: data bao, cmb (16 points)
+  h               0.68383    0.68383 +- 0.00300
+  omega_b         0.02238    0.02238 +- 0.00012
+  omega_bc        0.13953    0.13953 +- 0.00064
+  chi2 13.644 (bao 11.10, cmb 2.54)
+  vs LCDM: delta chi2 0.000, delta AIC 0.000, delta BIC 0.000
+lcdm_bao+cmb: 60000 samples, tau max 33.4, (N-burn)/tau 75, Omega_m 0.3476 +- 0.0041, wall 351 s
+      352.43 real       295.32 user         1.80 sys
+           199393280  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               29145  page reclaims
+                 126  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                1074  voluntary context switches
+              200485  involuntary context switches
+       2357581415514  instructions retired
+        586499481793  cycles elapsed
+           172327488  peak memory footprint

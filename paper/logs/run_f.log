@@ -1,0 +1,17 @@
+00:18:00 start cpl bao,sn,cmb 32 6000 1000
+00:18:00 start cpl bao,sn 32 6000 1000
+00:18:00 start cpl bao,cmb 32 6000 1000
+00:18:00 start cpl bao 32 6000 1000
+00:31:41 end cpl bao 32 6000 1000 rc=0
+00:31:41 start lcdm bao,sn,cmb 24 3000 500
+00:33:05 end cpl bao,sn 32 6000 1000 rc=0
+00:33:05 start lcdm bao,sn 24 3000 500
+00:35:58 end cpl bao,cmb 32 6000 1000 rc=0
+00:35:58 start lcdm bao,cmb 24 3000 500
+00:36:46 end cpl bao,sn,cmb 32 6000 1000 rc=0
+00:36:46 start lcdm bao 24 3000 500
+00:38:44 end lcdm bao,sn,cmb 24 3000 500 rc=0
+00:38:52 end lcdm bao,sn 24 3000 500 rc=0
+00:41:44 end lcdm bao 24 3000 500 rc=0
+00:41:51 end lcdm bao,cmb 24 3000 500 rc=0
+00:41:51 F DONE
