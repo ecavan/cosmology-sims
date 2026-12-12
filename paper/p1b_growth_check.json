@@ -63,6 +63,18 @@
    "fit_sigma8": 0.9174527428301673,
    "fit_chi2_fs8": 12.016814550696399
   },
+  "flipped_fixed_bao+sn+cmb+fsigma8_homogeneous_velocity": {
+   "density": {
+    "sigma8": 1.066394425852654,
+    "chi2_fs8": 18.821605555420717
+   },
+   "velocity": {
+    "sigma8": 0.6754847860859379,
+    "chi2_fs8": 12.742140179305398
+   },
+   "fit_sigma8": 0.6754844307120765,
+   "fit_chi2_fs8": 12.742140179498005
+  },
   "rvm_bao+sn+cmb+fsigma8_homogeneous": {
    "density": {
     "sigma8": 0.7621561776141343,
@@ -74,6 +86,18 @@
    },
    "fit_sigma8": 0.7621560422869011,
    "fit_chi2_fs8": 12.663188334148849
+  },
+  "rvm_bao+sn+cmb+fsigma8_homogeneous_velocity": {
+   "density": {
+    "sigma8": 0.7621650790906135,
+    "chi2_fs8": 12.66303315881268
+   },
+   "velocity": {
+    "sigma8": 0.7639788332531643,
+    "chi2_fs8": 12.64752034194174
+   },
+   "fit_sigma8": 0.7639787614101988,
+   "fit_chi2_fs8": 12.647520341947892
   }
  }
 }

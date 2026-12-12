@@ -1,0 +1,11 @@
+2026-12-12 17:24:47 start rvm bao,sn,cmb,fsigma8 homogeneous:velocity 32 8000 1500
+rvm: data bao, sn, cmb, fsigma8 (1614 points)
+  h               0.68765    0.68784 +- 0.00434
+  omega_b         0.02223    0.02223 +- 0.00014
+  omega_bc_star   0.14132    0.14136 +- 0.00121
+  nu             -0.00051   -0.00052 +- 0.00033
+  sigma8          0.76398    0.76415 +- 0.02951
+  chi2 1413.688 (bao 10.64, sn 1390.39, cmb 0.01, fsigma8 12.65)
+  vs LCDM: delta chi2 2.295, delta AIC -0.295, delta BIC 5.092
+rvm_bao+sn+cmb+fsigma8_homogeneous_velocity: 208000 samples, tau max 61.8, (N-burn)/tau 105, Omega_m 0.2968 +- 0.0046, wall 4728 s
+2026-12-12 18:43:46 exit 0

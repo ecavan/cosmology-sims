@@ -29,13 +29,13 @@ def curve(model, best, rvm_growth, z):
     """f sigma8(z) and the fiducial ratios at the data points, with the inputs the likelihood used at `best`."""
     got = {}
     orig = FS.chi2_fs8
-    FS.chi2_fs8 = lambda e, om0, s8, matter=None, g_eff=None, decay_nu=0.0: got.update(
+    FS.chi2_fs8 = lambda e, om0, s8, matter=None, g_eff=None, decay_nu=0.0, **kw: got.update(
         e=e, om0=om0, s8=s8, matter=matter, decay_nu=decay_nu) or 0.0
     try:
-        F._builtin_model(model, best, {"fsigma8"}, None, rvm_growth)
+        F._builtin_model(model, best, {"fsigma8"}, None, rvm_growth, "density")   # Part 1 used the density rate
     finally:
         FS.chi2_fs8 = orig
-    fs8 = FS.growth_fs8(got["e"], got["om0"], got["s8"], z, got["matter"], decay_nu=got["decay_nu"])
+    fs8 = FS.growth_fs8(got["e"], got["om0"], got["s8"], z, got["matter"], decay_nu=got["decay_nu"], growth_rate="density")
     fid = [lambda zz, o=o: np.sqrt(o * (1 + zz) ** 3 + 1 - o) for o in omf]
     ratio = FS._hda(got["e"], z_data) / np.array([FS._hda(f, np.array([zi]))[0] for f, zi in zip(fid, z_data)])
     return fs8, ratio

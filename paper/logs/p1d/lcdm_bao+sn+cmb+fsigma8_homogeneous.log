@@ -1,0 +1,10 @@
+2026-12-12 17:24:47 start lcdm bao,sn,cmb,fsigma8 homogeneous 32 8000 1500
+lcdm: data bao, sn, cmb, fsigma8 (1614 points)
+  h               0.68281    0.68286 +- 0.00294
+  omega_b         0.02236    0.02236 +- 0.00012
+  omega_bc        0.13973    0.13973 +- 0.00062
+  sigma8          0.75920    0.75921 +- 0.02901
+  chi2 1415.982 (bao 11.74, sn 1389.50, cmb 2.03, fsigma8 12.72)
+  vs LCDM: delta chi2 0.000, delta AIC 0.000, delta BIC 0.000
+lcdm_bao+sn+cmb+fsigma8: 208000 samples, tau max 48.6, (N-burn)/tau 134, Omega_m 0.3012 +- 0.0037, wall 4439 s
+2026-12-12 18:38:55 exit 0

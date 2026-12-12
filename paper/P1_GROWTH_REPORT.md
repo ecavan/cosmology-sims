@@ -1,5 +1,9 @@
 # Paper-one growth test: running-vacuum linear growth
 
+> **Note (2026-12-12, Part 4):** the posterior numbers in Parts 1-3 come from unseeded chains. The seeded reruns
+> in Part 4 supersede them and are what tag v2.1.4 reproduces. The best fits and all χ²/Δχ²/ΔAIC/ΔBIC are
+> unchanged.
+
 **Run:** 2026-12-12, cosmology-sims `main` after 2.1.3 (270ea05) plus this change, uncommitted during the fits (version
 string still 2.1.3; no release). Machine: Apple M4 Pro, 14 cores, shared; each fit on one core at nice 15.
 
@@ -576,15 +580,15 @@ The quoted ν = 0.029 is marked.
 
 # Reproducing Parts 1-3
 
-**Code version.** No version has been tagged for this work: the 2.1.4 release is on hold. Commit 773f695 and the
-commit that adds this section contain everything the scripts below need. `run_p1.sh` and `run_p1b.sh` now pass
+**Code version.** Tag v2.1.4 contains everything the scripts below need. `run_p1.sh` and `run_p1b.sh` pass
 `homogeneous:density`, because Parts 1-2 used the density rate and the package default is now velocity.
 
 **What reproduces exactly and what does not:**
 - The best fits are deterministic (Nelder-Mead from fixed starts and seeded restarts). Every χ² by data set, every
   Δχ² / ΔAIC / ΔBIC and every best-fit value regenerates exactly.
-- The posteriors (mean ± sd, τ, (N − burn)/τ) regenerate only up to Monte Carlo noise. `fit(seed=…)` seeds the
-  starting ball but not emcee's sampler. Two identical runs differ by ≤ 1.2 MC SE (Part 1 §6; table T2).
+- The posteriors: from v2.1.4, `fit(seed=…)` also seeds emcee, so the Part 4 seeded chains (`run_p1d.sh`)
+  regenerate exactly. The Parts 1-3 chains were unseeded and regenerate only up to Monte Carlo noise (Part 1 §6;
+  table T2).
 - The deterministic checks (tests, T3-T5, P2.5, P3.3) regenerate exactly.
 
 | table / number in this report | script (in `paper/` unless noted) |
@@ -603,8 +607,113 @@ commit that adds this section contain everything the scripts below need. `run_p1
 | Part 3 P3.3 σ8 preferred by the growth data | `p1c_sigma8.py` → `p1c_sigma8.json` |
 | Part 3 P3.4 figure | `fig_p1_growth3.py` |
 | Paper figure | `fig_p1_growth_paper.py` → `fig_p1_growth_paper.pdf`, `.png`, `.csv` |
+| Part 4 seeded reruns (the numbers the paper quotes) | `run_p1d.sh` → `p1_growth_fit.py` → `p1_results/*.json`; comparison with the earlier values `p1d_compare.py` → `p1d_compare.md` |
 
 **Inputs and environment:**
 - The chains (`out/chain_p1_*.npy`) are not in git. The figure scripts and T2 need them; rerun the `run_p1*.sh`
   scripts to make them.
 - Data: `COSMOLOGY_SIMS_DATA` (the run scripts default to `~/.cache/cosmosims/data`; downloaded on first use).
+
+---
+
+# Part 4: seeded reruns for 2.1.4, the CMB comparison, and the free switches
+
+**Rulings of 2026-12-12 (evening).**
+
+## P4.1 Seeded reruns
+
+- **Fix:** 2.1.4 makes `fit(seed=…)` seed emcee's own generator (STATUS D1g; same seed, identical chain, tested).
+- **Rerun:** every chain the paper quotes, seed 1, 32 × 8000, burn 1500, n = 208 000 each (`run_p1d.sh`):
+  - ΛCDM, w0wa, RVM and flipped with fixed switches (1.22, 2.16), each on B+S+C and on B+S+C + f σ8 with the
+    velocity rate;
+  - flipped fixed + f σ8 with the density rate.
+- **The seeded values supersede the earlier ones** and are what the tag reproduces. The earlier (unseeded) results
+  are kept in `p1_results/unseeded/`. The full comparison, every parameter at the precision quoted, is in
+  `p1d_compare.md` (`p1d_compare.py`).
+
+**Best fits did not change.** Every χ² by data set, every χ² total, every ΔAIC and every ΔBIC is identical to the
+quoted precision in all 9 fits. Nelder-Mead is deterministic.
+
+**Posteriors move by Monte Carlo noise.**
+- 72 of the compared quoted digits changed, all posterior means or sds in their last quoted digit.
+- The largest shift is 3.0 MC SE of one chain, which is 2.1σ for the difference of two independent chains, over
+  about 60 means.
+- (N − burn)/τ is 101-151 for B+S+C and 80-134 with f σ8, all converged (above 50).
+
+Headline quantities (mean ± sd), with any change in a quoted digit flagged:
+
+| fit | quantity | earlier (unseeded) | seeded 2.1.4 | changed? |
+|---|---|---|---|---|
+| ΛCDM, B+S+C | Ω_m | 0.3012 ± 0.0037 | 0.3012 ± 0.0037 |  |
+| ΛCDM, B+S+C | H0 | 68.27 ± 0.29 | 68.27 ± 0.29 |  |
+| ΛCDM, +fσ8 | σ8 | 0.759 ± 0.029 | 0.759 ± 0.029 |  |
+| ΛCDM, +fσ8 | S8 | 0.761 ± 0.029 | 0.761 ± 0.029 |  |
+| ΛCDM, +fσ8 | Ω_m | 0.3012 ± 0.0037 | 0.3012 ± 0.0037 |  |
+| ΛCDM, +fσ8 | H0 | 68.27 ± 0.29 | 68.29 ± 0.29 | **yes** |
+| w0wa, B+S+C | w0 | -0.852 ± 0.055 | -0.852 ± 0.055 |  |
+| w0wa, B+S+C | wa | -0.51 ± 0.22 | -0.51 ± 0.22 |  |
+| w0wa, B+S+C | Ω_m | 0.3107 ± 0.0057 | 0.3107 ± 0.0057 |  |
+| w0wa, B+S+C | H0 | 67.44 ± 0.59 | 67.43 ± 0.58 | **yes** |
+| w0wa, +fσ8 | w0 | -0.854 ± 0.055 | -0.855 ± 0.055 | **yes** |
+| w0wa, +fσ8 | wa | -0.50 ± 0.22 | -0.50 ± 0.22 |  |
+| w0wa, +fσ8 | σ8 | 0.755 ± 0.029 | 0.755 ± 0.029 |  |
+| w0wa, +fσ8 | S8 | 0.767 ± 0.029 | 0.767 ± 0.029 |  |
+| w0wa, +fσ8 | Ω_m | 0.3102 ± 0.0058 | 0.3104 ± 0.0057 | **yes** |
+| w0wa, +fσ8 | H0 | 67.47 ± 0.59 | 67.47 ± 0.60 | **yes** |
+| RVM, B+S+C | 10³ν | -0.50 ± 0.33 | -0.50 ± 0.33 |  |
+| RVM, B+S+C | Ω_m | 0.2970 ± 0.0046 | 0.2971 ± 0.0046 | **yes** |
+| RVM, B+S+C | H0 | 68.76 ± 0.44 | 68.76 ± 0.44 |  |
+| RVM, +fσ8 (velocity) | 10³ν | -0.51 ± 0.33 | -0.52 ± 0.33 | **yes** |
+| RVM, +fσ8 (velocity) | σ8 | 0.763 ± 0.030 | 0.764 ± 0.030 | **yes** |
+| RVM, +fσ8 (velocity) | S8 | 0.759 ± 0.029 | 0.760 ± 0.029 | **yes** |
+| RVM, +fσ8 (velocity) | Ω_m | 0.2970 ± 0.0046 | 0.2968 ± 0.0046 | **yes** |
+| RVM, +fσ8 (velocity) | H0 | 68.77 ± 0.43 | 68.78 ± 0.43 | **yes** |
+| flipped fixed, B+S+C | ν | 0.0882 ± 0.0310 | 0.0880 ± 0.0313 | **yes** |
+| flipped fixed, B+S+C | Ω_m | 0.3465 ± 0.0175 | 0.3466 ± 0.0177 | **yes** |
+| flipped fixed, B+S+C | H0 | 67.97 ± 0.32 | 67.97 ± 0.32 |  |
+| flipped fixed, +fσ8 (velocity) | ν | 0.0871 ± 0.0311 | 0.0871 ± 0.0308 | **yes** |
+| flipped fixed, +fσ8 (velocity) | σ8 | 0.677 ± 0.038 | 0.677 ± 0.038 |  |
+| flipped fixed, +fσ8 (velocity) | S8 | 0.726 ± 0.030 | 0.724 ± 0.030 | **yes** |
+| flipped fixed, +fσ8 (velocity) | Ω_m | 0.3462 ± 0.0176 | 0.3463 ± 0.0173 | **yes** |
+| flipped fixed, +fσ8 (velocity) | H0 | 67.99 ± 0.32 | 67.98 ± 0.32 | **yes** |
+| flipped fixed, +fσ8 (density) | ν | 0.0514 ± 0.0169 | 0.0519 ± 0.0172 | **yes** |
+| flipped fixed, +fσ8 (density) | σ8 | 0.917 ± 0.070 | 0.920 ± 0.072 | **yes** |
+| flipped fixed, +fσ8 (density) | S8 | 0.959 ± 0.085 | 0.959 ± 0.088 | **yes** |
+| flipped fixed, +fσ8 (density) | Ω_m | 0.3271 ± 0.0097 | 0.3268 ± 0.0101 | **yes** |
+| flipped fixed, +fσ8 (density) | H0 | 68.09 ± 0.30 | 68.09 ± 0.30 |  |
+
+**Main results with seeding:**
+- Flipped fixed + f σ8 (velocity): ν = 0.0871 ± 0.0308 and σ8 = 0.677 ± 0.038. S8 moves from 0.726 ± 0.030 to
+  0.724 ± 0.030 (S8 is computed on a 4000-sample subsample, which carries more Monte Carlo noise than the chain
+  means).
+- RVM: 10³ν = −0.52 ± 0.33.
+- The growth-data σ8 (`p1c_sigma8.py`, rerun on the seeded B+S+C chain, n = 2000 background samples) is
+  0.675 ± 0.039, S8 0.725 ± 0.030 (earlier 0.675 ± 0.038, 0.725 ± 0.030). For ΛCDM it is 0.759 ± 0.029,
+  S8 0.760 ± 0.029.
+- The Δχ² values stand: flipped fixed + f σ8 (velocity) −8.02 vs ΛCDM and −1.06 vs w0wa; RVM −2.30 vs ΛCDM.
+
+**Figures and derived files regenerated from the seeded results:** `fig_p1_growth_paper`, `fig_p1_growth`,
+`fig_p1_growth2`, `fig_p1_growth3`, `p1c_sigma8.json`, `p1b_growth_check.json` and `p1_growth_tables.md`.
+`fig_p1_growth.py` now passes the density rate explicitly, because Part 1 used it.
+
+## P4.2 CMB-normalised amplitude vs the growth data (flipped RVM, switches (1.22, 2.16))
+
+From paper one's full Planck chain at these switches (supplied with the ruling): **S8 = 0.776 ± 0.013** with
+Ω_m = 0.351 ± 0.017, i.e. σ8 ≈ 0.72.
+
+| | CMB-normalised S8 | growth-data S8 (velocity rate) | difference |
+|---|---|---|---|
+| flipped RVM (1.22, 2.16) | 0.776 ± 0.013 | 0.725 ± 0.030 (P4.1; the seeded fit gives 0.724 ± 0.030) | 1.6σ (1.5σ in the ruling's rounding) |
+| ΛCDM | 0.810 ± 0.008 | 0.760 ± 0.029 | 1.7σ |
+
+The differences are combined in quadrature, (0.776 − 0.725)/√(0.013² + 0.030²) = 1.56.
+
+**Reading:** the growth data sit below the CMB amplitude by about the same amount in both models. The flipped RVM's
+gap (1.6σ) is not larger than ΛCDM's (1.7σ), so the growth data do not count against the flipped model on amplitude.
+They do not favour it either. No further action (ruling).
+
+## P4.3 Free switches: dropped
+
+Per the ruling, the free-switch flipped chains (Part 2: (N − burn)/τ = 13-14) are dropped and not extended. **The
+paper quotes fixed switches (1.22, 2.16) only and states that the free-switch chains did not converge.** The Part 2
+free-switch rows stay in this report as a record and are not results.

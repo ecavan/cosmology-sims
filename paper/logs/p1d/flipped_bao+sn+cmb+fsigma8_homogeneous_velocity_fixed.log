@@ -1,0 +1,11 @@
+2026-12-12 17:24:47 start flipped bao,sn,cmb,fsigma8 homogeneous:velocity 32 8000 1500 z1=1.22,z2=2.16
+flipped: data bao, sn, cmb, fsigma8 (1614 points)
+  h               0.67981    0.67983 +- 0.00319
+  omega_b         0.02222    0.02222 +- 0.00013
+  omega_bc_star   0.14153    0.14149 +- 0.00087
+  nu_f            0.08804    0.08714 +- 0.03078
+  sigma8          0.67548    0.67667 +- 0.03782
+  chi2 1407.962 (bao 9.15, sn 1386.05, cmb 0.01, fsigma8 12.74)
+  vs LCDM: delta chi2 8.021, delta AIC -6.021, delta BIC -0.634
+flipped_fixed_bao+sn+cmb+fsigma8_homogeneous_velocity: 208000 samples, tau max 57.0, (N-burn)/tau 114, Omega_m 0.3463 +- 0.0173, wall 4978 s
+2026-12-12 18:47:55 exit 0

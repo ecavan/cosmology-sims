@@ -1,0 +1,12 @@
+2026-12-12 17:24:47 start cpl bao,sn,cmb,fsigma8 homogeneous 32 8000 1500
+cpl: data bao, sn, cmb, fsigma8 (1614 points)
+  h               0.67463    0.67467 +- 0.00595
+  omega_b         0.02230    0.02229 +- 0.00014
+  omega_bc        0.14056    0.14061 +- 0.00095
+  w0             -0.85854   -0.85516 +- 0.05518
+  wa             -0.48101   -0.50223 +- 0.21795
+  sigma8          0.75588    0.75481 +- 0.02864
+  chi2 1409.018 (bao 9.23, sn 1386.33, cmb 0.54, fsigma8 12.92)
+  vs LCDM: delta chi2 6.964, delta AIC -2.964, delta BIC 7.809
+cpl_bao+sn+cmb+fsigma8: 208000 samples, tau max 81.7, (N-burn)/tau 80, Omega_m 0.3104 +- 0.0057, wall 4639 s
+2026-12-12 18:42:17 exit 0
