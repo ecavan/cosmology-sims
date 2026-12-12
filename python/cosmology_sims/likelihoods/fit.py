@@ -370,7 +370,9 @@ def fit(model, params: dict | None = None, data=("bao", "sn", "cmb"), chain: boo
         emcee = require_emcee()
         p0 = np.clip(best.x + 1e-3 * (hi - lo) * rng.normal(size=(nwalkers, len(best.x))), lo, hi)
         s = emcee.EnsembleSampler(nwalkers, len(best.x), lambda q: -0.5 * chi2(q))
-        s.run_mcmc(p0, nsteps, progress=False)
+        # seed emcee's own generator too (it otherwise draws from an unseeded RandomState), so a given seed gives
+        # the same chain
+        s.run_mcmc(emcee.State(p0, random_state=np.random.RandomState(seed).get_state()), nsteps, progress=False)
         res.chain = s.get_chain(discard=burn, flat=True)
         try:
             res.tau = s.get_autocorr_time(discard=burn, quiet=True)

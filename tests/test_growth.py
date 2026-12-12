@@ -240,24 +240,28 @@ def test_f_theta_minus_f_delta_is_psi_on_both_sides_of_each_switch(nu):
 
 
 def test_velocity_rate_with_psi_zero_is_identical():
+    # psi = 0: the rate argument never reaches the arithmetic. Mark 1e-12 relative, not bitwise: on macos-15-intel two
+    # calls of the same code path differed by 2 ulp (STATUS.md, pass-mark change 2026-12-12)
     import sys
     F = sys.modules["cosmology_sims.likelihoods.fit"]
+    same = lambda a, b: abs(a["fsigma8"] / b["fsigma8"] - 1) < 1e-12
     lc = {"h": 0.677, "omega_b": 0.02223, "omega_bc": 0.1414, "sigma8": 0.8}
-    assert F._builtin_model("lcdm", lc, {"fsigma8"}, None, "homogeneous", "velocity") == \
-        F._builtin_model("lcdm", lc, {"fsigma8"}, None, "homogeneous", "density")
+    assert same(F._builtin_model("lcdm", lc, {"fsigma8"}, None, "homogeneous", "velocity"),
+                F._builtin_model("lcdm", lc, {"fsigma8"}, None, "homogeneous", "density"))
     for g in ("homogeneous", "local"):   # nu = 0: psi = 0
         p = {"h": 0.677, "omega_b": 0.02223, "omega_bc_star": 0.1414, "nu_f": 0.0, "z1": 1.22, "z2": 2.16,
              "sigma8": 0.8}
-        assert F._builtin_model("flipped", p, {"fsigma8"}, None, g, "velocity") == \
-            F._builtin_model("flipped", p, {"fsigma8"}, None, g, "density")
+        assert same(F._builtin_model("flipped", p, {"fsigma8"}, None, g, "velocity"),
+                    F._builtin_model("flipped", p, {"fsigma8"}, None, g, "density"))
     p = {"h": 0.677, "omega_b": 0.02223, "omega_bc_star": 0.1414, "nu": 0.004, "sigma8": 0.8}   # local: psi absent
-    assert F._builtin_model("rvm", p, {"fsigma8"}, None, "local", "velocity") == \
-        F._builtin_model("rvm", p, {"fsigma8"}, None, "local", "density")
+    assert same(F._builtin_model("rvm", p, {"fsigma8"}, None, "local", "velocity"),
+                F._builtin_model("rvm", p, {"fsigma8"}, None, "local", "density"))
     c = cs.Cosmology(model="rvm", nu=0.01, omega_m=0.3)
     g = cs.growth(c, z=[0, 1], rvm_growth="homogeneous")
     assert np.abs(g.f_theta - g.f - 0.03).max() < 1e-12
     gl = cs.growth(c, z=[0, 1], rvm_growth="local")
-    assert np.array_equal(gl.fsigma8, cs.growth(c, z=[0, 1], rvm_growth="local", growth_rate="density").fsigma8)
+    gd = cs.growth(c, z=[0, 1], rvm_growth="local", growth_rate="density")
+    assert np.abs(gl.fsigma8 / gd.fsigma8 - 1).max() < 1e-12
 
 
 def test_density_rate_reproduces_part2_chi2():
@@ -278,3 +282,16 @@ def test_density_rate_reproduces_part2_chi2():
         assert abs(got / ref - 1) < 1e-8, (model, got, ref)
         vel = F._builtin_model(model, p, {"fsigma8"}, None, "homogeneous", "velocity")["fsigma8"]
         assert abs(vel - ref) > 1e-3   # the default changed
+
+
+def test_fit_seed_gives_identical_chains():
+    # fit(seed=...) seeds the starting ball, the restarts and emcee's own generator: same seed, same chain
+    pytest.importorskip("emcee")
+    from cosmology_sims.likelihoods import fit
+    run = lambda seed: fit("lcdm", data=["fsigma8"], params={"h": (0.6, 0.75, 0.677), "omega_b": (0.0215, 0.023, 0.0222),
+                                                               "omega_bc": (0.13, 0.15, 0.14), "sigma8": (0.5, 1.1, 0.8)},
+                           chain=True, nwalkers=10, nsteps=40, burn=10, seed=seed, restarts=1, compare_lcdm=False,
+                           d=False)
+    a, b, c = run(3), run(3), run(4)
+    assert np.array_equal(a.chain, b.chain)
+    assert not np.array_equal(a.chain, c.chain)
