@@ -141,7 +141,7 @@ def _background_parts(d: Data, use, bg, wb, wbc, theta=None, r_d=None):
     return out
 
 
-def _builtin_model(model, p, use, d):
+def _builtin_model(model, p, use, d, rvm_growth="homogeneous"):
     """chi2 parts of a built-in model (the built-in theory) plus f sigma8 from its background."""
     names = PARAMS[model]
     x = [p[n] for n in names]
@@ -159,15 +159,16 @@ def _builtin_model(model, p, use, d):
         o = c.omegas()
         e = lambda z: np.array(c.e_of_z(list(np.atleast_1d(np.asarray(z, float)))))
         om0 = o["b"] + o["c"]
-        matter = None
+        matter, decay = None, 0.0
         if model == "rvm":
             nu = p["nu"]
             k = 4 * nu / (1 + 3 * nu)
             big_a = o["c"] + o["b"] + k * o["r"]
             matter = lambda a: (big_a * a ** (3 * nu) - k * o["r"] / a) / om0
+            decay = nu if rvm_growth == "homogeneous" else 0.0
         elif model == "flipped":
             raise ValueError("f sigma8 for the flipped model is not implemented")
-        parts["fsigma8"] = chi2_fs8(e, om0, p["sigma8"], matter=matter)
+        parts["fsigma8"] = chi2_fs8(e, om0, p["sigma8"], matter=matter, decay_nu=decay)
     return parts
 
 
@@ -279,11 +280,14 @@ def _builtin_params(model, use):
 
 def fit(model, params: dict | None = None, data=("bao", "sn", "cmb"), chain: bool = False, nwalkers: int = 24,
         nsteps: int = 2000, burn: int = 500, seed: int = 1, restarts: int = 4, d: Data | None = None,
-        compare_lcdm: bool = True, priors=()) -> FitResult:
+        compare_lcdm: bool = True, priors=(), rvm_growth: str = "homogeneous") -> FitResult:
     """Best fit, optional emcee chain, and LCDM on the same data for comparison.
 
     params: {name: (lo, hi, start)} flat priors; built-in models have defaults.
     priors: any of "h0_shoes", "bbn" (Gaussian; off by default).
+    rvm_growth: linear growth for "rvm" with f sigma8 data: "homogeneous" (default; vacuum decays homogeneously,
+        Psi = 3 nu H) or "local" (the matter equation without the nu terms, as in the simulations; the only option up
+        to 2.1.3). See cosmology_sims.growth.
     """
     from scipy.optimize import minimize
     for pr in priors:
@@ -309,7 +313,10 @@ def fit(model, params: dict | None = None, data=("bao", "sn", "cmb"), chain: boo
     x0 = np.array([params[n][2] if len(params[n]) > 2 else 0.5 * (params[n][0] + params[n][1]) for n in names], float)
     if d is None:
         d = load_data(sn)
-    parts_of = (lambda p: _builtin_model(model, p, use, d)) if builtin else (lambda p: _user_model(model, p, use, d))
+    if rvm_growth not in ("homogeneous", "local"):
+        raise ValueError(f"rvm_growth must be 'homogeneous' or 'local', not {rvm_growth!r}")
+    parts_of = (lambda p: _builtin_model(model, p, use, d, rvm_growth)) if builtin else \
+        (lambda p: _user_model(model, p, use, d))
 
     def chi2(x):
         if np.any(x < lo) or np.any(x > hi):

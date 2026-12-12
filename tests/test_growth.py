@@ -78,3 +78,61 @@ def test_linear_pk_uses_the_models_own_growth():
     assert np.max(np.abs(w.linear_pk(k, 1.0) / w.linear_pk(k, 0.0) / (D[0] / D[1]) ** 2 - 1)) < 1e-4
     # and it differs from LCDM growth by more than the tolerance, so the test can fail
     assert abs((D[0] / D[1]) ** 2 / w.growth(0.5)[0] ** 2 - 1) > 1e-3
+
+
+# Running vacuum: homogeneous vacuum decay (Gomez-Valent & Sola, Psi = 3 nu H) is the default linear growth for "rvm";
+# the old equation (local, mass-proportional decay, as in the simulations) stays available as rvm_growth="local".
+Z_RVM = [0.0, 0.5, 1.0, 2.0]
+
+
+def _fs8_part(nu, rvm_growth="homogeneous", sigma8=0.8):
+    import sys
+    import cosmology_sims.likelihoods.fit  # noqa: F401  (the module, not the function the package re-exports)
+    F = sys.modules["cosmology_sims.likelihoods.fit"]
+    p = {"h": 0.677, "omega_b": 0.02223, "omega_bc_star": 0.1414, "nu": nu, "sigma8": sigma8}
+    return F._builtin_model("rvm", p, {"fsigma8"}, None, rvm_growth)["fsigma8"]
+
+
+def test_rvm_homogeneous_nu_zero_is_lcdm():
+    lc = cs.growth(cs.Cosmology(omega_m=0.3), k=[0.1], z=Z_RVM)
+    for nu in (0.0, 1e-10):   # nu = 0 is LCDM; a tiny nu runs the decay terms and must stay on LCDM
+        g = cs.growth(cs.Cosmology(model="rvm", nu=nu, omega_m=0.3), k=[0.1], z=Z_RVM)
+        assert np.abs(g.D / lc.D - 1).max() < 1e-8 and np.abs(g.f / lc.f - 1).max() < 1e-8, nu
+    p = {"h": 0.677, "omega_b": 0.02223, "omega_bc": 0.1414, "sigma8": 0.8}
+    import sys
+    F = sys.modules["cosmology_sims.likelihoods.fit"]
+    lcdm = F._builtin_model("lcdm", p, {"fsigma8"}, None)["fsigma8"]
+    for nu in (0.0, 1e-10):
+        assert abs(_fs8_part(nu) / lcdm - 1) < 1e-8, nu
+
+
+@pytest.mark.parametrize("nu", [0.01, -0.01])
+def test_rvm_homogeneous_matter_era_growth_rate(nu):
+    # Omega_Lambda negligible (z = 30-50): D ~ a^(1 - 3 nu) exactly for this equation
+    g = cs.growth(cs.Cosmology(model="rvm", nu=nu, omega_m=0.3), k=[0.1], z=[30.0, 50.0])
+    assert np.abs(g.f - (1 - 3 * nu)).max() < 1e-3
+    # and the local equation does not give 1 - 3 nu (so the check can fail)
+    gl = cs.growth(cs.Cosmology(model="rvm", nu=nu, omega_m=0.3), k=[0.1], z=[30.0], rvm_growth="local")
+    assert abs(gl.f[0, 0] - (1 - 3 * nu)) > 0.01
+    # the likelihood's integrator (fsigma8.growth_fs8) agrees with cs.growth on the same (no-radiation) background
+    c = cs.Cosmology(model="rvm", nu=nu, omega_m=0.3, sigma8=0.8)
+    e = c.pm_background()[0]
+    E = lambda z: np.array([e(1 / (1 + x)) for x in np.atleast_1d(z)])
+    fs8 = growth_fs8(E, 0.3, 0.8, np.array(Z_RVM), matter=lambda x: np.asarray(x, float) ** (3 * nu), decay_nu=nu)
+    assert np.abs(fs8 / cs.growth(c, z=Z_RVM).fsigma8 - 1).max() < 1e-5
+
+
+def test_rvm_local_option_keeps_its_previous_numbers():
+    # values from cosmology-sims 2.1.3 (before the homogeneous option existed), same calls
+    old = {0.01: ([1.0, 0.775367155876533, 0.6153988162021836, 0.4260018584494454],
+                  [0.5082888251611007, 0.7398962701899403, 0.8577916898351313, 0.9433863225200424]),
+           -0.01: ([1.0, 0.7709897998486711, 0.6082137973770383, 0.4169161771332665],
+                   [0.5173195232768085, 0.7586022274537286, 0.8808395112245161, 0.9681467818477265])}
+    for nu, (D, f) in old.items():
+        g = cs.growth(cs.Cosmology(model="rvm", nu=nu, omega_m=0.3), k=[0.1], z=Z_RVM, rvm_growth="local")
+        assert np.abs(g.D[0] - D).max() < 1e-12 and np.abs(g.f[0] - f).max() < 1e-12
+    assert _fs8_part(0.005, "local") == pytest.approx(22.119974686827508, rel=1e-10)
+    assert _fs8_part(-0.005, "local") == pytest.approx(12.715745341428786, rel=1e-10)
+    assert abs(_fs8_part(0.005) - 22.119974686827508) > 0.01   # the default changed
+    with pytest.raises(ValueError):
+        cs.growth(cs.Cosmology(), rvm_growth="local")

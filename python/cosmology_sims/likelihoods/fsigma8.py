@@ -35,8 +35,13 @@ def _hda(e_of_z, z, n=2001):
     return np.asarray(e_of_z(z), float) * np.interp(z, zz, cum) / (1 + z)
 
 
-def growth_fs8(e_of_z, om0, sigma8, z, matter=None, g_eff=None, n=3000):
-    """f sigma8(z) for E(z), Omega_m0 and today's sigma8; optional matter(a) and scale-independent g_eff(a)."""
+def growth_fs8(e_of_z, om0, sigma8, z, matter=None, g_eff=None, n=3000, decay_nu: float = 0.0):
+    """f sigma8(z) for E(z), Omega_m0 and today's sigma8; optional matter(a) and scale-independent g_eff(a).
+
+    D'' + (2 + dlnE/dlna) D' - 3/2 Om0 m(a) g_eff(a) / (a^3 E^2) D = 0 (' = d/dln a), from D = 1, D' = 1 at a = 1e-3.
+    decay_nu != 0: homogeneous vacuum decay into matter (running vacuum, Gomez-Valent & Sola, Psi = 3 nu H): friction
+    + 3 nu, source - (6 nu + 3 nu dlnE/dlna), starting from D' = 1 - 3 nu (the matter-era growing mode).
+    """
     x = np.linspace(np.log(1e-3), 0.0, 2 * n + 1)        # nodes and midpoints of n RK4 steps
     a = np.exp(x)
     zg = 1 / a - 1
@@ -46,8 +51,12 @@ def growth_fs8(e_of_z, om0, sigma8, z, matter=None, g_eff=None, n=3000):
     g = 1.0 if g_eff is None else np.asarray(g_eff(a), float)
     s = 1.5 * om0 * m * g / (a**3 * e * e) * np.ones_like(a)
     fr = 2 + dlne
-    h = x[2] - x[0]
     y0, y1 = 1.0, 1.0                                      # D, dD/dlna on the matter-era growing mode (per a)
+    if decay_nu != 0.0:
+        fr = fr + 3 * decay_nu
+        s = s - 6 * decay_nu - 3 * decay_nu * dlne
+        y1 = 1.0 - 3 * decay_nu
+    h = x[2] - x[0]
     ds, fs = [y0], [y1]
     for i in range(0, 2 * n, 2):
         f = lambda j, d, v: (v, -fr[j] * v + s[j] * d)
@@ -64,9 +73,9 @@ def growth_fs8(e_of_z, om0, sigma8, z, matter=None, g_eff=None, n=3000):
     return sigma8 * np.interp(lz, xs, fs) / ds[-1]           # f sigma8 = sigma8 dD/dlna / D(1)
 
 
-def chi2_fs8(e_of_z, om0, sigma8, matter=None, g_eff=None) -> float:
+def chi2_fs8(e_of_z, om0, sigma8, matter=None, g_eff=None, decay_nu: float = 0.0) -> float:
     z, fs8, icov, omf = gold2017()
-    model = growth_fs8(e_of_z, om0, sigma8, z, matter, g_eff)
+    model = growth_fs8(e_of_z, om0, sigma8, z, matter, g_eff, decay_nu=decay_nu)
     fid = [lambda zz, o=o: np.sqrt(o * (1 + zz) ** 3 + 1 - o) for o in omf]
     ratio = _hda(e_of_z, z) / np.array([_hda(f, np.array([zi]))[0] for f, zi in zip(fid, z)])
     v = fs8 - ratio * model

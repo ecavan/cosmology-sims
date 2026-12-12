@@ -1,0 +1,11 @@
+2026-12-12 10:48:32 start rvm bao,sn,cmb,fsigma8 local
+rvm: data bao, sn, cmb, fsigma8 (1614 points)
+  h               0.68766    0.68771 +- 0.00430
+  omega_b         0.02223    0.02223 +- 0.00015
+  omega_bc_star   0.14132    0.14131 +- 0.00123
+  nu             -0.00051   -0.00050 +- 0.00033
+  sigma8          0.76323    0.76299 +- 0.02912
+  chi2 1413.680 (bao 10.64, sn 1390.39, cmb 0.01, fsigma8 12.64)
+  vs LCDM: delta chi2 2.302, delta AIC -0.302, delta BIC 5.084
+rvm_bao+sn+cmb+fsigma8_local: 208000 samples, tau max 55.5, (N-burn)/tau 117, Omega_m 0.2970 +- 0.0046, wall 5683 s
+2026-12-12 12:23:25 exit 0

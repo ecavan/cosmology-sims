@@ -125,7 +125,18 @@ pub fn linear_growth(bg: &Background, mg: Option<ModGravity>, k: f64, a_init: f6
 /// D(k, a) / D(k, a_init) and f = dlnD/dln a at each of the increasing scale factors `a_out`, from one integration of
 /// the same ODE and RK4 scheme as `linear_growth` (4000 steps per ln(a_end / a_init), split over the outputs).
 pub fn linear_growth_path(bg: &Background, mg: Option<ModGravity>, k: f64, a_init: f64, a_out: &[f64]) -> Vec<(f64, f64)> {
-    let f0 = crate::pm::growth_rate(bg, a_init);
+    linear_growth_path_decay(bg, mg, k, a_init, a_out, 0.0)
+}
+
+/// `linear_growth_path` with homogeneous vacuum decay into matter (running vacuum, Gomez-Valent & Sola: the vacuum is
+/// unperturbed and the matter source is Psi = 3 nu H):
+///   D'' + (2 + dlnE/dlna + 3 nu) D' - (3/2 Om_m(a) G_eff/G - 6 nu - 3 nu dlnE/dlna) D = 0,  Om_m(a) = Om m(a) / (a^3 E^2).
+/// nu = 0 is `linear_growth_path` exactly. nu != 0 needs a user background (the running-vacuum E(a), m(a)) and starts
+/// on the matter-era growing mode f = 1 - 3 nu.
+pub fn linear_growth_path_decay(bg: &Background, mg: Option<ModGravity>, k: f64, a_init: f64, a_out: &[f64], nu: f64)
+                                -> Vec<(f64, f64)> {
+    assert!(nu == 0.0 || bg.ext.is_some(), "vacuum decay needs the running-vacuum background");
+    let f0 = if nu == 0.0 { crate::pm::growth_rate(bg, a_init) } else { 1.0 - 3.0 * nu };
     let rhs = |x: f64, y: [f64; 2]| {
         let a = x.exp();
         let g = mg.map_or(1.0, |m| m.ratio(k, a));
@@ -133,6 +144,9 @@ pub fn linear_growth_path(bg: &Background, mg: Option<ModGravity>, k: f64, a_ini
             let (e, eps) = (bg.e(a), 1e-5);
             let dlne = (bg.e(a * (1.0 + eps)).ln() - bg.e(a * (1.0 - eps)).ln()) / ((1.0 + eps).ln() - (1.0 - eps).ln());
             let om_a = bg.om * bg.matter(a) / (a * a * a * e * e);
+            if nu != 0.0 {
+                return [y[1], -(2.0 + dlne + 3.0 * nu) * y[1] + (1.5 * om_a * g - 6.0 * nu - 3.0 * nu * dlne) * y[0]];
+            }
             return [y[1], -(2.0 + dlne) * y[1] + 1.5 * om_a * g * y[0]];
         }
         let e2 = bg.om / (a * a * a) + 1.0 - bg.om;

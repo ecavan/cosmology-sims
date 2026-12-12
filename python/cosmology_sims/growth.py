@@ -5,6 +5,15 @@
     g.fsigma8      # shape (len(z),), with f at k = 0.1 h/Mpc
 
 Solves D'' + (2 + dlnE/dlna) D' - 3/2 Om m(a) / (a^3 E^2) G_eff/G D = 0 (' = d/dln a), no radiation.
+
+Running vacuum (model "rvm"), `rvm_growth`:
+  "homogeneous" (default): the vacuum decays homogeneously into matter and stays unperturbed (Gomez-Valent & Sola;
+      matter source Psi = 3 nu H):
+      D'' + (2 + dlnE/dlna + 3 nu) D' - (3/2 Om_m(a) G_eff/G - 6 nu - 3 nu dlnE/dlna) D = 0,
+      Om_m(a) = Om a^(-3(1 - nu)) / E^2, starting on the matter-era growing mode f = 1 - 3 nu.
+  "local": the equation above without the nu terms, i.e. the matter created where matter already is, in proportion to
+      its mass (each N-body particle's mass scales with m(a) = a^(3 nu)). This is what the simulations do (they are not
+      changed by this option); it was the only rvm growth up to 2.1.3.
 """
 from __future__ import annotations
 
@@ -48,19 +57,39 @@ def _mg_args(cosmo, mg):
     return {"kind": kind, **({"p1": p[0]} if len(p) > 0 else {}), **({"p2": p[1]} if len(p) > 1 else {})}
 
 
-def _path(cosmo, mg, ks, a_out):
+RVM_GROWTH = ("homogeneous", "local")
+
+
+def _decay_nu(cosmo, rvm_growth=None) -> float:
+    """nu of the homogeneous-decay terms: cosmo.nu for an rvm cosmology with rvm_growth "homogeneous" (the default)."""
+    if rvm_growth is not None and rvm_growth not in RVM_GROWTH:
+        raise ValueError(f"rvm_growth must be one of {RVM_GROWTH}, not {rvm_growth!r}")
+    if cosmo.model != "rvm":
+        if rvm_growth is not None:
+            raise ValueError(f"rvm_growth applies to model 'rvm' only; this Cosmology has model={cosmo.model!r}")
+        return 0.0
+    return float(cosmo.nu) if (rvm_growth or "homogeneous") == "homogeneous" else 0.0
+
+
+def _path(cosmo, mg, ks, a_out, decay_nu: float = 0.0):
     """(D, f) arrays of shape (len(ks), len(a_out)), D relative to a_init."""
     bg = cosmo.pm_background()
     kw = _mg_args(cosmo, mg)
     if bg is not None:
         kw["e_fn"], kw["m_fn"] = bg
+    if decay_nu != 0.0:
+        kw["decay_nu"] = decay_nu
     r = np.array(_core.growth_path(cosmo.omega_m, kw.pop("kind"), [float(k) for k in ks], A_INIT,
                                    [float(a) for a in a_out], **kw))
     return r[..., 0], r[..., 1]
 
 
-def growth(cosmo, k=0.1, z=0.0, mg=None, k_f: float = 0.1, sigma8_k=None) -> Growth:
-    """D(k, z) / D(k, 0), f(k, z) and f sigma8(z); `mg` as in Gravity. k in h/Mpc."""
+def growth(cosmo, k=0.1, z=0.0, mg=None, k_f: float = 0.1, sigma8_k=None, rvm_growth=None) -> Growth:
+    """D(k, z) / D(k, 0), f(k, z) and f sigma8(z); `mg` as in Gravity. k in h/Mpc.
+
+    rvm_growth (model "rvm" only): "homogeneous" (default) or "local"; see the module docstring.
+    """
+    nu = _decay_nu(cosmo, rvm_growth)
     k = np.atleast_1d(np.asarray(k, float))
     z = np.atleast_1d(np.asarray(z, float))
     if np.any(z < 0):
@@ -68,14 +97,14 @@ def growth(cosmo, k=0.1, z=0.0, mg=None, k_f: float = 0.1, sigma8_k=None) -> Gro
     order = np.argsort(-z)                       # increasing a
     a_out = np.append(1 / (1 + z[order]), 1.0)   # and a = 1 for the normalisation
     if mg is None:   # scale-independent: one integration, sigma8(z) = sigma8 D(z) / D(0)
-        D1, f1 = _path(cosmo, None, [k_f], a_out)
+        D1, f1 = _path(cosmo, None, [k_f], a_out, nu)
         D1 = D1[:, :-1] / D1[:, -1:]
         inv = np.argsort(order)
         D1, f1 = D1[:, inv], f1[:, :-1][:, inv]
         return Growth(k, z, np.repeat(D1, len(k), 0), np.repeat(f1, len(k), 0), cosmo.sigma8 * D1[0], f1[0], k_f)
     ks = sigma8_k if sigma8_k is not None else np.geomspace(1e-4, 10, 300)
     allk = np.concatenate([k, ks, [k_f]])
-    D, f = _path(cosmo, mg, allk, a_out)
+    D, f = _path(cosmo, mg, allk, a_out, nu)
     D = D[:, :-1] / D[:, -1:]
     f = f[:, :-1]
     inv = np.argsort(order)

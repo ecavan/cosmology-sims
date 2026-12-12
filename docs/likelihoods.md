@@ -26,6 +26,9 @@ arXiv:1703.10538) with the WiggleZ covariance and their fiducial-cosmology corre
 `cosmology_sims/data/fsigma8_gold2017.csv`). f σ8 needs a `sigma8` parameter; the growth is the linear ODE for the model's
 E(z), matter dilution and an optional scale-independent G_eff(a). Their ΛCDM numbers are reproduced (χ² 11.8 at the
 best fit, 22.8 at Planck15; STATUS.md D1b). `cs.growth` gives D, f and f σ8 for scale-dependent models.
+For "rvm", f σ8 uses homogeneous vacuum decay by default (Ψ = 3νH); `fit(..., rvm_growth="local")` gives the
+equation without the ν terms, the one the simulations follow and the only one up to 2.1.3
+([custom_models.md](custom_models.md)).
 
 ## Supernova sets and optional priors
 

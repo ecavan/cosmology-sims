@@ -113,7 +113,7 @@ class Cosmology:
 
     def linear_pk(self, k, z: float = 0.0):
         """Linear P(k) [(Mpc/h)^3] at redshift z for k in h/Mpc, grown with this model's own D(z) / D(0)
-        (the cs.growth ODE; flat LCDM growth(a) for model "lcdm")."""
+        (the cs.growth ODE with its defaults, so homogeneous vacuum decay for "rvm"; flat LCDM growth(a) for "lcdm")."""
         k = np.atleast_1d(k).astype(float)
         if self.pk_table is not None:
             lk, lp = np.log(self.pk_table[0]), np.log(self.pk_table[1])
@@ -135,8 +135,8 @@ class Cosmology:
                              f"custom E); model={self.model!r}") from None
         if bg is None:
             return float(self.growth(1 / (1 + z))[0])
-        from .growth import _path
-        D, _ = _path(self, None, [0.1], [1 / (1 + z), 1.0])
+        from .growth import _decay_nu, _path
+        D, _ = _path(self, None, [0.1], [1 / (1 + z), 1.0], _decay_nu(self))
         return float(D[0, 0] / D[0, 1])
 
     def with_pk_table(self, k, p, source: str = "table") -> "Cosmology":

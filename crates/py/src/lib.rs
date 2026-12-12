@@ -166,13 +166,14 @@ fn mg_linear_growth(om: f64, kind: &str, ks: Vec<f64>, a_init: f64, a: f64, p1: 
 
 /// D(k, a) / D(k, a_init) and f(k, a) at increasing scale factors `a_out`, per k, for a background (LCDM or a user
 /// E(a), m(a)) and a G_eff: kind as `mg_linear_growth`, or "table" with `table` = (lnk0, dlnk, nk, lna0, dlna, na, v).
+/// `decay_nu` != 0: homogeneous vacuum decay (running vacuum, Psi = 3 nu H; `linear_growth_path_decay`), user background only.
 /// Returns a list over k of lists over a of (D, f).
 #[pyfunction]
-#[pyo3(signature = (om, kind, ks, a_init, a_out, p1=0.0, p2=0.0, table=None, e_fn=None, m_fn=None))]
+#[pyo3(signature = (om, kind, ks, a_init, a_out, p1=0.0, p2=0.0, table=None, e_fn=None, m_fn=None, decay_nu=0.0))]
 #[allow(clippy::too_many_arguments, clippy::type_complexity)]
 fn growth_path(py: Python<'_>, om: f64, kind: &str, ks: Vec<f64>, a_init: f64, a_out: Vec<f64>, p1: f64, p2: f64,
-               table: Option<(f64, f64, usize, f64, f64, usize, Vec<f64>)>, e_fn: Option<Py<PyAny>>, m_fn: Option<Py<PyAny>>)
-               -> PyResult<Vec<Vec<(f64, f64)>>> {
+               table: Option<(f64, f64, usize, f64, f64, usize, Vec<f64>)>, e_fn: Option<Py<PyAny>>, m_fn: Option<Py<PyAny>>,
+               decay_nu: f64) -> PyResult<Vec<Vec<(f64, f64)>>> {
     let mg = match table {
         Some((lnk0, dlnk, nk, lna0, dlna, na, v)) => {
             if nk < 4 || na < 4 || v.len() != nk * na {
@@ -187,7 +188,10 @@ fn growth_path(py: Python<'_>, om: f64, kind: &str, ks: Vec<f64>, a_init: f64, a
     }
     let bg = pm_background(om, e_fn, m_fn);
     let custom = bg.ext.is_some();
-    let run = || ks.iter().map(|&k| gravity::mg::linear_growth_path(&bg, mg, k, a_init, &a_out)).collect();
+    if decay_nu != 0.0 && !custom {
+        return Err(PyValueError::new_err("decay_nu needs the running-vacuum background (e_fn, m_fn)"));
+    }
+    let run = || ks.iter().map(|&k| gravity::mg::linear_growth_path_decay(&bg, mg, k, a_init, &a_out, decay_nu)).collect();
     // a user E(a) calls back into Python, so the GIL stays held
     Ok(if custom { run() } else { py.detach(run) })
 }

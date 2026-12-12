@@ -50,6 +50,19 @@ matter + dark energy). If matter is not conserved (energy exchange with the dark
 Built-in models reach the simulation the same way: `Cosmology(model="cpl", w0=..., wa=...)` (w0wa) and
 `Cosmology(model="rvm", nu=...)` (running vacuum; matter dilutes as a^(−3(1−ν))).
 
+**Running vacuum: two treatments of the decay.**
+- **Simulations use local (mass-proportional) decay:** each particle's mass scales with m(a) = a^(3ν), so new matter
+  appears where matter already is and δ is not diluted. The simulation's linear limit is the equation above.
+- **Linear growth (`cs.growth`, `linear_pk`, the f σ8 likelihood) uses homogeneous decay by default**: the vacuum
+  decays uniformly into matter and stays unperturbed (Gómez-Valent & Solà; matter source Ψ = 3νH):
+
+  D'' + (2 + dlnE/dlna + 3ν) D' − (3/2 Ω_m(a) − 6ν − 3ν dlnE/dlna) D = 0, with Ω_m(a) = Ω_m a^(−3(1−ν))/E².
+
+  In the matter era this gives D ∝ a^(1−3ν). The local equation is still available as `rvm_growth="local"` in
+  `cs.growth` and `L.fit`; it was the only option up to 2.1.3.
+
+So for ν ≠ 0 a simulation's large-scale growth follows the local equation, not the `cs.growth` default.
+
 Tests: w0wa (w0 = −0.75, wa = −0.8) at σ8/10 follows its growth ODE to 0.003 % (mark 0.5 %, C1b). ΛCDM written as a
 function is **not bitwise** ΛCDM (recorded FAIL, C1b(i)): your E(a) takes its growth from the ODE, which agrees with
 ΛCDM's closed form to 2e-10, and the particle positions differ by up to 7e-5 Mpc/h at 32³ in a 64 Mpc/h box at z = 0.
