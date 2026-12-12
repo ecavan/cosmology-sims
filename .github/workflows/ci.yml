@@ -28,3 +28,16 @@ jobs:
           . .venv/bin/activate
           cd examples
           for e in 01_first_gravity_run 02_power_spectrum_vs_linear 03_symmetron_walls; do python $e.py; done
+      - name: README quickstart, verbatim, from the built wheel in a fresh venv (no extras)
+        run: |
+          . .venv/bin/activate
+          maturin build --release --out wheelhouse
+          python - > "$RUNNER_TEMP/quickstart.py" <<'PY'
+          import re
+          s = open("README.md").read()
+          print(re.search(r"## Quickstart\n\n```python\n(.*?)```", s, re.S).group(1))
+          PY
+          cat "$RUNNER_TEMP/quickstart.py"
+          python -m venv "$RUNNER_TEMP/qs"
+          "$RUNNER_TEMP/qs/bin/pip" install wheelhouse/*.whl
+          cd "$RUNNER_TEMP" && "$RUNNER_TEMP/qs/bin/python" quickstart.py && ls -l slice.png pk.png

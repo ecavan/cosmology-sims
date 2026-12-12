@@ -5,8 +5,8 @@ pip install cosmology-sims
 cosmology-sims demo            # a 64³ run in a few seconds: density slice and P(k)
 ```
 
-Wheels are built for Linux and macOS (x86_64 and arm64), Python ≥ 3.9. Plotting needs `matplotlib`; MCMC needs
-`emcee`.
+Wheels are built for Linux and macOS (x86_64 and arm64), Python ≥ 3.9. matplotlib is installed with the package; MCMC
+chains need `emcee` (`pip install emcee`, or `pip install "cosmology-sims[mcmc]"`).
 
 ## From source
 

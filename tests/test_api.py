@@ -86,3 +86,11 @@ def test_delta_c_spherical_collapse():
     from cosmology_sims.halos import delta_c, DELTA_C_EDS
     assert abs(delta_c(1.0) / DELTA_C_EDS - 1) < 1e-5
     assert 1.66 < delta_c(0.315) < 1.686
+
+
+def test_missing_emcee_names_the_pip_command(monkeypatch):
+    import sys
+    from cosmology_sims.constants import require_emcee
+    monkeypatch.setitem(sys.modules, "emcee", None)          # makes `import emcee` raise ImportError
+    with pytest.raises(ImportError, match="pip install emcee"):
+        require_emcee()

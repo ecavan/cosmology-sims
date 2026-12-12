@@ -71,7 +71,8 @@ def best_fit(model: str, d: Data, start=None, restarts: int = 4, seed: int = 0):
 
 def sample(model: str, d: Data, nwalkers: int = 24, nsteps: int = 3000, burn: int = 1000, seed: int = 1, start=None):
     """emcee chain started around the best fit; returns (flat chain, best fit, autocorrelation times)."""
-    import emcee
+    from ..constants import require_emcee
+    emcee = require_emcee()
 
     x0, _ = best_fit(model, d, start=start)
     rng = np.random.default_rng(seed)

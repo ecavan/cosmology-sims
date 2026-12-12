@@ -4,13 +4,13 @@ build-backend = "maturin"
 
 [project]
 name = "cosmology-sims"
-version = "2.1.1"
+version = "2.1.2"
 description = "Gravity and fields-on-gravity simulations on a laptop: particle mesh, scalar fields, background cosmology and likelihoods. Rust core, Python front."
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Elijah Cavan" }]
 requires-python = ">=3.9"
-dependencies = ["numpy>=1.22", "scipy>=1.8"]
+dependencies = ["numpy>=1.22", "scipy>=1.8", "matplotlib>=3.5"]
 classifiers = ["Programming Language :: Rust", "Programming Language :: Python :: 3", "Topic :: Scientific/Engineering :: Astronomy", "License :: OSI Approved :: MIT License"]
 
 [project.scripts]

@@ -346,7 +346,8 @@ def fit(model, params: dict | None = None, data=("bao", "sn", "cmb"), chain: boo
                     _n_points(d, use) + len(priors), float(cl), bl, data=tuple(data) + tuple(priors))
     res.extra["citations"] = citations(data, priors)
     if chain:
-        import emcee
+        from ..constants import require_emcee
+        emcee = require_emcee()
         p0 = np.clip(best.x + 1e-3 * (hi - lo) * rng.normal(size=(nwalkers, len(best.x))), lo, hi)
         s = emcee.EnsembleSampler(nwalkers, len(best.x), lambda q: -0.5 * chi2(q))
         s.run_mcmc(p0, nsteps, progress=False)
