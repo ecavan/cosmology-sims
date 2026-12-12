@@ -12,7 +12,7 @@ Data: DESI DR2 BAO (Gaussian, 13 points), an SN Ia sample with the absolute magn
 compressed CMB prior (θ*, ω_b, ω_bc) from DESI DR2 App. A. Early-universe r_*, z_*, r_d come from a CAMB table
 shipped with the package. Models and parameters: `L.PARAMS`; flat priors: `L.PRIORS`.
 
-This is paper one's code (tag v1.0.1, python/p1); test A6 checks that χ² at paper one's best fits is unchanged
+This is the v1.0.1 likelihood code; test A6 checks that χ² at its best fits is unchanged
 (bitwise).
 
 ## Any model, any data: `likelihoods.fit`

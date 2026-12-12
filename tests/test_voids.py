@@ -1,4 +1,4 @@
-"""Voids (instructor's second list, item 3): planted spherical voids are recovered (centres within 1 cell, radii within
+"""Voids: planted spherical voids are recovered (centres within 1 cell, radii within
 5 %), and the catalogue is the same for any thread count. Marks fixed before the runs (STATUS.md D3)."""
 import numpy as np
 

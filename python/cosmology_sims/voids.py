@@ -1,15 +1,10 @@
-"""Spherical-underdensity voids, following Padilla, Ceccarelli & Lambas 2005 (MNRAS 363, 977; arXiv:astro-ph/0508297),
-Sec. 2.2 "Void finding algorithm":
-  1. candidate centres; 2. the integrated density contrast Delta(<r) of spheres around each; 3. the void radius is the
-  largest r with Delta(<r) < delta_v (they use -0.9); 4. spheres overlapping a larger void are removed.
-Here the candidate centres are grid cells (theirs are random points): every cell of the (optionally smoothed) density
-grid with delta below `seed_delta`, so the result is deterministic. Voids below r_min (default two cells) are dropped. Delta(<r) is summed over the cells whose centres lie
-within r of the candidate; the radius is interpolated between cell shells in the equal-volume radius
-r_eff = (3 N_cells / 4 pi)^(1/3) dx. Overlap: |c_i - c_j| < R_i + R_j (periodic) with a larger accepted void.
+"""Spherical-underdensity voids (Padilla, Ceccarelli & Lambas 2005, MNRAS 363, 977).
 
-    voids = cs.find_voids(sim)                 # a Gravity run: its particle density on an n^3 grid
-    voids = cs.find_voids(halos, n=128)        # FoF haloes (number density, nearest grid point)
+    voids = cs.find_voids(sim)                 # or a density grid, or FoF haloes
     voids.R, voids.centre; voids.size_function(bins); voids.profile(grid)
+
+A void's radius is the largest r with integrated contrast Delta(<r) < delta_v; spheres overlapping a larger void
+are removed. Candidate centres are grid cells, so the result is deterministic.
 """
 from __future__ import annotations
 
@@ -33,8 +28,7 @@ class Voids:
         return c / v / dln, np.sqrt(c) / v / dln, c
 
     def profile(self, grid, r_over_R=np.linspace(0, 3, 31)):
-        """Stacked 1 + delta in shells of r / R_v (edges r_over_R) around all voids, from a density grid of this box.
-        Returns (bin centres, mean 1 + delta)."""
+        """Stacked 1 + delta in shells of r / R_v around all voids. Returns (bin centres, mean 1 + delta)."""
         n = grid.shape[0]
         dx = self.box / n
         rho = grid / grid.mean()
@@ -83,11 +77,11 @@ def _smooth(g, box, r_s):
 def find_voids(source, box: float | None = None, n: int | None = None, r_s: float = 0.0, delta_v: float = -0.9,
                seed_delta: float | None = None, r_max: float | None = None, r_min: float | None = None,
                chunk: int = 512) -> Voids:
-    """Voids in a density grid (1 + delta, with box=), a Gravity run (density on an n^3 grid, TSC, Gaussian r_s), or
-    Halos. delta_v: the integrated contrast that defines the void radius (Padilla et al. 2005: -0.9). seed_delta: the
-    candidate centres are cells with delta below it (default delta_v). r_max: the largest radius searched
-    (default box / 4). r_min: smaller voids are dropped before the overlap step (default two cells: smaller spheres
-    are not resolved, and rim cells of a larger void otherwise give ~1-cell spheres beside it)."""
+    """Voids in a density grid (with box=), a Gravity run, or Halos.
+
+    delta_v: integrated contrast defining the radius. seed_delta: candidate cells have delta below it.
+    r_max: largest radius searched (default box / 4). r_min: smallest void kept (default two cells).
+    """
     if isinstance(source, np.ndarray):
         if box is None:
             raise ValueError("box= is needed with a grid")

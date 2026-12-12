@@ -1,12 +1,4 @@
-"""The two workflows: a model file -> fit to data -> simulate -> one report page (docs/tutorial.md).
-
-    cosmology-sims new mymodel [--from rvm]          # writes mymodel.py (commented template)
-    cosmology-sims fit mymodel.py --data bao sn cmb fsigma8 [--chain]
-    cosmology-sims simulate mymodel.py --n 128 --box 256 [--paired] [--field symmetron --lc 2 --zstar -0.3]
-    cosmology-sims report mymodel.py                 # mymodel_report.html and mymodel_report.png
-
-Files next to the model: NAME_fit.json (+ NAME_chain.npy), NAME_sim.npz (+ NAME_sim.json).
-"""
+"""The workflows behind `cosmology-sims new / fit / simulate / report` (docs/tutorial.md)."""
 from __future__ import annotations
 
 import base64
@@ -26,7 +18,7 @@ from cosmology_sims import likelihoods as L
 
 NAME = "{name}"
 
-# Use a built-in model's theory for the fits (paper one's code, incl. its early-universe treatment): "lcdm", "cpl",
+# Use a built-in model's theory for the fits (incl. its early-universe treatment): "lcdm", "cpl",
 # "rvm" or None to use E(z) below. With a built-in, PARAMS must be its parameters (likelihoods.models.PARAMS) + sigma8.
 BUILTIN = {builtin}
 
@@ -60,7 +52,7 @@ PRESETS = {
     "rvm": dict(builtin='"rvm"', params='''{
     "h": (0.5, 0.9, 0.677), "omega_b": (0.0206, 0.0239, 0.02223), "omega_bc_star": (0.121, 0.164, 0.1414),
     "nu": (-0.05, 0.05, 0.0), "sigma8": (0.4, 1.3, 0.8),
-}''', sig="h, omega_b, omega_bc_star, nu=0.0, ", e_body='''    # running vacuum (paper one): rho_vac = rho_vac0 + nu (rho_crit(H) - rho_crit0); not used by the fits (BUILTIN)
+}''', sig="h, omega_b, omega_bc_star, nu=0.0, ", e_body='''    # running vacuum: rho_vac = rho_vac0 + nu (rho_crit(H) - rho_crit0); not used by the fits (BUILTIN)
     # nor the simulation (Cosmology(model="rvm")); kept to show the form. Late-time, matter + vacuum:
     om = omega_bc_star / h**2
     z = np.asarray(z, float)
@@ -70,7 +62,7 @@ PRESETS = {
 
 
 def new_model(name: str, preset: str = "w0wa", directory=".") -> Path:
-    """Write NAME.py from a preset ("w0wa": a user E(z); "rvm": paper one's running vacuum through the built-in model)."""
+    """Write NAME.py from a preset ("w0wa": a user E(z); "rvm": the running vacuum through the built-in model)."""
     p = Path(directory) / f"{name}.py"
     if p.exists():
         raise FileExistsError(f"{p} exists; choose another name")
@@ -173,8 +165,7 @@ def _cosmologies(m, fit):
 
 def simulate_model(path, n=128, box=256.0, z=0.0, seed=1, steps=100, paired=False, field=None, lc=2.0, zstar=-0.3,
                    z_field=-0.2, threads=None):
-    """Run the model (best fit) and LCDM (its best fit on the same data) from the same seed; measure P(k), haloes,
-    voids, density slices; with field="symmetron" also the symmetron on the LCDM run. Writes NAME_sim.npz/json."""
+    """Run the model's best fit and LCDM from the same seed; measure P(k), haloes, voids. Writes NAME_sim.npz/json."""
     import cosmology_sims as cs
     m = load_model(path)
     fit = _read_fit(path)
@@ -216,9 +207,7 @@ def _png(fig):
 
 
 def report(path):
-    """One page: constraints, comparison with LCDM, w(z) and f sigma8(z) against data; with a simulation also density
-    and ratio-to-LCDM slices, P/P_LCDM, halo mass function, void size function (and the symmetron). Writes
-    NAME_report.html (figures embedded) and NAME_report.png."""
+    """Write NAME_report.html and .png: constraints and comparison with LCDM, plus simulation panels if present."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt

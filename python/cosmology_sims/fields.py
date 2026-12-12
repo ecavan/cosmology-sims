@@ -10,16 +10,12 @@ from .constants import default_threads
 
 
 class Symmetron:
-    """The symmetron field chi = phi / phi_0 on the evolving particle-mesh density of a Gravity setup (the field does
-    not act on the matter):
+    """Symmetron field chi = phi / phi_0 on the evolving density of a Gravity run (no back-reaction).
 
-        chi'' + 2 Hc chi' = lap chi - a^2 mu^2 [eps(x, a) chi + chi^3],  mu^2 = 1 / (2 L_C^2),
+        chi'' + 2 Hc chi' = lap chi - a^2 mu^2 [eps chi + chi^3],  mu^2 = 1 / (2 L_C^2),
         eps = clamp((a_*/a)^3 (1 + delta) - 1, -1, cap),  a_* = 1 / (1 + z_star)
 
-    1 + delta is the PM density on an n^3 lattice, Gaussian-filtered with radius `smooth` Mpc/h. The particles are
-    run again from the Gravity setup's initial conditions (same field, seed, steps), side by side with the field,
-    with `steps` PM steps uniform in ln a from a_init to the final redshift z_end (default: the first run_to's z).
-    Needs box / n <= 0.75 L_C. Same numbers as the `symm --density pm` command.
+    The density is Gaussian-filtered with radius `smooth` Mpc/h. Needs box / n <= 0.75 L_C.
     """
 
     def __init__(self, sim, L_C: float = 1.0, z_star: float = -0.3, n: int | None = None, smooth: float = 0.5,
@@ -89,8 +85,7 @@ class Symmetron:
 
 
 class Lattice:
-    """Overdamped phi^4 with noise on a periodic n^3 lattice (spacing 1):
-    d phi / dt = lap phi - eps(x) phi - phi^3 + noise, <noise noise> = 2 temp. Threads do not change the result."""
+    """Overdamped phi^4 with noise on a periodic lattice: d phi / dt = lap phi - eps(x) phi - phi^3 + noise."""
 
     def __init__(self, n: int, dt: float = 0.1, temp: float = 0.0, seed: int = 1, threads: int | None = None):
         self.n = n

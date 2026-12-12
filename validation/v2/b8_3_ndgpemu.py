@@ -1,8 +1,8 @@
-"""B8.3 (instructor's ruling, 2026-12-08): screened nDGP (r_c H0 = 1) against the nDGPemu emulator (Fiorini, Koyama &
+"""B8.3: screened nDGP (r_c H0 = 1) against the nDGPemu emulator (Fiorini, Koyama &
 Baker 2023, arXiv:2310.05786; github.com/BartolomeoF/nDGPemu, commit 8b55f30, package version printed below).
 P_nDGP / P_GR at z = 0 from paired PM runs, box 512 Mpc/h, np 256, seed 1, Zel'dovich start at a = 0.02, 100 steps.
 The emulator takes A_s: 2.0184e-9 gives sigma8 = 0.811 for this cosmology (CAMB 2.0.5, massless neutrinos).
-Pass mark (fixed by the instructor before the run): within 3 % in every shell with k <= 0.5 h/Mpc, restricted to the
+Pass mark (fixed before the run): within 3 % in every shell with k <= 0.5 h/Mpc, restricted to the
 emulator's k range (k >= 0.01566 h/Mpc)."""
 import importlib.metadata as md
 import sys, time

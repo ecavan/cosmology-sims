@@ -25,7 +25,7 @@ Tests (B5):
    the lattice is 0.62–0.65 × KW04 near the surface. **FAIL.** A radial ODE solve of the same problem gives the
    same numbers as the lattice (0.638 against 0.640 at r = 27.5). So the solver is right, and the gap is the
    approximation: KW04 match the exterior using the massless solution, eq. (25), which needs m∞R ≪ 1.
-4. Lattice against the exact radial ODE for the same sphere (B5.4, the instructor's replacement for B5.3). The ODE is
+4. Lattice against the exact radial ODE for the same sphere (B5.4, which replaces B5.3). The ODE is
    converged: Newton on a radial grid, residual below 10⁻¹², and dr = 0.05 and 0.025 agree to 1.0×10⁻⁶. The lattice
    is a 256³ periodic box. The two agree within 0.18 % for r in [R+3, 3R] (mark 2 %). **PASS.**
 

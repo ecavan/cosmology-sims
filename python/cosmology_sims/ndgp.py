@@ -1,6 +1,4 @@
-"""Normal-branch DGP with Vainshtein screening in the particle mesh.
-The brane-bending mode is solved on the force mesh at every force calculation (Newton steps with FFT-preconditioned
-BiCGSTAB), from Winther et al. 2015 eqs. 15-17 (Koyama & Silva 2007)."""
+"""Normal-branch DGP with Vainshtein screening, solved on the force mesh (Winther et al. 2015, eqs. 15-17)."""
 from __future__ import annotations
 
 from .gravity import Gravity

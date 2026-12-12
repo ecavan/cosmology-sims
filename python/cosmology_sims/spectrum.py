@@ -11,8 +11,7 @@ from .constants import default_threads
 
 
 def power_spectrum(grid, box: float, order: int = 0, threads: int | None = None):
-    """(k [h/Mpc], P [(Mpc/h)^3], modes) of a cubic grid (1 + delta or delta; the mean is removed), shells one
-    fundamental wide. order = 1, 2, 3 divides out the NGP / CIC / TSC assignment window."""
+    """(k [h/Mpc], P [(Mpc/h)^3], modes) of a cubic grid; order = 1, 2, 3 divides out the NGP / CIC / TSC window."""
     k, p, m = _core.power_spectrum(np.ascontiguousarray(grid, dtype=float), float(box), order, threads or default_threads())
     return np.array(k), np.array(p), np.array(m)
 

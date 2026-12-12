@@ -2,7 +2,7 @@
 //! Five Plummer spheres (scale radius 1, 1500 particles each; one straddles the periodic corner) plus 3000 uniform
 //! background particles in a 60^3 box. Pass mark (fixed before the run): the cell-list FoF partition equals, exactly,
 //! the partition from a brute-force O(N^2) search with the same linking length (connected components of the
-//! "distance < ll" graph). Extra check (added by the implementer, not the instructor's mark): for ll >= 0.3, every
+//! "distance < ll" graph). Extra check (not part of the mark): for ll >= 0.3, every
 //! particle within 0.5 scale radii of a centre is in that sphere's group and no two spheres share a group. As first
 //! written (1.5 scale radii, all ll) it failed at ll = 0.15, correctly: the mean spacing at r = 1.5 is ~0.38 > ll.
 use analysis::fof::fof;

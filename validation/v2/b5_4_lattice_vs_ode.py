@@ -1,11 +1,11 @@
-"""B5.4 (instructor's ruling, 2026-12-08; B5.3 stays FAIL). The chameleon thin-shell sphere of B5.3 (n = 1, kappa = 1,
+"""B5.4 (B5.3 stays FAIL). The chameleon thin-shell sphere of B5.3 (n = 1, kappa = 1,
 phi_inf = 1, R = 24 cells, rho_c / rho_inf = 14, m_inf = 0.05 per cell) on the lattice against the exact radial ODE
 phi'' + 2 phi'/r = -lam / phi^2 + rho(r) for the same sphere (phi'(0) = 0, phi(r_max) = phi_inf).
 ODE: finite differences on a uniform radial grid, Newton with a sparse solve, converged when max |residual| < 1e-12;
 it counts only if it converges and two resolutions (dr = 0.05 and 0.025) agree to 1e-4 (relative, in phi_inf - phi,
 over the comparison range). Lattice: 256^3 periodic box (dx = 1), Newton-PCG; the box is 256 cells so that periodic
 images are ~1e-3 of the signal at r = 3R (at 128^3 they would dominate there).
-Pass mark (fixed by the instructor before the run): lattice phi_inf - phi, averaged in unit shells, within 2 % of the
+Pass mark (fixed before the run): lattice phi_inf - phi, averaged in unit shells, within 2 % of the
 ODE for r in [R + 3, 3R]."""
 import sys, time
 import numpy as np

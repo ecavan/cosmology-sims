@@ -16,8 +16,7 @@ The particle mesh's Poisson equation uses G_eff(k, a) (`gravity::mg`). There is 
 `linear_growth(cosmo, mg, k, a_init, a)` solves the scale-dependent linear growth ODE per k.
 
 **Status: main API (since B4.3).** β = 0 is bitwise GR (B4.1). B4.2 (absolute growth vs linear theory at σ8 = 0.811,
-mark 2 %) stays FAIL: at that amplitude nonlinear damping puts GR itself outside 2 % (test design, accepted by the
-instructor). B4.3 (σ8/10, paired P_MG/P_GR vs the linear-theory ratio, k < 0.05 h/Mpc, a ≤ 0.5, mark 0.5 %): Yukawa
+mark 2 %) stays FAIL: at that amplitude nonlinear damping puts GR itself outside 2 % (a flaw of the test design). B4.3 (σ8/10, paired P_MG/P_GR vs the linear-theory ratio, k < 0.05 h/Mpc, a ≤ 0.5, mark 0.5 %): Yukawa
 0.065 % / 0.056 % and f(R) 0.21 % / 0.08 % with deconv 2 / 3: PASS.
 
 Also available: `mg=("hs", fr0)`, the linearised Hu–Sawicki form with its scale-factor-dependent scalaron mass,

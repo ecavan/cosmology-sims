@@ -1,4 +1,4 @@
-"""Input spectra (instructor's polish item 2, 2026-12-08): the initial P(k) of a run started from a tabulated spectrum
+"""Input spectra: the initial P(k) of a run started from a tabulated spectrum
 matches the table. CAMB linear P(k) at z = 0 (with BAO, rescaled to sigma8 = 0.811) -> Gravity(n = 256, box = 512)
 initial linear field, seeds 1-4. Measured: shell-averaged |delta_k|^2 (shells one fundamental wide), mean over seeds.
 Expected: the table averaged over the same modes. Pass mark (fixed before the run): within 1 % in every shell whose

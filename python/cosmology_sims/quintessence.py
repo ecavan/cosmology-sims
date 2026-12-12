@@ -1,15 +1,10 @@
-"""Quintessence: a minimally coupled scalar field phi with potential V(phi) as the dark energy, on a flat matter background.
+"""Quintessence: a scalar field with potential V(phi) as the dark energy.
 
     cosmo = cs.Cosmology(omega_m=0.3, V=lambda p: np.exp(-0.7 * p), dV=lambda p: -0.7 * np.exp(-0.7 * p), phi_i=0.0)
-    cosmo.E(z), cosmo.quintessence.w(a)          # and Gravity, growth, workflows as for any E(a)
+    cosmo.E(z), cosmo.quintessence.w(a)
 
-Units: reduced Planck mass M_pl = 1 and H0 = 1. With N = ln a and ' = d/dN (no radiation, as the simulations' background):
-    3 H^2 = 3 Om a^-3 + H^2 phi'^2 / 2 + A V(phi)   ->  H^2 = (3 Om a^-3 + A V) / (3 - phi'^2 / 2)
-    phi'' + (3 + dlnH/dN) phi' + A V'(phi) / H^2 = 0,   dlnH/dN = -(3 Om a^-3 + H^2 phi'^2) / (2 H^2)
-    w = (H^2 phi'^2 / 2 - A V) / (H^2 phi'^2 / 2 + A V)
-from a = 1e-4 with phi = phi_i, phi' = dphi_i (default 0: a thawing field frozen by Hubble friction). The amplitude A
-multiplying your V is found so that E(a = 1) = 1 (flatness with today's Omega_m), so V's normalisation does not matter.
-A constant V gives LCDM. Tests: STATUS.md E3.
+Units M_pl = H0 = 1, no radiation. V is rescaled so that E(a = 1) = 1; a constant V gives LCDM.
+The field starts at a = 1e-4 with phi = phi_i and phi' = dphi_i.
 """
 from __future__ import annotations
 

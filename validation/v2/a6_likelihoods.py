@@ -1,4 +1,4 @@
-"""A6: joint chi^2 (DESI DR2 BAO + Pantheon+ + compressed CMB, and each part) at paper one's best fits, cosmology-sims v2
+"""A6: joint chi^2 (DESI DR2 BAO + Pantheon+ + compressed CMB, and each part) at v1.0.1's best fits, cosmology-sims v2
 against the v1.0.1 code (python/p1 with the cosmo_bg module).
 Pass mark (fixed before the run): |chi^2_v2 - chi^2_v1.0.1| < 1e-8 for every part and model.
     COSMOLOGY_SIMS_DATA=DATA python3 a6_likelihoods.py V101_PYTHON_DIR DATA FITS_JSON

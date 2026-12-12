@@ -1,4 +1,4 @@
-"""v2.1 custom models and long runs (instructor 2026-12-10): user G_eff(k, a), user background, user screened
+"""v2.1 custom models and long runs: user G_eff(k, a), user background, user screened
 potential, checkpoint / resume. Pass marks as given in STATUS.md (C1a, C1b, C1c, C4)."""
 import math
 
@@ -45,8 +45,8 @@ def test_mg_user_table_resampled():
     assert np.abs(got - want)[ag <= 1.0].max() < 1e-6
 
 
-@pytest.mark.xfail(strict=True, reason="C1b(i) original mark (bitwise), FAIL kept in history; replaced by the ruling of "
-                   "2026-12-11 (test_lcdm_callable_matches_builtin)")
+@pytest.mark.xfail(strict=True, reason="C1b(i) original mark (bitwise), FAIL kept in history; replaced by "
+                   "the revised test (test_lcdm_callable_matches_builtin)")
 def test_lcdm_callable_is_bitwise_lcdm():
     om = COSMO.omega_m
     user = cs.Cosmology(E=lambda a: math.sqrt(om / (a * a * a) + 1.0 - om))
@@ -56,7 +56,7 @@ def test_lcdm_callable_is_bitwise_lcdm():
 
 
 def test_lcdm_callable_matches_builtin():
-    """C1b(i), instructor's ruling 2026-12-11 (replaces bitwise): D and f within 1e-8, P(k, z = 0) within 1e-6 per shell."""
+    """C1b(i), revised (replaces bitwise): D and f within 1e-8, P(k, z = 0) within 1e-6 per shell."""
     om = COSMO.omega_m
     user = cs.Cosmology(E=lambda a: math.sqrt(om / (a * a * a) + 1.0 - om))
     g0, g1 = cs.Gravity(COSMO, **KW), cs.Gravity(user, **KW)

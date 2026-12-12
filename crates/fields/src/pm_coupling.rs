@@ -1,4 +1,4 @@
-//! The symmetron field stepped on the particle-mesh density (from kz3d pm.rs, 566f633).
+//! The symmetron field stepped on the particle-mesh density.
 use crate::symmetron::Symmetron;
 use gravity::pm::{Pm, PmSchedule};
 

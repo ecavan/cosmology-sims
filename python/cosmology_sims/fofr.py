@@ -1,6 +1,4 @@
-"""Hu-Sawicki f(R) gravity (n = 1) with chameleon screening in the particle
-mesh. f_R is solved on the force mesh at every force calculation (Newton steps with Jacobi-preconditioned CG,
-warm-started), and the force uses lap(phi~) = 2 Om H0^2 delta - (a^3 / 6) delta_R (Oyaizu 2008)."""
+"""Hu-Sawicki f(R) gravity (n = 1) with chameleon screening, solved on the force mesh (Oyaizu 2008)."""
 from __future__ import annotations
 
 from .gravity import Gravity

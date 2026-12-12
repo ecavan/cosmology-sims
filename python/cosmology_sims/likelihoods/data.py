@@ -1,6 +1,4 @@
-"""Download (pinned upstream versions) and load the public datasets: python3 -m cosmology_sims.likelihoods.data.
-
-Data go to $COSMOLOGY_SIMS_DATA, default ~/.cache/cosmology-sims/data (copied from cosmology-sims v1.0.1 python/p1/data.py)."""
+"""Download (pinned versions) and load the public datasets: python3 -m cosmology_sims.likelihoods.data."""
 from __future__ import annotations
 
 import os

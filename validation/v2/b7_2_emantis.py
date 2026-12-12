@@ -1,7 +1,7 @@
-"""B7.2 (instructor's ruling, 2026-12-08): screened Hu-Sawicki f(R) (n = 1, |f_R0| = 1e-5) against the e-MANTIS emulator
+"""B7.2: screened Hu-Sawicki f(R) (n = 1, |f_R0| = 1e-5) against the e-MANTIS emulator
 (Saez-Casares, Rasera & Li, MNRAS, doi:10.1093/mnras/stad3343; arXiv:2303.08899; Python package `emantis`, version printed below).
 P_fR / P_GR at z = 0 from paired PM runs (same initial conditions), box 512 Mpc/h, np 256, seed 1, Zel'dovich start at
-a = 0.02, 100 steps. Pass mark (fixed by the instructor before the run): within 3 % in every shell with
+a = 0.02, 100 steps. Pass mark (fixed before the run): within 3 % in every shell with
 k <= 0.5 h/Mpc, restricted to the emulator's k range (k >= 0.0288 h/Mpc, its lowest bin)."""
 import importlib.metadata as md
 import sys, time

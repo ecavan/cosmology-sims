@@ -1,26 +1,13 @@
-"""Fit a built-in or your own model to DESI DR2 BAO, SN Ia, the compressed CMB prior and f sigma8 (any combination).
+"""Fit a built-in or your own model to BAO, SN Ia, the compressed CMB and f sigma8, in any combination.
 
-    from cosmology_sims import likelihoods as L
-
-    def w0wa(h, omega_b, omega_bc, w0, wa):
-        e_lcdm, ode = L.lcdm_E(h, omega_b, omega_bc), L.omega_de(h, omega_b, omega_bc)
-        return lambda z: np.sqrt(e_lcdm(z) ** 2 + ode * ((1 + z) ** (3 * (1 + w0 + wa)) * np.exp(-3 * wa * z / (1 + z)) - 1))
-
-    res = L.fit(w0wa, {"h": (0.5, 0.9, 0.675), "omega_b": (0.0206, 0.0239, 0.02223), "omega_bc": (0.121, 0.164, 0.1414),
-                       "w0": (-3, 1, -0.85), "wa": (-3, 2, -0.6)}, data=["bao", "sn", "cmb"])
-    res = L.fit("rvm", data=["bao", "sn", "cmb", "fsigma8"], chain=True)   # a built-in model
+    res = L.fit("rvm", data=["bao", "sn", "cmb", "fsigma8"], chain=True)
     res.best, res.chi2, res.dchi2, res.daic, res.dbic; res.corner("corner.png")
 
-A model is a built-in name ("lcdm", "cpl", "rvm", "flipped"; parameters and priors as in likelihoods.models) or a
-factory: it gets the parameters by name and returns E(z) = H(z) / H0 (numpy in, numpy out), or a dict
-{"E": E(z), "matter": m(a), "g_eff": G(a)} with m(a) = a^3 rho_m(a) / rho_m0 (default 1) and a scale-independent
-G_eff(a)/G for the growth (default 1). Required parameters: h, omega_b, omega_bc (physical densities, as the CMB sees
-them); with f sigma8 data also sigma8 (today's), and Omega_m0 = omega_m if given, else omega_bc / h^2.
-Distances: D_M = (c / H0) int_0^z dz' / E, D_H = c / (H0 E), D_V = (z D_M^2 D_H)^(1/3), D_L = (1 + z) D_M.
-Early universe: r_*, z_*, r_d, z_d from the CAMB table on (omega_b, omega_bc), as for the built-in models; this
-assumes your E(z) is LCDM's (with radiation and neutrinos: use `lcdm_E`) before recombination.
-Data names: "bao" (or "desi"), "sn" (Pantheon+; or a sample name "pantheon+", "union3", "des5y" (DES-SN5YR), "dovekie"),
-"cmb", "fsigma8" (Gold-2017, likelihoods.fsigma8).
+A model is a built-in name ("lcdm", "cpl", "rvm", "flipped") or a factory that takes the parameters by name and
+returns E(z) = H(z) / H0, or a dict {"E": E(z), "matter": m(a), "g_eff": G(a)}. Required parameters: h, omega_b,
+omega_bc; with f sigma8 data also sigma8. The early universe is taken as LCDM's (build E with `lcdm_E`).
+Data names: "bao", "sn" (or "pantheon+", "union3", "des5y", "dovekie"), "cmb", "fsigma8".
+Worked example: docs/custom_models.md.
 """
 from __future__ import annotations
 
@@ -155,7 +142,7 @@ def _background_parts(d: Data, use, bg, wb, wbc, theta=None, r_d=None):
 
 
 def _builtin_model(model, p, use, d):
-    """chi2 parts of a built-in model (the paper-one theory) plus f sigma8 from its background."""
+    """chi2 parts of a built-in model (the built-in theory) plus f sigma8 from its background."""
     names = PARAMS[model]
     x = [p[n] for n in names]
     if not in_prior(model, x):
@@ -293,11 +280,11 @@ def _builtin_params(model, use):
 def fit(model, params: dict | None = None, data=("bao", "sn", "cmb"), chain: bool = False, nwalkers: int = 24,
         nsteps: int = 2000, burn: int = 500, seed: int = 1, restarts: int = 4, d: Data | None = None,
         compare_lcdm: bool = True, priors=()) -> FitResult:
-    """Best fit (Nelder-Mead from `restarts` jittered starts), optional emcee chain, and LCDM on the same data.
+    """Best fit, optional emcee chain, and LCDM on the same data for comparison.
 
-    model: a built-in name or a factory (module docstring). params: {name: (lo, hi, start)} flat priors (start
-    optional, default the middle); for a built-in model the default is its own parameters and priors (plus sigma8 with
-    f sigma8 data). priors: any of "h0_shoes", "bbn" (Gaussian priors added to chi2; off by default)."""
+    params: {name: (lo, hi, start)} flat priors; built-in models have defaults.
+    priors: any of "h0_shoes", "bbn" (Gaussian; off by default).
+    """
     from scipy.optimize import minimize
     for pr in priors:
         if pr not in PRIORS_GAUSS:

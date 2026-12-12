@@ -1,5 +1,5 @@
 {
- "title": "cosmology-sims: gravity and fields-on-gravity simulations, background cosmology and likelihoods",
+ "title": "cosmology-sims: cosmology experiments on a laptop, from a model to a fit to a simulation",
  "upload_type": "software",
  "creators": [
   {
@@ -8,7 +8,7 @@
   }
  ],
  "license": "MIT",
- "description": "A Python package with a Rust core for particle-mesh gravity, scalar fields on the evolving matter density, background cosmology and BAO, supernova and compressed-CMB likelihoods. Paper one's archived code is at tag v1.0.1.",
+ "description": "A Python package with a Rust core: particle-mesh gravity, modified gravity (Yukawa, f(R), nDGP, user-defined), dark-energy backgrounds (LCDM, w0wa, running vacuum, quintessence, user-defined), scalar fields on the evolving matter density, and BAO, supernova, CMB and growth likelihoods with MCMC.",
  "keywords": [
   "cosmology",
   "dark energy",
@@ -17,13 +17,5 @@
   "N-body",
   "scalar fields"
  ],
- "version": "2.1.0",
- "related_identifiers": [
-  {
-   "identifier": "10.5281/zenodo.24347604",
-   "relation": "isNewVersionOf",
-   "scheme": "doi",
-   "resource_type": "software"
-  }
- ]
+ "version": "2.1.0"
 }

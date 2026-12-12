@@ -1,13 +1,7 @@
-"""f sigma8(z) likelihood: the "Gold-2017" compilation (Nesseris, Pantazis & Perivolaropoulos 2017, PRD 96, 023542,
-arXiv:1703.10538; 18 points, WiggleZ covariance; table and source notes in cosmology_sims/data/fsigma8_gold2017.csv).
+"""f sigma8(z) likelihood: the Gold-2017 compilation (Nesseris, Pantazis & Perivolaropoulos 2017, PRD 96, 023542).
 
-Following that paper (their eqs. "ratio" and "chi2growth"), the model is corrected for each measurement's fiducial
-cosmology: V_i = fs8_i - ratio(z_i) fs8_model(z_i), ratio = H d_A / (H_fid d_A,fid) with flat LCDM fiducials
-(Omega_m from the table), chi2 = V C^-1 V. (Sagredo, Nesseris & Sapone 2018, arXiv:1806.10822, divide by the same
-factor instead; the difference is second order in the fiducial offsets.)
-
-Growth here: a vectorised RK4 of D'' + (2 + dlnE/dlna) D' - 3/2 Om m(a)/(a^3 E^2) G_eff(a)/G D = 0 in ln a from a = 1e-3
-on the growing mode, the fast path for fits (scale-independent G_eff; cs.growth is the general one).
+Each point is corrected for its fiducial cosmology as in that paper: V_i = fs8_i - ratio(z_i) fs8_model(z_i),
+chi2 = V C^-1 V. Data and source notes: cosmology_sims/data/fsigma8_gold2017.csv.
 """
 from __future__ import annotations
 
@@ -42,8 +36,7 @@ def _hda(e_of_z, z, n=2001):
 
 
 def growth_fs8(e_of_z, om0, sigma8, z, matter=None, g_eff=None, n=3000):
-    """f sigma8(z) for E(z) (vectorised), Omega_m0, sigma8 today; matter(a) = a^3 rho_m / rho_m0 (default 1);
-    g_eff(a) = G_eff / G (default 1). sigma8(z) = sigma8 D(z) / D(0)."""
+    """f sigma8(z) for E(z), Omega_m0 and today's sigma8; optional matter(a) and scale-independent g_eff(a)."""
     x = np.linspace(np.log(1e-3), 0.0, 2 * n + 1)        # nodes and midpoints of n RK4 steps
     a = np.exp(x)
     zg = 1 / a - 1

@@ -1,16 +1,9 @@
-"""Chameleon and dilaton fields on a density grid, e.g. the particle-mesh
-density. Quasi-static (Newton-CG solve of lap phi = dV_eff/dphi) or dynamic (damped leapfrog).
+"""Chameleon and dilaton fields on a density grid, quasi-static or dynamic.
 
-  chameleon (Khoury & Weltman 2004, eqs. 7-8; coupling to first order): params (n, lam, kappa),
-      dV_eff/dphi = -n lam phi^-(n+1) + kappa rho
-  dilaton (Brax et al. 2010, eq. 31, dphi = phi - phi_0): params (vc, a2, s),
-      dV_eff/dphi = s [-vc e^-dphi + (rho + 4 vc e^-dphi) a2 dphi]
-  custom: params (phi, dV, dA), tables of V'(phi) and A'(phi) at increasing phi (any spacing; 4-point Lagrange
-      interpolation), dV_eff/dphi = V'(phi) + A'(phi) rho; kept positive if phi[0] > 0. Make the table cover the field
-      values the solve will reach (phi_min of the lowest and highest density). See docs/custom_models.md.
-Lengths in the units of dx (Mpc/h for a PM density); rho in the model's units: pass rho_bar to scale 1 + delta.
-Tests (STATUS.md): B5.1, B5.2, B5.4 pass; B5.3 (KW04 thin-shell approximation) fails, since that approximation
-does not hold at the tested m_inf R = 1.2.
+  chameleon (Khoury & Weltman 2004): params (n, lam, kappa), dV_eff/dphi = -n lam phi^-(n+1) + kappa rho
+  dilaton (Brax et al. 2010): params (vc, a2, s), dV_eff/dphi = s [-vc e^-dphi + (rho + 4 vc e^-dphi) a2 dphi]
+  custom: params (phi, dV, dA), tables of V'(phi) and A'(phi); dV_eff/dphi = V' + A' rho
+Lengths in units of dx; pass rho_bar to scale 1 + delta. See docs/custom_models.md.
 """
 from __future__ import annotations
 

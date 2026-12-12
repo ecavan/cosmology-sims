@@ -16,29 +16,30 @@ theme:
 markdown_extensions: [tables, admonition, toc]
 nav:
   - Home: index.md
+  - Install: install.md
+  - Tutorial: tutorial.md
   - Gallery: gallery.md
-  - Which model does what: models.md
-  - Write your own model: custom_models.md
-  - Tutorial - model to data to simulation: tutorial.md
-  - Getting started:
-      - Install and first run: install.md
+  - Guides:
+      - Which model does what: models.md
+      - Write your own model: custom_models.md
       - Saving runs and memory: io_memory.md
-  - Physics:
-      - Cosmology and background: background.md
-      - Gravity (particle mesh): gravity.md
+  - Reference:
+      - Background cosmology: background.md
+      - Gravity (particle mesh, COLA): gravity.md
       - 2LPT initial conditions: lpt2.md
-      - Fields - symmetron and lattice: fields.md
+      - Modified gravity: modified_gravity.md
+      - Hu-Sawicki f(R): fofr.md
+      - nDGP: ndgp.md
+      - Symmetron and lattice fields: fields.md
       - Chameleon and dilaton: screened_fields.md
-      - Global cosmic strings: strings.md
-      - Modified gravity - Yukawa and linear f(R): modified_gravity.md
-      - Hu-Sawicki f(R) with screening: fofr.md
-      - nDGP with Vainshtein screening: ndgp.md
-      - Haloes and mass functions: halos.md
-      - Gadget-2 export: gadget.md
+      - Cosmic strings: strings.md
+      - Haloes: halos.md
       - Likelihoods and MCMC: likelihoods.md
+      - Gadget-2 export: gadget.md
   - Validation: validation.md
-  - Related codes: landscape.md
-  - Project:
-      - Release checklist: release_checklist.md
+  - About:
+      - Related codes: landscape.md
       - AI disclosure: ai_disclosure.md
-      - Dated history: history.md
+not_in_nav: |
+  history.md
+  release_checklist.md

@@ -1,4 +1,4 @@
-//! Power spectrum of a grid (from kz3d pm.rs, 566f633).
+//! Power spectrum of a grid.
 use gravity::fft::{fft3, freq, C};
 use gravity::pm::window;
 use std::f64::consts::PI;

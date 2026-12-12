@@ -1,4 +1,4 @@
-"""D2 (instructor 2026-12-10, second list): paired-and-fixed initial conditions (Angulo & Pontzen 2016, MNRAS 462, L1,
+"""D2: paired-and-fixed initial conditions (Angulo & Pontzen 2016, MNRAS 462, L1,
 arXiv:1603.05253) reduce the scatter of P_MG / P_GR without biasing it.
 GR vs linearised Hu-Sawicki f(R) F5 (mg=("hs", 1e-5)), the same initial conditions within each realisation; 128^3
 particles, 512 Mpc/h, 100 steps, z = 0, seeds 1-8. Statistic per realisation: R = sum P_MG / sum P_GR over the shells

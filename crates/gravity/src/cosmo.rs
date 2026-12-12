@@ -1,4 +1,4 @@
-//! Flat LCDM background used by the particle mesh and the field solvers (from kz3d cosmo.rs, 566f633).
+//! Flat LCDM background used by the particle mesh and the field solvers.
 //! Units: comoving Mpc/h, c = 1.
 
 pub const HUBBLE_LENGTH: f64 = 2997.92458; // c / H0 in Mpc/h

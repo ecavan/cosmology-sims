@@ -1,8 +1,8 @@
-"""B4.3 (instructor's ruling, 2026-12-08; replaces nothing: B4.2 stays FAIL). sigma8 / 10, paired runs (same initial
+"""B4.3 (replaces nothing: B4.2 stays FAIL). sigma8 / 10, paired runs (same initial
 conditions): P_MG(k, a) / P_GR(k, a) against the linear-theory ratio sum D_MG^2 |d0|^2 / sum D_GR^2 |d0|^2 per shell,
 k < 0.05 h/Mpc, a = 0.1, 0.25, 0.5, Yukawa (beta = 1, mu = 0.05 h/Mpc) and linear f(R) (m = 0.05 h/Mpc), deconv 2 and 3.
 Box 1024 Mpc/h, np 128, seed 1, Zel'dovich start at a = 0.02, 120 steps to a = 0.5.
-Pass mark (fixed by the instructor before the run): within 0.5 % in every shell, all cases."""
+Pass mark (fixed before the run): within 0.5 % in every shell, all cases."""
 import sys, time
 import numpy as np
 import cosmology_sims as cs

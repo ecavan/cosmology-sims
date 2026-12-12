@@ -1,4 +1,4 @@
-"""B6.4 (instructor item 3, 2026-12-09): the radiation-era global-string network of example 11 at 512^3, the largest
+"""B6.4: the radiation-era global-string network of example 11 at 512^3, the largest
 size that runs comfortably here (evolution ~50 bytes per cell, ~7 GB), against the scaling value of Hiramatsu et al.
 2011 (arXiv:1012.5502, abstract: xi = 0.87 +- 0.14 from 512^3 runs; xi = (length / volume) t^2, their eq. 2).
 

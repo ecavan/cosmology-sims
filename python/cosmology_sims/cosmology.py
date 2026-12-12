@@ -11,18 +11,14 @@ from . import _core
 
 @dataclass
 class Cosmology:
-    """Flat cosmology. omega_m, omega_b are today's density fractions (Omega, not omega = Omega h^2).
+    """Flat cosmology; omega_m and omega_b are today's density fractions.
 
-    model: "lcdm", "cpl" (w0, wa), "rvm" (nu) or "flipped" (nu, z1, z2) for the background. A user expansion history:
-    Cosmology(E=f) with f(a) = H(a) / H0 (model becomes "custom"), and optionally matter=m with m(a) = a^3 rho_m(a) /
-    rho_m0 when matter is not conserved (default 1).
-    The background includes photons and neutrinos (n_eff, m_nu); the simulations' background is matter + dark energy:
-    Gravity takes lcdm, cpl (w0wa), rvm (running vacuum, matter diluting as a^-3(1-nu)) and custom E (see
-    `pm_background`); Symmetron takes lcdm only.
-
-    Linear spectrum: Eisenstein & Hu no-wiggle normalised to sigma8 (default), or a table set with `with_pk_table`,
-    `with_pk_file` (CAMB / CLASS text output: first two columns k [h/Mpc], P [(Mpc/h)^3] at z = 0) or computed with
-    `with_camb()` / `with_class()` (normalised to sigma8). A table is used as given (its own normalisation).
+    model: "lcdm", "cpl" (w0, wa), "rvm" (nu) or "flipped" (nu, z1, z2).
+    E, matter: your own E(a) = H / H0 and, if matter is not conserved, m(a) = a^3 rho_m / rho_m0.
+    V, dV, phi_i: quintessence from a potential (cosmology_sims.quintessence).
+    Linear spectrum: Eisenstein & Hu no-wiggle normalised to sigma8, or a table (`with_pk_table`, `with_pk_file`,
+    `with_camb`, `with_class`).
+    The simulations use matter + dark energy (no radiation); Symmetron needs "lcdm".
     """
     h: float = 0.674
     omega_m: float = 0.315
@@ -54,10 +50,11 @@ class Cosmology:
                 raise ValueError("E(a = 1) must be 1")
 
     def pm_background(self):
-        """(E(a), m(a)) for the simulations, or None for flat LCDM (the built-in, bitwise path). No radiation.
+        """(E(a), m(a)) for the simulations (no radiation), or None for flat LCDM.
+
         cpl: E^2 = Om a^-3 + (1 - Om) a^(-3 (1 + w0 + wa)) e^(-3 wa (1 - a)).
-        rvm: rho_vac = rho_vac0 + nu (rho_crit(H) - rho_crit0) exchanging energy with matter, so rho_m ~ a^(-3 (1 - nu))
-             and E^2 = (Om a^(-3 (1 - nu)) + 1 - Om - nu) / (1 - nu); m(a) = a^(3 nu)."""
+        rvm: E^2 = (Om a^(-3 (1 - nu)) + 1 - Om - nu) / (1 - nu), m(a) = a^(3 nu).
+        """
         om = self.omega_m
         if self.e_func is not None:
             return self.e_func, self.matter_func
@@ -115,8 +112,7 @@ class Cosmology:
         return np.array([_core.growth(self.omega_m, float(x)) for x in np.atleast_1d(a)])
 
     def linear_pk(self, k, z: float = 0.0):
-        """Linear P(k) in (Mpc/h)^3 at redshift z, k in h/Mpc: the table if set (interpolated in ln k - ln P, end
-        slopes continued, as the simulations use it), else Eisenstein & Hu no-wiggle normalised to sigma8."""
+        """Linear P(k) [(Mpc/h)^3] at redshift z for k in h/Mpc."""
         k = np.atleast_1d(k).astype(float)
         if self.pk_table is not None:
             lk, lp = np.log(self.pk_table[0]), np.log(self.pk_table[1])

@@ -1,14 +1,10 @@
 """Linear growth for any background and G_eff(k, a): D, f and f sigma8.
 
     g = cs.growth(cosmo, k=[0.01, 0.1], z=[0, 0.5, 1], mg=("yukawa", 0.3, 0.05))
-    g.D, g.f              # shape (len(k), len(z)); D(k, z) / D(k, 0)
-    g.fsigma8             # shape (len(z),): f(k_f, z) sigma8(z), k_f = 0.1 h/Mpc
+    g.D, g.f       # shape (len(k), len(z))
+    g.fsigma8      # shape (len(z),), with f at k = 0.1 h/Mpc
 
-The ODE D'' + (2 + dlnE/dlna) D' - 3/2 Om m(a) / (a^3 E^2) G_eff(k, a)/G D = 0 (' = d/dln a; m = a^3 rho_m / rho_m0)
-is integrated in the Rust core from a_init = 1e-3 on the GR growing mode (gravity::mg::linear_growth_path, the same
-scheme as mg_linear_growth). The background is the simulations' (Cosmology.pm_background: LCDM, cpl, rvm or a user
-E(a); no radiation). sigma8(z): the linear P(k) today (cosmo.linear_pk, normalised to cosmo.sigma8 at z = 0) times
-[D(k, z) / D(k, 0)]^2 under a top hat of 8 Mpc/h, so a scale-dependent G_eff is included; f is taken at k_f.
+Solves D'' + (2 + dlnE/dlna) D' - 3/2 Om m(a) / (a^3 E^2) G_eff/G D = 0 (' = d/dln a), no radiation.
 """
 from __future__ import annotations
 
@@ -64,8 +60,7 @@ def _path(cosmo, mg, ks, a_out):
 
 
 def growth(cosmo, k=0.1, z=0.0, mg=None, k_f: float = 0.1, sigma8_k=None) -> Growth:
-    """D(k, z) / D(k, 0), f(k, z) and f sigma8(z) for the Cosmology's background and an optional G_eff (`mg` as in
-    Gravity: a built-in tuple, a callable f(k, a) or ("table", k, a, G)). k in h/Mpc, z >= 0."""
+    """D(k, z) / D(k, 0), f(k, z) and f sigma8(z); `mg` as in Gravity. k in h/Mpc."""
     k = np.atleast_1d(np.asarray(k, float))
     z = np.atleast_1d(np.asarray(z, float))
     if np.any(z < 0):

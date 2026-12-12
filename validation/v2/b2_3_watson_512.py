@@ -1,7 +1,7 @@
-"""B2.3 (instructor's ruling, 2026-12-08). FoF (b = 0.2) haloes of a 512^3, box 256 Mpc/h PM run at z = 0, seed 1.
-(a) The particle mass against rho_crit Omega_m (L/N)^3 with rho_crit = 2.775e11 h^2 M_sun / Mpc^3 (the instructor's
-    value): print both and their ratio.
-(b) The mass function against Watson et al. 2013 eq. (12) (FoF fit): pass mark (fixed by the instructor before the run):
+"""B2.3. FoF (b = 0.2) haloes of a 512^3, box 256 Mpc/h PM run at z = 0, seed 1.
+(a) The particle mass against rho_crit Omega_m (L/N)^3 with rho_crit = 2.775e11 h^2 M_sun / Mpc^3:
+    print both and their ratio.
+(b) The mass function against Watson et al. 2013 eq. (12) (FoF fit): pass mark (fixed before the run):
     within 20 % in every bin with centre mass <= 3e14 M_sun/h and >= 25 haloes. Bins of d log10 M = 0.25 starting at the
     larger of 100 particles and 1.8e12 M_sun/h (the lower end of the fit's stated validity range, their Sec. 4.4).
     Sheth & Tormen 1999 (delta_c from flat-LCDM spherical collapse) is reported beside it, not part of the mark."""

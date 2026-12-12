@@ -1,4 +1,4 @@
-"""Growth in the fits (instructor's second list, item 1; marks fixed before the runs, STATUS.md D1a, D1b)."""
+"""Growth in the fits (marks fixed before the runs, STATUS.md D1a, D1b)."""
 import numpy as np
 import pytest
 from scipy.optimize import minimize

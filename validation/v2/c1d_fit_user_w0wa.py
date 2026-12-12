@@ -1,8 +1,8 @@
-"""C1d (v2.1, instructor 2026-12-10): likelihoods.fit with a user-written w0wa E(z) reproduces paper one's w0wa best
+"""C1d: likelihoods.fit with a user-written w0wa E(z) reproduces v1.0.1's w0wa best
 fit (tag v1.0.1, results/flipped_fit_pantheon+.json, "cpl"): DESI DR2 BAO + Pantheon+ + compressed CMB.
 The user E(z): E^2 = E_LCDM^2 + Omega_DE (f_DE(z) - 1), f_DE = (1+z)^(3(1+w0+wa)) exp(-3 wa z/(1+z)).
-Pass mark (fixed 2026-12-10 before the run): chi2_min within 0.02 of paper one's; delta chi2 vs LCDM within 0.05 of
-paper one's; |dh| < 0.002, |d omega_b| < 5e-5, |d omega_bc| < 5e-4, |d w0| < 0.02, |d wa| < 0.08 (about 0.3 sigma each).
+Pass mark (fixed 2026-12-10 before the run): chi2_min within 0.02 of v1.0.1's; delta chi2 vs LCDM within 0.05 of
+v1.0.1's; |dh| < 0.002, |d omega_b| < 5e-5, |d omega_bc| < 5e-4, |d w0| < 0.02, |d wa| < 0.08 (about 0.3 sigma each).
 Also writes the corner plot of a short chain (c1d_corner.png; not part of the mark)."""
 import json, subprocess, sys, time
 from pathlib import Path
@@ -29,9 +29,9 @@ ok = abs(res.chi2 - rc["chi2"]) < 0.02 and abs(res.dchi2 - rc["dchi2_vs_lcdm"]) 
 for (name, tl), want in zip(tol.items(), rc["x"]):
     got = res.best[name]
     ok &= abs(got - want) < tl
-    print(f"{name:9s} {got: .6f}  paper one {want: .6f}  diff {got - want: .2e}  (tol {tl})")
-print(f"chi2 {res.chi2:.4f} (paper one {rc['chi2']:.4f}); delta chi2 vs LCDM {res.dchi2:.4f} "
-      f"(paper one {rc['dchi2_vs_lcdm']:.4f}); delta AIC {res.daic:.3f}; {time.time() - t:.0f} s")
+    print(f"{name:9s} {got: .6f}  v1.0.1 {want: .6f}  diff {got - want: .2e}  (tol {tl})")
+print(f"chi2 {res.chi2:.4f} (v1.0.1 {rc['chi2']:.4f}); delta chi2 vs LCDM {res.dchi2:.4f} "
+      f"(v1.0.1 {rc['dchi2_vs_lcdm']:.4f}); delta AIC {res.daic:.3f}; {time.time() - t:.0f} s")
 if res.chain is not None:
     res.corner(here / "c1d_corner.png")
 print("C1d", "PASS" if ok else "FAIL")

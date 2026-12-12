@@ -1,6 +1,4 @@
-"""Friends-of-friends haloes (Davis et al. 1985) on particle positions, exact membership (test B2.1), and halo mass
-functions to compare with: Watson et al. 2013 (FoF fit; test B2.3 passes at 512^3) and Sheth & Tormen 1999 (PM haloes
-exceed it by 10-45 % above 1e13 M_sun/h: recorded FAIL B2.2, numbers in docs/halos.md)."""
+"""Friends-of-friends haloes (Davis et al. 1985) and the Watson 2013 and Sheth-Tormen 1999 mass functions."""
 from __future__ import annotations
 
 import functools
@@ -56,8 +54,7 @@ ST_A_SMALL, ST_P, DELTA_C_EDS = 0.707, 0.3, 1.68647
 
 
 def _st_norm():
-    """A from the normalisation integral done analytically (y = a nu / 2):
-    int nu f dln nu = [Gamma(1/2) + 2^-p Gamma(1/2 - p)] A / sqrt(pi)  ->  A = 1 / (1 + 2^-p Gamma(1/2 - p) / sqrt(pi))."""
+    """Sheth-Tormen amplitude A from the analytic normalisation integral."""
     from math import gamma, pi, sqrt
     return 1.0 / (1.0 + 2.0**-ST_P * gamma(0.5 - ST_P) / sqrt(pi))
 
@@ -67,9 +64,7 @@ ST_A = _st_norm()
 
 @functools.lru_cache(maxsize=32)
 def delta_c(om: float, a_c: float = 1.0) -> float:
-    """Linear overdensity, extrapolated to a_c, of a top hat collapsing at a_c in flat LCDM (spherical collapse):
-    delta'' + (2 + dlnE/dlna) delta' - (4/3) delta'^2 / (1 + delta) = (3/2) Om(a) delta (1 + delta),  ' = d/dln a,
-    started on the growing mode at a = 1e-7; collapse = delta reaching 1e10."""
+    """Linear collapse threshold of a top hat collapsing at a_c in flat LCDM (spherical collapse)."""
     from scipy.integrate import solve_ivp
     oma = lambda a: om / a**3 / (om / a**3 + 1 - om)
 

@@ -1,5 +1,5 @@
 //! Particle-mesh gravity: FFT, Zel'dovich and linear-field initial conditions, PM stepping, checkpoints.
-//! Copied from kz3d (cosmology-research 566f633); `ics` is a port of python/walls/make_density.py.
+//! `ics` is a port of python/walls/make_density.py.
 
 pub mod checkpoint;
 pub mod cosmo;

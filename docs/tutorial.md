@@ -1,6 +1,6 @@
 # Tutorial: from a model to data to simulations
 
-The whole loop in four commands, on paper one's running vacuum (RVM): the vacuum energy runs with the expansion,
+The whole loop in four commands, on a running vacuum model (RVM): the vacuum energy runs with the expansion,
 ρ_vac = ρ_vac0 + ν (ρ_crit(H) − ρ_crit0), and exchanges energy with matter, so matter dilutes as a^(−3(1−ν)).
 
 ```bash
@@ -16,9 +16,9 @@ On an Apple M-series laptop the four steps take about 10 minutes together (test 
 
 ## 1. The model file
 
-`cosmology-sims new NAME` writes `NAME.py`. With `--from rvm` it is set up for paper one's model:
+`cosmology-sims new NAME` writes `NAME.py`. With `--from rvm` it is set up for that model:
 
-- `BUILTIN = "rvm"`: the fits use the built-in theory (paper one's code, including its early-universe treatment);
+- `BUILTIN = "rvm"`: the fits use the built-in theory, including its early-universe treatment;
 - `PARAMS`: flat priors `(low, high, start)` for h, ω_b, ω_bc* (the CMB-era matter density), ν and σ8;
 - `E(z, ...)` and `matter(a, ...)`: the late-time expansion and matter dilution (shown for reference here; with
   `BUILTIN = None` they define the model);
@@ -37,7 +37,7 @@ Write it as a change to `L.lcdm_E(h, omega_b, omega_bc)` (ΛCDM with photons and
 | name | what | source |
 |---|---|---|
 | `bao` | DESI DR2 BAO | DESI 2025 (downloaded once, `likelihoods.fetch_all`) |
-| `sn` | Pantheon+ (M profiled); or `des-y5`, `union3`, `des-dovekie` | as in paper one |
+| `sn` | Pantheon+ (M profiled); or `des-y5`, `union3`, `des-dovekie` | |
 | `cmb` | compressed CMB prior (θ*, ω_b, ω_bc) | DESI DR2 App. A |
 | `fsigma8` | 18 RSD f σ8 points with the WiggleZ covariance, corrected for each survey's fiducial cosmology | "Gold-2017", Nesseris, Pantazis & Perivolaropoulos 2017 (PRD 96, 023542) |
 
@@ -77,4 +77,3 @@ lcdm = cs.run_paired(cs.Gravity, cosmo=ref, n=128, box=256)
 cs.compare([lcdm.sims[0], pair.sims[0]], ["LCDM", "RVM"], voids=True, path="rvm_vs_lcdm.png")
 ```
 
-Not included: the landscape-only wall predictor of paper two (unpublished).

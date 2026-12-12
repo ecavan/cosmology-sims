@@ -1,5 +1,5 @@
-"""D5 (instructor 2026-12-10, second list): the data and simulation workflows run end to end on the worked example of
-docs/tutorial.md (paper one's running vacuum) in under 15 minutes on this Mac.
+"""D5: the data and simulation workflows run end to end on the worked example of
+docs/tutorial.md (the running vacuum) in under 15 minutes on this Mac.
 Steps (in a fresh directory): cosmology-sims new rvm_demo --from rvm; cosmology-sims fit rvm_demo.py --data bao sn cmb fsigma8
 --chain; cosmology-sims report rvm_demo.py; cosmology-sims simulate rvm_demo.py --n 128 --box 256 --paired --field symmetron
 --lc 3; cosmology-sims report rvm_demo.py.

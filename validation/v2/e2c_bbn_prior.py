@@ -1,4 +1,4 @@
-"""E2c (instructor 2026-12-11, data pack): the optional BBN prior on omega_b reproduces DESI DR2's BAO+BBN Hubble constant.
+"""E2c: the optional BBN prior on omega_b reproduces DESI DR2's BAO+BBN Hubble constant.
 DESI DR2 (arXiv:2503.14738): BBN prior omega_b = 0.02218 +- 0.00055 (Sec. subsec:bbn, eq. BBN_LCDM, from Schoeneberg 2024);
 DESI+BBN in flat LCDM: H0 = 68.51 +- 0.58 km/s/Mpc (eq. H0_BAO+BBN; Cobaya MCMC posterior mean).
 Here: the same BAO data and prior, flat LCDM with one 0.06 eV neutrino, r_d from the CAMB early table; a deterministic

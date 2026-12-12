@@ -8,11 +8,10 @@ import numpy as np
 
 def compare(sims, labels=None, path=None, r_s: float = 1.0, slab: float = 16.0, k_max: float | None = None,
             title: str | None = None, voids: bool = False, void_kw: dict | None = None):
-    """Figure with three rows: the density of each run (log10, a slab `slab` Mpc/h thick, smoothed with r_s), each
-    run's density relative to the first (log10 rho / rho_first; red = more matter), and P(k) / P_first(k).
-    The runs must share n and box (normally also the seed). Returns the figure; writes it to `path` if given.
-    voids=True adds a panel with the void size function of each run (cs.find_voids; void_kw passed on, default
-    r_s = 2 cells, delta_v = -0.8)."""
+    """Figure comparing runs: density, density relative to the first run, and P(k) / P_first(k).
+
+    Runs must share n and box. voids=True adds the void size function. Returns the figure; saves to `path` if given.
+    """
     import matplotlib.pyplot as plt
     sims = list(sims)
     if len(sims) < 2:

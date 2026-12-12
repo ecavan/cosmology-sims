@@ -13,7 +13,7 @@ Tests (`STATUS.md`, B1):
 - P(k) at z = 0, 2LPT against Zel'dovich starts: the largest difference for k ≤ k_Nyq/2 falls from 10.3 % to 5.4 %
   to 2.2 % for starts at z = 9, 19, 49. A 2LPT start at z = 9 is within 0.7 % of a z = 99 start; a Zel'dovich start
   at z = 9 is 8.9 % off.
-- `lpt=1` is bitwise equal to kz3d (positions, momenta, P(k), symm CSV).
+- `lpt=1` is bitwise equal to the reference solver (positions, momenta, P(k), symm CSV).
 
 Example: `examples/06_2lpt_vs_zeldovich.py`. The symmetron reruns its particles from a Zel'dovich start, so it
 refuses a `lpt=2` setup.

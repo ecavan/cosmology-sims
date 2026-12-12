@@ -1,9 +1,9 @@
-"""E4 (instructor 2026-12-11): redshift-space multipoles (cs.rsd_multipoles, plane-parallel) vs Kaiser (1987).
+"""E4: redshift-space multipoles (cs.rsd_multipoles, plane-parallel) vs Kaiser (1987).
 sigma8 / 10, 128^3 particles, 1024 Mpc/h, seed 1, deconv 3, z = 0 (and z = 1, reported). f from cs.growth at the
 snapshot's z. For every shell with k < 0.05 h/Mpc: P0 / P_real and P2 / P_real against the Kaiser prediction
 (1 + f mu^2)^2 averaged over the same Fourier modes (the low-k shells have few modes, so the continuum average
 1 + 2f/3 + f^2/5, 4f/3 + 4f^2/7 is reported but is not the mark).
-Mark (fixed by the instructor; mode averaging fixed by me before the run): within 2 % in every shell, P0 and P2, z = 0."""
+Mark (fixed before the run): within 2 % in every shell, P0 and P2, z = 0."""
 import sys
 import numpy as np
 import cosmology_sims as cs

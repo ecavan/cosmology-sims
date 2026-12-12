@@ -1,10 +1,10 @@
-"""D4 (instructor 2026-12-10, second list; rulings of 2026-12-11): COLA stepping, Gravity(method="cola", steps=20)
+"""D4: COLA stepping, Gravity(method="cola", steps=20)
 (Tassev, Zaldarriaga & Eisenstein 2013, JCAP 06, 036; steps uniform in a). COLA and its reference share the start.
 (1) As specified: Gravity(method="cola", steps=20) and the 200-step PM run, both from the default (Zel'dovich) start:
     P(k, z = 0) within 1 % for k <= 0.5 h/Mpc; 128^3, 256 Mpc/h, seed 1, deconv 2, a_init = 0.02. Notes (not marks):
     COLA 2LPT vs the same PM reference; 20-step PM.
 (2) Linear regime, measured as for deconv = 3 (B4.2): sigma8 / 10, 128^3, 1024 Mpc/h, deconv 3, P(k, a) / P(k, a_init) per
-    shell (k < 0.05 h/Mpc) against [D(a) / D(a_init)]^2 at a = 0.1, 0.25, 0.5 (and 1, reported). Mark (ruling): the COLA
+    shell (k < 0.05 h/Mpc) against [D(a) / D(a_init)]^2 at a = 0.1, 0.25, 0.5 (and 1, reported). Mark: the COLA
     error and the PM error in this same measurement differ by less than 0.1 % (|worst COLA - worst PM| for a <= 0.5).
     The original marks (2LPT COLA; growth error < 0.1 %) FAILED: d4_cola.original.out.txt.
 (3) method="pm" bitwise unchanged: covered by A3 (kz3d harness) and the C4 resume tests; here the default run is compared

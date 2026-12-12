@@ -1,4 +1,4 @@
-"""Paired-and-fixed initial conditions and COLA (instructor's second list, items 2 and 4; STATUS.md D2, D4)."""
+"""Paired-and-fixed initial conditions and COLA (STATUS.md D2, D4)."""
 import numpy as np
 
 import cosmology_sims as cs

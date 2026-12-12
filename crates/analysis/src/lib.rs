@@ -1,5 +1,5 @@
 //! Measurements on lattice fields: watershed basins, connected components, links, walls and domains
-//! (`measure`), and the power spectrum of a density grid. Copied from kz3d (cosmology-research 566f633).
+//! (`measure`), and the power spectrum of a density grid.
 
 pub mod fof;
 pub mod spectrum;

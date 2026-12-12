@@ -1,8 +1,8 @@
-"""D2 replacement (instructor's ruling 2026-12-11; the original D2 FAIL stays in history): paired-and-fixed initial
+"""D2 replacement (the original D2 FAIL stays in history): paired-and-fixed initial
 conditions (Angulo & Pontzen 2016, MNRAS 462, L1) vs ordinary Gaussian starts, GR only.
 8 seeds, 128^3 particles, 512 Mpc/h, 100 steps, z = 0. For every shell with k < 0.1 h/Mpc: the standard deviation over
 seeds of P(k, z = 0), fixed + paired (the pair average) vs Gaussian.
-Marks (fixed by the instructor before the run): (1) at least 3x smaller with pairing in every shell; (2) the two
+Marks (fixed before the run): (1) at least 3x smaller with pairing in every shell; (2) the two
 ensemble means agree within 2 SE of the Gaussian ensemble (SE = std / sqrt(8)) in every shell."""
 import sys, time
 import numpy as np

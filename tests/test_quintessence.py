@@ -1,4 +1,4 @@
-"""Quintessence in the simulation and the growth (instructor 2026-12-11, item 3; STATUS.md E3)."""
+"""Quintessence in the simulation and the growth (STATUS.md E3)."""
 import math
 
 import numpy as np

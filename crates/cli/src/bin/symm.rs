@@ -9,11 +9,11 @@
 //! Gaussian field with correlation length `ell` sites and rms `sigma` is used. The density is lognormal:
 //! 1 + delta = exp(D G - D^2 s^2 / 2). --lseed picks the landscape, --noise the draw of the initial field.
 //! One CSV row per output redshift.
-//! --density pm replaces the lognormal density by a particle-mesh run (kz3d::pm): N^3 particles from the linear
+//! --density pm replaces the lognormal density by a particle-mesh run: N^3 particles from the linear
 //! field FILE (N^3 f32, python/walls/make_density.py --smooth 0), force mesh = particle grid, S steps uniform in
 //! ln a from --pmainit to the last output. 1 + delta is deposited on the n^3 lattice (TSC, Gaussian filter R_s Mpc/h) at two
 //! consecutive PM steps bracketing the field's time and interpolated linearly in a.
-//! Checkpoints (--density pm only, kz3d::checkpoint): with --ckdir, the state is written after every J-th PM step
+//! Checkpoints (--density pm only): with --ckdir, the state is written after every J-th PM step
 //! (--ckevery J, 0 = none) and at the end (ck_final.bin), each time to a new file. --stopat J writes a checkpoint
 //! after PM step J and exits. --resume FILE continues from one, with the same other arguments; it reprints the
 //! CSV lines written before the checkpoint, so its output is the whole CSV.

@@ -1,9 +1,9 @@
-"""C1b (v2.1, instructor 2026-12-10): a w0wa background in the particle mesh against its linear growth ODE, as B4.3.
+"""C1b: a w0wa background in the particle mesh against its linear growth ODE, as B4.3.
 sigma8 / 10, paired runs (same seed): P_w0wa(k, a) / P_LCDM(k, a) against the linear ratio
 [D_w(a) / D_w(a0)]^2 P_w(a0) / ([D_L(a) / D_L(a0)]^2 P_L(a0)) per shell, k < 0.05 h/Mpc, a = 0.25, 0.5, 1; deconv 2 and 3.
 D from the growth ODE of each background (gravity::cosmo::BgExt for w0wa; the closed form for LCDM).
 w0 = -0.75, wa = -0.8. Box 1024 Mpc/h, np 128, seed 1, Zel'dovich start at a = 0.02, 120 steps per ln(25).
-Pass mark (fixed by the instructor before the run): within 0.5 % in every shell, all cases.
+Pass mark (fixed before the run): within 0.5 % in every shell, all cases.
 Unmarked diagnostic: the same for the running vacuum, nu = 0.02 (matter diluting as a^-3(1 - nu))."""
 import sys, time
 import numpy as np

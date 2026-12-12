@@ -94,9 +94,7 @@ def cmd_compare(a):
 
 
 def estimate(model: str, n: int, steps: int = 200, z: float = 0.0, threads: int | None = None, param=None) -> dict:
-    """Peak memory (the measured model in cosmology_sims.memory) and wall time from two short timed probes on this machine
-    (64^3 and 128^3 particles, the start and a few steps each): time = fixed + c N log N, fitted to the probes, for the
-    start and per step, times the number of steps to z."""
+    """Peak memory and wall time for a run, from two short timed probes on this machine."""
     import cosmology_sims as cs
     mem = cs.memory_estimate("gravity", n, quiet=True)
     if model in ("fofr", "ndgp"):  # the screened solvers keep a field and solver work arrays on the mesh
@@ -197,7 +195,7 @@ def main(argv=None):
     nw = sub.add_parser("new", help="write a model file to edit")
     nw.add_argument("name")
     nw.add_argument("--from", dest="preset", choices=["w0wa", "rvm"], default="w0wa",
-                    help="w0wa: your own E(z) (default); rvm: paper one's running vacuum")
+                    help="w0wa: your own E(z) (default); rvm: the running vacuum model")
     nw.set_defaults(f=cmd_new)
     ft = sub.add_parser("fit", help="fit a model file to data")
     ft.add_argument("model")

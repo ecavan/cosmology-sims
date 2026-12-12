@@ -1,6 +1,6 @@
 //! B1 (2LPT) known-answer test 1: the second-order growth D2 from its ODE against the standard approximation
 //! D2 = -(3/7) D1^2 Om(a)^(-1/143) within 1 % for a = 0.02 .. 1 (pass mark fixed in the v2 plan before the run).
-//! The approximation is the instructor's stated form, usually attributed to Bouchet, Colombi, Hivon & Juszkiewicz
+//! The approximation is the form usually attributed to Bouchet, Colombi, Hivon & Juszkiewicz
 //! 1995 (A&A 296, 575); that paper was not opened here, so no equation number is quoted.
 //! Also: D1 from the same ODE equals the particle mesh's growth factor (Background::growth) to 1e-6.
 use gravity::cosmo::Background;

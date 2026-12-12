@@ -105,7 +105,7 @@ come from the CAMB table on (ω_b, ω_bc), which assumes your E(z) is ΛCDM's be
 ΛCDM with photons and neutrinos, so a late-time model is best written as a change to it, as above.
 Data: `data=("desi", "pantheon+", "cmb")` by default; any subset. The result has the best fit, χ² and its parts, the
 ΛCDM best fit on the same data, Δχ² (= χ²_ΛCDM − χ²), ΔAIC (= AIC − AIC_ΛCDM, AIC = χ² + 2k), the emcee chain and
-`corner()`. The w0wa above reproduces paper one's best fit: parameters within 2e-6, χ² within 1e-4 (C1d).
+`corner()`. The w0wa above reproduces the v1.0.1 best fit: parameters within 2e-6, χ² within 1e-4 (C1d).
 
 ## Long runs
 

@@ -1,13 +1,9 @@
-"""Redshift-space power spectrum multipoles from a snapshot, plane-parallel (distant observer along one axis).
+"""Redshift-space power spectrum multipoles of a snapshot, plane-parallel.
 
-    r = cs.rsd_multipoles(sim, los=2)        # r.k, r.P0, r.P2, r.P_real, r.modes; r.kaiser(f)
+    r = cs.rsd_multipoles(sim, los=2)        # r.k, r.P0, r.P2, r.P_real; r.kaiser(f)
 
-Each particle moves along the line of sight by its peculiar velocity over aH: s = x + v_los / (a H) = x + p_los / (a^2 H)
-(p = a^2 dx/dt, the code's momentum; H in h/Mpc). Real- and redshift-space densities use the same cloud-in-cell deposit
-on an n^3 grid (window divided out). Multipoles per shell (one fundamental wide):
-    P_l(k) = (2 l + 1) < |delta_s(k)|^2 L_l(mu) >,  mu = k_los / k,
-and `kaiser(f)` returns the linear prediction (Kaiser 1987) averaged over the same Fourier modes:
-    P_s(k, mu) = (1 + f mu^2)^2 P_real(k)  ->  P0 / P_real, P2 / P_real.
+Particles are displaced along the line of sight by v_los / (a H). `kaiser(f)` is the linear prediction
+(Kaiser 1987) averaged over the same modes.
 """
 from __future__ import annotations
 

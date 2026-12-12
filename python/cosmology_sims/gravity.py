@@ -26,9 +26,7 @@ def _core_mg(mg, cosmo):
 
 
 def mg_table(mg, n: int, box: float, a_init: float):
-    """A user G_eff(k, a) / G sampled for the core: (lnk0, dlnk, nk, lna0, dlna, na, values of G_eff / G - 1).
-    mg is a callable f(k, a) (k a numpy array in h/Mpc, a a float) or ("table", k, a, G) with G of shape (len(a), len(k)),
-    interpolated cubically in (ln k, ln a). The grid spans the mesh's wavenumbers and a_init / 1.1 ... 4."""
+    """Sample a user G_eff(k, a) / G (a callable or ("table", k, a, G)) on the grid the core interpolates."""
     kf = 2 * math.pi / box
     lk = np.linspace(math.log(0.5 * kf), math.log(2 * math.sqrt(3) * kf * n / 2), MG_NK)
     la = np.linspace(math.log(a_init / 1.1), math.log(MG_A_MAX), MG_NA)
@@ -56,27 +54,17 @@ def _is_custom_mg(mg):
 
 
 class Gravity:
-    """n^3 particles in a box of side `box` Mpc/h, force mesh n^3, started with the Zel'dovich approximation at
-    a_init from a Gaussian linear field (seed) with the Cosmology's spectrum.
+    """Particle-mesh N-body: n^3 particles in a box of side `box` Mpc/h, started at a_init from a Gaussian field.
 
-    cosmo: flat LCDM (the validated path), w0wa (model="cpl"), running vacuum (model="rvm") or a user E(a)
-        (Cosmology(E=...)): kick and drift factors, growth (initial conditions) and the matter source follow it.
-    steps: number of kick-drift-kick steps from a_init to a = 1, uniform in ln a (a run ending earlier takes its
-        share, as the `pm` command does).
-    deconv: 0, 1, 2 = power of the TSC window divided out of the force (2 is the default of the validated runs);
-        3 = the exact linear response of deposit + interpolation (best large-scale growth).
-    smooth: optional Gaussian filter (Mpc/h) on the linear field.
-    lpt: 1 = Zel'dovich start (default; the validated runs), 2 = second-order LPT start (LCDM only).
-    method: "pm" (default) or "cola": COLA stepping (Tassev, Zaldarriaga & Eisenstein 2013, JCAP 06, 036) from the
-        same start; the LPT motion is exact and the residual is stepped, so ~20 steps (uniform in a) suffice.
-    fixed: every initial Fourier mode at the mean power (random phases); paired: the same field with all phases
-        shifted by pi (delta -> -delta). Together, the paired-and-fixed method of Angulo & Pontzen 2016 (MNRAS 462, L1;
-        arXiv:1603.05253): see `run_paired`.
-    mg: modified gravity in the Poisson equation, G_eff(k, a) / G, no screening: None (GR), ("yukawa", beta, mu):
-        1 + beta (a mu)^2 / (k^2 + (a mu)^2) with mu the physical mass in h/Mpc, ("fr", m): 1 + (1/3) k^2 / (k^2 + a^2 m^2),
-        ("hs", fr0): the same form with the scale-factor-dependent mass of linearised Hu-Sawicki f(R) (n = 1),
-        or your own: a callable f(k, a) -> G_eff / G (k a numpy array in h/Mpc) or ("table", k, a, G).
-        See docs/modified_gravity.md and docs/custom_models.md.
+    cosmo: flat LCDM, w0wa ("cpl"), running vacuum ("rvm") or your own E(a).
+    steps: kick-drift-kick steps from a_init to a = 1, uniform in ln a.
+    deconv: power of the TSC window divided out of the force (0-2; default 2), or 3 for the exact linear response.
+    smooth: Gaussian filter (Mpc/h) on the linear field.
+    lpt: 1 = Zel'dovich start, 2 = second-order LPT (LCDM only).
+    method: "pm", or "cola" (Tassev, Zaldarriaga & Eisenstein 2013; about 20 steps suffice).
+    fixed, paired: fixed-amplitude and phase-flipped starts (Angulo & Pontzen 2016); see `run_paired`.
+    mg: G_eff(k, a) / G without screening: None, ("yukawa", beta, mu), ("fr", m), ("hs", fr0), a callable f(k, a)
+        or ("table", k, a, G). See cosmology_sims.modified_gravity.
     """
 
     def __init__(self, cosmo, n: int = 128, box: float = 256.0, seed: int = 1, a_init: float = 0.02,
@@ -165,9 +153,9 @@ class Gravity:
                checkpoint_every: int = 10):
         """Advance to redshift z (or scale factor a). Returns self.
 
-        progress: print step, a, elapsed time and the estimated time left (stderr).
-        checkpoint_dir: write CHECKPOINT_DIR/checkpoint.npz every `checkpoint_every` steps and at the end, replacing
-        the previous one; `Gravity.resume(CHECKPOINT_DIR)` continues bitwise."""
+        progress: print step, a, elapsed and remaining time.
+        checkpoint_dir, checkpoint_every: write a checkpoint that `Gravity.resume` continues bitwise.
+        """
         a = a if a is not None else 1 / (1 + z)
         pm = self.pm
         if a <= pm.a:
@@ -216,9 +204,7 @@ class Gravity:
 
     @classmethod
     def resume(cls, path, cosmo=None, mg=None, threads: int | None = None):
-        """Continue a run from its checkpoint (the file or its directory), bitwise as if it had not stopped.
-        Works for Gravity, FofRGravity and NDGPGravity (the class is read from the file). A user E(a) or G_eff(k, a)
-        is not saved: pass the same `cosmo` / `mg` again."""
+        """Continue a run from its checkpoint, bitwise. A user E(a) or G_eff is not saved: pass `cosmo` / `mg` again."""
         from .cosmology import Cosmology
         p = Path(path)
         p = p / "checkpoint.npz" if p.is_dir() else p
@@ -308,9 +294,9 @@ class PairedResult:
 
 
 def run_paired(make, z: float = 0.0, fixed: bool = True, **kw) -> PairedResult:
-    """Run a pair (Angulo & Pontzen 2016): make(fixed=..., paired=False) and make(fixed=..., paired=True), both to z.
-    `make` is a class (Gravity, FofRGravity, ...) with its arguments in kw, or a callable taking fixed= and paired=.
+    """Run a paired-and-fixed pair (Angulo & Pontzen 2016) to redshift z; results are the mean of the two.
+
         pair = cs.run_paired(cs.Gravity, cosmo=cosmo, n=128, box=512)
-        pair.power_spectrum()      # the mean of the two"""
+    """
     sims = [make(fixed=fixed, paired=p, **kw).run_to(z=z) for p in (False, True)]
     return PairedResult(sims)

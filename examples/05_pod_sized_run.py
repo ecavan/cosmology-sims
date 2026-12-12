@@ -1,8 +1,8 @@
-"""A pod-sized run: symmetron walls on a 1024^3 particle mesh, box 512 Mpc/h, L_C = 1 (about 120 GB and 10 hours on
+"""A large run: symmetron walls on a 1024^3 particle mesh, box 512 Mpc/h, L_C = 1 (about 120 GB and 10 hours on
 a 160 GB machine). Without --go it only prints the memory estimate and the plan (and writes a small PNG of the
 estimate against grid size); with --go it runs.
     python3 05_pod_sized_run.py          # estimate only
-    python3 05_pod_sized_run.py --go     # run (pod)"""
+    python3 05_pod_sized_run.py --go     # run"""
 import sys
 import matplotlib
 matplotlib.use("Agg")
