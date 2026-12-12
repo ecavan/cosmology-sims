@@ -9,8 +9,23 @@ Rust core, Python front, no MPI.
 It is a lab bench, not a supercomputer code: try an idea in an afternoon at 64³–256³, run the same call at 1024³ on
 one large machine, and move to Gadget or RAMSES when the idea needs them.
 
+## Quickstart
+
 ```bash
-pip install "git+https://github.com/ecavan/cosmology-sims"     # builds the Rust core: needs a Rust toolchain
+pip install "git+https://github.com/ecavan/cosmology-sims"   # builds the Rust core (needs Rust); wheels: GitHub releases
+```
+
+```python
+import cosmology_sims as cs
+sim = cs.Gravity(cs.Cosmology(), n=64, box=128).run_to(z=0)   # 64^3 particles in a 128 Mpc/h box, to today
+ps = sim.power_spectrum()                                     # ps.k [h/Mpc], ps.P [(Mpc/h)^3], ps.linear()
+ps.plot(path="pk.png")                                        # P(k) against linear theory
+sim.plot_slice(path="slice.png")                              # a slice of the density field
+```
+
+From the command line:
+
+```bash
 cosmology-sims demo                                                  # a 64^3 run in a few seconds
 cosmology-sims compare --models gr,yukawa,fofr,ndgp --out compare.png
 cosmology-sims estimate --model fofr --n 512                         # memory and time on this machine
@@ -27,12 +42,11 @@ a background to fit to DESI + SN + CMB with `likelihoods.fit(factory, params)`.
 [which model does what](docs/models.md) · [write your own model](docs/custom_models.md) · [tutorial](docs/tutorial.md) ·
 [validation and test status](STATUS.md) · [related codes](docs/landscape.md)
 
-| | | |
-|---|---|---|
-| <img src="docs/gallery/01_first_gravity_run.png" width="260"><br>PM density slice | <img src="docs/gallery/02_power_spectrum_vs_linear.png" width="260"><br>P(k) vs linear theory | <img src="docs/gallery/03_symmetron_walls.png" width="260"><br>symmetron domain walls |
-| <img src="docs/gallery/04_fit_w0wa_to_desi.png" width="260"><br>w0wa fit to DESI + SN + CMB | <img src="docs/gallery/06_2lpt_vs_zeldovich.png" width="260"><br>2LPT vs Zel'dovich starts | <img src="docs/gallery/07_fof_halos.png" width="260"><br>FoF haloes, mass function |
-| <img src="docs/gallery/09_modified_gravity.png" width="260"><br>Yukawa and linear f(R) | <img src="docs/gallery/10_chameleon_on_pm.png" width="260"><br>chameleon on the PM density | <img src="docs/gallery/11_cosmic_strings.png" width="260"><br>global string network |
-| <img src="docs/gallery/12_fofr.png" width="260"><br>screened Hu-Sawicki f(R) | <img src="docs/gallery/13_ndgp.png" width="260"><br>nDGP with Vainshtein | <img src="docs/gallery/08_gadget_export.png" width="260"><br>Gadget-2 snapshot |
+| Gravity | Modified gravity | Scalar fields | Haloes, data, export |
+|---|---|---|---|
+| <img src="docs/gallery/01_first_gravity_run.png" width="200"><br>PM density slice | <img src="docs/gallery/09_modified_gravity.png" width="200"><br>Yukawa and linear f(R) | <img src="docs/gallery/03_symmetron_walls.png" width="200"><br>symmetron domain walls | <img src="docs/gallery/07_fof_halos.png" width="200"><br>FoF haloes, mass function |
+| <img src="docs/gallery/02_power_spectrum_vs_linear.png" width="200"><br>P(k) vs linear theory | <img src="docs/gallery/12_fofr.png" width="200"><br>screened Hu-Sawicki f(R) | <img src="docs/gallery/10_chameleon_on_pm.png" width="200"><br>chameleon on the PM density | <img src="docs/gallery/04_fit_w0wa_to_desi.png" width="200"><br>w0wa fit to DESI + SN + CMB |
+| <img src="docs/gallery/06_2lpt_vs_zeldovich.png" width="200"><br>2LPT vs Zel'dovich starts | <img src="docs/gallery/13_ndgp.png" width="200"><br>nDGP with Vainshtein | <img src="docs/gallery/11_cosmic_strings.png" width="200"><br>global string network | <img src="docs/gallery/08_gadget_export.png" width="200"><br>Gadget-2 snapshot |
 
 <img src="docs/gallery/14_compare_models.png" width="790"><br>Four laws of gravity from the same start: `cs.compare` (example 14; [which model does what](docs/models.md)).
 
