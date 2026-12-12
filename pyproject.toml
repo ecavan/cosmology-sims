@@ -4,7 +4,7 @@ build-backend = "maturin"
 
 [project]
 name = "cosmology-sims"
-version = "2.1.0"
+version = "2.1.1"
 description = "Gravity and fields-on-gravity simulations on a laptop: particle mesh, scalar fields, background cosmology and likelihoods. Rust core, Python front."
 readme = "README.md"
 license = { text = "MIT" }

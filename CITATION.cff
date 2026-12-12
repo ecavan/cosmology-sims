@@ -6,9 +6,9 @@ authors:
   - family-names: Cavan
     given-names: Elijah
     affiliation: "Independent researcher, Montréal, QC, Canada"
-version: 2.1.0
+version: 2.1.1
 doi: 10.5281/zenodo.25109114
-date-released: 2026-12-11
+date-released: 2026-12-12
 license: MIT
 repository-code: "https://github.com/ecavan/cosmology-sims"
 abstract: "A Python package with a Rust core: particle-mesh gravity, modified gravity (Yukawa, f(R), nDGP, user-defined), dark-energy backgrounds (LCDM, w0wa, running vacuum, quintessence, user-defined), scalar fields on the evolving matter density, and BAO, supernova, CMB and growth likelihoods with MCMC."
