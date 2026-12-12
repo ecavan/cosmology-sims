@@ -8,6 +8,8 @@ All models are flat with one 0.06 eV neutrino (N_eff = 3.044):
 """
 from __future__ import annotations
 
+import numpy as np
+
 from dataclasses import dataclass
 
 from .._core import Background
@@ -72,6 +74,26 @@ def flipped_early_factor(nu, z1, z2):
     """ρ_m a³ for z > z2 divided by Ω_m0."""
     a1, a2 = 1 / (1 + z1), 1 / (1 + z2)
     return a1 ** (6 * nu) * a2 ** (-3 * nu)
+
+
+def flipped_matter(nu, z1, z2):
+    """m(a) = rho_m a^3 / rho_m0 of the flipped RVM (as background::flipped_matter_vacuum): a^(3 nu) for a >= a1,
+    a1^(3 nu) (a / a1)^(-3 nu) for a2 <= a < a1, constant (flipped_early_factor) for a < a2."""
+    a1, a2 = 1 / (1 + z1), 1 / (1 + z2)
+
+    def m(a):
+        a = np.asarray(a, float)
+        return np.where(a >= a1, a ** (3 * nu), np.where(a >= a2, a1 ** (3 * nu) * (a / a1) ** (-3 * nu),
+                                                         a1 ** (6 * nu) * a2 ** (-3 * nu)))
+    return m
+
+
+def flipped_psi(nu, z1, z2):
+    """(psi, jumps) of the flipped RVM: psi = dln m/dln a = 3 nu (a > a1), -3 nu (a2 < a < a1), 0 (a < a2);
+    in increasing a it jumps by -3 nu at a2 and by +6 nu at a1."""
+    a1, a2 = 1 / (1 + z1), 1 / (1 + z2)
+    psi = lambda a: np.where(np.asarray(a, float) >= a1, 3 * nu, np.where(np.asarray(a, float) >= a2, -3 * nu, 0.0))
+    return psi, [(a2, -3 * nu), (a1, 6 * nu)]
 
 
 def theory(model: str, p) -> Theory:

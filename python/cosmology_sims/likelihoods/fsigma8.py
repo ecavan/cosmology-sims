@@ -35,13 +35,77 @@ def _hda(e_of_z, z, n=2001):
     return np.asarray(e_of_z(z), float) * np.interp(z, zz, cum) / (1 + z)
 
 
-def growth_fs8(e_of_z, om0, sigma8, z, matter=None, g_eff=None, n=3000, decay_nu: float = 0.0):
+def psi_from_matter(matter, eps: float = 1e-5, eps2: float = 1e-3):
+    """(psi, dpsi) callables for a smooth matter function m(a) = a^3 rho_m / rho_m0: psi = dln m/dln a and
+    psi' = dpsi/dln a by centred differences (steps eps and eps2 in ln a; eps2 larger so round-off in the nested
+    difference stays below 1e-10). For a model whose psi jumps, pass psi, dpsi and `jumps` explicitly."""
+    lm = lambda a: np.log(np.asarray(matter(a), float))
+    psi = lambda a: (lm(a * np.exp(eps)) - lm(a * np.exp(-eps))) / (2 * eps)
+    dpsi = lambda a: (psi(a * np.exp(eps2)) - psi(a * np.exp(-eps2))) / (2 * eps2)
+    return psi, dpsi
+
+
+def growth_path_psi(e_of_z, om0, matter, psi, dpsi=None, jumps=(), g_eff=None, n=3000, a_init=1e-3):
+    """Homogeneous exchange between the vacuum and matter for any matter function m(a) (vacuum unperturbed):
+        D'' + (2 + dlnE/dlna + psi) D' - (3/2 Om_m(a) g_eff - 2 psi - psi' - psi dlnE/dlna) D = 0,
+    psi = dln m/dln a = Psi/H, Om_m(a) = Om0 m(a) / (a^3 E^2), ' = d/dln a. psi, dpsi: callables of a (dpsi None: 0).
+    jumps: [(a_j, delta_psi)] where psi jumps; psi' there is delta_psi times a delta function. From the continuity
+    equation D' + theta + psi D = 0 with theta (and D) continuous, D' jumps by -delta_psi D (applied explicitly).
+    Starts on the growing mode D = 1, D' = 1 - psi(a_init). RK4 with n steps, split over the segments between jumps
+    in proportion to their length in ln a. Returns (x_nodes, D, D') with D' the right-hand value at each jump node."""
+    x0 = np.log(a_init)
+    cuts = sorted(np.log(aj) for aj, _ in jumps)
+    if any(not x0 < c < 0 for c in cuts):
+        raise ValueError("jumps must lie between a_init and 1")
+    dps = dict((np.log(aj), dp) for aj, dp in jumps)
+    edges = [x0, *cuts, 0.0]
+    y0, y1 = 1.0, 1.0 - float(np.asarray(psi(a_init)))
+    xs_all, ds_all, fs_all = [x0], [y0], [y1]
+    for xa, xb in zip(edges[:-1], edges[1:]):
+        if xa in dps:                                      # D' -> D' - delta_psi D at the switch
+            y1 = y1 - dps[xa] * y0
+            xs_all.append(xa); ds_all.append(y0); fs_all.append(y1)
+        k = max(1, int(round(n * (xb - xa) / -x0)))
+        x = np.linspace(xa, xb, 2 * k + 1)
+        xin = np.clip(x, xa + 1e-12, xb - 1e-12)          # psi on this segment's side of each switch
+        a, ain = np.exp(x), np.exp(xin)
+        e = np.asarray(e_of_z(1 / a - 1), float)
+        dlne = np.gradient(np.log(e), x, edge_order=2)
+        m = np.asarray(matter(a), float) * np.ones_like(a)
+        g = 1.0 if g_eff is None else np.asarray(g_eff(a), float)
+        ps = np.asarray(psi(ain), float) * np.ones_like(a)
+        dp = 0.0 if dpsi is None else np.asarray(dpsi(ain), float)
+        fr = 2 + dlne + ps
+        s = 1.5 * om0 * m * g / (a**3 * e * e) - 2 * ps - dp - ps * dlne
+        h = x[2] - x[0]
+        for i in range(0, 2 * k, 2):
+            f = lambda j, d, v: (v, -fr[j] * v + s[j] * d)
+            k1 = f(i, y0, y1)
+            k2 = f(i + 1, y0 + 0.5 * h * k1[0], y1 + 0.5 * h * k1[1])
+            k3 = f(i + 1, y0 + 0.5 * h * k2[0], y1 + 0.5 * h * k2[1])
+            k4 = f(i + 2, y0 + h * k3[0], y1 + h * k3[1])
+            y0 += h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0])
+            y1 += h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1])
+            xs_all.append(x[i + 2]); ds_all.append(y0); fs_all.append(y1)
+    return np.array(xs_all), np.array(ds_all), np.array(fs_all)
+
+
+def growth_fs8(e_of_z, om0, sigma8, z, matter=None, g_eff=None, n=3000, decay_nu: float = 0.0, psi=None, dpsi=None,
+               jumps=()):
     """f sigma8(z) for E(z), Omega_m0 and today's sigma8; optional matter(a) and scale-independent g_eff(a).
 
     D'' + (2 + dlnE/dlna) D' - 3/2 Om0 m(a) g_eff(a) / (a^3 E^2) D = 0 (' = d/dln a), from D = 1, D' = 1 at a = 1e-3.
     decay_nu != 0: homogeneous vacuum decay into matter (running vacuum, Gomez-Valent & Sola, Psi = 3 nu H): friction
     + 3 nu, source - (6 nu + 3 nu dlnE/dlna), starting from D' = 1 - 3 nu (the matter-era growing mode).
+    psi given: the general homogeneous exchange (`growth_path_psi`, with dpsi and jumps); f = dlnD/dlna (density).
     """
+    if psi is not None:
+        if decay_nu != 0.0:
+            raise ValueError("give decay_nu or psi, not both")
+        xs, ds, fs = growth_path_psi(e_of_z, om0, (lambda a: 1.0) if matter is None else matter, psi, dpsi, jumps,
+                                     g_eff, n)
+        lz = np.log(1 / (1 + np.asarray(z, float)))
+        return sigma8 * np.interp(lz, xs, fs) / ds[-1]
     x = np.linspace(np.log(1e-3), 0.0, 2 * n + 1)        # nodes and midpoints of n RK4 steps
     a = np.exp(x)
     zg = 1 / a - 1
@@ -73,9 +137,10 @@ def growth_fs8(e_of_z, om0, sigma8, z, matter=None, g_eff=None, n=3000, decay_nu
     return sigma8 * np.interp(lz, xs, fs) / ds[-1]           # f sigma8 = sigma8 dD/dlna / D(1)
 
 
-def chi2_fs8(e_of_z, om0, sigma8, matter=None, g_eff=None, decay_nu: float = 0.0) -> float:
+def chi2_fs8(e_of_z, om0, sigma8, matter=None, g_eff=None, decay_nu: float = 0.0, psi=None, dpsi=None,
+             jumps=()) -> float:
     z, fs8, icov, omf = gold2017()
-    model = growth_fs8(e_of_z, om0, sigma8, z, matter, g_eff, decay_nu=decay_nu)
+    model = growth_fs8(e_of_z, om0, sigma8, z, matter, g_eff, decay_nu=decay_nu, psi=psi, dpsi=dpsi, jumps=jumps)
     fid = [lambda zz, o=o: np.sqrt(o * (1 + zz) ** 3 + 1 - o) for o in omf]
     ratio = _hda(e_of_z, z) / np.array([_hda(f, np.array([zi]))[0] for f, zi in zip(fid, z)])
     v = fs8 - ratio * model

@@ -1,0 +1,17 @@
+2026-12-12 12:50:03 start flipped bao,sn,cmb,fsigma8 homogeneous 32 8000 1500
+The chain is shorter than 50 times the integrated autocorrelation time for 7 parameter(s). Use this estimate with caution and run a longer chain!
+N/50 = 130;
+tau: [299.40643757 234.15881887 258.74311091 449.70767087 326.0173874
+ 338.53591073 381.18934557]
+flipped: data bao, sn, cmb, fsigma8 (1614 points)
+  h               0.67548    0.67925 +- 0.00538
+  omega_b         0.02227    0.02226 +- 0.00015
+  omega_bc_star   0.14085    0.14100 +- 0.00120
+  nu_f            0.07404    0.03314 +- 0.02036
+  z1              1.40000    2.52505 +- 0.94701
+  z2              2.32788    5.50524 +- 2.46724
+  sigma8          0.99523    0.84173 +- 0.07447
+  chi2 1407.293 (bao 8.86, sn 1385.95, cmb 0.25, fsigma8 12.24)
+  vs LCDM: delta chi2 8.690, delta AIC -2.690, delta BIC 13.470
+flipped_bao+sn+cmb+fsigma8_homogeneous: 208000 samples, tau max 449.7, (N-burn)/tau 14, Omega_m 0.3276 +- 0.0176, wall 5096 s
+2026-12-12 14:15:11 exit 0

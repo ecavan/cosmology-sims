@@ -1,0 +1,79 @@
+{
+ "note": "Paper-one growth test, part 2, no fitting of nu.\n(5) The flipped RVM at the quoted full-likelihood values (de Cruz Perez et al., as quoted in paper one: nu = 0.029,\n    z1 = 1.22, z2 = 2.16). The background parameters (h, omega_b, omega_bc*) are not quoted, so they are the best fit\n    to BAO + SN + CMB with nu and the switches held there. f sigma8(z) and chi2 against Gold-2017 with sigma8 free\n    (chi2 is quadratic in sigma8, so the minimum is exact), for the growth options:\n      homogeneous / density   f = dlnD/dlna (the likelihood's definition)\n      homogeneous / velocity  f = -theta/delta = dlnD/dlna + psi (what the RSD velocity term measures when matter is\n                              not conserved; a cross-check, not in the package)\n      local                   the old equation\n    and LCDM at its own BAO + SN + CMB best fit, sigma8 free, for reference.\n(V) The same velocity cross-check at the best fits of the part-2 fits with f sigma8 (p1_results), sigma8 re-profiled.\nWrites p1b_growth_check.json and p1b_growth_check.csv (the f sigma8 curves of (5)).",
+ "quoted_values": {
+  "background_best_fit": {
+   "h": 0.6817829305950461,
+   "omega_b": 0.022309020757360493,
+   "omega_bc_star": 0.14035759817142127
+  },
+  "background_chi2": 1398.8522747631746,
+  "background_parts": {
+   "bao": 10.148895045468162,
+   "sn": 1387.8868556544185,
+   "cmb": 0.816524063287902
+  },
+  "lcdm_background_chi2": 1403.265557941371,
+  "Omega_m": 0.3152461446992552,
+  "options": {
+   "density": {
+    "sigma8": 0.8390564503854949,
+    "chi2_fs8": 11.394550960618481
+   },
+   "velocity": {
+    "sigma8": 0.7302738348680861,
+    "chi2_fs8": 12.723874423244578
+   },
+   "local": {
+    "sigma8": 0.7595570986715017,
+    "chi2_fs8": 12.873562724949792
+   }
+  },
+  "lcdm": {
+   "sigma8": 0.7590696204945183,
+   "chi2_fs8": 12.717890993731599,
+   "best": {
+    "h": 0.6827135097662032,
+    "omega_b": 0.022357466987861584,
+    "omega_bc": 0.13975242367915985
+   }
+  }
+ },
+ "velocity_check_at_best_fits": {
+  "flipped_bao+sn+cmb+fsigma8_homogeneous": {
+   "density": {
+    "sigma8": 0.9952463145051574,
+    "chi2_fs8": 12.24026459208462
+   },
+   "velocity": {
+    "sigma8": 0.6761051438864383,
+    "chi2_fs8": 12.871981043214541
+   },
+   "fit_sigma8": 0.995233822140094,
+   "fit_chi2_fs8": 12.240264701798072
+  },
+  "flipped_fixed_bao+sn+cmb+fsigma8_homogeneous": {
+   "density": {
+    "sigma8": 0.9174535661861585,
+    "chi2_fs8": 12.016814550135372
+   },
+   "velocity": {
+    "sigma8": 0.7076561021493377,
+    "chi2_fs8": 12.733302367256794
+   },
+   "fit_sigma8": 0.9174527428301673,
+   "fit_chi2_fs8": 12.016814550696399
+  },
+  "rvm_bao+sn+cmb+fsigma8_homogeneous": {
+   "density": {
+    "sigma8": 0.7621561776141343,
+    "chi2_fs8": 12.663188334126914
+   },
+   "velocity": {
+    "sigma8": 0.7639639666707796,
+    "chi2_fs8": 12.647724931275055
+   },
+   "fit_sigma8": 0.7621560422869011,
+   "fit_chi2_fs8": 12.663188334148849
+  }
+ }
+}

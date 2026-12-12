@@ -209,3 +209,231 @@ points.
   z ≤ 2.
 - **The 30-minute repo poll** first looked for `results/pm_recipe/SUMMARY_256d.md` at the repo root. The file is at
   `p2-kibble-zurek/results/pm_recipe/`; fixed in the poll (not part of this repo).
+
+---
+
+# Part 2: the flipped RVM
+
+**Run:** 2026-12-12, on `main` after 0c4a885 plus this change (uncommitted during the fits; version string 2.1.3; no
+release).
+
+**Conventions:**
+- Every fit: emcee, 32 walkers × 8000 steps, burn 1500, so n = 208 000 samples.
+- Posteriors are mean ± sd. Ω_m and S8 are over a random subsample of n = 4000.
+- Δ values are model − reference on the same data (negative favours the model). BIC = χ² + k ln N.
+- ΛCDM and RVM are reused from Part 1 (same settings, same data).
+
+**Scripts:**
+- `p1_growth_fit.py` (now takes fixed parameters) and `run_p1b.sh` (the 10 new fits).
+- `p1b_growth_check.py` (step 5 and the velocity check).
+- `fig_p1_growth2.py`.
+- Outputs are in `p1_results/`, `p1b_growth_check.json` and `p1b_growth_check.csv`.
+
+## P2.1 General homogeneous exchange
+
+  D'' + (2 + dlnH/dlna + ψ) D' − (3/2 Ω_m(a) − 2ψ − ψ' − ψ dlnH/dlna) D = 0,   ψ = dln m/dln a = Ψ/H.
+
+**Code:** `likelihoods/fsigma8.py`:
+- `growth_path_psi(E, Ω_m0, m, psi, dpsi, jumps)`;
+- `growth_fs8(..., psi=, dpsi=, jumps=)`;
+- `psi_from_matter(m)`, which gives ψ and ψ′ by centred differences with steps 1e-5 and 1e-3 in ln a.
+
+The integrator is the same RK4 as before, starting on the growing mode D' = 1 − ψ(a_init).
+
+**Test, constant ν** (m = a^(3ν), ν = 0.01, −0.01, −5e-4): the general path reproduces the `decay_nu` path. With ψ, ψ′
+from finite differences of m the largest difference is 1e-10 (mark 1e-8). With ψ = 3ν given directly it is 0.
+
+The finite-difference ψ′ first used the same 1e-5 step as ψ. That gave 1.2e-8 (fail), from round-off in the nested
+difference. Hence the larger 1e-3 step.
+
+## P2.2 The switches: jump condition
+
+**The model:** `background::flipped_matter_vacuum`. The matter density goes as a^(−3(1−ν)) for a ≥ a1, a^(−3(1+ν))
+for a2 ≤ a < a1, and a^(−3) below a2. So ψ = 3ν, −3ν, 0 in those ranges. With a increasing, ψ jumps by −3ν at a2
+and by +6ν at a1.
+
+**Python port of m(a)** (`models.flipped_matter`): with the vacuum density from the same formula, it rebuilds the
+Rust background's E² to 4e-16. This is tested to 1e-12.
+
+**Jump condition:**
+- Continuity, D' + θ + ψD = 0, with θ and D continuous, gives Δ(D') = −Δψ · D.
+- The same follows from integrating the second-order equation across the switch. Its only delta-function term is
+  +ψ′D, from −(… − ψ′)D, so ΔD' + Δψ·D = 0.
+- H is continuous, and so is dlnH/dlna, because total energy is conserved (ρ̇_tot = −3H(ρ_m + 4/3 ρ_r)). The
+  friction term ψD' is finite.
+- **My derivation agrees with yours.** It is implemented explicitly: the grid is split at a2 and a1, and D' → D' − Δψ·D
+  is applied there.
+
+**Test: tanh switches of width w in ln a converge to the jump solution.** The smooth runs use n = 40 000 steps, the
+jump run the likelihood's n = 3000. Maximum error over z = 0, 0.5 and 1:
+
+| ν | w | max \|D_w/D_jump − 1\| | max \|f_w − f_jump\| |
+|---|---|---|---|
+| 0.029 | 0.08 | 2.7e-4 | 1.2e-2 |
+| 0.029 | 0.04 | 4.1e-5 | 8.2e-4 |
+| 0.029 | 0.02 | 1.5e-5 | 2.7e-5 |
+| 0.029 | 0.01 | 3.6e-6 | 7.6e-6 |
+| 0.029 | 0.005 | 8.0e-7 | 1.4e-6 |
+| 0.074 | 0.04 | 9.6e-5 | 2.1e-3 |
+| 0.074 | 0.02 | 3.6e-5 | 6.6e-5 |
+| 0.074 | 0.01 | 8.9e-6 | 1.9e-5 |
+| 0.074 | 0.005 | 2.2e-6 | 4.4e-6 |
+
+- The error falls monotonically, roughly as w² below w = 0.04. The final agreement is ≤ 1e-5 (mark 1e-4).
+- The test (`test_flipped_jump_is_the_limit_of_smooth_switches`, w = 0.04, 0.02, 0.01) also checks that dropping the
+  jump gives an f error above 1e-2, so it can fail.
+
+**Other tests:** at ν = 0 the flipped f σ8 equals ΛCDM's, in both growth options:
+- To 1e-8 at n = 30 000.
+- To 5e-6 through the likelihood at n = 3000. Splitting the grid moves the integrator's ~9e-7 discretisation error;
+  both paths converge to each other, to 2e-9 at n = 30 000.
+
+**Suites:** Python 60 passed, 1 skipped, 1 xfailed (as before, plus 7 new tests). Rust is unchanged since Part 1 (56
+passed, 1 ignored).
+
+**Also added:** `fit(..., fixed={...})` holds parameters fixed (used for the switches).
+
+## P2.3 An open modelling question, which changes the flipped result
+
+In homogeneous decay, matter is created uniformly, so the density growth rate f_δ = dlnD/dlna and the velocity growth
+rate f_θ = −θ/δ differ:
+
+  f_θ = f_δ + ψ   (from D' + θ + ψD = 0).
+
+- **Redshift-space distortions measure the velocity term**, i.e. f_θ σ8.
+- **The likelihood uses f_δ** (`growth_fs8` returns σ8 D'/D(1)). This is the form used for the RVM in Part 1, where
+  it hardly matters: |ψ| = 3|ν| ≈ 1.5e-3.
+- **For the flipped model it matters:**
+  - ψ = +3ν ≈ 0.15 below z1 and −0.15 between the switches.
+  - f_δ σ8 jumps at z1 (by about 0.18 at the best fit; visible in the figure), while f_θ σ8 is continuous.
+  - Fitting f_δ σ8 pushes σ8 up to compensate.
+- **I did not change the likelihood.** Everything in the fits below uses f_δ, as implemented. The f_θ alternative is
+  computed only as a check (σ8 re-profiled exactly at each best fit, `p1b_growth_check.py`).
+- **This needs your decision** before any f σ8 result for the flipped model is quoted.
+
+## P2.4 Fits
+
+N = 1596 data points without f σ8 and 1614 with it. k is the number of free parameters.
+
+**Convergence:**
+- Fixed switches: converged, (N − burn)/τ = 110-138.
+- **Free switches: NOT converged**, (N − burn)/τ = 13-14 (τ_max 450-504, in z1 and z2), against a working mark of 50.
+  The free-switch posteriors below are therefore not reliable: they sit on the long ridge in (ν, z1, z2) described in
+  paper one. Only the best-fit χ² values (Nelder-Mead, 4 restarts) are meaningful there, and those are minima of a
+  ridge, not guaranteed global.
+
+### Posteriors (mean ± sd; n = 208 000; Ω_m and S8 over n = 4000)
+
+| fit | growth | ν | z1 | z2 | σ8 | S8 | Ω_m | H0 | (N−b)/τ |
+|---|---|---|---|---|---|---|---|---|---|
+| ΛCDM, B+S+C | — | — | — | — | — | — | 0.3012 ± 0.0037 | 68.27 ± 0.29 | 178 |
+| ΛCDM, +fσ8 | — | — | — | — | 0.760 ± 0.029 | 0.761 ± 0.029 | 0.3012 ± 0.0037 | 68.27 ± 0.29 | 132 |
+| w0wa, B+S+C | — | w0 −0.852 ± 0.055, wa −0.51 ± 0.22 | | | — | — | 0.3107 ± 0.0057 | 67.44 ± 0.59 | 101 |
+| w0wa, +fσ8 | — | w0 −0.854 ± 0.055, wa −0.50 ± 0.22 | | | 0.755 ± 0.029 | 0.767 ± 0.029 | 0.3102 ± 0.0058 | 67.47 ± 0.59 | 87 |
+| RVM, B+S+C | — | 10³ν −0.50 ± 0.33 | | | — | — | 0.2970 ± 0.0046 | 68.76 ± 0.44 | 145 |
+| RVM, +fσ8 | homog. | 10³ν −0.51 ± 0.33 | | | 0.762 ± 0.029 | 0.758 ± 0.029 | 0.2969 ± 0.0046 | 68.78 ± 0.43 | 114 |
+| flipped fixed, B+S+C | homog. | 0.0882 ± 0.0310 | 1.22 | 2.16 | — | — | 0.3465 ± 0.0176 | 67.97 ± 0.32 | 131 |
+| flipped fixed, B+S+C | local | 0.0887 ± 0.0310 | 1.22 | 2.16 | — | — | 0.3465 ± 0.0177 | 67.96 ± 0.32 | 138 |
+| flipped fixed, +fσ8 | **homog.** | **0.0514 ± 0.0169** | 1.22 | 2.16 | **0.917 ± 0.070** | **0.959 ± 0.085** | 0.3271 ± 0.0097 | 68.09 ± 0.30 | 110 |
+| flipped fixed, +fσ8 | local | 0.0848 ± 0.0308 | 1.22 | 2.16 | 0.759 ± 0.029 | 0.814 ± 0.037 | 0.3444 ± 0.0169 | 67.99 ± 0.31 | 115 |
+| flipped free, B+S+C | homog. | 0.055 ± 0.051 * | 2.1 ± 1.0 * | 4.5 ± 2.7 * | — | — | 0.337 ± 0.028 * | 67.85 ± 0.62 | **13** |
+| flipped free, B+S+C | local | 0.054 ± 0.049 * | 2.1 ± 1.0 * | 4.4 ± 2.7 * | — | — | 0.337 ± 0.025 * | 67.83 ± 0.58 | **13** |
+| flipped free, +fσ8 | homog. | 0.033 ± 0.020 * | 2.5 ± 0.9 * | 5.5 ± 2.5 * | 0.84 ± 0.07 * | 0.88 ± 0.09 * | 0.328 ± 0.018 * | 67.93 ± 0.54 | **14** |
+| flipped free, +fσ8 | local | 0.047 ± 0.048 * | 2.2 ± 1.1 * | 4.8 ± 2.8 * | 0.755 ± 0.030 * | 0.79 ± 0.04 * | 0.330 ± 0.024 * | 67.98 ± 0.56 | **13** |
+
+\* not converged. B+S+C = DESI DR2 BAO + Pantheon+ + compressed CMB.
+
+All other parameters (h, ω_b, ω_bc or ω_bc*) are in the JSON files with their Monte Carlo SE. For the converged
+fits the MC SE of each mean is ≤ 2 % of its sd.
+
+### Best fits: χ² by data set and comparisons
+
+| fit | growth | best fit | χ²_BAO | χ²_SN | χ²_CMB | χ²_fσ8 | χ² | k | vs ΛCDM Δχ² / ΔAIC / ΔBIC | vs w0wa Δχ² / ΔAIC / ΔBIC |
+|---|---|---|---|---|---|---|---|---|---|---|
+| ΛCDM, B+S+C | — | | 11.808 | 1389.475 | 1.983 | — | 1403.266 | 3 | 0 | +7.17 / +3.17 / −7.58 |
+| w0wa, B+S+C | — | w0 −0.856, wa −0.486 | 9.203 | 1386.368 | 0.528 | — | 1396.098 | 5 | −7.17 / −3.17 / +7.58 | 0 |
+| RVM, B+S+C | — | 10³ν −0.50 | 10.680 | 1390.345 | 0.014 | — | 1401.039 | 4 | −2.23 / −0.23 / +5.15 | +4.94 / +2.94 / −2.44 |
+| flipped fixed, B+S+C | either | ν 0.0883 | 9.158 | 1386.043 | 0.017 | — | 1395.218 | 4 | −8.05 / −6.05 / −0.67 | −0.88 / −2.88 / −8.26 |
+| flipped free, B+S+C | either | ν 0.121, z 1.10, 1.76 | 7.811 | 1385.998 | 0.216 | — | 1394.024 | 6 | −9.24 / −3.24 / +12.88 | −2.07 / −0.07 / +5.30 |
+| ΛCDM, +fσ8 | — | σ8 0.759 | 11.739 | 1389.500 | 2.028 | 12.716 | 1415.982 | 4 | 0 | +6.96 / +2.96 / −7.81 |
+| w0wa, +fσ8 | — | w0 −0.859, wa −0.481, σ8 0.756 | 9.233 | 1386.328 | 0.541 | 12.915 | 1409.018 | 6 | −6.96 / −2.96 / +7.81 | 0 |
+| RVM, +fσ8 | homog. | 10³ν −0.50, σ8 0.762 | 10.643 | 1390.383 | 0.014 | 12.663 | 1413.703 | 5 | −2.28 / −0.28 / +5.11 | +4.69 / +2.69 / −2.70 |
+| flipped fixed, +fσ8 | **homog.** | ν 0.0526, σ8 0.917 | 9.401 | 1386.903 | 0.238 | 12.017 | 1408.558 | 5 | −7.43 / −5.43 / −0.04 | −0.46 / −2.46 / −7.85 |
+| flipped fixed, +fσ8 | local | ν 0.0842, σ8 0.760 | 9.117 | 1386.115 | 0.006 | 13.267 | 1408.505 | 5 | −7.48 / −5.48 / −0.09 | −0.51 / −2.51 / −7.90 |
+| flipped free, +fσ8 | homog. | ν 0.074, z 1.40, 2.33, σ8 0.995 | 8.858 | 1385.949 | 0.245 | 12.240 | 1407.293 | 7 | −8.69 / −2.69 / +13.47 | −1.73 / +0.27 / +5.66 |
+| flipped free, +fσ8 | local | ν 0.113, z 1.10, 1.78, σ8 0.756 | 7.992 | 1385.875 | 0.219 | 13.558 | 1407.644 | 7 | −8.34 / −2.34 / +13.82 | −1.38 / +0.63 / +6.01 |
+
+Without f σ8, the two growth options have identical best fits (growth does not enter), as in Part 1.
+
+### Velocity check at the best fits (σ8 re-profiled; f_θ = f_δ + ψ)
+
+| best fit of | f_δ: σ8, χ²_fσ8 (= the fit) | f_θ: σ8, χ²_fσ8 |
+|---|---|---|
+| flipped fixed, +fσ8, homogeneous | 0.917, 12.017 | 0.708, 12.733 |
+| flipped free, +fσ8, homogeneous | 0.995, 12.240 | 0.676, 12.872 |
+| RVM, +fσ8, homogeneous | 0.762, 12.663 | 0.764, 12.648 |
+| (ΛCDM, for reference) | 0.759, 12.716 | same |
+
+The profile reproduces each fit's own χ²_fσ8 to ≤ 1e-7 (absolute).
+
+### Reading (plainly)
+
+**The growth data do not help the flipped model; at best they are neutral.**
+- **Without growth data**, fixed switches beat ΛCDM by Δχ² = −8.05 (one extra parameter; ΔAIC −6.05, ΔBIC −0.67)
+  and w0wa by −0.88 (one fewer parameter; ΔAIC −2.88).
+- **Adding f σ8 shrinks the gain over ΛCDM** to −7.43 (homogeneous) or −7.48 (local), and the gain over w0wa to
+  −0.46 / −0.51. So the 18 points cost the flipped model about 0.6 in χ² relative to ΛCDM, and 0.4 relative to w0wa.
+- **χ²_fσ8 by option:**
+  - Under **local** growth the flipped best fit has χ²_fσ8 = 13.27, against 12.72 for ΛCDM.
+  - Under **homogeneous** growth with f_δ it has 12.02, which is better than ΛCDM. But it gets there only by
+    raising σ8 to 0.917 ± 0.070 (S8 0.96 ± 0.08), against 0.76 ± 0.03 for every other model on the same points.
+  - With the velocity definition the same best fit gives χ²_fσ8 = 12.73 at σ8 = 0.71, level with ΛCDM.
+- **The f σ8 points pull ν down** with homogeneous growth: 0.0882 ± 0.0310 → 0.0514 ± 0.0169, a shift of 1.2σ of the
+  data-free posterior. With local growth they barely move it (0.0848 ± 0.0308). Either way ν stays above 0 at ≥ 2.7σ
+  with fixed switches, and above the quoted 0.029.
+- **Free switches:** the best fits find narrower, earlier windows than (1.22, 2.16) without growth data, (1.10, 1.76)
+  with ν = 0.12. They gain −1.2 in χ² for two more parameters: ΔAIC +2.8 and ΔBIC +13.6 against fixed switches. The
+  chains did not converge, so their posteriors are not results.
+- **RVM (constant ν)** stays at ν ≈ −5e-4 and is behind w0wa by Δχ² = +4.7 to +4.9 in every combination.
+
+## P2.5 The quoted full-likelihood values, without fitting
+
+The quoted values are ν = 0.029, z1 = 1.22, z2 = 2.16 (de Cruz Pérez et al., as quoted in paper one). The background
+parameters are not quoted, so h, ω_b and ω_bc* are the BAO + SN + CMB best fit with ν and the switches held:
+h = 0.68178, ω_b = 0.022309, ω_bc* = 0.14036, giving Ω_m = 0.3152. Its χ²_B+S+C = 1398.85 (BAO 10.15, SN 1387.89,
+CMB 0.82), against 1403.27 for ΛCDM, so Δχ² = −4.41.
+
+**f σ8 against the 18 points, σ8 free** (exact minimum; χ² is quadratic in σ8):
+
+| growth | σ8 | χ²_fσ8 | Δχ²_fσ8 vs ΛCDM (σ8 free, its own B+S+C best fit) |
+|---|---|---|---|
+| homogeneous, f_δ (the likelihood) | 0.839 | 11.39 | −1.32 |
+| homogeneous, f_θ (velocity) | 0.730 | 12.72 | +0.01 |
+| local (old) | 0.760 | 12.87 | +0.16 |
+| ΛCDM | 0.759 | 12.72 | 0 |
+
+The curves are in `p1b_growth_check.csv`.
+
+At the quoted values the growth data are neutral under the velocity and local definitions. The only gain (−1.3)
+comes from the density definition with σ8 = 0.84, so it inherits the open question in P2.3.
+
+## P2.6 Figure
+
+`fig_p1_growth2.pdf`, `.png` and `.csv`.
+
+**Left panel:** f σ8(z) (f = dlnD/dlna) at the best fits to B+S+C+fσ8 of ΛCDM, w0wa, RVM and the flipped RVM (fixed
+switches, homogeneous), with the 18 points. The flipped curve's step at z1 = 1.22 is the D' jump. The jump at
+z2 = 2.16 is off the plotted range.
+
+**Right panel:** the flipped ν posterior (fixed switches) without f σ8, and with it in both growth options. The
+quoted ν = 0.029 is marked.
+
+## P2.7 What was not done
+
+- **No f_θ option in the package.** Adding it, or switching the default, is your call (P2.3).
+- **Free-switch chains not extended to convergence.** They would need about 4× more steps (τ ≈ 500 needs ≥ 25 000
+  steps after burn-in for N/τ ≥ 50).
+- **No generic ψ in Rust `cs.growth`.** The flipped background is not a simulation background (`pm_background` does
+  not take it), so the general equation lives in the likelihood integrator only.
+- **The no-f σ8 flipped fits were run for both growth options** as asked; they are identical up to emcee's unseeded
+  noise, because growth does not enter.

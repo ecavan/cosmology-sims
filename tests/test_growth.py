@@ -136,3 +136,88 @@ def test_rvm_local_option_keeps_its_previous_numbers():
     assert abs(_fs8_part(0.005) - 22.119974686827508) > 0.01   # the default changed
     with pytest.raises(ValueError):
         cs.growth(cs.Cosmology(), rvm_growth="local")
+
+
+# General homogeneous exchange: psi = dln m/dln a, D'' + (2 + dlnE + psi) D' - (3/2 Om_m - 2 psi - psi' - psi dlnE) D = 0;
+# a jump in psi (flipped RVM switches) makes D' jump by -delta_psi D.
+def _rvm_inputs(nu):
+    c = cs.Cosmology(model="rvm", nu=nu, omega_m=0.3)
+    e = c.pm_background()[0]
+    return (lambda z: np.array([e(1 / (1 + x)) for x in np.atleast_1d(z)])), (lambda a: np.asarray(a, float) ** (3 * nu))
+
+
+@pytest.mark.parametrize("nu", [0.01, -0.01, -5e-4])
+def test_general_psi_reproduces_constant_nu(nu):
+    from cosmology_sims.likelihoods.fsigma8 import psi_from_matter
+    E, m = _rvm_inputs(nu)
+    z = np.array([0.0, 0.3, 0.5, 1.0, 1.4])
+    ref = growth_fs8(E, 0.3, 0.8, z, matter=m, decay_nu=nu)
+    p, dp = psi_from_matter(m)
+    assert np.abs(growth_fs8(E, 0.3, 0.8, z, matter=m, psi=p, dpsi=dp) / ref - 1).max() < 1e-8
+
+
+def _flipped(nu, z1=1.22, z2=2.16):
+    from cosmology_sims.likelihoods.models import cosmology, flipped_matter, flipped_psi
+    c = cosmology(0.68, 0.0222, 0.12, model="flipped", nu=nu, z1=z1, z2=z2)
+    o = c.omegas()
+    E = lambda z: np.array(c.e_of_z(list(np.atleast_1d(np.asarray(z, float)))))
+    return E, o["b"] + o["c"], flipped_matter(nu, z1, z2), *flipped_psi(nu, z1, z2)
+
+
+@pytest.mark.parametrize("nu", [0.029, 0.074])
+def test_flipped_jump_is_the_limit_of_smooth_switches(nu):
+    from cosmology_sims.likelihoods.fsigma8 import growth_path_psi
+    E, om0, m, psi, jumps = _flipped(nu)
+    xq = np.log(1 / (1 + np.array([0.0, 0.5, 1.0])))
+
+    def at(xs, ds, fs):
+        d = np.interp(xq, xs, ds)
+        return d, np.interp(xq, xs, fs) / d
+
+    Dj, fj = at(*growth_path_psi(E, om0, m, psi, None, jumps, n=3000))
+    errs = []
+    for w in (0.04, 0.02, 0.01):   # each switch a tanh of width w in ln a
+        ps = lambda a: sum(dp * 0.5 * (1 + np.tanh((np.log(a) - np.log(aj)) / w)) for aj, dp in jumps)
+        dps = lambda a: sum(dp * 0.5 / w * (1 - np.tanh((np.log(a) - np.log(aj)) / w) ** 2) for aj, dp in jumps)
+        Ds, fs = at(*growth_path_psi(E, om0, m, ps, dps, (), n=40000))
+        errs.append((np.abs(Ds / Dj - 1).max(), np.abs(fs - fj).max()))
+    errs = np.array(errs)
+    assert np.all(np.diff(errs, axis=0) < 0), errs          # falls monotonically in D and in f
+    assert errs[-1, 0] < 1e-4 and errs[-1, 1] < 1e-4, errs
+    # without the jump the solution is wrong by much more than that (so the check can fail)
+    Dn, fn = at(*growth_path_psi(E, om0, m, psi, None, [(a, 0.0) for a, _ in jumps], n=3000))
+    assert np.abs(fn - fj).max() > 1e-2
+
+
+def test_flipped_python_matter_matches_the_background():
+    import cosmology_sims._core as C
+    from cosmology_sims.likelihoods.models import flipped_matter
+    nu, z1, z2 = 0.029, 1.22, 2.16
+    b = C.Background(h=0.68, ombh2=0.0222, omch2=0.12, model="flipped", nu=nu, z1=z1, z2=z2, m_nu=0.0)
+    o = b.omegas()
+    om0, de, m = o["b"] + o["c"], o["de"], flipped_matter(nu, z1, z2)
+    a1, a2, n1, n2 = 1 / (1 + z1), 1 / (1 + z2), 3 * (1 - nu), 3 * (1 + nu)
+    m1 = om0 * a1 ** -n1
+    v1 = de + (3 - n1) / n1 * (m1 - om0)
+    v2 = v1 + (3 - n2) / n2 * (m1 * (a2 / a1) ** -n2 - m1)
+    a = np.array([1.0, 0.6, a1 * 1.0001, a1 * 0.9999, 0.4, a2 * 1.0001, a2 * 0.9999, 0.2, 0.01])
+    r = om0 * m(a) / a**3
+    vac = np.where(a >= a1, de + (3 - n1) / n1 * (r - om0), np.where(a >= a2, v1 + (3 - n2) / n2 * (r - m1), v2))
+    e2 = r + vac + o["r"] / a**4
+    assert np.abs(e2 / np.array(b.e_of_z(list(1 / a - 1))) ** 2 - 1).max() < 1e-12
+
+
+def test_flipped_nu_zero_fsigma8_is_lcdm():
+    # nu = 0: the jump path (grid split at the switches) and the plain path solve the same equation; both carry
+    # ~9e-7 discretisation error at the likelihood's n = 3000 and agree to 2e-9 at n = 30000
+    E, om0, m, psi, jumps = _flipped(0.0)
+    z = np.array([0.02, 0.5, 1.0, 1.4])
+    plain = growth_fs8(E, om0, 0.8, z, matter=m, n=30000)
+    assert np.abs(growth_fs8(E, om0, 0.8, z, matter=m, psi=psi, jumps=jumps, n=30000) / plain - 1).max() < 1e-8
+    import sys
+    F = sys.modules["cosmology_sims.likelihoods.fit"]
+    lc = F._builtin_model("lcdm", {"h": 0.677, "omega_b": 0.02223, "omega_bc": 0.1414, "sigma8": 0.8}, {"fsigma8"}, None)
+    for g in ("homogeneous", "local"):
+        p = {"h": 0.677, "omega_b": 0.02223, "omega_bc_star": 0.1414, "nu_f": 0.0, "z1": 1.22, "z2": 2.16,
+             "sigma8": 0.8}
+        assert abs(F._builtin_model("flipped", p, {"fsigma8"}, None, g)["fsigma8"] / lc["fsigma8"] - 1) < 5e-6

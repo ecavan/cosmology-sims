@@ -159,7 +159,7 @@ def _builtin_model(model, p, use, d, rvm_growth="homogeneous"):
         o = c.omegas()
         e = lambda z: np.array(c.e_of_z(list(np.atleast_1d(np.asarray(z, float)))))
         om0 = o["b"] + o["c"]
-        matter, decay = None, 0.0
+        matter, decay, flip = None, 0.0, {}
         if model == "rvm":
             nu = p["nu"]
             k = 4 * nu / (1 + 3 * nu)
@@ -167,8 +167,12 @@ def _builtin_model(model, p, use, d, rvm_growth="homogeneous"):
             matter = lambda a: (big_a * a ** (3 * nu) - k * o["r"] / a) / om0
             decay = nu if rvm_growth == "homogeneous" else 0.0
         elif model == "flipped":
-            raise ValueError("f sigma8 for the flipped model is not implemented")
-        parts["fsigma8"] = chi2_fs8(e, om0, p["sigma8"], matter=matter, decay_nu=decay)
+            from .models import flipped_matter, flipped_psi
+            matter = flipped_matter(p["nu_f"], p["z1"], p["z2"])
+            if rvm_growth == "homogeneous":   # psi piecewise constant: psi' only at the two switches (the jumps)
+                psi, jumps = flipped_psi(p["nu_f"], p["z1"], p["z2"])
+                flip = {"psi": psi, "jumps": jumps}
+        parts["fsigma8"] = chi2_fs8(e, om0, p["sigma8"], matter=matter, decay_nu=decay, **flip)
     return parts
 
 
@@ -280,14 +284,15 @@ def _builtin_params(model, use):
 
 def fit(model, params: dict | None = None, data=("bao", "sn", "cmb"), chain: bool = False, nwalkers: int = 24,
         nsteps: int = 2000, burn: int = 500, seed: int = 1, restarts: int = 4, d: Data | None = None,
-        compare_lcdm: bool = True, priors=(), rvm_growth: str = "homogeneous") -> FitResult:
+        compare_lcdm: bool = True, priors=(), rvm_growth: str = "homogeneous", fixed: dict | None = None) -> FitResult:
     """Best fit, optional emcee chain, and LCDM on the same data for comparison.
 
     params: {name: (lo, hi, start)} flat priors; built-in models have defaults.
     priors: any of "h0_shoes", "bbn" (Gaussian; off by default).
     rvm_growth: linear growth for "rvm" with f sigma8 data: "homogeneous" (default; vacuum decays homogeneously,
         Psi = 3 nu H) or "local" (the matter equation without the nu terms, as in the simulations; the only option up
-        to 2.1.3). See cosmology_sims.growth.
+        to 2.1.3). For "flipped", "homogeneous" uses the general exchange equation with the jumps at the switches.
+    fixed: {name: value} held fixed (removed from the free parameters; e.g. the flipped switches z1, z2).
     """
     from scipy.optimize import minimize
     for pr in priors:
@@ -300,6 +305,8 @@ def fit(model, params: dict | None = None, data=("bao", "sn", "cmb"), chain: boo
     params = params or (_builtin_params(model, use) if builtin else None)
     if params is None:
         raise ValueError("a factory needs params")
+    fixed = dict(fixed or {})
+    params = {k: v for k, v in params.items() if k not in fixed}
     names = list(params)
     if not builtin:
         need = REQUIRED + (("sigma8",) if "fsigma8" in use else ())
@@ -315,8 +322,8 @@ def fit(model, params: dict | None = None, data=("bao", "sn", "cmb"), chain: boo
         d = load_data(sn)
     if rvm_growth not in ("homogeneous", "local"):
         raise ValueError(f"rvm_growth must be 'homogeneous' or 'local', not {rvm_growth!r}")
-    parts_of = (lambda p: _builtin_model(model, p, use, d, rvm_growth)) if builtin else \
-        (lambda p: _user_model(model, p, use, d))
+    parts_of = (lambda p: _builtin_model(model, {**fixed, **p}, use, d, rvm_growth)) if builtin else \
+        (lambda p: _user_model(model, {**fixed, **p}, use, d))
 
     def chi2(x):
         if np.any(x < lo) or np.any(x > hi):

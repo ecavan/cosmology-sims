@@ -1,0 +1,10 @@
+2026-12-12 12:50:03 start flipped bao,sn,cmb homogeneous 32 8000 1500 z1=1.22,z2=2.16
+flipped: data bao, sn, cmb (1596 points)
+  h               0.67969    0.67969 +- 0.00318
+  omega_b         0.02221    0.02221 +- 0.00013
+  omega_bc_star   0.14155    0.14154 +- 0.00088
+  nu_f            0.08827    0.08824 +- 0.03104
+  chi2 1395.218 (bao 9.16, sn 1386.04, cmb 0.02)
+  vs LCDM: delta chi2 8.047, delta AIC -6.047, delta BIC -0.672
+flipped_fixed_bao+sn+cmb_homogeneous: 208000 samples, tau max 49.5, (N-burn)/tau 131, Omega_m 0.3465 +- 0.0175, wall 2095 s
+2026-12-12 13:25:12 exit 0
