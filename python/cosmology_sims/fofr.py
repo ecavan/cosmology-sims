@@ -6,6 +6,7 @@ from .gravity import Gravity
 
 class FofRGravity(Gravity):
     """Gravity in Hu-Sawicki f(R), n = 1, |f_R0| = fr0 (e.g. 1e-5 for 'F5')."""
+    _mem_kind = "fofr"
 
     def __init__(self, cosmo, fr0: float, **kw):
         super().__init__(cosmo, **kw)

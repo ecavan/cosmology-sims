@@ -6,7 +6,7 @@ authors:
   - family-names: Cavan
     given-names: Elijah
     affiliation: "Independent researcher, Montréal, QC, Canada"
-version: 2.1.2
+version: 2.1.3
 doi: 10.5281/zenodo.25112491
 date-released: 2026-12-12
 license: MIT

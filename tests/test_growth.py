@@ -64,3 +64,17 @@ def test_fit_lists_data_and_priors():
     c = citations(["bao", "union3", "cmb", "fsigma8"], ["bbn"])
     assert any("DESI DR2 BAO" in x for x in c) and any("Union3" in x for x in c) and any("Gold-2017" in x for x in c)
     assert any("BBN" in x for x in c) and len(c) == 5
+
+
+def test_linear_pk_uses_the_models_own_growth():
+    from cosmology_sims import _core
+    k = np.geomspace(1e-3, 5, 40)
+    c = cs.Cosmology()
+    for z in (0.0, 0.5, 1.0, 3.0):   # LCDM unchanged: the old formula, EH no-wiggle times growth(a)^2
+        old = np.array(_core.linear_pk(list(k), c.omega_m, c.omega_b, c.h, c.ns, c.sigma8)) * c.growth(1 / (1 + z))[0] ** 2
+        assert np.max(np.abs(c.linear_pk(k, z) / old - 1)) < 1e-6
+    w = cs.Cosmology(model="cpl", w0=-0.85, wa=-0.6)
+    D = cs.growth(w, k=0.1, z=[1.0, 0.0]).D[0]
+    assert np.max(np.abs(w.linear_pk(k, 1.0) / w.linear_pk(k, 0.0) / (D[0] / D[1]) ** 2 - 1)) < 1e-4
+    # and it differs from LCDM growth by more than the tolerance, so the test can fail
+    assert abs((D[0] / D[1]) ** 2 / w.growth(0.5)[0] ** 2 - 1) > 1e-3

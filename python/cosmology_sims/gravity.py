@@ -130,7 +130,7 @@ class Gravity:
     @property
     def pm(self) -> "_core.Pm":
         if self._pm is None:
-            memory.check("gravity", self.n)
+            memory.check("cola" if self.method == "cola" else getattr(self, "_mem_kind", "gravity"), self.n)
             cola = {"cola": True} if self.method == "cola" else {}
             self._pm = _core.Pm(self.delta0, self.box, self.cosmo.omega_m, self.a_init, self.threads, self.deconv, self.lpt,
                                 **self._bg_args(), **cola)

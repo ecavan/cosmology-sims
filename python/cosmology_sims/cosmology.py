@@ -112,7 +112,8 @@ class Cosmology:
         return np.array([_core.growth(self.omega_m, float(x)) for x in np.atleast_1d(a)])
 
     def linear_pk(self, k, z: float = 0.0):
-        """Linear P(k) [(Mpc/h)^3] at redshift z for k in h/Mpc."""
+        """Linear P(k) [(Mpc/h)^3] at redshift z for k in h/Mpc, grown with this model's own D(z) / D(0)
+        (the cs.growth ODE; flat LCDM growth(a) for model "lcdm")."""
         k = np.atleast_1d(k).astype(float)
         if self.pk_table is not None:
             lk, lp = np.log(self.pk_table[0]), np.log(self.pk_table[1])
@@ -121,7 +122,22 @@ class Cosmology:
             p = np.exp(lp[i - 1] + (lp[i] - lp[i - 1]) * (x - lk[i - 1]) / (lk[i] - lk[i - 1]))
         else:
             p = np.array(_core.linear_pk(list(k), self.omega_m, self.omega_b, self.h, self.ns, self.sigma8))
-        return p * self.growth(1 / (1 + z))[0] ** 2
+        return p * self._growth_ratio(z) ** 2
+
+    def _growth_ratio(self, z: float) -> float:
+        """D(z) / D(0): flat LCDM via growth(a); other backgrounds via the cs.growth ODE (GR, scale-independent)."""
+        if z == 0:
+            return 1.0
+        try:
+            bg = self.pm_background()
+        except ValueError:
+            raise ValueError(f"linear_pk at z != 0 needs a background the growth ODE takes (lcdm, cpl, rvm or a "
+                             f"custom E); model={self.model!r}") from None
+        if bg is None:
+            return float(self.growth(1 / (1 + z))[0])
+        from .growth import _path
+        D, _ = _path(self, None, [0.1], [1 / (1 + z), 1.0])
+        return float(D[0, 0] / D[0, 1])
 
     def with_pk_table(self, k, p, source: str = "table") -> "Cosmology":
         """A copy using the tabulated linear P(k) at z = 0 (k in h/Mpc increasing, P in (Mpc/h)^3)."""

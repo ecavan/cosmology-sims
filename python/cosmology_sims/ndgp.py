@@ -6,6 +6,7 @@ from .gravity import Gravity
 
 class NDGPGravity(Gravity):
     """Gravity in nDGP with crossover scale rc_h0 = r_c H0 (e.g. 1 or 5)."""
+    _mem_kind = "ndgp"
 
     def __init__(self, cosmo, rc_h0: float, **kw):
         super().__init__(cosmo, **kw)

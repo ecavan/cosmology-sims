@@ -33,5 +33,9 @@ best fit, 22.8 at Planck15; STATUS.md D1b). `cs.growth` gives D, f and f σ8 for
 al. 2023, DES-SN5YR of DES Collaboration 2024; M profiled). Each reproduces its paper's SN-only flat-ΛCDM result
 (STATUS.md E2a). Optional Gaussian priors, off by default: `priors=["h0_shoes"]` (H0 = 73.04 ± 1.04, Riess et al. 2022)
 and `priors=["bbn"]` (ω_b = 0.02218 ± 0.00055, Schöneberg 2024 as used by DESI DR2; see STATUS.md E2c for its check).
+**H0 from BAO alone (or BAO + SN) is set by the ω_b prior and should not be quoted.** `fit` samples (h, ω_b, ω_bc)
+with a flat ω_b prior [0.0206, 0.0239] (the range of the CAMB early-universe table). That prior fixes r_d, and with it
+H0, when no CMB or BBN data are used. BAO alone constrains only h r_d (DESI DR2 quotes no BAO-only H0). Quote H0 only
+with `"cmb"` or `priors=["bbn"]`.
 `fit` and the `cosmology-sims` report list every data set and prior used with its source. Cosmic chronometers are not
 included: the published CC-only fit was not reproduced (E2b).

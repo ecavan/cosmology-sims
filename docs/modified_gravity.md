@@ -7,6 +7,8 @@ sim = cs.Gravity(cosmo, n=128, box=512, mg=("yukawa", 1.0, 0.05)).run_to(z=0)
 
 The particle mesh's Poisson equation uses G_eff(k, a) (`gravity::mg`). There is no screening.
 
+**Yukawa convention:** Newtonian inside 1/μ, G(1 + β) beyond it (a long-range enhancement, not a short-range force).
+
 - `("yukawa", beta, mu)`: 1 + β μ_c²/(k² + μ_c²), with μ_c = a μ and μ the physical mass in h/Mpc. This is a generic
   Yukawa fifth force with a strength β and a mass μ that you choose. A point mass has the potential
   −G M (1 + β − β e^(−μr)) / r: Newtonian well inside 1/μ, G(1 + β) well beyond it. The tests use β = 1,

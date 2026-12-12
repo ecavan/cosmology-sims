@@ -9,6 +9,7 @@ matter anchored at high z), `fit_cpl()`. Models: `lcdm`, `cpl` (w0, wa), `rvm` (
 (running only between z1 and z2). Radiation and neutrinos are included.
 
 For the simulations: `growth(a)` (flat ΛCDM, D(1) = 1) and `linear_pk(k, z)` (Eisenstein & Hu 1998 no-wiggle
-transfer function, normalised to σ8).
+transfer function, normalised to σ8 at z = 0, and grown to z with the model's own D(z)/D(0) from the `cs.growth`
+ODE; ΛCDM growth only for "lcdm", since 2.1.3).
 
 The raw binding is `cosmology_sims._core.Background`.

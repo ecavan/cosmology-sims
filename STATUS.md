@@ -142,6 +142,6 @@ Marks fixed before the runs. Reference numbers only from sources opened (arXiv s
 - **Recorded FAILs** stay recorded with their diagnoses: B2.2, B4.2, B5.3, C1b(i), D2, D2b, the first D4 runs, E2c (the
   BBN H0 mark), and the stricter E2a mark.
 - **Cosmic chronometers** (E2b) not shipped : the published CC-only result was not reproduced.
-- **Release:** v2.1.0, released as `cosmology-sims` (renamed 2026-12-11: PyPI has an active "CosmoSim"; import `cosmology_sims`, command `cosmology-sims` / `csims`). PyPI publishing waits for trusted publishing ([docs/release_checklist.md](docs/release_checklist.md)).
+- **Release:** released as `cosmology-sims` since v2.1.0 (renamed 2026-12-11: PyPI has an active "CosmoSim"; import `cosmology_sims`, command `cosmology-sims` / `csims`). v2.1.1 and v2.1.2 are on PyPI; each GitHub release publishes its wheels there by trusted publishing ([docs/release_checklist.md](docs/release_checklist.md)). Version DOIs are in CITATION.cff; the all-versions DOI is 10.5281/zenodo.24347604.
 - `crates/fields/src/lattice_src.rs`: an untracked scratch copy, excluded locally (`.git/info/exclude`), not part of
   the build.

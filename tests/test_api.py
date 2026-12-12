@@ -94,3 +94,12 @@ def test_missing_emcee_names_the_pip_command(monkeypatch):
     monkeypatch.setitem(sys.modules, "emcee", None)          # makes `import emcee` raise ImportError
     with pytest.raises(ImportError, match="pip install emcee"):
         require_emcee()
+
+
+def test_memory_estimate_measured_kinds():
+    # peak RSS [GB] measured on macOS (M4 Pro, 8 threads), paper/fig6_timing.csv, 2026-12-12; mean of 3 repeats
+    measured = {("cola", 64): 0.0802, ("cola", 128): 0.4164, ("cola", 256): 3.1177, ("cola", 512): 23.2863,
+                ("fofr", 128): 0.4141, ("ndgp", 128): 0.4925}
+    for (kind, n), gb in measured.items():
+        est = cs.memory_estimate(kind, n, quiet=True) / 1e9
+        assert abs(est / gb - 1) < 0.25, (kind, n, est, gb)
