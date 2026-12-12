@@ -571,3 +571,40 @@ rate.
 - with f σ8, density rate from Part 2 (dashed).
 
 The quoted ν = 0.029 is marked.
+
+---
+
+# Reproducing Parts 1-3
+
+**Code version.** No version has been tagged for this work: the 2.1.4 release is on hold. Commit 773f695 and the
+commit that adds this section contain everything the scripts below need. `run_p1.sh` and `run_p1b.sh` now pass
+`homogeneous:density`, because Parts 1-2 used the density rate and the package default is now velocity.
+
+**What reproduces exactly and what does not:**
+- The best fits are deterministic (Nelder-Mead from fixed starts and seeded restarts). Every χ² by data set, every
+  Δχ² / ΔAIC / ΔBIC and every best-fit value regenerates exactly.
+- The posteriors (mean ± sd, τ, (N − burn)/τ) regenerate only up to Monte Carlo noise. `fit(seed=…)` seeds the
+  starting ball but not emcee's sampler. Two identical runs differ by ≤ 1.2 MC SE (Part 1 §6; table T2).
+- The deterministic checks (tests, T3-T5, P2.5, P3.3) regenerate exactly.
+
+| table / number in this report | script (in `paper/` unless noted) |
+|---|---|
+| Part 1 §2 tests; Part 2 P2.1-P2.2 tests; Part 3 P3.1 tests | `tests/test_growth.py` (repo root) |
+| Part 1 §2 "size of the difference" (f σ8 ratio, D ratio) | `p1_growth_tables.py`, T3 |
+| Part 1 §4 posteriors and best fits (ΛCDM, RVM; both growth options) | `run_p1.sh` → `p1_growth_fit.py` → `p1_results/*.json`; tabulated by `p1_growth_tables.py`, T1 |
+| Part 1 §5 figure | `fig_p1_growth.py` |
+| Part 1 §6 identical-best-fit / MC-noise comparison | `p1_growth_tables.py`, T2 |
+| Part 2 P2.2 tanh convergence table | `p1_growth_tables.py`, T4 |
+| Part 2 P2.2 integrator discretisation (9e-7, 2e-9) | `p1_growth_tables.py`, T5 |
+| Part 2 P2.4 posteriors and best fits (w0wa, flipped fixed and free, both options), with Δ vs ΛCDM and vs w0wa | `run_p1b.sh` → `p1_growth_fit.py` → `p1_results/*.json`; `p1_growth_tables.py`, T1 |
+| Part 2 P2.4 velocity check at the best fits; P2.5 quoted values (ν = 0.029) | `p1b_growth_check.py` → `p1b_growth_check.json`, `.csv` |
+| Part 2 P2.6 figure | `fig_p1_growth2.py` |
+| Part 3 P3.2 posteriors and best fits (velocity rate) | `run_p1c.sh` → `p1_growth_fit.py` → `p1_results/*_velocity.json`; `p1_growth_tables.py`, T1 |
+| Part 3 P3.3 σ8 preferred by the growth data | `p1c_sigma8.py` → `p1c_sigma8.json` |
+| Part 3 P3.4 figure | `fig_p1_growth3.py` |
+| Paper figure | `fig_p1_growth_paper.py` → `fig_p1_growth_paper.pdf`, `.png`, `.csv` |
+
+**Inputs and environment:**
+- The chains (`out/chain_p1_*.npy`) are not in git. The figure scripts and T2 need them; rerun the `run_p1*.sh`
+  scripts to make them.
+- Data: `COSMOLOGY_SIMS_DATA` (the run scripts default to `~/.cache/cosmosims/data`; downloaded on first use).
