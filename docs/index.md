@@ -2,7 +2,7 @@
 
 Gravity and fields-on-gravity simulations on a laptop: particle-mesh N-body, scalar fields on the evolving matter
 density, modified gravity, haloes, background cosmology and likelihoods. Rust core, Python front.
-Source: [github.com/ecavan/cosmology-sims](https://github.com/ecavan/cosmology-sims).
+Source: [github.com/ecavan/cosmology-sims](https://github.com/ecavan/cosmology-sims). Cite v2.1.0 as DOI [10.5281/zenodo.25109114](https://doi.org/10.5281/zenodo.25109114) (`CITATION.cff`).
 
 ## Quickstart
 

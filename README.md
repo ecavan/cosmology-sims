@@ -1,6 +1,6 @@
 # cosmology-sims
 
-**Documentation: https://ecavan.github.io/cosmology-sims/** · `pip` name `cosmology-sims`, import `cosmology_sims`, command `cosmology-sims` (short: `csims`)
+**Documentation: https://ecavan.github.io/cosmology-sims/** · v2.1.0 DOI [10.5281/zenodo.25109114](https://doi.org/10.5281/zenodo.25109114) · `pip` name `cosmology-sims`, import `cosmology_sims`, command `cosmology-sims` (short: `csims`)
 
 Gravity and fields-on-gravity simulations on a laptop: particle-mesh N-body, scalar fields evolving on the
 particle-mesh density (with walls and domains measured), background cosmology and BAO / SN / CMB likelihoods.

@@ -18,15 +18,15 @@
 
 ## Release steps
 
-- [ ] Fresh-clone check of the final commit (cargo test, pytest, examples 01-15, D5), then push `main`.
-- [ ] CI (`ci.yml`) green on GitHub on main.
-- [ ] Tag v2.1.0 at the final commit and push it.
-- [ ] Create the GitHub release from v2.1.0 with the notes below. Publishing it starts two things:
+- [x] Fresh-clone check of 198044c (the rename; cargo test, pytest, examples 01-15, D5), then `main` pushed.
+- [x] CI (`ci.yml`) green on all four platforms on 7281b3e (macos-14 replaced by macos-15: GitHub no longer runs macos-14).
+- [x] Tag v2.1.0 at 7281b3e, pushed.
+- [x] GitHub release v2.1.0 created with the notes below; `release.yml` built and attached all four wheels and the sdist (PyPI job skipped: variable not set). Publishing it started two things:
   - `release.yml` builds abi3 wheels (Linux x86_64 / aarch64, macOS x86_64 / arm64) and the sdist, and attaches them to
     the release;
   - Zenodo archives the release and mints a version DOI.
-- [ ] Docs site (`docs.yml`, mkdocs-material from `docs/`) live on GitHub Pages and linked at the top of the README.
-- [ ] Record the Zenodo DOI in the README and `CITATION.cff` (follow-up commit).
+- [x] Docs site live at https://ecavan.github.io/cosmology-sims/, linked at the top of the README.
+- [x] Zenodo DOI 10.5281/zenodo.25109114 (v2.1.0) recorded in the README, the docs home and `CITATION.cff`.
 
 ## Waiting for Eli
 
