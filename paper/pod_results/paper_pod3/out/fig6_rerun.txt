@@ -1,0 +1,9 @@
+pm200   n=  64: wall      4.6 +- 0.0 s, RSS 0.051 +- 0.000 GB (estimate 0.171, ratio 0.30), load 2.3, n = 3
+pm200   n= 128: wall     35.0 +- 0.0 s, RSS 0.250 +- 0.000 GB (estimate 0.322, ratio 0.78), load 3.0, n = 3
+pm200   n= 256: wall    294.7 +- 0.7 s, RSS 1.835 +- 0.000 GB (estimate 1.526, ratio 1.20), load 4.9, n = 3
+cola20  n=  64: wall      0.7 +- 0.0 s, RSS 0.067 +- 0.000 GB (estimate 0.098, ratio 0.68), load 3.0, n = 3
+cola20  n= 128: wall      5.3 +- 0.0 s, RSS 0.360 +- 0.000 GB (estimate 0.416, ratio 0.87), load 2.8, n = 3
+cola20  n= 256: wall     45.2 +- 0.1 s, RSS 2.709 +- 0.000 GB (estimate 2.955, ratio 0.92), load 3.6, n = 3
+cola20  n= 512: wall    381.7 +- 1.0 s, RSS 21.499 +- 0.000 GB (estimate 23.273, ratio 0.92), load 2.9, n = 3
+fr      n= 128: wall    154.6 +- 0.3 s, RSS 0.343 +- 0.000 GB (estimate 0.414, ratio 0.83), load 2.7, n = 3
+ndgp    n= 128: wall   1000.3 +- 1.2 s, RSS 0.437 +- 0.001 GB (estimate 0.494, ratio 0.89), load 5.9, n = 3

@@ -1,0 +1,50 @@
+{
+ "tag": "t64_ndgp_16t",
+ "model": "ndgp",
+ "n": 64,
+ "box": 256.0,
+ "seed": 1,
+ "steps": 200,
+ "method": "pm",
+ "opt": {
+  "z": 0.0,
+  "threads": 16.0,
+  "fr0": 1e-05,
+  "rc": 1.0,
+  "beta": 0.3,
+  "range": 20.0,
+  "w0": -0.85,
+  "wa": -0.6,
+  "sigma8": 0.811,
+  "pk": 1,
+  "symm": 0,
+  "L_C": 2.0,
+  "smooth": 2.0,
+  "z_star": -0.3,
+  "z_end": -0.2
+ },
+ "cs_version": "2.1.3",
+ "z": 0.0,
+ "memory_estimate_bytes": 171495808.0,
+ "solver_calls": 201,
+ "solver_last": [
+  1.0,
+  2.0,
+  13.0,
+  4.947082012536958e-14
+ ],
+ "solver_iters_total": 2411,
+ "wall_setup_s": 1.2826999409298878e-05,
+ "wall_run_s": 62.660628322000775,
+ "loadavg_start": [
+  4.166015625,
+  2.17822265625,
+  1.85791015625
+ ],
+ "loadavg_end": [
+  3.93310546875,
+  2.47900390625,
+  1.98193359375
+ ],
+ "maxrss_bytes": 66556
+}

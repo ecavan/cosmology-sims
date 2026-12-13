@@ -2,7 +2,7 @@
 (fig_validation_emulators_run.py -> validation_emulators.csv). Left: screened Hu-Sawicki f(R), |f_R0| = 1e-5, against
 e-MANTIS 1.4.0. Right: nDGP with Vainshtein screening, r_c H0 = 1, against nDGPemu 1.0.1. Upper panels: the ratio;
 lower panels: 100 (sim / emulator - 1), with the +-2 % band and k = 0.5 h/Mpc marked. The emulator is drawn over its own
-k range. Box 512 Mpc/h, 256^3 particles, seed 1 (one realisation; the GR run shares its initial conditions), 100 PM
+k range. Fonts: pdf.fonttype 42, mathtext stix. Box 512 Mpc/h, 256^3 particles, seed 1 (one realisation; the GR run shares its initial conditions), 100 PM
 steps from a = 0.02. Writes fig_validation_emulators.pdf/.png/.csv."""
 import csv
 from pathlib import Path
@@ -15,7 +15,8 @@ import matplotlib.pyplot as plt
 HERE = Path(__file__).parent
 OI = {"black": "#000000", "orange": "#E69F00", "blue": "#0072B2", "vermillion": "#D55E00", "grey": "#7F7F7F"}
 rows = list(csv.DictReader(open(HERE / "validation_emulators.csv")))
-plt.rcParams.update({"font.size": 10, "mathtext.fontset": "cm", "font.family": "serif", "legend.frameon": False})
+plt.rcParams.update({"pdf.fonttype": 42, "ps.fonttype": 42, "mathtext.fontset": "stix", "font.family": "STIXGeneral",
+                     "font.size": 10, "legend.frameon": False})
 fig, ax = plt.subplots(2, 2, figsize=(9.6, 5.2), sharex="col", gridspec_kw={"height_ratios": [2.2, 1]},
                        layout="constrained")
 out = []

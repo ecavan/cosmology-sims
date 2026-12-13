@@ -1,0 +1,42 @@
+{
+ "tag": "t64_yukawa",
+ "model": "yukawa",
+ "n": 64,
+ "box": 256.0,
+ "seed": 1,
+ "steps": 200,
+ "method": "pm",
+ "opt": {
+  "z": 0.0,
+  "threads": 8,
+  "fr0": 1e-05,
+  "rc": 1.0,
+  "beta": 0.3,
+  "range": 20.0,
+  "w0": -0.85,
+  "wa": -0.6,
+  "sigma8": 0.811,
+  "pk": 1,
+  "symm": 0,
+  "L_C": 2.0,
+  "smooth": 2.0,
+  "z_star": -0.3,
+  "z_end": -0.2
+ },
+ "cs_version": "2.1.3",
+ "z": 0.0,
+ "memory_estimate_bytes": 171495808.0,
+ "wall_setup_s": 1.2055999832227826e-05,
+ "wall_run_s": 4.707735447999767,
+ "loadavg_start": [
+  0.2314453125,
+  0.16796875,
+  1.236328125
+ ],
+ "loadavg_end": [
+  0.69384765625,
+  0.26513671875,
+  1.26220703125
+ ],
+ "maxrss_bytes": 50048
+}
