@@ -16,6 +16,8 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+# embedded TrueType (Type 42) fonts, not Type 3; STIX math so Greek letters extract as text
+plt.rcParams.update({"pdf.fonttype": 42, "ps.fonttype": 42, "mathtext.fontset": "stix"})
 
 import cosmology_sims as cs
 from cosmology_sims.likelihoods.fsigma8 import gold2017

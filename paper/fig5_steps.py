@@ -10,6 +10,8 @@ import matplotlib
 import matplotlib.ticker
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+# embedded TrueType (Type 42) fonts, not Type 3; STIX math so Greek letters extract as text
+plt.rcParams.update({"pdf.fonttype": 42, "ps.fonttype": 42, "mathtext.fontset": "stix"})
 
 HERE = Path(__file__).parent
 R = HERE / "out" / "runs"
