@@ -148,6 +148,6 @@ Marks fixed before the runs. Reference numbers only from sources opened (arXiv s
   BBN H0 mark), and the stricter E2a mark.
 - **Pass-mark changes:** D1f(b), bitwise → 1e-12 relative (2 ulp on macos-15-intel; ruling 2026-12-12).
 - **Cosmic chronometers** (E2b) not shipped : the published CC-only result was not reproduced.
-- **Release:** released as `cosmology-sims` since v2.1.0 (renamed 2026-12-11: PyPI has an active "CosmoSim"; import `cosmology_sims`, command `cosmology-sims` / `csims`). v2.1.1 and v2.1.2 are on PyPI; each GitHub release publishes its wheels there by trusted publishing ([docs/release_checklist.md](docs/release_checklist.md)). Version DOIs are in CITATION.cff; the all-versions DOI is 10.5281/zenodo.24347604.
+- **Release:** released as `cosmology-sims` since v2.1.0 (renamed 2026-12-11: PyPI has an active "CosmoSim"; import `cosmology_sims`, command `cosmology-sims` / `csims`). v2.1.1 to v2.1.4 are on PyPI; each GitHub release publishes its wheels there by trusted publishing ([docs/release_checklist.md](docs/release_checklist.md)). Version DOIs are in CITATION.cff; the all-versions DOI is 10.5281/zenodo.24347604.
 - `crates/fields/src/lattice_src.rs`: an untracked scratch copy, excluded locally (`.git/info/exclude`), not part of
   the build.
