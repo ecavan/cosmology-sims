@@ -1,0 +1,18 @@
+2026-12-13 01:18:14 machine: CPU Neoverse-V3; cores (nproc) 96; cpu.max max 100000; RAM 185 GB; Debian GNU/Linux 12 (bookworm); kernel 6.12.68-92.122.amzn2023.aarch64; Python 3.11.18; cosmology-sims 2.1.3 (Location: /home/elijahcavan/v512/lib/python3.11/site-packages)
+2026-12-13 01:18:14 idle loadavg before first run: 0.25 0.53 0.45
+2026-12-13 01:19:01 probe_pm1_n512 rc=0 loadavg start 0.25 0.53 0.45 end 1.69 0.92 0.59; probe_pm1_n512: run 38.0 s, setup 0.0 s, peak RSS 0.01 GB
+2026-12-13 01:19:01 one PM step at 512: 37.95 s; projected 3 x PM-200 = 3 x 200 x that x 1.2 -> repeats 3
+2026-12-13 02:00:39 g_pm200_n512_r1 rc=0 loadavg start 1.69 0.92 0.59 end 3.32 3.41 3.13; g_pm200_n512_r1: run 2488.5 s, setup 0.0 s, peak RSS 0.01 GB
+2026-12-13 02:42:17 g_pm200_n512_r2 rc=0 loadavg start 3.32 3.41 3.13 end 3.42 3.40 3.41; g_pm200_n512_r2: run 2487.5 s, setup 0.0 s, peak RSS 0.01 GB
+2026-12-13 03:24:02 g_pm200_n512_r3 rc=0 loadavg start 3.42 3.40 3.41 end 3.20 3.14 3.33; g_pm200_n512_r3: run 2495.1 s, setup 0.0 s, peak RSS 0.01 GB
+2026-12-13 03:24:07 m_pm200_n64 rc=0 loadavg start 3.20 3.14 3.33 end 3.02 3.11 3.32; m_pm200_n64: run 4.7 s, setup 0.0 s, peak RSS 0.00 GB
+2026-12-13 03:24:43 m_pm200_n128 rc=0 loadavg start 3.02 3.11 3.32 end 2.94 3.09 3.30; m_pm200_n128: run 35.0 s, setup 0.0 s, peak RSS 0.00 GB
+2026-12-13 03:29:40 m_pm200_n256 rc=0 loadavg start 2.94 3.09 3.30 end 4.03 3.34 3.32; m_pm200_n256: run 296.3 s, setup 0.0 s, peak RSS 0.00 GB
+2026-12-13 03:29:41 m_cola20_n64 rc=0 loadavg start 4.03 3.34 3.32 end 3.79 3.30 3.31; m_cola20_n64: run 0.7 s, setup 0.0 s, peak RSS 0.00 GB
+2026-12-13 03:29:47 m_cola20_n128 rc=0 loadavg start 3.79 3.30 3.31 end 3.56 3.26 3.29; m_cola20_n128: run 5.5 s, setup 0.0 s, peak RSS 0.00 GB
+2026-12-13 03:30:35 m_cola20_n256 rc=0 loadavg start 3.56 3.26 3.29 end 3.05 3.19 3.27; m_cola20_n256: run 46.2 s, setup 0.0 s, peak RSS 0.00 GB
+2026-12-13 03:37:14 m_cola20_n512 rc=0 loadavg start 3.05 3.19 3.27 end 2.89 2.89 3.08; m_cola20_n512: run 389.5 s, setup 0.0 s, peak RSS 0.02 GB
+2026-12-13 03:39:49 m_fr_n128 rc=0 loadavg start 2.89 2.89 3.08 end 4.59 3.53 3.29; m_fr_n128: run 154.8 s, setup 0.0 s, peak RSS 0.00 GB
+2026-12-13 03:56:47 m_ndgp_n128 rc=0 loadavg start 4.59 3.53 3.29 end 3.54 3.08 2.96; m_ndgp_n128: run 1017.9 s, setup 0.0 s, peak RSS 0.00 GB
+2026-12-13 03:56:47 runs done, elapsed 9514 s
+2026-12-13 03:56:48 ALL DONE

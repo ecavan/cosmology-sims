@@ -1,0 +1,50 @@
+{
+ "tag": "c256L_ndgp_s2",
+ "model": "ndgp",
+ "n": 256,
+ "box": 1024.0,
+ "seed": 2,
+ "steps": 200,
+ "method": "pm",
+ "opt": {
+  "z": 0.0,
+  "threads": 6.0,
+  "fr0": 1e-05,
+  "rc": 1.0,
+  "beta": 0.3,
+  "range": 20.0,
+  "w0": -0.85,
+  "wa": -0.6,
+  "sigma8": 0.811,
+  "pk": 1,
+  "symm": 0,
+  "L_C": 2.0,
+  "smooth": 2.0,
+  "z_star": -0.3,
+  "z_end": -0.2
+ },
+ "cs_version": "2.1.3",
+ "z": 0.0,
+ "memory_estimate_bytes": 1525731712.0,
+ "solver_calls": 201,
+ "solver_last": [
+  1.0,
+  2.0,
+  16.0,
+  8.045361239244006e-13
+ ],
+ "solver_iters_total": 15663,
+ "wall_setup_s": 1.5933999748085625e-05,
+ "wall_run_s": 29371.667852901,
+ "loadavg_start": [
+  0.58935546875,
+  2.0224609375,
+  1.94384765625
+ ],
+ "loadavg_end": [
+  2.9501953125,
+  2.32568359375,
+  3.234375
+ ],
+ "maxrss_bytes": 3368788
+}
