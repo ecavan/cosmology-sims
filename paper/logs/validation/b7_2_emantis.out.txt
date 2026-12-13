@@ -1,0 +1,14 @@
+GR: 161 s
+f(R): 1099 s
+emantis 1.4.0
+k = 0.038: P_fR/P_GR = 1.0087, e-MANTIS = 1.0072, ratio = 1.0015
+k = 0.087: P_fR/P_GR = 1.0347, e-MANTIS = 1.0307, ratio = 1.0039
+k = 0.136: P_fR/P_GR = 1.0598, e-MANTIS = 1.0546, ratio = 1.0049
+k = 0.184: P_fR/P_GR = 1.0806, e-MANTIS = 1.0723, ratio = 1.0077
+k = 0.234: P_fR/P_GR = 1.0960, e-MANTIS = 1.0879, ratio = 1.0074
+k = 0.283: P_fR/P_GR = 1.1081, e-MANTIS = 1.0990, ratio = 1.0082
+k = 0.332: P_fR/P_GR = 1.1192, e-MANTIS = 1.1089, ratio = 1.0094
+k = 0.381: P_fR/P_GR = 1.1284, e-MANTIS = 1.1163, ratio = 1.0108
+k = 0.430: P_fR/P_GR = 1.1359, e-MANTIS = 1.1241, ratio = 1.0105
+k = 0.479: P_fR/P_GR = 1.1433, e-MANTIS = 1.1307, ratio = 1.0111
+worst |sim / e-MANTIS - 1| for 0.0385 <= k <= 0.5: 0.0132: B7.2 PASS

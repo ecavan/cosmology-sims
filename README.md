@@ -61,7 +61,7 @@ cargo test --release && pytest tests
 
 See [`CITATION.cff`](CITATION.cff), or cite the DOI above.
 
-The code for the paper *The fingerprint of a running vacuum in DESI's w0–wa plane* is tag
+The code for the paper *Would DESI's evolving dark energy look like a running vacuum?* is tag
 [`v1.0.1`](https://github.com/ecavan/cosmology-sims/tree/v1.0.1), DOI [10.5281/zenodo.24347605](https://doi.org/10.5281/zenodo.24347605).
 
 ## Licence

@@ -1,0 +1,2 @@
+B7.2: 1262 s, worst |sim/emu - 1| (emulator range, k <= 0.5) = 0.0132; cosmology-sims 2.1.4
+B8.3: 4815 s, worst |sim/emu - 1| (emulator range, k <= 0.5) = 0.0083; cosmology-sims 2.1.4

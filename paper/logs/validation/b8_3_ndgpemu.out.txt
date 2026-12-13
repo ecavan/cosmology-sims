@@ -1,0 +1,15 @@
+GR: 170 s
+nDGP: 4644 s
+Loading model and related data
+nDGPemu 1.0.1
+k = 0.016: P_nDGP/P_GR = 1.1392, nDGPemu = 1.1398, ratio = 0.9995
+k = 0.063: P_nDGP/P_GR = 1.1345, nDGPemu = 1.1401, ratio = 0.9951
+k = 0.111: P_nDGP/P_GR = 1.1363, nDGPemu = 1.1422, ratio = 0.9948
+k = 0.160: P_nDGP/P_GR = 1.1451, nDGPemu = 1.1470, ratio = 0.9984
+k = 0.209: P_nDGP/P_GR = 1.1522, nDGPemu = 1.1534, ratio = 0.9990
+k = 0.258: P_nDGP/P_GR = 1.1617, nDGPemu = 1.1605, ratio = 1.0010
+k = 0.307: P_nDGP/P_GR = 1.1646, nDGPemu = 1.1676, ratio = 0.9975
+k = 0.356: P_nDGP/P_GR = 1.1732, nDGPemu = 1.1741, ratio = 0.9992
+k = 0.405: P_nDGP/P_GR = 1.1813, nDGPemu = 1.1796, ratio = 1.0014
+k = 0.454: P_nDGP/P_GR = 1.1925, nDGPemu = 1.1840, ratio = 1.0072
+worst |sim / nDGPemu - 1| for 0.0157 <= k <= 0.5: 0.0083: B8.3 PASS
