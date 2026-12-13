@@ -126,6 +126,19 @@ Marks fixed before the runs. Reference numbers only from sources opened (arXiv s
 | D4 | `method="pm"` unchanged | bitwise | **PASS** (A3 harness; default vs explicit "pm") |
 | D5 | the data and simulation workflows end to end on the running vacuum (docs/tutorial.md): new, fit --chain (bao, sn, cmb, fsigma8), report, simulate --n 128 --box 256 --paired --field symmetron --lc 3, report | every step exits 0 and writes its files; < 900 s | **PASS**, recorded run (symmetron fix + regression test `tests/test_workflow.py`): 235 s in the fresh-clone check of cf050ad (281 s in the dev tree). Earlier: PASS on the second run: 377 s (fit 212 s, simulate 161 s). The first run **FAILED** at `simulate` (a bug: `Symmetron.chi` is a method; fixed) in 445 s (`validation/v2/d5_workflows.run1.out.txt`, `d5_workflows.out.txt`). RVM + f σ8: ν = −0.00051 ± 0.0003, σ8 = 0.763 ± 0.026, Δχ² vs ΛCDM 2.30, ΔAIC −0.30, ΔBIC +5.08 (a short chain: 16 walkers × 400 steps) |
 
+### v2.2 (in development, branch v2.2-dev)
+
+| Test | What | Pass mark | Result |
+|---|---|---|---|
+| I1a | `ic_mode="fourier"`: linear fields at two resolutions, same seed and box (32³/64³ and 128³/256³), physical Fourier coefficients (L/n)³ FFT(δ) of every mode below the coarse Nyquist | 1e-12 relative | 32³/64³ **PASS**. **128³/256³ FAIL: 1.054e-12** (max over 2.05 M modes). The draws are identical: the unit noise u(k) of every shared mode is bitwise equal at both n (`test_fourier_noise_draws_identical_across_resolution`, PASS). The residual is round-off in the per-n amplitude scaling and the FFTs (Rust inverse, numpy forward). No 512³ run |
+| I1b | `ic_mode="legacy"` reproduces v2.1.4 | bitwise | **PASS**: SHA-256 of `linear_field` (plain, fixed), `linear_field_table`, and a 32³ Gravity run's positions equal those from cosmology-sims 2.1.4 (PyPI), macOS arm64 (skipped elsewhere). B7.2's GR spectrum (256³, legacy) equals the committed `validation/v2/b7_2_emantis_pk.csv` at all 11 printed digits in all 128 shells |
+| I1c | fixed and paired with Fourier noise: every mode's power equals the input P(k) (D2); a pair is the exact negative | 1e-6 per mode; bitwise | **PASS** |
+| I1d | Fourier-noise field, 128³, 512 Mpc/h: measured P(k) against the input, z = (P/P_in − 1)/√(2/N_modes) per shell | every \|z\| < 5 and mean z² within 0.35 of 1 | **PASS** |
+| I1e | Nyquist planes and k = 0 zero; field real | 1e-9 | **PASS** |
+| I3a | memory: PM-200 and COLA-20 at 256³, peak RSS before and after the v2.2 copy removals (M4 Pro, macOS, 8 threads, legacy field) | measured | PM 1.7087 ± 0.0004 → 1.5749 ± 0.0000 GB; COLA 2.9846 ± 0.0004 → 2.0446 ± 0.0001 GB; one checkpoint adds 0.622 ± 0.000 → 0.150 ± 0.068 GB (n = 3 each). 512³ not run (other jobs on the machine) |
+| I3b | the copy removals change no result | bitwise | **PASS**: PM-200, COLA-20 and COLA-20 with 2LPT at 64³ give positions and momenta bitwise equal to 2.1.4 (PyPI); COLA kick vs the old g_lpt form bitwise (`pm::tests::cola_kick_matches_g_lpt`); checkpoint resume bitwise (C4 tests) |
+| I3c | `memory_estimate` "gravity" / "cola" refitted to I3a's after-runs at 64³, 128³ and 256³ | within 25 % of each measured size | **PASS**: within 0.07 % at all six |
+
 ### Data sets, quintessence, redshift space
 
 | Test | What | Pass mark | Result |

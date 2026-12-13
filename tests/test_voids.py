@@ -42,7 +42,9 @@ def test_voids_deterministic_across_threads():
 
 
 def test_halo_voids_and_profile():
-    sim = cs.Gravity(cs.Cosmology(), n=64, box=128, seed=2, steps=40, threads=2).run_to(z=0)
+    # the realisation this smoke test was written for (v2.2 made "fourier" the default; the central bin is realisation-
+    # noisy in both modes: legacy seed 4 and fourier seed 2 give 1.1 and 1.7)
+    sim = cs.Gravity(cs.Cosmology(), n=64, box=128, seed=2, steps=40, threads=2, ic_mode="legacy").run_to(z=0)
     h = cs.find_halos(sim.positions(), 128, min_members=10)
     v = cs.find_voids(h, n=32)
     assert len(v.R) > 0

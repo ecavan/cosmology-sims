@@ -1,0 +1,3 @@
+{"method": "pm", "n": 64, "threads": 8, "platform": "darwin", "steps": 200, "import": 30736384, "version": "2.1.4", "field": 37240832, "construct": 55427072, "run": 55508992, "wall_run_s": 3.268373727798462, "memory_estimate": 171495808.0}
+{"method": "pm", "n": 128, "threads": 8, "platform": "darwin", "steps": 200, "import": 31129600, "version": "2.1.4", "field": 81657856, "construct": 224608256, "run": 224673792, "wall_run_s": 38.56294512748718, "memory_estimate": 321966464.0}
+{"method": "pm", "n": 256, "threads": 8, "platform": "darwin", "steps": 200, "import": 30687232, "version": "2.1.4", "field": 433635328, "construct": 1574830080, "run": 1574846464, "wall_run_s": 332.7671239376068, "memory_estimate": 1525731712.0}

@@ -23,6 +23,10 @@ impl C {
     pub fn scale(self, s: f64) -> Self {
         C::new(self.re * s, self.im * s)
     }
+    #[inline]
+    pub fn conj(self) -> Self {
+        C::new(self.re, -self.im)
+    }
     /// multiply by i * s
     #[inline]
     pub fn times_i(self, s: f64) -> Self {

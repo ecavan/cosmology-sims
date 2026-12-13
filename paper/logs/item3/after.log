@@ -1,0 +1,217 @@
+17:41:39 start pm 64 r1 load { 9.60 9.50 9.80 }
+17:41:42 start pm 128 r1 load { 10.04 9.59 9.83 }
+17:42:21 start pm 256 r1 load { 11.21 9.97 9.95 }
+17:47:54 start cola 64 r1 load { 12.52 13.52 11.65 }
+Traceback (most recent call last):
+  File "/Users/elijahcavan/code/personal/cosmology-sims/paper/mem_probe.py", line 31, in <module>
+    _ = sim.delta0
+        ^^^^^^^^^^
+  File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmology_sims/gravity.py", line 106, in delta0
+    self._delta0 = self._linear_field()
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmology_sims/gravity.py", line 116, in _linear_field
+    d = _core.linear_field(self.n, self.box, self.seed, self.smooth, c.omega_m, c.omega_b, c.h, c.ns, c.sigma8,
+                           self.threads, ic_mode=self.ic_mode, **fx)
+TypeError: linear_field() got an unexpected keyword argument 'ic_mode'
+17:47:54 start cola 128 r1 load { 12.52 13.52 11.65 }
+Traceback (most recent call last):
+  File "/Users/elijahcavan/code/personal/cosmology-sims/paper/mem_probe.py", line 31, in <module>
+    _ = sim.delta0
+        ^^^^^^^^^^
+  File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmology_sims/gravity.py", line 106, in delta0
+    self._delta0 = self._linear_field()
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmology_sims/gravity.py", line 116, in _linear_field
+    d = _core.linear_field(self.n, self.box, self.seed, self.smooth, c.omega_m, c.omega_b, c.h, c.ns, c.sigma8,
+                           self.threads, ic_mode=self.ic_mode, **fx)
+TypeError: linear_field() got an unexpected keyword argument 'ic_mode'
+17:47:54 start cola 256 r1 load { 12.52 13.52 11.65 }
+Traceback (most recent call last):
+  File "/Users/elijahcavan/code/personal/cosmology-sims/paper/mem_probe.py", line 31, in <module>
+    _ = sim.delta0
+        ^^^^^^^^^^
+  File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmology_sims/gravity.py", line 106, in delta0
+    self._delta0 = self._linear_field()
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmology_sims/gravity.py", line 116, in _linear_field
+    d = _core.linear_field(self.n, self.box, self.seed, self.smooth, c.omega_m, c.omega_b, c.h, c.ns, c.sigma8,
+                           self.threads, ic_mode=self.ic_mode, **fx)
+TypeError: linear_field() got an unexpected keyword argument 'ic_mode'
+Traceback (most recent call last):
+  File "/Users/elijahcavan/code/personal/cosmology-sims/paper/mem_probe.py", line 31, in <module>
+    _ = sim.delta0
+        ^^^^^^^^^^
+  File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmology_sims/gravity.py", line 106, in delta0
+    self._delta0 = self._linear_field()
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmology_sims/gravity.py", line 116, in _linear_field
+    d = _core.linear_field(self.n, self.box, self.seed, self.smooth, c.omega_m, c.omega_b, c.h, c.ns, c.sigma8,
+                           self.threads, ic_mode=self.ic_mode, **fx)
+TypeError: linear_field() got an unexpected keyword argument 'ic_mode'
+17:48:10 start pm 64 r2 load { 11.75 13.29 11.61 }
+Traceback (most recent call last):
+  File "/Users/elijahcavan/code/personal/cosmology-sims/paper/mem_probe.py", line 31, in <module>
+    _ = sim.delta0
+        ^^^^^^^^^^
+  File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmology_sims/gravity.py", line 106, in delta0
+    self._delta0 = self._linear_field()
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmology_sims/gravity.py", line 116, in _linear_field
+    d = _core.linear_field(self.n, self.box, self.seed, self.smooth, c.omega_m, c.omega_b, c.h, c.ns, c.sigma8,
+                           self.threads, ic_mode=self.ic_mode, **fx)
+TypeError: linear_field() got an unexpected keyword argument 'ic_mode'
+17:48:11 start pm 128 r2 load { 11.75 13.29 11.61 }
+Traceback (most recent call last):
+  File "/Users/elijahcavan/code/personal/cosmology-sims/paper/mem_probe.py", line 31, in <module>
+    _ = sim.delta0
+        ^^^^^^^^^^
+  File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmology_sims/gravity.py", line 106, in delta0
+    self._delta0 = self._linear_field()
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmology_sims/gravity.py", line 116, in _linear_field
+    d = _core.linear_field(self.n, self.box, self.seed, self.smooth, c.omega_m, c.omega_b, c.h, c.ns, c.sigma8,
+                           self.threads, ic_mode=self.ic_mode, **fx)
+TypeError: linear_field() got an unexpected keyword argument 'ic_mode'
+17:48:11 start pm 256 r2 load { 11.75 13.29 11.61 }
+Traceback (most recent call last):
+  File "/Users/elijahcavan/code/personal/cosmology-sims/paper/mem_probe.py", line 31, in <module>
+    _ = sim.delta0
+        ^^^^^^^^^^
+  File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmology_sims/gravity.py", line 106, in delta0
+    self._delta0 = self._linear_field()
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmology_sims/gravity.py", line 116, in _linear_field
+    d = _core.linear_field(self.n, self.box, self.seed, self.smooth, c.omega_m, c.omega_b, c.h, c.ns, c.sigma8,
+                           self.threads, ic_mode=self.ic_mode, **fx)
+TypeError: linear_field() got an unexpected keyword argument 'ic_mode'
+17:48:11 start cola 64 r2 load { 11.75 13.29 11.61 }
+Traceback (most recent call last):
+  File "/Users/elijahcavan/code/personal/cosmology-sims/paper/mem_probe.py", line 31, in <module>
+    _ = sim.delta0
+        ^^^^^^^^^^
+  File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmology_sims/gravity.py", line 106, in delta0
+    self._delta0 = self._linear_field()
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmology_sims/gravity.py", line 116, in _linear_field
+    d = _core.linear_field(self.n, self.box, self.seed, self.smooth, c.omega_m, c.omega_b, c.h, c.ns, c.sigma8,
+                           self.threads, ic_mode=self.ic_mode, **fx)
+TypeError: linear_field() got an unexpected keyword argument 'ic_mode'
+17:48:11 start cola 128 r2 load { 11.75 13.29 11.61 }
+Traceback (most recent call last):
+  File "/Users/elijahcavan/code/personal/cosmology-sims/paper/mem_probe.py", line 31, in <module>
+    _ = sim.delta0
+        ^^^^^^^^^^
+  File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmology_sims/gravity.py", line 106, in delta0
+    self._delta0 = self._linear_field()
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmology_sims/gravity.py", line 116, in _linear_field
+    d = _core.linear_field(self.n, self.box, self.seed, self.smooth, c.omega_m, c.omega_b, c.h, c.ns, c.sigma8,
+                           self.threads, ic_mode=self.ic_mode, **fx)
+TypeError: linear_field() got an unexpected keyword argument 'ic_mode'
+17:48:11 start cola 256 r2 load { 11.75 13.29 11.61 }
+Traceback (most recent call last):
+  File "/Users/elijahcavan/code/personal/cosmology-sims/paper/mem_probe.py", line 31, in <module>
+    _ = sim.delta0
+        ^^^^^^^^^^
+  File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmology_sims/gravity.py", line 106, in delta0
+    self._delta0 = self._linear_field()
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmology_sims/gravity.py", line 116, in _linear_field
+    d = _core.linear_field(self.n, self.box, self.seed, self.smooth, c.omega_m, c.omega_b, c.h, c.ns, c.sigma8,
+                           self.threads, ic_mode=self.ic_mode, **fx)
+TypeError: linear_field() got an unexpected keyword argument 'ic_mode'
+Traceback (most recent call last):
+  File "/Users/elijahcavan/code/personal/cosmology-sims/paper/mem_probe.py", line 31, in <module>
+    _ = sim.delta0
+        ^^^^^^^^^^
+  File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmology_sims/gravity.py", line 106, in delta0
+    self._delta0 = self._linear_field()
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmology_sims/gravity.py", line 116, in _linear_field
+    d = _core.linear_field(self.n, self.box, self.seed, self.smooth, c.omega_m, c.omega_b, c.h, c.ns, c.sigma8,
+                           self.threads, ic_mode=self.ic_mode, **fx)
+TypeError: linear_field() got an unexpected keyword argument 'ic_mode'
+17:48:27 start pm 64 r3 load { 11.78 13.21 11.61 }
+Traceback (most recent call last):
+  File "/Users/elijahcavan/code/personal/cosmology-sims/paper/mem_probe.py", line 31, in <module>
+    _ = sim.delta0
+        ^^^^^^^^^^
+  File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmology_sims/gravity.py", line 106, in delta0
+    self._delta0 = self._linear_field()
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmology_sims/gravity.py", line 116, in _linear_field
+    d = _core.linear_field(self.n, self.box, self.seed, self.smooth, c.omega_m, c.omega_b, c.h, c.ns, c.sigma8,
+                           self.threads, ic_mode=self.ic_mode, **fx)
+TypeError: linear_field() got an unexpected keyword argument 'ic_mode'
+17:48:28 start pm 128 r3 load { 11.78 13.21 11.61 }
+Traceback (most recent call last):
+  File "/Users/elijahcavan/code/personal/cosmology-sims/paper/mem_probe.py", line 31, in <module>
+    _ = sim.delta0
+        ^^^^^^^^^^
+  File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmology_sims/gravity.py", line 106, in delta0
+    self._delta0 = self._linear_field()
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmology_sims/gravity.py", line 116, in _linear_field
+    d = _core.linear_field(self.n, self.box, self.seed, self.smooth, c.omega_m, c.omega_b, c.h, c.ns, c.sigma8,
+                           self.threads, ic_mode=self.ic_mode, **fx)
+TypeError: linear_field() got an unexpected keyword argument 'ic_mode'
+17:48:28 start pm 256 r3 load { 11.78 13.21 11.61 }
+Traceback (most recent call last):
+  File "/Users/elijahcavan/code/personal/cosmology-sims/paper/mem_probe.py", line 31, in <module>
+    _ = sim.delta0
+        ^^^^^^^^^^
+  File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmology_sims/gravity.py", line 106, in delta0
+    self._delta0 = self._linear_field()
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmology_sims/gravity.py", line 116, in _linear_field
+    d = _core.linear_field(self.n, self.box, self.seed, self.smooth, c.omega_m, c.omega_b, c.h, c.ns, c.sigma8,
+                           self.threads, ic_mode=self.ic_mode, **fx)
+TypeError: linear_field() got an unexpected keyword argument 'ic_mode'
+17:48:28 start cola 64 r3 load { 11.78 13.21 11.61 }
+Traceback (most recent call last):
+  File "/Users/elijahcavan/code/personal/cosmology-sims/paper/mem_probe.py", line 31, in <module>
+    _ = sim.delta0
+        ^^^^^^^^^^
+  File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmology_sims/gravity.py", line 106, in delta0
+    self._delta0 = self._linear_field()
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmology_sims/gravity.py", line 116, in _linear_field
+    d = _core.linear_field(self.n, self.box, self.seed, self.smooth, c.omega_m, c.omega_b, c.h, c.ns, c.sigma8,
+                           self.threads, ic_mode=self.ic_mode, **fx)
+TypeError: linear_field() got an unexpected keyword argument 'ic_mode'
+17:48:28 start cola 128 r3 load { 11.78 13.21 11.61 }
+Traceback (most recent call last):
+  File "/Users/elijahcavan/code/personal/cosmology-sims/paper/mem_probe.py", line 31, in <module>
+    _ = sim.delta0
+        ^^^^^^^^^^
+  File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmology_sims/gravity.py", line 106, in delta0
+    self._delta0 = self._linear_field()
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmology_sims/gravity.py", line 116, in _linear_field
+    d = _core.linear_field(self.n, self.box, self.seed, self.smooth, c.omega_m, c.omega_b, c.h, c.ns, c.sigma8,
+                           self.threads, ic_mode=self.ic_mode, **fx)
+TypeError: linear_field() got an unexpected keyword argument 'ic_mode'
+17:48:28 start cola 256 r3 load { 11.78 13.21 11.61 }
+Traceback (most recent call last):
+  File "/Users/elijahcavan/code/personal/cosmology-sims/paper/mem_probe.py", line 31, in <module>
+    _ = sim.delta0
+        ^^^^^^^^^^
+  File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmology_sims/gravity.py", line 106, in delta0
+    self._delta0 = self._linear_field()
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmology_sims/gravity.py", line 116, in _linear_field
+    d = _core.linear_field(self.n, self.box, self.seed, self.smooth, c.omega_m, c.omega_b, c.h, c.ns, c.sigma8,
+                           self.threads, ic_mode=self.ic_mode, **fx)
+TypeError: linear_field() got an unexpected keyword argument 'ic_mode'
+Traceback (most recent call last):
+  File "/Users/elijahcavan/code/personal/cosmology-sims/paper/mem_probe.py", line 31, in <module>
+    _ = sim.delta0
+        ^^^^^^^^^^
+  File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmology_sims/gravity.py", line 106, in delta0
+    self._delta0 = self._linear_field()
+                   ~~~~~~~~~~~~~~~~~~^^
+  File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmology_sims/gravity.py", line 116, in _linear_field
+    d = _core.linear_field(self.n, self.box, self.seed, self.smooth, c.omega_m, c.omega_b, c.h, c.ns, c.sigma8,
+                           self.threads, ic_mode=self.ic_mode, **fx)
+TypeError: linear_field() got an unexpected keyword argument 'ic_mode'
+17:48:43 DONE

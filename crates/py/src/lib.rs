@@ -6,7 +6,7 @@ use bgcore::{Cosmo, DarkEnergy};
 use fields::pm_coupling::run_with_pm;
 use fields::symmetron::{DensityBracket, Model, Symmetron};
 use gravity::cosmo::Background as PmBackground;
-use gravity::ics::{linear_field as lin_field, transfer_eh_nowiggle, LinearSpectrum};
+use gravity::ics::{transfer_eh_nowiggle, LinearSpectrum};
 use gravity::pm::{Pm, PmSchedule};
 use numpy::{PyArray1, PyArray2, PyArray3, PyArrayMethods, PyReadonlyArray1, PyReadonlyArray3, PyUntypedArrayMethods};
 use pyo3::exceptions::PyValueError;
@@ -87,38 +87,59 @@ fn contiguous<T: numpy::Element + Clone, D: numpy::ndarray::Dimension>(a: &numpy
     a.as_slice().map(|s| s.to_vec()).map_err(|_| PyValueError::new_err(format!("{what} must be C-contiguous")))
 }
 
-/// Gaussian linear density contrast today on an n^3 grid (gravity::ics; same draws as make_density.py).
+fn ic_mode(s: &str) -> PyResult<gravity::ics::IcMode> {
+    match s {
+        "legacy" => Ok(gravity::ics::IcMode::Legacy),
+        "fourier" => Ok(gravity::ics::IcMode::Fourier),
+        _ => Err(PyValueError::new_err("ic_mode must be 'legacy' or 'fourier'")),
+    }
+}
+
+/// Gaussian linear density contrast today on an n^3 grid (gravity::ics). ic_mode "legacy" (default here): real-space
+/// white noise, the same draws as make_density.py and every result up to v2.1.4; "fourier": each Fourier mode from a
+/// generator keyed on (seed, k), the same large-scale modes at any n.
 #[pyfunction]
-#[pyo3(signature = (n, boxl, seed, smooth=0.0, om=0.315, ob=0.049, h=0.674, ns=0.965, sigma8=0.811, threads=4, fixed=false))]
+#[pyo3(signature = (n, boxl, seed, smooth=0.0, om=0.315, ob=0.049, h=0.674, ns=0.965, sigma8=0.811, threads=4, fixed=false,
+                    ic_mode="legacy"))]
 #[allow(clippy::too_many_arguments)]
 fn linear_field<'py>(py: Python<'py>, n: usize, boxl: f64, seed: u64, smooth: f64, om: f64, ob: f64, h: f64, ns: f64,
-                     sigma8: f64, threads: usize, fixed: bool) -> PyResult<Bound<'py, PyArray3<f64>>> {
+                     sigma8: f64, threads: usize, fixed: bool, ic_mode: &str) -> PyResult<Bound<'py, PyArray3<f64>>> {
     if !n.is_power_of_two() {
         return Err(PyValueError::new_err("n must be a power of two"));
     }
+    let mode = self::ic_mode(ic_mode)?;
     let s = spec(om, ob, h, ns, sigma8);
-    let g = if fixed {
-        let amp = s.amplitude();
-        let pk = |k: f64| amp * k.powf(s.ns) * transfer_eh_nowiggle(k, s.om, s.ob, s.h).powi(2);
-        py.detach(|| gravity::ics::linear_field_opts(n, boxl, seed, smooth, pk, threads, true))
-    } else {
-        py.detach(|| lin_field(n, boxl, seed, smooth, &s, threads)).0
-    };
+    let amp = s.amplitude();
+    let pk = |k: f64| amp * k.powf(s.ns) * transfer_eh_nowiggle(k, s.om, s.ob, s.h).powi(2);
+    let g = py.detach(|| gravity::ics::linear_field_mode(n, boxl, seed, smooth, pk, threads, fixed, mode));
     PyArray1::from_vec(py, g).reshape([n, n, n])
+}
+
+/// The unit Fourier noise u(k) of ic_mode "fourier" on the n^3 grid (fft layout, complex128), before the n^(3/2) and P(k)
+/// scaling. A mode's value depends only on (seed, kx, ky, kz), not on n (tests/test_ics_fourier.py).
+#[pyfunction]
+fn fourier_noise<'py>(py: Python<'py>, n: usize, seed: u64) -> PyResult<Bound<'py, PyArray3<numpy::Complex64>>> {
+    if n < 2 || n % 2 != 0 {
+        return Err(PyValueError::new_err("n must be even"));
+    }
+    let w: Vec<numpy::Complex64> =
+        py.detach(|| gravity::ics::fourier_unit_noise(n, seed)).iter().map(|c| numpy::Complex64::new(c.re, c.im)).collect();
+    PyArray1::from_vec(py, w).reshape([n, n, n])
 }
 
 /// Gaussian linear density contrast today from a tabulated P(k) (k in h/Mpc, P in (Mpc/h)^3; interpolated in
 /// ln k - ln P). Same white noise per seed as `linear_field`.
 #[pyfunction]
-#[pyo3(signature = (n, boxl, seed, k, p, smooth=0.0, threads=4, fixed=false))]
+#[pyo3(signature = (n, boxl, seed, k, p, smooth=0.0, threads=4, fixed=false, ic_mode="legacy"))]
 #[allow(clippy::too_many_arguments)]
 fn linear_field_table<'py>(py: Python<'py>, n: usize, boxl: f64, seed: u64, k: Vec<f64>, p: Vec<f64>, smooth: f64,
-                           threads: usize, fixed: bool) -> PyResult<Bound<'py, PyArray3<f64>>> {
+                           threads: usize, fixed: bool, ic_mode: &str) -> PyResult<Bound<'py, PyArray3<f64>>> {
     if !n.is_power_of_two() {
         return Err(PyValueError::new_err("n must be a power of two"));
     }
+    let mode = self::ic_mode(ic_mode)?;
     let t = gravity::ics::TabulatedPk::new(&k, &p).map_err(PyValueError::new_err)?;
-    let g = py.detach(|| gravity::ics::linear_field_opts(n, boxl, seed, smooth, |kk| t.pk(kk), threads, fixed));
+    let g = py.detach(|| gravity::ics::linear_field_mode(n, boxl, seed, smooth, |kk| t.pk(kk), threads, fixed, mode));
     PyArray1::from_vec(py, g).reshape([n, n, n])
 }
 
@@ -247,22 +268,23 @@ impl PyPm {
     fn new(py: Python<'_>, delta0: PyReadonlyArray3<f64>, boxl: f64, om: f64, a_init: f64, threads: usize, deconv: i32, lpt: u8,
            e_fn: Option<Py<PyAny>>, m_fn: Option<Py<PyAny>>, cola: bool) -> PyResult<Self> {
         let np = delta0.shape()[0];
-        let d = contiguous(&delta0, "delta0")?;
+        // borrow the numpy grid instead of copying it (v2.2: saves 8 bytes per particle at start-up)
+        let d: &[f64] = delta0.as_slice().map_err(|_| PyValueError::new_err("delta0 must be C-contiguous"))?;
         let bg = pm_background(om, e_fn, m_fn);
         if cola {
             if lpt != 1 && lpt != 2 {
                 return Err(PyValueError::new_err("lpt must be 1 or 2"));
             }
             let inner = if bg.ext.is_some() {
-                Pm::cola_start(np, np, boxl, bg, &d, a_init, threads, deconv, lpt)
+                Pm::cola_start(np, np, boxl, bg, d, a_init, threads, deconv, lpt)
             } else {
-                py.detach(|| Pm::cola_start(np, np, boxl, bg, &d, a_init, threads, deconv, lpt))
+                py.detach(|| Pm::cola_start(np, np, boxl, bg, d, a_init, threads, deconv, lpt))
             };
             return Ok(PyPm { inner, fofr: None, ndgp: None, hook_state: None });
         }
         let inner = match lpt {
-            1 => py.detach(|| Pm::zeldovich(np, np, boxl, bg, &d, a_init, threads, deconv)),
-            2 => py.detach(|| Pm::lpt2(np, np, boxl, bg, &d, a_init, threads, deconv)),
+            1 => py.detach(|| Pm::zeldovich(np, np, boxl, bg, d, a_init, threads, deconv)),
+            2 => py.detach(|| Pm::lpt2(np, np, boxl, bg, d, a_init, threads, deconv)),
             _ => return Err(PyValueError::new_err("lpt must be 1 (Zel'dovich) or 2 (2LPT)")),
         };
         Ok(PyPm { inner, fofr: None, ndgp: None, hook_state: None })
@@ -781,6 +803,7 @@ fn _core(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(growth2, m)?)?;
     m.add_function(wrap_pyfunction!(mg_linear_growth, m)?)?;
     m.add_function(wrap_pyfunction!(growth_path, m)?)?;
+    m.add_function(wrap_pyfunction!(fourier_noise, m)?)?;
     m.add_function(wrap_pyfunction!(power_spectrum, m)?)?;
     m.add_function(wrap_pyfunction!(measure, m)?)?;
     m.add_function(wrap_pyfunction!(fof, m)?)?;

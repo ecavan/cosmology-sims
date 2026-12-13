@@ -97,8 +97,11 @@ def test_missing_emcee_names_the_pip_command(monkeypatch):
 
 
 def test_memory_estimate_measured_kinds():
-    # peak RSS [GB] measured on macOS (M4 Pro, 8 threads), paper/fig6_timing.csv, 2026-12-12; mean of 3 repeats
-    measured = {("cola", 64): 0.0802, ("cola", 128): 0.4164, ("cola", 256): 3.1177, ("cola", 512): 23.2863,
+    # peak RSS [GB] measured on macOS (M4 Pro, 8 threads), mean of 3 repeats. gravity and cola: the run itself after the
+    # v2.2 memory changes (paper/mem_probe.py, paper/logs/item3/after2.jsonl, 2026-12-13); fofr, ndgp: 2.1.4 runs
+    # including the power spectrum (paper/fig6_timing.csv, 2026-12-12), not remeasured
+    measured = {("gravity", 64): 0.0556, ("gravity", 128): 0.2244, ("gravity", 256): 1.5749,
+                ("cola", 64): 0.0629, ("cola", 128): 0.2831, ("cola", 256): 2.0446,
                 ("fofr", 128): 0.4141, ("ndgp", 128): 0.4925}
     for (kind, n), gb in measured.items():
         est = cs.memory_estimate(kind, n, quiet=True) / 1e9

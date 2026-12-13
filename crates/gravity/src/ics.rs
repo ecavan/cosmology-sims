@@ -86,9 +86,91 @@ pub fn linear_field_with<P: Fn(f64) -> f64>(n: usize, boxl: f64, seed: u64, smoo
 /// its phase, so each mode's power is the ensemble mean ("fixed" initial conditions, Angulo & Pontzen 2016, MNRAS 462,
 /// L1, arXiv:1603.05253). The pair partner of a run is the same field with the sign flipped (all phases + pi).
 pub fn linear_field_opts<P: Fn(f64) -> f64>(n: usize, boxl: f64, seed: u64, smooth: f64, pk: P, threads: usize, fixed: bool) -> Vec<f64> {
-    let mut g = NumpyNormal::new(seed);
-    let mut d: Vec<C> = (0..n * n * n).map(|_| C::new(g.standard_normal(), 0.0)).collect();
-    fft3(&mut d, n, false, threads);
+    linear_field_mode(n, boxl, seed, smooth, pk, threads, fixed, IcMode::Legacy)
+}
+
+/// How the white noise of the initial conditions is drawn.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum IcMode {
+    /// Real-space white noise cell by cell (numpy's default_rng stream), then a Fourier transform: the field depends on
+    /// n, so the same seed at two resolutions gives two different universes. Every result up to v2.1.4 used this.
+    Legacy,
+    /// Each Fourier mode drawn on its own from a counter-based generator keyed on (seed, kx, ky, kz) as signed
+    /// integers (`fourier_noise`), so a mode's value does not depend on n: the same seed at two resolutions shares all
+    /// modes below the coarser Nyquist frequency (as in N-GenIC and monofonIC).
+    Fourier,
+}
+
+/// splitmix64 finaliser (Steele, Lea & Flood 2014): a bijective 64-bit mix.
+#[inline]
+fn mix64(mut z: u64) -> u64 {
+    z = (z ^ (z >> 30)).wrapping_mul(0xbf58476d1ce4e5b9);
+    z = (z ^ (z >> 27)).wrapping_mul(0x94d049bb133111eb);
+    z ^ (z >> 31)
+}
+
+/// Unit complex Gaussian u(k) for the signed integer wavevector (kx, ky, kz) and seed: E|u|^2 = 1, real and imaginary
+/// parts independent N(0, 1/2) (Box-Muller from two uniforms of a counter-based hash). Depends only on its arguments.
+pub fn mode_noise(seed: u64, kx: i64, ky: i64, kz: i64) -> C {
+    let mut h = mix64(seed ^ 0x6a09e667f3bcc909);
+    for (v, c) in [(kx, 0x9e3779b97f4a7c15u64), (ky, 0xc2b2ae3d27d4eb4f), (kz, 0x165667b19e3779f9)] {
+        h = mix64(h ^ (v as u64).wrapping_mul(c));
+    }
+    let (b1, b2) = (mix64(h ^ 0x243f6a8885a308d3), mix64(h ^ 0x13198a2e03707344));
+    let u1 = ((b1 >> 11) as f64 + 0.5) * (1.0 / (1u64 << 53) as f64); // in (0, 1)
+    let u2 = ((b2 >> 11) as f64 + 0.5) * (1.0 / (1u64 << 53) as f64);
+    let r = (-u1.ln()).sqrt(); // sqrt(-2 ln u1) / sqrt(2)
+    let t = 2.0 * PI * u2;
+    C::new(r * t.cos(), r * t.sin())
+}
+
+/// Fourier-space white noise on the n^3 grid (layout as fft3's output): w_k = n^(3/2) u(k), the same per-mode variance
+/// as the transform of unit real-space white noise. Hermitian: only the half kz > 0, or kz = 0 and ky > 0, or
+/// kz = ky = 0 and kx > 0 is drawn, and w(-k) = conj w(k), so the field is real. The k = 0 mode and every mode with a
+/// component on a Nyquist plane (|k_i| = n/2, which has no distinct partner -k on the grid) are set to zero.
+pub fn fourier_noise(n: usize, seed: u64) -> Vec<C> {
+    let amp = (n as f64).powf(1.5);
+    let mut d = fourier_unit_noise(n, seed);
+    d.iter_mut().for_each(|v| *v = v.scale(amp));
+    d
+}
+
+/// The unit noise u(k) of `fourier_noise` (E|u|^2 = 1 on the drawn modes, zero on k = 0 and the Nyquist planes), before
+/// the n^(3/2) scaling: the value at a mode is bitwise the same for every n.
+pub fn fourier_unit_noise(n: usize, seed: u64) -> Vec<C> {
+    assert!(n >= 2 && n % 2 == 0, "fourier_noise needs an even n");
+    let half = (n / 2) as i64;
+    let s = |i: usize| if (i as i64) <= half { i as i64 } else { i as i64 - n as i64 };
+    let mut d = vec![C::default(); n * n * n];
+    for z in 0..n {
+        for y in 0..n {
+            for x in 0..n {
+                let (kx, ky, kz) = (s(x), s(y), s(z));
+                if kx == half || ky == half || kz == half || (kx == 0 && ky == 0 && kz == 0) {
+                    continue;
+                }
+                let upper = kz > 0 || (kz == 0 && (ky > 0 || (ky == 0 && kx > 0)));
+                let u = if upper { mode_noise(seed, kx, ky, kz) } else { mode_noise(seed, -kx, -ky, -kz).conj() };
+                d[(z * n + y) * n + x] = u;
+            }
+        }
+    }
+    d
+}
+
+/// As `linear_field_opts`, with the noise drawn per `mode` (`IcMode::Legacy` is `linear_field_opts` exactly).
+#[allow(clippy::too_many_arguments)]
+pub fn linear_field_mode<P: Fn(f64) -> f64>(n: usize, boxl: f64, seed: u64, smooth: f64, pk: P, threads: usize, fixed: bool,
+                                           mode: IcMode) -> Vec<f64> {
+    let mut d: Vec<C> = match mode {
+        IcMode::Legacy => {
+            let mut g = NumpyNormal::new(seed);
+            let mut d: Vec<C> = (0..n * n * n).map(|_| C::new(g.standard_normal(), 0.0)).collect();
+            fft3(&mut d, n, false, threads);
+            d
+        }
+        IcMode::Fourier => fourier_noise(n, seed),
+    };
     if fixed {
         let m = ((n * n * n) as f64).sqrt();
         for v in d.iter_mut() {

@@ -1,0 +1,19 @@
+17:51:05 start pm 64 r1 load { 5.62 9.99 10.55 }
+17:51:09 start pm 128 r1 load { 5.41 9.87 10.51 }
+17:51:37 start pm 256 r1 load { 5.67 9.51 10.35 }
+17:55:57 start cola 64 r1 load { 7.50 8.39 9.63 }
+17:55:57 start cola 128 r1 load { 7.50 8.39 9.63 }
+17:56:00 start cola 256 r1 load { 7.50 8.39 9.63 }
+17:56:51 start pm 64 r2 load { 8.00 8.39 9.55 }
+17:56:56 start pm 128 r2 load { 9.55 8.70 9.65 }
+17:57:30 start pm 256 r2 load { 8.59 8.54 9.56 }
+18:02:00 start cola 64 r2 load { 11.10 9.33 9.60 }
+18:02:00 start cola 128 r2 load { 11.10 9.33 9.60 }
+18:02:04 start cola 256 r2 load { 11.89 9.52 9.66 }
+18:02:55 start pm 64 r3 load { 19.38 12.04 10.59 }
+18:02:59 start pm 128 r3 load { 18.63 12.00 10.59 }
+18:03:32 start pm 256 r3 load { 14.87 11.76 10.55 }
+18:08:20 start cola 64 r3 load { 14.33 11.88 10.82 }
+18:08:21 start cola 128 r3 load { 14.33 11.88 10.82 }
+18:08:25 start cola 256 r3 load { 13.98 11.85 10.81 }
+18:09:23 DONE

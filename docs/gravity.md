@@ -46,6 +46,24 @@ and start-time convergence under 1.1 %; checkpoint resume bit for bit.
 Command line: `pm --glin FILE --np 256 --box 256 --steps 200 --outs 0.25,0.5,1`, `linfield --n 256 --box 256 --seed 1
 --out FILE`.
 
+## Initial conditions across resolutions (`ic_mode`, v2.2)
+
+`Gravity(..., ic_mode="fourier")`, the default from v2.2, draws each Fourier mode of the white noise on its own from a
+counter-based generator keyed on (seed, kx, ky, kz) as signed integers, as N-GenIC and monofonIC do.
+- **Same large-scale modes at any n:** a mode's value does not depend on n, so the same seed and box at two
+  resolutions share every mode below the coarser Nyquist frequency. A Gadget export of either run starts from the same
+  large-scale universe.
+- **Hermitian symmetry:** only half the modes are drawn and the rest set to their conjugates, so the field is real.
+- **Zeroed modes:** the k = 0 mode and every mode on a Nyquist plane are zero. Those modes have no distinct partner on
+  the grid.
+- **Fixed and paired starts** work as before.
+
+`ic_mode="legacy"` draws real-space white noise cell by cell, as every version up to 2.1.4 did. The field then depends
+on n: seed 1 at 256³ and at 512³ are different universes. Use it to reproduce earlier results bit for bit. Checkpoints
+from before v2.2 resume in legacy mode. `cs._core.linear_field` keeps "legacy" as its default.
+
+Tests: `tests/test_ics_fourier.py`, STATUS.md I1.
+
 ## Force deconvolution
 
 `deconv=2` (default) divides the Green's function by W² = Π sinc⁶(k_i h/2), the TSC deposit and interpolation

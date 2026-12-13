@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import zipfile
 import math
 import os
 import sys
@@ -63,15 +64,23 @@ class Gravity:
     lpt: 1 = Zel'dovich start, 2 = second-order LPT (LCDM only).
     method: "pm", or "cola" (Tassev, Zaldarriaga & Eisenstein 2013; about 20 steps suffice).
     fixed, paired: fixed-amplitude and phase-flipped starts (Angulo & Pontzen 2016); see `run_paired`.
+    ic_mode: how the initial white noise is drawn. "fourier" (default from v2.2): each Fourier mode from a generator
+        keyed on (seed, kx, ky, kz), so the same seed gives the same large-scale modes at any n (and in a Gadget export);
+        modes on the Nyquist planes are zero. "legacy": real-space white noise cell by cell, as in every version up to
+        2.1.4 (the field then depends on n); use it to reproduce earlier results bit for bit.
     mg: G_eff(k, a) / G without screening: None, ("yukawa", beta, mu), ("fr", m), ("hs", fr0), a callable f(k, a)
         or ("table", k, a, G). See cosmology_sims.modified_gravity.
     """
 
     def __init__(self, cosmo, n: int = 128, box: float = 256.0, seed: int = 1, a_init: float = 0.02,
                  steps: int = 200, deconv: int = 2, smooth: float = 0.0, threads: int | None = None,
-                 lpt: int = 1, mg=None, fixed: bool = False, paired: bool = False, method: str = "pm"):
+                 lpt: int = 1, mg=None, fixed: bool = False, paired: bool = False, method: str = "pm",
+                 ic_mode: str = "fourier"):
         if method not in ("pm", "cola"):
             raise ValueError("method is 'pm' or 'cola'")
+        if ic_mode not in ("fourier", "legacy"):
+            raise ValueError("ic_mode is 'fourier' or 'legacy'")
+        self.ic_mode = ic_mode
         self.method = method
         self._bg = cosmo.pm_background()
         if self._bg is not None and lpt != 1:
@@ -102,10 +111,10 @@ class Gravity:
         fx = {"fixed": True} if self.fixed else {}
         if c.pk_table is not None:
             d = _core.linear_field_table(self.n, self.box, self.seed, list(c.pk_table[0]), list(c.pk_table[1]),
-                                         self.smooth, self.threads, **fx)
+                                         self.smooth, self.threads, ic_mode=self.ic_mode, **fx)
         else:
             d = _core.linear_field(self.n, self.box, self.seed, self.smooth, c.omega_m, c.omega_b, c.h, c.ns, c.sigma8,
-                                   self.threads, **fx)
+                                   self.threads, ic_mode=self.ic_mode, **fx)
         return -d if self.paired else d
 
     @property
@@ -113,7 +122,8 @@ class Gravity:
         mg = "custom" if _is_custom_mg(self.mg) else self.mg
         return {"kind": "gravity", "class": type(self).__name__, "n": self.n, "box": self.box, "seed": self.seed,
                 "a_init": self.a_init, "steps": self.steps, "deconv": self.deconv, "smooth": self.smooth, "lpt": self.lpt,
-                "mg": mg, "fixed": self.fixed, "paired": self.paired, "method": self.method, "a": self.a, "cosmology": self.cosmo.to_dict()}
+                "mg": mg, "fixed": self.fixed, "paired": self.paired, "method": self.method, "ic_mode": self.ic_mode,
+                "a": self.a, "cosmology": self.cosmo.to_dict()}
 
     def _bg_args(self):
         return {} if self._bg is None else {"e_fn": self._bg[0], "m_fn": self._bg[1]}
@@ -135,6 +145,9 @@ class Gravity:
             self._pm = _core.Pm(self.delta0, self.box, self.cosmo.omega_m, self.a_init, self.threads, self.deconv, self.lpt,
                                 **self._bg_args(), **cola)
             self._attach(self._pm)
+            # the particles now hold the initial conditions: free the n^3 float64 grid for the rest of the run
+            # (v2.2; `delta0` regenerates it, identically, if asked for again, e.g. by Symmetron)
+            self._delta0 = None
         return self._pm
 
     @property
@@ -189,16 +202,26 @@ class Gravity:
         d = Path(directory)
         d.mkdir(parents=True, exist_ok=True)
         pm = self.pm
-        arrays = {"x": pm.positions(), "p": pm.raw_momenta(), "g": pm.forces(), "a": pm.a, "done": self._done,
-                  "settings": json.dumps(self.settings, default=float), "version": _core.__version__}
-        cs_ = pm.cola_state()
-        if cs_ is not None:
-            arrays["psi1"], arrays["psi2"] = np.asarray(cs_[0]), np.asarray(cs_[1])
+        # the same .npz as np.savez, written one array at a time so only one copy of a particle array exists in Python
+        # at once (v2.2; before, positions, momenta and forces were all copied out together)
+        small = {"a": pm.a, "done": self._done, "settings": json.dumps(self.settings, default=float),
+                 "version": _core.__version__}
+        getters = [("x", pm.positions), ("p", pm.raw_momenta), ("g", pm.forces)]
+        if pm.cola_state() is not None:
+            getters += [("psi1", lambda: np.asarray(pm.cola_state()[0])), ("psi2", lambda: np.asarray(pm.cola_state()[1]))]
         hs = pm.hook_state()
         if hs is not None:
-            arrays["hook_field"], arrays["hook_a"] = np.asarray(hs[0]), hs[1]
+            small["hook_a"] = hs[1]
+            getters.append(("hook_field", lambda: np.asarray(pm.hook_state()[0])))
+        del hs
         tmp = d / "checkpoint.tmp.npz"
-        np.savez(tmp, **arrays)
+        with zipfile.ZipFile(tmp, "w", zipfile.ZIP_STORED, allowZip64=True) as z:
+            for name, get in getters:
+                with z.open(name + ".npy", "w", force_zip64=True) as fh:
+                    np.lib.format.write_array(fh, np.asanyarray(get()), allow_pickle=False)
+            for name, v in small.items():
+                with z.open(name + ".npy", "w", force_zip64=True) as fh:
+                    np.lib.format.write_array(fh, np.asanyarray(v), allow_pickle=False)
         os.replace(tmp, d / "checkpoint.npz")
         return d / "checkpoint.npz"
 
@@ -226,7 +249,8 @@ class Gravity:
             raise ValueError("this run used a user G_eff(k, a): pass mg=")
         kw = dict(n=st["n"], box=st["box"], seed=st["seed"], a_init=st["a_init"], steps=st["steps"], deconv=st["deconv"],
                   smooth=st["smooth"], threads=threads, lpt=st["lpt"], mg=mg if smg == "custom" else smg,
-                  fixed=st.get("fixed", False), paired=st.get("paired", False), method=st.get("method", "pm"))
+                  fixed=st.get("fixed", False), paired=st.get("paired", False), method=st.get("method", "pm"),
+                  ic_mode=st.get("ic_mode", "legacy"))  # checkpoints before v2.2 have no ic_mode: they were legacy
         sim = klass._from_settings(cosmo, st, kw)
         sim._pm = _core.Pm.from_state(x, pp, g, a, sim.box, cosmo.omega_m, sim.threads, sim.deconv, **sim._bg_args())
         if psi is not None:

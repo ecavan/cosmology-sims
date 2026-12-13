@@ -506,10 +506,21 @@ impl Pm {
     /// p_LPT per particle at a, in f64 (3 per particle).
     fn p_lpt(&self, a: f64) -> Vec<f64> {
         let c = self.cola.as_ref().unwrap();
+        let (c1, c2) = self.p_lpt_coeffs(a);
+        (0..c.psi1.len()).map(|i| Self::p_lpt_at(c, c1, c2, i)).collect()
+    }
+
+    /// The coefficients of p_LPT = c1 psi1 + c2 psi2 at a.
+    fn p_lpt_coeffs(&self, a: f64) -> (f64, f64) {
         let ((d1, f1), (d2, f2)) = self.lpt_growth(a);
         let h = a * a * self.bg.h0 * self.bg.e(a);
-        let (c1, c2) = (h * f1 * d1, h * f2 * d2);
-        (0..c.psi1.len()).map(|i| c1 * c.psi1[i] as f64 + if c.psi2.is_empty() { 0.0 } else { c2 * c.psi2[i] as f64 }).collect()
+        (h * f1 * d1, h * f2 * d2)
+    }
+
+    /// p_LPT of component i (the expression p_lpt evaluates, element by element).
+    #[inline]
+    fn p_lpt_at(c: &Cola, c1: f64, c2: f64, i: usize) -> f64 {
+        c1 * c.psi1[i] as f64 + if c.psi2.is_empty() { 0.0 } else { c2 * c.psi2[i] as f64 }
     }
 
     /// The momenta p = a^2 dx/dt (for COLA: the relative momentum plus p_LPT).
@@ -521,7 +532,9 @@ impl Pm {
         std::borrow::Cow::Owned(self.p.iter().zip(pl).map(|(v, l)| (*v as f64 + l) as f32).collect())
     }
 
-    /// The LPT force at a: g_LPT = a^2 H dp_LPT/da (central difference in a), 3 per particle.
+    /// The LPT force at a: g_LPT = a^2 H dp_LPT/da (central difference in a), 3 per particle. Kept as the reference
+    /// for the element-by-element form in cola_kick (test `cola_kick_matches_g_lpt`).
+    #[cfg(test)]
     fn g_lpt(&self, a: f64) -> Vec<f64> {
         let e = 1e-4;
         let (lo, hi) = (self.p_lpt(a * (1.0 - e)), self.p_lpt(a * (1.0 + e)));
@@ -534,9 +547,15 @@ impl Pm {
     fn cola_kick(&mut self, a0: f64, a1: f64) {
         let bg = self.bg;
         let k = simpson(|a| 1.0 / (a * a * bg.h0 * bg.e(a)), a0, a1);
-        let gl = self.g_lpt(self.a);
+        // g_LPT element by element (the arithmetic of g_lpt, in the same order, so bitwise identical), instead of three
+        // temporary arrays of 3 f64 per particle (v2.2: the COLA step's memory peak)
+        let (a, e) = (self.a, 1e-4);
+        let ((l1, l2), (h1, h2)) = (self.p_lpt_coeffs(a * (1.0 - e)), self.p_lpt_coeffs(a * (1.0 + e)));
+        let cg = a * a * self.bg.h0 * self.bg.e(a) / (2.0 * a * e);
+        let c = self.cola.as_ref().unwrap();
         for (i, (p, g)) in self.p.iter_mut().zip(&self.g).enumerate() {
-            *p = (*p as f64 + k * (*g as f64 - gl[i])) as f32;
+            let gl = cg * (Self::p_lpt_at(c, h1, h2, i) - Self::p_lpt_at(c, l1, l2, i));
+            *p = (*p as f64 + k * (*g as f64 - gl)) as f32;
         }
     }
 
@@ -578,5 +597,30 @@ pub struct PmSchedule {
 impl PmSchedule {
     pub fn a(&self, j: usize) -> f64 {
         if j >= self.steps { self.a_end } else { self.a0 * (self.a_end / self.a0).powf(j as f64 / self.steps as f64) }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// v2.2: cola_kick computes g_LPT element by element instead of through g_lpt's three temporary arrays. The kick
+    /// must be bitwise identical to the old form p += k (g - g_lpt(a)), with 1LPT and 2LPT starts.
+    #[test]
+    fn cola_kick_matches_g_lpt() {
+        let n = 16;
+        let boxl = 64.0;
+        let delta0: Vec<f64> = (0..n * n * n).map(|f| 0.05 * ((f as f64 * 0.37).sin() + (f as f64 * 0.11).cos())).collect();
+        for lpt in [1u8, 2] {
+            let mut pm = Pm::cola_start(n, n, boxl, Background::lcdm(0.31), &delta0, 0.05, 2, 2, lpt);
+            pm.a = 0.07;
+            pm.compute_force();
+            let (a0, a1) = (0.07, 0.08);
+            let k = simpson(|a| 1.0 / (a * a * pm.bg.h0 * pm.bg.e(a)), a0, a1);
+            let gl = pm.g_lpt(pm.a);
+            let old: Vec<f32> = pm.p.iter().zip(&pm.g).enumerate().map(|(i, (p, g))| (*p as f64 + k * (*g as f64 - gl[i])) as f32).collect();
+            pm.cola_kick(a0, a1);
+            assert!(old.iter().zip(&pm.p).all(|(x, y)| x.to_bits() == y.to_bits()), "lpt {lpt}: kick differs");
+        }
     }
 }

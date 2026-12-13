@@ -2,6 +2,23 @@
 
 Earlier versions: [docs/history.md](docs/history.md) and the GitHub releases. Test records: [STATUS.md](STATUS.md).
 
+## 2.2.0 (unreleased; branch v2.2-dev)
+
+- **Initial conditions per Fourier mode (`ic_mode="fourier"`, now the default for `Gravity`).**
+  - Each mode of the white noise is drawn from a counter-based generator keyed on (seed, kx, ky, kz), so the same seed
+    gives the same large-scale modes at any resolution and in a Gadget export.
+  - Nyquist-plane modes are zero.
+  - **This changes the realisation for a given seed.** Pass `ic_mode="legacy"` to reproduce results from 2.1.4 and
+    earlier bit for bit. Old checkpoints resume in legacy mode.
+  - STATUS I1. One test fails narrowly: I1a at 128³/256³, 1.05e-12 against 1e-12.
+- **Memory.** Removed three copies (STATUS I3):
+  - the start grid is no longer copied into Rust, and is freed after the start;
+  - COLA's per-kick LPT-force arrays are gone;
+  - checkpoints are written one array at a time.
+
+  At 256³ the peak falls by 8 % for PM and 31 % for COLA. `memory_estimate` "gravity" and "cola" are refitted to the
+  new measurements (Apple M4 Pro).
+
 ## 2.1.4 (2026-12-12)
 
 Linear growth with energy exchange between the vacuum and matter (paper one's growth test,

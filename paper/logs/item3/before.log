@@ -1,0 +1,7 @@
+17:20:33 start pm r1 load { 6.18 10.15 9.12 }
+17:25:36 start cola r1 load { 7.50 9.12 8.97 }
+17:26:13 start pm r2 load { 9.44 9.41 9.08 }
+17:31:27 start cola r2 load { 19.44 12.75 10.51 }
+17:32:01 start pm r3 load { 17.22 13.00 10.69 }
+17:37:07 start cola r3 load { 8.99 10.46 10.22 }
+17:37:40 DONE
