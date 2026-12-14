@@ -233,3 +233,20 @@ dev at z = 1 / 0.5 / 0; marks unchanged (0.5 %, 1e-6):
   -0.3 % at z = 0 (onset-like histories) as a stated systematic.
 - The mechanism of the 1 / N_created part is not identified: a fresh R3 point set each step, of a few thousand
   particles, is close to uniform but not exactly, and its sign is negative. Not pursued further.
+
+### Results of S7 and S5b_v
+
+- S7a: PASS (momenta x 1.1 exact; scale 1 bitwise).
+- S7b onset C: dev +0.004 / +0.005 / +0.007 % (z = 1 / 0.5 / 0), PASS. f_true 1.0000 vs f_core 1.0849: for
+  nu = +0.05 the core's IC velocities were 8.5 % too high.
+- S7b flipped C: dev -0.000 / +0.001 / +0.002 %, PASS. f_true 1.0000 vs f_core 1.0217.
+- S5b_v (uniform-G C): 1.069 over k <= 0.2 (1.066 over k <= 0.03; linear 1.067). **FAIL**, as expected.
+- S5b_bc_v (C_BC): 1.187 over k <= 0.2 (1.179 over k <= 0.03; linear 1.181). **FAIL**, as expected, 2.7 % above
+  the mark's upper edge.
+
+Conclusion for ruling 1: with correct initial velocities the simulations follow linear theory at k <= 0.03 to
+0.2 %, for both C and C_BC. Uniform-G C gives +7 %; C_BC, with f(a) rebuilt from Bibiano & Croton's Eqs. 23-25 and
+33, gives +19 %, against their "13 %" (and their Table 2 sigma8 ratio squared, 1.142). The gap is in linear theory
+already (1.181 vs 1.142), not in the N-body code. Their f(a) table is not published; candidate causes are listed
+above (their table's accuracy, their normalisation at z ~ 1100, background details). The earlier S5b_bc PASS
+(1.152) came from the IC error and is withdrawn.
