@@ -2,10 +2,11 @@
 
 First-order sub-horizon system, ' = d/dln a, theta = div v / (aH):
     delta' = -theta - sB psi delta
-    theta' = -(2 + dlnE/dlna + sD psi) theta - 3/2 Om_m(a) g(a) delta
+    theta' = -(2 + dlnE/dlna + sD max(psi, 0)) theta - 3/2 Om_m(a) g(a) delta
     reading A  (local creation):                 sB = 0, sD = 0, g = 1
             B1 (uniform, created with the flow):    sB = 1, sD = 0, g = 1
-            B2 (uniform, created at rest):          sB = 1, sD = 1, g = 1
+            B2 (uniform, created at rest):          sB = 1, sD = 1, g = 1; the drag acts only where psi > 0:
+                removed matter (psi < 0) leaves with the local velocity, i.e. B1 there (ruling 2026-12-14)
             C  (running G, matter conserved):        sB = 0, sD = 0, g = 1 / (1 + int nu dlnE^2)
 Eliminating theta gives the proposal's second-order equations; there psi' appears, and at a switch it is a delta
 function (D' jumps by -dpsi D). Here theta and delta are continuous, so a switch needs no special treatment: the
@@ -91,7 +92,8 @@ def twin(bg):
 
 
 def _g_table(bg, n=20001):
-    """ln a grid and g = 1 / (1 + int_1^a nu dlnE^2); midpoint rule on a grid that contains the cuts."""
+    """ln a grid and g = 1 / (1 + int_1^a nu dlnE^2): this paper's extension of G = G0 / (1 + nu ln E^2) to a
+    nu(a) that changes sign, not a published form (TODO: check against Bibiano & Croton 2016, Stage 1 test 5); midpoint rule on a grid that contains the cuts."""
     x = np.unique(np.concatenate([np.linspace(np.log(A_INIT), 0, n), np.log(bg.cuts)]))
     am = np.exp(0.5 * (x[1:] + x[:-1]))
     w = bg.nu(am) * 2 * bg.dlne(am)
@@ -100,7 +102,7 @@ def _g_table(bg, n=20001):
 
 
 def running_g_on(bg):
-    """C on the exchange background (phenomenological head-to-head): E of bg, matter conserved, g = G/G0."""
+    """STRESS TEST ONLY, not a physical model: C on the exchange background (phenomenological head-to-head): E of bg, matter conserved, g = G/G0."""
     x, g = _g_table(bg)
     return Background(bg.e, bg.om0, lambda a: 1.0 + 0 * np.asarray(a), lambda a: 0 * np.asarray(a), bg.nu, bg.cuts,
                       lambda a: np.interp(np.log(a), x, g), bg.dlne)
@@ -159,12 +161,12 @@ def solve(bg, reading, z):
         ps = float(bg.psi(np.exp(np.clip(x, lo + 1e-9, hi - 1e-9))))   # psi on this segment's side of a switch
         d, th = y
         return [-th - sB * ps * d,
-                -(2 + float(bg.dlne(a)) + sD * ps) * th - 1.5 * float(bg.om_a(a)) * float(bg.g(a)) * d]
+                -(2 + float(bg.dlne(a)) + sD * max(ps, 0.0)) * th - 1.5 * float(bg.om_a(a)) * float(bg.g(a)) * d]
 
     # growing mode with frozen coefficients at a_init: q (q + 2 + L + (sD - sB) psi) = 3/2 Om g, theta = -q delta
     a0 = A_INIT
     ps0, L0, S0 = float(bg.psi(a0)), float(bg.dlne(a0)), 1.5 * float(bg.om_a(a0)) * float(bg.g(a0))
-    b = 2 + L0 + (sD - sB) * ps0
+    b = 2 + L0 + sD * max(ps0, 0.0) - sB * ps0
     q = (-b + np.sqrt(b * b + 4 * S0)) / 2
     y = np.array([a0, -q * a0])
     edges = [xa, *sorted(np.log(c) for c in bg.cuts if A_INIT < c < 1), 0.0]

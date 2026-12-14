@@ -93,3 +93,11 @@ def test_L5_running_g_own_background():
     print("L5", rel(bg.e(a), np.sqrt(e2)), rel(bg.g(a), 1 / (1 + nu * np.log(e2))))
     assert rel(bg.e(a), np.sqrt(e2)) < 1e-6
     assert rel(bg.g(a), 1 / (1 + nu * np.log(e2))) < 1e-6
+
+
+def test_L6_b2_falls_back_to_b1_when_psi_negative():
+    bg = L.onset(0.31, -0.05, np.inf)
+    g1, g2 = L.solve(bg, "B1", Z), L.solve(bg, "B2", Z)
+    for k in ("D", "f_delta", "f_theta"):
+        print("L6", k, rel(getattr(g2, k), getattr(g1, k)))
+        assert rel(getattr(g2, k), getattr(g1, k)) < 1e-10, k
