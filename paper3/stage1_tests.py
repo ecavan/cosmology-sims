@@ -1,0 +1,184 @@
+"""Stage 1 tests S1-S5 (pass marks in STAGE1.md, fixed before running). Usage: stage1_tests.py s1|s3b|s2|s4|s5a|s5b
+Writes out/stage1_<test>.json; prints PASS/FAIL lines."""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+from scipy.optimize import brentq
+
+HERE = Path(__file__).parent
+sys.path.insert(0, str(HERE))
+import linear as L  # noqa: E402
+import sim  # noqa: E402
+import cosmology_sims as cs  # noqa: E402
+from cosmology_sims import halos  # noqa: E402
+
+OUT = HERE / "out"
+OUT.mkdir(exist_ok=True)
+P1 = dict(h=0.6798066036374708, omega_b=0.022215832739135306, omega_bc_star=0.14152664139680046,
+          nu=0.08804406390111266, z1=1.22, z2=2.16)
+res = {}
+
+
+def report(name, ok, **kw):
+    res[name] = dict(pass_=bool(ok), **kw)
+    print(f"{name}: {'PASS' if ok else 'FAIL'} {kw}", flush=True)
+
+
+def onset_bg(nu, z_on=3.0, om_early=0.31):
+    return L.onset(om_early * (1 + z_on) ** (3 * nu), nu, z_on)
+
+
+def s1():
+    bg0 = L.onset(0.31, 0.0, 3.0)                       # nu = 0: m = 1, E = LCDM through the user-E path
+    tw = L.twin(bg0)
+    kw = dict(n=64, box=256.0, steps=50)
+    a = sim.run(bg0, "A", tw, **kw)                      # Cosmology(E=E0, matter=1)
+    a0 = sim.run(bg0, "A", tw, no_matter=True, **kw)     # Cosmology(E=E0)
+    report("S1a", np.array_equal(a["x"], a0["x"]), max_dx=float(np.abs(a["x"] - a0["x"]).max()))
+    bgc = L.running_g_own(tw.om0, lambda x: 0.0 * np.asarray(x, float))
+    c1 = sim.run(bgc, "C", tw, **kw)                     # mg = g(a) = 1
+    c0 = sim.run(bgc, "A", tw, no_matter=True, **kw)     # same E, no mg
+    report("S1b", np.array_equal(c1["x"], c0["x"]) and c1["gravity"].mg is not None,
+           max_dx=float(np.abs(c1["x"] - c0["x"]).max()), g_max_dev=float(np.max(np.abs(bgc.g(np.geomspace(0.02, 1, 50)) - 1))))
+    for r in ("B1", "B2"):
+        b = sim.run(bg0, r, tw, **kw)
+        pb, pa = b["spectra"][0.0][1], a["spectra"][0.0][1]
+        d = float(np.max(np.abs(pb / pa - 1)))
+        report(f"S1c_{r}", d < 1e-6, max_rel_dP=d, bitwise_positions=bool(np.array_equal(b["x"], a["x"])))
+
+
+def s3b():
+    bg = onset_bg(0.05)
+    tw = L.twin(bg)
+    kw = dict(n=64, box=256.0, steps=100)
+    plain = sim.run(tw, "A", tw, mode_twin=True, **kw)
+    ml = sim.run(tw, "A", tw, mode_twin=True, massless_target=bg.m, **kw)
+    n0 = 64**3
+    same_x = np.array_equal(ml["x"][:n0], plain["x"])
+    same_p = np.array_equal(ml["spectra"][0.0][1], plain["spectra"][0.0][1])
+    st = ml["stats"][0.0]
+    report("S3b", same_x and same_p, positions_bitwise=bool(same_x), pk_bitwise=bool(same_p),
+           injected=st["injected"], intended_weight=st["intended_weight"], expected_weight=n0 * float(bg.m(1.0) / bg.m(0.02)))
+
+
+def s2():
+    zs = (1.0, 0.5, 0.0)
+    kw = dict(n=128, box=1000.0, steps=200, z_out=zs, base=cs.Cosmology(omega_m=0.31, sigma8=0.0811))
+    for case, bg in (("onset_nu+0.05", onset_bg(0.05)), ("flipped_P1", L.flipped(**P1))):
+        tw = L.twin(bg)
+        kw["base"] = cs.Cosmology(omega_m=float(tw.om0), sigma8=0.0811)
+        t = sim.run(tw, "A", tw, mode_twin=True, **kw)
+        ft = t["gravity"].pm.growth(sim.A_INIT)[1]
+        gt = L.solve(tw, "A", list(zs) + [1 / sim.A_INIT - 1], start=(sim.A_INIT, ft))
+        bgc = L.running_g_own(tw.om0, bg.nu, bg.cuts)
+        for r, b in (("A", bg), ("B1", bg), ("B2", bg), ("C", bgc)):
+            m = sim.run(b, r, tw, **kw)
+            fm = m["gravity"].pm.growth(sim.A_INIT)[1]
+            gm = L.solve(b, r, list(zs) + [1 / sim.A_INIT - 1], start=(sim.A_INIT, fm))
+            rows = []
+            for i, z in enumerate(zs):
+                exp = ((gm.D[i] / gm.D[-1]) / (gt.D[i] / gt.D[-1])) ** 2
+                got = sim.large_scale_ratio(m["spectra"][z], t["spectra"][z], 0.03)
+                rows.append(dict(z=z, sim=got, ode=float(exp), dev=got / float(exp) - 1))
+            ok = all(abs(x["dev"]) < 0.005 for x in rows)
+            report(f"S2_{case}_{r}", ok, rows=rows)
+            if r == "B1":   # S3a from the same run
+                devs = []
+                for z in zs:
+                    st = m["stats"][z]
+                    a = 1 / (1 + z)
+                    devs.append(st["total_weight"] * st["m_init"] / st["n0"] / float(b.m(a)) - 1)
+                st0 = m["stats"][0.0]
+                report(f"S3a_{case}", max(abs(d) for d in devs) < 1e-6, rel_dev=devs, injected=st0["injected"],
+                       misplaced_rho_m0V=st0["misplaced"], misplaced_over_removed=(
+                           st0["misplaced"] / float(b.m(1 / (1 + P1["z2"])) - b.m(1 / (1 + P1["z1"])))
+                           if case == "flipped_P1" else None))
+
+
+def zhai_bg(xi=-0.27, om=0.2191, h=0.7063):
+    ob = 0.0224 / h**2
+    oc, ox = om - ob, 1 - om
+    rc3 = lambda a: oc + xi * ox * (np.asarray(a, float) ** (3 - xi) - 1) / (3 - xi)   # rho_c a^3 / rho_crit0
+    e = lambda a: np.sqrt(ob / np.asarray(a, float) ** 3 + rc3(a) / np.asarray(a, float) ** 3 + ox * np.asarray(a, float) ** (-xi))
+    m = lambda a: (ob + rc3(a)) / om
+    z0 = lambda a: 0 * np.asarray(a, float)
+    return L.Background(e, om, m, z0, z0), ob, float(rc3(1e-8) / oc)
+
+
+def s4():
+    bg, ob, mratio = zhai_bg()
+    n, box = 256, 256.0
+    ide = cs.Cosmology(h=0.7063, omega_m=0.2191, omega_b=ob, sigma8=1.0674, ns=0.9701,
+                       e_func=sim._sc(bg.e), matter_func=sim._sc(bg.m))
+    lc = cs.Cosmology(h=0.6732, omega_m=0.3158, omega_b=0.0224 / 0.6732**2, sigma8=0.8120, ns=0.9661)
+    out = {}
+    for name, c in (("ide", ide), ("lcdm", lc)):
+        g = cs.Gravity(c, n=n, box=box, seed=1, a_init=sim.A_INIT, steps=200)
+        g.run_to(0.0)
+        k, P, modes = cs.power_spectrum(g.pm.deposit(n, 2), box, order=2)
+        h = cs.find_halos(np.array(g.pm.positions()), box, min_members=100, omega_m=c.omega_m)
+        out[name] = (k, P, h, c)
+    k, Pi, hi, ci = out["ide"]
+    Pl, hl, cl = out["lcdm"][1], out["lcdm"][2], out["lcdm"][3]
+    s = (k > 0) & (k <= 0.1)
+    pr = Pi[s] / Pl[s]
+    lo, hi_m = 2e13, 1e15
+    def obs_exp(h, c):
+        nobs = int(np.sum((h.mass >= lo) & (h.mass <= hi_m)))
+        mm = np.geomspace(lo, hi_m, 400)
+        nexp = float(np.trapezoid(halos.sheth_tormen(c, mm), np.log(mm)) * box**3)
+        return nobs, nexp
+    ni, ei = obs_exp(hi, ci)
+    nl, el = obs_exp(hl, cl)
+    ratio = (ni / ei) / (nl / el)
+    se = ratio * np.sqrt(1 / max(ni, 1) + 1 / max(nl, 1))
+    ok1 = bool(np.all(pr > 1))
+    ok2 = 0.45 <= ratio <= 0.80
+    report("S4", ok1 and ok2, mass_ratio_mc_early_over_today=mratio, pk_ratio_k_le_0p1=dict(
+        k=k[s].tolist(), ratio=pr.tolist()), pk_ratio_k_0p5_1=[float(x) for x in (Pi / Pl)[(k > 0.5) & (k <= 1.0)]],
+        halos=dict(n_ide=ni, st_ide=ei, n_lcdm=nl, st_lcdm=el, ratio_of_ratios=ratio, poisson_se=float(se)),
+        part_i=ok1, part_ii=ok2)
+
+
+def bc_eq29(nu, om, z):
+    ol = 1 - om
+    X = om * (1 + z) ** 3 + ol
+    u = brentq(lambda u: u - 1 + nu * np.log(u - nu) - nu * np.log(X - nu), 0.5, 2.0, xtol=1e-15)
+    g = 1 / u
+    e2 = (X - nu) / (u - nu)
+    return g, np.sqrt(e2)
+
+
+def s5a():
+    nu, om = -0.004, 0.3175
+    bg = L.running_g_own(om, lambda a: nu + 0 * np.asarray(a, float))
+    zz = np.linspace(0, 49, 50)
+    ref = np.array([bc_eq29(nu, om, z) for z in zz])
+    a = 1 / (1 + zz)
+    dg = float(np.max(np.abs(bg.g(a) / ref[:, 0] - 1)))
+    de = float(np.max(np.abs(bg.e(a) / ref[:, 1] - 1)))
+    report("S5a", max(dg, de) < 1e-6, max_rel_g=dg, max_rel_E=de)
+
+
+def s5b():
+    nu, om, h = -0.004, 0.3175, 0.6711
+    base = cs.Cosmology(h=h, omega_m=om, omega_b=0.049, ns=0.9624, sigma8=0.8344)
+    tw = L.lcdm(om)
+    bgc = L.running_g_own(om, lambda a: nu + 0 * np.asarray(a, float))
+    # same amplitude at a = 1e-3 (z ~ 1000): C's linear growth to a_init relative to the twin's
+    zi = 1 / sim.A_INIT - 1
+    scale = float(L.solve(bgc, "C", [zi]).D[0] / L.solve(tw, "A", [zi]).D[0])
+    kw = dict(n=256, box=1024.0, steps=200, z_out=(0.0,), base=base)
+    t = sim.run(tw, "A", tw, mode_twin=True, **kw)
+    m = sim.run(bgc, "C", tw, extra_scale=scale, **kw)
+    r = sim.large_scale_ratio(m["spectra"][0.0], t["spectra"][0.0], 0.2)
+    lin = float((L.solve(bgc, "C", [0.0]).D[0] / L.solve(tw, "A", [0.0]).D[0]) ** 2)
+    report("S5b", 1.10 <= r <= 1.16, ratio_k_le_0p2=r, ic_scale=scale, linear_C_without_deltaG=lin)
+
+
+if __name__ == "__main__":
+    which = sys.argv[1]
+    globals()[which]()
+    json.dump(res, open(OUT / f"stage1_{which}.json", "w"), indent=1, default=float)

@@ -41,7 +41,7 @@ def cosmo_for(bg, reading, base, lcdm=False):
 
 
 def run(bg, reading, twin, *, n=128, box=1000.0, seed=1, steps=200, z_out=(0.0,), base=None, threads=None,
-        mode_twin=False, extra_scale=1.0, massless_target=None, deconv=2):
+        mode_twin=False, extra_scale=1.0, massless_target=None, deconv=2, no_matter=False):
     """Run `reading` on `bg` (or the twin itself with mode_twin=True). Returns spectra, positions at the last z, stats.
     extra_scale multiplies the model's initial amplitude (C from early times: its linear growth before a_init)."""
     base = base or cs.Cosmology(omega_m=float(twin.om0), sigma8=0.811)
@@ -55,7 +55,7 @@ def run(bg, reading, twin, *, n=128, box=1000.0, seed=1, steps=200, z_out=(0.0,)
         if reading == "C":
             gf = bg.g
             mg = lambda k, a: np.full_like(np.asarray(k, float), float(gf(min(float(a), 1.0))))
-        g = cs.Gravity(cosmo_for(bg, reading, base), n=n, box=box, seed=seed, a_init=A_INIT, steps=steps,
+        g = cs.Gravity(cosmo_for(bg, "C" if no_matter else reading, base), n=n, box=box, seed=seed, a_init=A_INIT, steps=steps,
                        threads=threads, mg=mg, deconv=deconv)
         g._delta0 = delta0 * (ic_growth(twin) / ic_growth(bg)) * extra_scale
     pm = g.pm
