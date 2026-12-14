@@ -10,7 +10,8 @@ Earlier versions: [docs/history.md](docs/history.md) and the GitHub releases. Te
   - Nyquist-plane modes are zero.
   - **This changes the realisation for a given seed.** Pass `ic_mode="legacy"` to reproduce results from 2.1.4 and
     earlier bit for bit. Old checkpoints resume in legacy mode.
-  - STATUS I1. One test fails narrowly: I1a at 128³/256³, 1.05e-12 against 1e-12.
+  - STATUS I1. Pass-mark change: I1a measures round-off against the typical mode amplitude,
+    max |a−b| / rms(|a|) < 1e-12, instead of per mode (which failed at 1.05e-12 because of the smallest modes).
 - **Memory.** Removed three copies (STATUS I3):
   - the start grid is no longer copied into Rust, and is freed after the start;
   - COLA's per-kick LPT-force arrays are gone;

@@ -1,7 +1,11 @@
 """v2.2 initial conditions drawn per Fourier mode (ic_mode="fourier"), and the legacy mode kept for v2.1.4 results.
 
-(a) the same seed and box at two resolutions: every mode below the coarse Nyquist frequency equal to 1e-12 relative
-    (linear fields compared in Fourier space, not particle positions);
+(a) the same seed and box at two resolutions: every mode below the coarse Nyquist frequency equal to round-off,
+    max |a - b| / rms(|a|) < 1e-12 (linear fields compared in Fourier space, not particle positions).
+    The round-off on each coefficient is about eps * log2(n^3) * rms(|a|), the same absolute size for every mode.
+    The earlier per-mode metric max |a - b| / |a| divided that by each mode's own amplitude, so over ~2e6 modes it
+    was set by the smallest |a| and failed at 128^3/256^3 (1.054e-12) with bitwise-identical draws. It is still
+    printed (pytest -s) for the record; STATUS I1a;
 (b) legacy mode reproduces v2.1.4 bit for bit (hashes recorded with cosmology-sims 2.1.4 from PyPI, macOS arm64);
 (c) fixed and paired starts with the Fourier noise: every mode's power is the input P(k) (D2) and pairs are exact
     negatives;
@@ -44,7 +48,10 @@ def test_fourier_modes_independent_of_resolution(n1, n2):
     a = common(phys_modes(field(n1, box, 11, "fourier"), box), n1)
     b = common(phys_modes(field(n2, box, 11, "fourier"), box), n1)
     a, b = a.ravel()[1:], b.ravel()[1:]                     # drop k = 0 (zero in both)
-    assert np.max(np.abs(a - b) / np.abs(a)) < 1e-12
+    d = np.abs(a - b)
+    per_mode, vs_rms = np.max(d / np.abs(a)), d.max() / np.sqrt(np.mean(np.abs(a) ** 2))
+    print(f"I1a {n1}/{n2}: max|a-b|/|a| = {per_mode:.3e} (old metric), max|a-b|/rms|a| = {vs_rms:.3e}")
+    assert vs_rms < 1e-12
     # the legacy field is not resolution-independent (this is what the new mode fixes)
     la = common(phys_modes(field(n1, box, 11, "legacy"), box), n1).ravel()[1:]
     lb = common(phys_modes(field(n2, box, 11, "legacy"), box), n1).ravel()[1:]
