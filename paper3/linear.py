@@ -182,7 +182,7 @@ def solve(bg, reading, z):
     return Growth(z, D, f_theta - sB * ps, f_theta, D0)
 
 
-def lensing_amplitude(bg, g, s8z_fn, zs=1.0, n=400):
+def lensing_amplitude(bg, s8z_fn, zs=1.0, n=400):
     """sqrt of the linear convergence power for sources at zs with the P(k) shape ignored (Limber):
     int dchi [Om0 m g / a * chi (chi_s - chi) / chi_s]^2 / chi^2 sigma8(z)^2. Only ratios are meaningful."""
     zz = np.linspace(1e-4, zs, n)
