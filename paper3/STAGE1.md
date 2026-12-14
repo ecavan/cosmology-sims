@@ -213,3 +213,23 @@ Pass marks (fixed before running):
 
 Expected before running: S5b_v about 1.07 (FAIL; uniform-G C cannot reach their 13 %), S5b_bc_v about 1.18-1.19
 (FAIL, just above the mark). If so, C_BC with our rebuilt f(a) gives a larger effect than Bibiano & Croton report.
+
+## B1 bias: results of the split4 rerun and the split16 check
+
+dev at z = 1 / 0.5 / 0; marks unchanged (0.5 %, 1e-6):
+
+| Case | split = 1 (S2) | split = 4 (`s2_split4`) | split = 16 (`d_split16`) |
+|---|---|---|---|
+| onset B1 | -0.11 / -0.35 / -0.76 % FAIL | -0.18 / -0.26 / -0.36 % **PASS** | -0.18 / -0.24 / -0.32 % |
+| onset B2 | +0.03 / -0.14 / -0.44 % | -0.05 / -0.09 / -0.16 % PASS | -0.05 / -0.08 / -0.13 % |
+| flipped B1 | +0.11 / -0.12 / -0.25 % | +0.02 / -0.12 / -0.27 % PASS | - |
+| flipped B2 | +0.17 / +0.09 / +0.09 % | +0.09 / +0.09 / +0.06 % PASS | - |
+| S3a onset / flipped | PASS | PASS (max 8.5e-11 / 7.2e-11; misplaced 0) | PASS |
+
+- Converged in the number of created particles by split = 4: split = 16 moves onset B1 by 0.03 % at z = 0.
+- What is left at z = 0 (B1 -0.32 %, B2 -0.13 %) is partly the time-step part (d_steps: about 0.12 % and 0.07 %
+  at 200 steps); about 0.2 % in B1 is not explained. It is inside the mark.
+- The original S2 onset B1 FAIL stands in the record. Production B runs use split = 4 and carry the remaining
+  -0.3 % at z = 0 (onset-like histories) as a stated systematic.
+- The mechanism of the 1 / N_created part is not identified: a fresh R3 point set each step, of a few thousand
+  particles, is close to uniform but not exactly, and its sign is negative. Not pursued further.
