@@ -1,0 +1,90 @@
+"""Stage 0 tests L1-L5; pass marks in paper3/STAGE0.md, fixed before the first run."""
+import csv
+from pathlib import Path
+
+import numpy as np
+import pytest
+from scipy.integrate import solve_ivp
+
+import cosmology_sims as cs
+import linear as L
+
+Z = np.linspace(0, 3, 31)
+ROOT = Path(__file__).resolve().parents[1]
+P1 = dict(h=0.6798066036374708, omega_b=0.022215832739135306, omega_bc_star=0.14152664139680046,
+          nu=0.08804406390111266, z1=1.22, z2=2.16)      # paper/p1_results/flipped_fixed_...fsigma8_homogeneous_velocity
+S8_P1 = 0.6754844307120765
+
+
+def rel(a, b):
+    return float(np.max(np.abs(np.asarray(a) / np.asarray(b) - 1)))
+
+
+def test_L1_nu_zero_is_lcdm():
+    ref = L.solve(L.lcdm(0.31), "A", Z)
+    bg = L.onset(0.31, 0.0, 3.0)
+    cases = [(bg, r) for r in ("A", "B1", "B2")] + [(L.running_g_on(bg), "C"),
+                                                    (L.running_g_own(0.31, bg.nu, bg.cuts), "C")]
+    for b, r in cases:
+        g = L.solve(b, r, Z)
+        for k in ("D", "f_delta", "f_theta"):
+            assert rel(getattr(g, k), getattr(ref, k)) < 1e-10, (r, k)
+
+
+@pytest.mark.parametrize("reading", ["A", "B1", "B2"])
+def test_L2_proposal_second_order(reading):
+    nu, om = 0.05, 0.31
+    bg = L.onset(om, nu, np.inf)
+    psi = 3 * nu                                           # constant; psi' = 0
+    def rhs(x, y):
+        a = np.exp(x)
+        E, Om = float(bg.e(a)), float(bg.om_a(a))
+        Lg = float(bg.dlne(a))
+        d, dp = y
+        if reading == "A":
+            return [dp, -(2 + Lg) * dp + 1.5 * Om * d]
+        if reading == "B1":
+            return [dp, -(2 + Lg + psi) * dp + (1.5 * Om - psi * (2 + Lg)) * d]
+        return [dp, -(2 + Lg + 2 * psi) * dp + (1.5 * Om - psi * (2 + Lg + psi)) * d]
+    g = L.solve(bg, reading, Z)
+    # same start as the module: its growing mode at a_init
+    g0 = L.solve(bg, reading, [1 / L.A_INIT - 1])
+    r = solve_ivp(rhs, (np.log(L.A_INIT), 0), [L.A_INIT, L.A_INIT * g0.f_delta[0]], method="DOP853",
+                  rtol=1e-12, atol=1e-18, dense_output=True)
+    D2 = r.sol(np.log(1 / (1 + Z)))[0]
+    assert rel(D2, g.D) < 1e-6
+
+
+def test_L3_constant_nu_vs_cs_growth():
+    nu, om = 0.02, 0.31
+    c = cs.Cosmology(omega_m=om, model="rvm", nu=nu)
+    bg = L.onset(om, nu, np.inf)
+    for reading, mode in (("A", "local"), ("B1", "homogeneous")):
+        ref = cs.growth(c, k=0.1, z=Z, rvm_growth=mode, growth_rate="density")
+        g = L.solve(bg, reading, Z)
+        assert rel(g.D / g.D0, ref.D[0]) < 1e-3, reading
+        assert rel(g.f_delta, ref.f[0]) < 1e-3, reading
+
+
+def test_L4_paper_one_flipped_curve():
+    rows = list(csv.DictReader(open(ROOT / "paper" / "fig_p1_growth_paper.csv")))
+    bg = L.flipped(**P1)
+    for kind, attr in (("velocity", "f_theta"), ("density", "f_delta")):
+        sel = [r for r in rows if r["series"].startswith("flipped RVM") and r["kind"] == kind]
+        z = np.array([float(r["x"]) for r in sel])
+        y = np.array([float(r["y"]) for r in sel])
+        g = L.solve(bg, "B1", z)
+        fs8 = S8_P1 * g.D / g.D0 * getattr(g, attr)
+        assert len(z) == 403, (kind, len(z))
+        assert rel(fs8, y) < 1e-3, kind
+
+
+def test_L5_running_g_own_background():
+    nu, om = 0.05, 0.31
+    bg = L.running_g_own(om, lambda a: nu + 0 * np.asarray(a, float))
+    r = solve_ivp(lambda x, y: [-3 * om * np.exp(-3 * x) / (1 + nu * np.log(y[0]))], (0, np.log(L.A_INIT)), [1.0],
+                  method="DOP853", rtol=1e-12, atol=1e-14, dense_output=True)
+    a = 1 / (1 + Z)
+    e2 = r.sol(np.log(a))[0]
+    assert rel(bg.e(a), np.sqrt(e2)) < 1e-6
+    assert rel(bg.g(a), 1 / (1 + nu * np.log(e2))) < 1e-6

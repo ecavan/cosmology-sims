@@ -1,0 +1,179 @@
+"""Paper 3, Stage 0: linear growth of the three readings of vacuum-matter exchange (PROPOSAL.md sec. 3.2), plus running G.
+
+First-order sub-horizon system, ' = d/dln a, theta = div v / (aH):
+    delta' = -theta - sB psi delta
+    theta' = -(2 + dlnE/dlna + sD psi) theta - 3/2 Om_m(a) g(a) delta
+    reading A  (local creation):                 sB = 0, sD = 0, g = 1
+            B1 (uniform, created with the flow):    sB = 1, sD = 0, g = 1
+            B2 (uniform, created at rest):          sB = 1, sD = 1, g = 1
+            C  (running G, matter conserved):        sB = 0, sD = 0, g = 1 / (1 + int nu dlnE^2)
+Eliminating theta gives the proposal's second-order equations; there psi' appears, and at a switch it is a delta
+function (D' jumps by -dpsi D). Here theta and delta are continuous, so a switch needs no special treatment: the
+integration is only split there. f_delta = delta'/delta, f_theta = -theta/delta = f_delta + sB psi.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+import numpy as np
+from scipy.integrate import solve_ivp
+
+A_INIT = 1e-3
+READINGS = {"A": (0, 0), "B1": (1, 0), "B2": (1, 1), "C": (0, 0)}
+
+
+@dataclass
+class Background:
+    e: callable                  # E(a), vectorised
+    om0: float                   # Omega_m today (in units of G0)
+    m: callable                  # m(a) = a^3 rho_m / rho_m0
+    psi: callable                # dln m/dln a (piecewise constant here)
+    nu: callable                 # nu(a), for running G
+    cuts: tuple = ()             # a where psi or nu jumps
+    g: callable = field(default=lambda a: 1.0)   # G/G0 of this background (1 unless running G)
+
+    def dlne(self, a, eps=1e-6):
+        return (np.log(self.e(a * np.exp(eps))) - np.log(self.e(a * np.exp(-eps)))) / (2 * eps)
+
+    def om_a(self, a):
+        return self.om0 * self.m(a) / (a**3 * self.e(a) ** 2)
+
+
+def _step(nu, a_on):
+    return lambda a: np.where(np.asarray(a) >= a_on, nu, 0.0) * 1.0
+
+
+def lcdm(om):
+    return Background(lambda a: np.sqrt(om / a**3 + 1 - om), om, lambda a: 1.0 + 0 * a, lambda a: 0 * a, lambda a: 0 * a)
+
+
+def onset(om, nu, z_on):
+    """Constant nu for a >= a_on, LCDM before (sec. 3.1). om: Omega_m today. z_on = inf: exchange from a = 0."""
+    a_on = 1 / (1 + z_on)
+    x = -3 * (1 - nu)
+    e2on = 1 + om / (1 - nu) * (a_on**x - 1)
+    m_on = a_on ** (3 * nu)
+    def e(a):
+        a = np.asarray(a, float)
+        late = 1 + om / (1 - nu) * (a**x - 1)
+        early = e2on + om * m_on * (a**-3 - a_on**-3)       # vacuum frozen, matter ~ a^-3
+        return np.sqrt(np.where(a >= a_on, late, early))
+    m = lambda a: np.where(np.asarray(a) >= a_on, np.asarray(a, float) ** (3 * nu), m_on)
+    return Background(e, om, m, _step(3 * nu, a_on), _step(nu, a_on), (a_on,) if a_on > A_INIT else ())
+
+
+def flipped(h, omega_b, omega_bc_star, nu, z1, z2):
+    """Paper one's flipped RVM with exactly the f sigma8 likelihood's inputs (likelihoods/fit.py _builtin_model)."""
+    from cosmology_sims.likelihoods.models import theory, flipped_matter, flipped_psi
+    c = theory("flipped", [h, omega_b, omega_bc_star, nu, z1, z2]).cosmo
+    o = c.omegas()
+    psi, jumps = flipped_psi(nu, z1, z2)
+    a1, a2 = 1 / (1 + z1), 1 / (1 + z2)
+    nu_a = lambda a: np.where(np.asarray(a) >= a1, nu, np.where(np.asarray(a) >= a2, -nu, 0.0))
+    e = lambda a: np.asarray(c.e_of_z(list(np.atleast_1d(1 / np.asarray(a, float) - 1))), float).reshape(np.shape(a))
+    return Background(e, o["b"] + o["c"], flipped_matter(nu, z1, z2), psi, nu_a, tuple(sorted(a for a, _ in jumps)))
+
+
+def twin(bg):
+    """LCDM with the same early matter density (same initial conditions); flat."""
+    return lcdm(bg.om0 * float(bg.m(A_INIT)))
+
+
+def _g_table(bg, n=4001):
+    """ln a grid and g = 1 / (1 + int_1^a nu dlnE^2); midpoint rule on a grid that contains the cuts."""
+    x = np.unique(np.concatenate([np.linspace(np.log(A_INIT), 0, n), np.log(bg.cuts)]))
+    am = np.exp(0.5 * (x[1:] + x[:-1]))
+    w = bg.nu(am) * 2 * bg.dlne(am)
+    inv = np.concatenate([[0], np.cumsum(w * np.diff(x))])
+    return x, 1 / (1 + inv - inv[-1])
+
+
+def running_g_on(bg):
+    """C on the exchange background (phenomenological head-to-head): E of bg, matter conserved, g = G/G0."""
+    x, g = _g_table(bg)
+    return Background(bg.e, bg.om0, lambda a: 1.0 + 0 * np.asarray(a), lambda a: 0 * np.asarray(a), bg.nu, bg.cuts,
+                      lambda a: np.interp(np.log(a), x, g))
+
+
+def running_g_own(om, nu, cuts=()):
+    """C's self-consistent background: matter conserved, w = -1 vacuum, G = G0 g. Raychaudhuri + Bianchi give
+    dE^2/dlna = -3 Om a^-3 g, with 1/g = 1 + int_1^a nu dlnE^2; integrated back from a = 1 (E = g = 1)."""
+    edges = sorted({0.0, np.log(A_INIT), *(np.log(c) for c in cuts)}, reverse=True)
+    xs, ys, y = [], [], [1.0, 1.0]
+    for hi, lo in zip(edges[:-1], edges[1:]):            # backwards from a = 1
+        def rhs(x, y):
+            de2 = -3 * om * np.exp(-3 * x) / y[1]
+            return [de2, float(nu(np.exp(np.clip(x, lo + 1e-9, hi - 1e-9)))) * de2 / y[0]]
+        r = solve_ivp(rhs, (hi, lo), y, method="DOP853", rtol=1e-12, atol=1e-14, dense_output=True)
+        t = np.linspace(lo, hi, 2001)
+        xs.append(t); ys.append(r.sol(t)); y = r.y[:, -1]
+    x, yy = np.concatenate(xs), np.concatenate(ys, axis=1)
+    o = np.argsort(x, kind="stable")
+    x, e2, inv = x[o], yy[0][o], yy[1][o]
+    lin = lambda a, v: np.interp(np.log(a), x, v)
+    return Background(lambda a: np.sqrt(lin(a, e2)), om, lambda a: 1.0 + 0 * np.asarray(a),
+                      lambda a: 0 * np.asarray(a), nu, tuple(cuts), lambda a: 1 / lin(a, inv))
+
+
+@dataclass
+class Growth:
+    z: np.ndarray
+    D: np.ndarray        # delta(z) / delta(a_init) * a_init: same initial amplitude for every reading
+    f_delta: np.ndarray
+    f_theta: np.ndarray
+    D0: float            # D at z = 0
+
+    def sigma8(self, s8_today=None, s8_twin_today=None, twin_D0=None):
+        """sigma8(z): fixed today (s8_today), or fixed primordial amplitude (twin's sigma8 today and D0)."""
+        if s8_today is not None:
+            return s8_today * self.D / self.D0
+        return s8_twin_today * self.D / twin_D0
+
+
+def solve(bg, reading, z):
+    """Growth of `reading` on background `bg` at redshifts z, from the growing mode at a_init."""
+    sB, sD = READINGS[reading]
+    if reading != "C" and bg.g(0.5) != 1.0:
+        raise ValueError("readings A, B1, B2 need g = 1")
+    z = np.atleast_1d(np.asarray(z, float))
+    xa = np.log(A_INIT)
+
+    def rhs(x, y, lo, hi):
+        a = np.exp(x)
+        ps = float(bg.psi(np.exp(np.clip(x, lo + 1e-9, hi - 1e-9))))   # psi on this segment's side of a switch
+        d, th = y
+        return [-th - sB * ps * d,
+                -(2 + float(bg.dlne(a)) + sD * ps) * th - 1.5 * float(bg.om_a(a)) * float(bg.g(a)) * d]
+
+    # growing mode with frozen coefficients at a_init: q (q + 2 + L + (sD - sB) psi) = 3/2 Om g, theta = -q delta
+    a0 = A_INIT
+    ps0, L0, S0 = float(bg.psi(a0)), float(bg.dlne(a0)), 1.5 * float(bg.om_a(a0)) * float(bg.g(a0))
+    b = 2 + L0 + (sD - sB) * ps0
+    q = (-b + np.sqrt(b * b + 4 * S0)) / 2
+    y = np.array([a0, -q * a0])
+    edges = [xa, *sorted(np.log(c) for c in bg.cuts if A_INIT < c < 1), 0.0]
+    xz = np.log(1 / (1 + z))
+    D, th = np.empty_like(z), np.empty_like(z)
+    for lo, hi in zip(edges[:-1], edges[1:]):
+        r = solve_ivp(rhs, (lo, hi), y, args=(lo, hi), method="DOP853", rtol=1e-11, atol=1e-16, dense_output=True)
+        sel = (xz >= lo) & ((xz < hi) | (hi == 0.0))
+        if sel.any():
+            D[sel], th[sel] = r.sol(xz[sel])
+        y = r.y[:, -1]
+    D0 = y[0]
+    ps = np.asarray(bg.psi(np.exp(xz)) * np.ones_like(z), float)
+    f_theta = -th / D
+    return Growth(z, D, f_theta - sB * ps, f_theta, D0)
+
+
+def lensing_amplitude(bg, g, s8z_fn, zs=1.0, n=400):
+    """sqrt of the linear convergence power for sources at zs with the P(k) shape ignored (Limber):
+    int dchi [Om0 m g / a * chi (chi_s - chi) / chi_s]^2 / chi^2 sigma8(z)^2. Only ratios are meaningful."""
+    zz = np.linspace(1e-4, zs, n)
+    a = 1 / (1 + zz)
+    ez = bg.e(a)
+    chi = np.concatenate([[0], np.cumsum(0.5 * (1 / ez[1:] + 1 / ez[:-1]) * np.diff(zz))]) + zz[0] / ez[0]
+    chis = chi[-1]
+    w = bg.om0 * bg.m(a) * bg.g(a) / a * (chis - chi) / chis
+    integrand = w**2 * s8z_fn(zz) ** 2 / ez
+    return float(np.sqrt(np.trapezoid(integrand, zz)))
