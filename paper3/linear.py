@@ -111,7 +111,7 @@ def running_g_on(bg):
 def running_g_own(om, nu, cuts=()):
     """C's self-consistent background: matter conserved, w = -1 vacuum, G = G0 g. Raychaudhuri + Bianchi give
     dE^2/dlna = -3 Om a^-3 g, with 1/g = 1 + int_1^a nu dlnE^2; integrated back from a = 1 (E = g = 1)."""
-    edges = sorted({0.0, np.log(A_INIT) - 0.1, *(np.log(c) for c in cuts)}, reverse=True)   # margin for dlne at a_init
+    edges = sorted({0.0, np.log(5e-5), *(np.log(c) for c in cuts)}, reverse=True)   # the core tabulates growth from a = 1e-4
     segs, y = [], [1.0, 1.0]
     for hi, lo in zip(edges[:-1], edges[1:]):            # backwards from a = 1
         def rhs(x, y):
@@ -119,6 +119,10 @@ def running_g_own(om, nu, cuts=()):
             return [de2, float(nu(np.exp(np.clip(x, lo + 1e-9, hi - 1e-9)))) * de2 / y[0]]
         r = solve_ivp(rhs, (hi, lo), y, method="DOP853", rtol=1e-13, atol=1e-16, dense_output=True)
         segs.append((lo, r.sol)); y = r.y[:, -1]
+    nu_late = float(nu(1.0))                             # forward past a = 1 (the core tabulates growth to a = 4)
+    r = solve_ivp(lambda x, y: [-3 * om * np.exp(-3 * x) / y[1], nu_late * (-3 * om * np.exp(-3 * x) / y[1]) / y[0]],
+                  (0.0, np.log(4.5)), [1.0, 1.0], method="DOP853", rtol=1e-13, atol=1e-16, dense_output=True)
+    late = r.sol
 
     def ev(a):                                           # (E^2, 1/g) from the dense output of a's segment
         x = np.log(np.asarray(a, float))
@@ -127,6 +131,9 @@ def running_g_own(om, nu, cuts=()):
             sel = x >= lo
             if sel.any():
                 out[:, sel] = sol(x[sel]).reshape(2, -1)
+        sel = x > 0
+        if sel.any():
+            out[:, sel] = late(x[sel]).reshape(2, -1)
         return out
     return Background(lambda a: np.sqrt(ev(a)[0]), om, lambda a: 1.0 + 0 * np.asarray(a),
                       lambda a: 0 * np.asarray(a), nu, tuple(cuts), lambda a: 1 / ev(a)[1],

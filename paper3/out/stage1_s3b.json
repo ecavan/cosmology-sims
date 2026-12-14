@@ -1,0 +1,10 @@
+{
+ "S3b": {
+  "pass_": true,
+  "positions_bitwise": true,
+  "pk_bitwise": true,
+  "injected": 60614.0,
+  "intended_weight": 322737.12109188974,
+  "expected_weight": 322737.12109188974
+ }
+}
