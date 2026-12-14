@@ -219,6 +219,69 @@ def s5b_bc():
            f_today=float(t["f_eq23"][-1]))
 
 
+def s7():
+    """C runs with C's own initial growth rate (Pm.scale_momenta). S7a: the binding (64^3: momenta x 1.1 exactly in
+    float32; scale 1 leaves the run bitwise unchanged). S7b: S2's C cases with
+    ic_f = C's growing-mode f_delta at a_init, vs linear.solve from its own growing mode; S2's mark (0.5 %)."""
+    import dataclasses
+    bgc = L.running_g_own(0.31, lambda a: 0.05 + 0 * np.asarray(a, float))
+    mk = lambda: cs.Gravity(sim.cosmo_for(bgc, "C", cs.Cosmology(omega_m=0.31, sigma8=0.811)), n=64, box=256.0,
+                            seed=1, a_init=sim.A_INIT, steps=10)
+    g0, g1 = mk(), mk()
+    p0 = np.array(g1.pm.momenta()).copy()
+    g1.pm.scale_momenta(1.1)
+    scaled = bool(np.array_equal(np.array(g1.pm.momenta()), (p0 * np.float32(1.1)).astype(np.float32)))
+    g1.pm.scale_momenta(1 / 1.1)
+    g2 = mk()
+    g2.pm.scale_momenta(1.0)
+    g0.run_to(0.0)
+    g2.run_to(0.0)
+    report("S7a", scaled and bool(np.array_equal(np.array(g0.pm.positions()), np.array(g2.pm.positions()))),
+           scaled=scaled)
+    zs = (1.0, 0.5, 0.0)
+    for case, bg in (("onset_nu+0.05", onset_bg(0.05)), ("flipped_P1", L.flipped(**P1))):
+        tw = L.twin(bg)
+        kw = dict(n=128, box=1000.0, steps=200, z_out=zs, base=cs.Cosmology(omega_m=float(tw.om0), sigma8=0.0811))
+        t = sim.run(tw, "A", tw, mode_twin=True, **kw)
+        ft = t["gravity"].pm.growth(sim.A_INIT)[1]
+        gt = L.solve(tw, "A", list(zs) + [1 / sim.A_INIT - 1], start=(sim.A_INIT, ft))
+        bgc = L.running_g_own(tw.om0, bg.nu, bg.cuts)
+        f_true = float(L.solve(bgc, "C", [1 / sim.A_INIT - 1]).f_delta[0])
+        m = sim.run(bgc, "C", tw, ic_f=f_true, **kw)
+        gm = L.solve(bgc, "C", list(zs) + [1 / sim.A_INIT - 1])
+        rows = []
+        for i, z in enumerate(zs):
+            exp = ((gm.D[i] / gm.D[-1]) / (gt.D[i] / gt.D[-1])) ** 2
+            got = sim.large_scale_ratio(m["spectra"][z], t["spectra"][z], 0.03)
+            rows.append(dict(z=z, sim=got, ode=float(exp), dev=got / float(exp) - 1))
+        report(f"S7b_{case}_C", all(abs(x["dev"]) < 0.005 for x in rows), rows=rows, f_true=f_true,
+               f_core=float(m["gravity"].pm.growth(sim.A_INIT)[1]))
+
+
+def s5b_v():
+    """S5b and S5b_bc rerun with C's own initial growth rate (s7's fix); marks unchanged, [1.10, 1.16]."""
+    import dataclasses
+    nu, om, h = -0.004, 0.3175, 0.6711
+    base = cs.Cosmology(h=h, omega_m=om, omega_b=0.049, ns=0.9624, sigma8=0.8344)
+    tw = L.lcdm(om)
+    bgc = L.running_g_own(om, lambda a: nu + 0 * np.asarray(a, float))
+    g_eff, t = L.bc_delta_g(bgc)
+    x3 = np.log(L.A_INIT)
+    f3 = np.interp(x3, t["x"], np.gradient(t["delta"], t["x"])) / np.interp(x3, t["x"], t["delta"])
+    zi = 1 / sim.A_INIT - 1
+    kw = dict(n=256, box=1024.0, steps=200, z_out=(0.0,), base=base)
+    tr = sim.run(tw, "A", tw, mode_twin=True, **kw)
+    gt = L.solve(tw, "A", [zi, 0.0])
+    for name, b, start in (("S5b_v", bgc, None), ("S5b_bc_v", dataclasses.replace(bgc, g=g_eff), (L.A_INIT, f3))):
+        gb = L.solve(b, "C", [zi, 0.0], start=start)
+        scale, lin = float(gb.D[0] / gt.D[0]), float((gb.D[1] / gt.D[1]) ** 2)
+        m = sim.run(b, "C", tw, extra_scale=scale, ic_f=float(gb.f_delta[0]), **kw)
+        r = sim.large_scale_ratio(m["spectra"][0.0], tr["spectra"][0.0], 0.2)
+        rl = sim.large_scale_ratio(m["spectra"][0.0], tr["spectra"][0.0], 0.03)
+        report(name, 1.10 <= r <= 1.16, ratio_k_le_0p2=r, ratio_k_le_0p03=rl, linear=lin, ic_scale=scale,
+               ic_f=float(gb.f_delta[0]))
+
+
 def d_steps():
     """Diagnostic, no pass mark: S2's onset B1/B2 deviation at 200 vs 400 steps (time-splitting error?)."""
     zs = (1.0, 0.5, 0.0)

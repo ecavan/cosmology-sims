@@ -302,6 +302,17 @@ impl PyPm {
         self.inner.set_exchange(ex);
         Ok(())
     }
+    /// Multiply every momentum by s (plain PM, before the first step): sets the initial growth rate of a run whose
+    /// gravity the core's IC table does not know (running G, mg = g(a)); s = f_true(a_init) / f_core(a_init).
+    fn scale_momenta(&mut self, s: f32) -> PyResult<()> {
+        if self.inner.cola.is_some() {
+            return Err(PyValueError::new_err("scale_momenta is for plain PM"));
+        }
+        for v in self.inner.p.iter_mut() {
+            *v *= s;
+        }
+        Ok(())
+    }
     /// Particle weights (N,) in units of an initial particle (all 1 if none were set).
     fn weights<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<f32>> {
         if self.inner.w.is_empty() {

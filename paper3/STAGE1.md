@@ -183,3 +183,33 @@ Diagnostic `d_inject` (onset nu = 0.05, 200 steps, no mark; dev at z = 1 / 0.5 /
   negative; its mechanism is not identified.
 - Action: S2 and S3a for B1, B2 (onset and flipped) rerun with split = 4, marks unchanged (`s2_split4`); and a
   convergence diagnostic with split = 16 (`d_split16`, onset only, no mark). Written before either was run.
+
+## S5b_bc result, and a flaw in the C runs' initial conditions
+
+S5b_bc: P_C_BC / P_LCDM = 1.152 over k <= 0.2 h/Mpc (1.145 over k <= 0.03), z = 0. Inside [1.10, 1.16]: **PASS
+as run, but not to be trusted**, for this reason:
+- The simulation was 3 % below its own linear prediction (1.181) even at k <= 0.03. Cause: the core sets the
+  initial velocities from its growth table, which has g = 1. At a_init = 1/50 that gives f = 0.976, while C_BC's
+  growing mode has f = 1.013 (uniform-G C: 1.005). The run therefore starts with a decaying-mode admixture that
+  costs 2.9 % in P by z = 0 (C: 2.3 %).
+- Linear prediction from the run's own start: C_BC 1.181 x 0.971 = 1.147 (sim 1.145 at k <= 0.03); C
+  1.067 x 0.977 = 1.043 (sim 1.043 at k <= 0.2, the original S5b). Both simulations are right for the ICs they
+  were given; the ICs were wrong for C. S2 did not catch it because S2 compares with the ODE from the run's own start.
+- So S5b_bc's pass partly rests on the IC error. With C_BC's true growing mode the expected ratio is about
+  1.18-1.19, above the mark.
+
+Fix: `Pm.scale_momenta(s)` (binding, crates/py/src/lib.rs) and `sim.run(..., ic_f=f)`, which multiplies the
+initial momenta by f / f_core before the first step. (With 2LPT this also scales the small second-order velocity
+by the first-order ratio; at z = 49 that is negligible.) Production C runs use it.
+
+Pass marks (fixed before running):
+
+| Test | What | Mark |
+|---|---|---|
+| S7a | `scale_momenta(1.1)` multiplies every momentum by 1.1 exactly (float32); a run with `scale_momenta(1.0)` gives positions identical to one without, 64^3, 10 steps | exact / bitwise |
+| S7b | S2's C cases (onset nu = 0.05, flipped P1) with ic_f = C's growing-mode f_delta at a_init, vs `linear.solve` from its own growing mode | 0.5 % at z = 1, 0.5, 0 (S2's mark) |
+| S5b_v | S5b (uniform-G C) with ic_f | [1.10, 1.16], unchanged |
+| S5b_bc_v | S5b_bc (C_BC) with ic_f | [1.10, 1.16], unchanged |
+
+Expected before running: S5b_v about 1.07 (FAIL; uniform-G C cannot reach their 13 %), S5b_bc_v about 1.18-1.19
+(FAIL, just above the mark). If so, C_BC with our rebuilt f(a) gives a larger effect than Bibiano & Croton report.
