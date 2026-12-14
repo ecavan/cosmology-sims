@@ -63,10 +63,12 @@ def s3b():
            injected=st["injected"], intended_weight=st["intended_weight"], expected_weight=n0 * float(bg.m(1.0) / bg.m(0.02)))
 
 
-def s2():
+def s2(readings=("A", "B1", "B2", "C"), ex=None, tag="", cases=("onset_nu+0.05", "flipped_P1")):
     zs = (1.0, 0.5, 0.0)
     kw = dict(n=128, box=1000.0, steps=200, z_out=zs, base=cs.Cosmology(omega_m=0.31, sigma8=0.0811))
     for case, bg in (("onset_nu+0.05", onset_bg(0.05)), ("flipped_P1", L.flipped(**P1))):
+        if case not in cases:
+            continue
         tw = L.twin(bg)
         kw["base"] = cs.Cosmology(omega_m=float(tw.om0), sigma8=0.0811)
         t = sim.run(tw, "A", tw, mode_twin=True, **kw)
@@ -74,7 +76,9 @@ def s2():
         gt = L.solve(tw, "A", list(zs) + [1 / sim.A_INIT - 1], start=(sim.A_INIT, ft))
         bgc = L.running_g_own(tw.om0, bg.nu, bg.cuts)
         for r, b in (("A", bg), ("B1", bg), ("B2", bg), ("C", bgc)):
-            m = sim.run(b, r, tw, **kw)
+            if r not in readings:
+                continue
+            m = sim.run(b, r, tw, exchange_kw=ex if r in ("B1", "B2") else None, **kw)
             fm = m["gravity"].pm.growth(sim.A_INIT)[1]
             gm = L.solve(b, r, list(zs) + [1 / sim.A_INIT - 1], start=(sim.A_INIT, fm))
             rows = []
@@ -83,7 +87,7 @@ def s2():
                 got = sim.large_scale_ratio(m["spectra"][z], t["spectra"][z], 0.03)
                 rows.append(dict(z=z, sim=got, ode=float(exp), dev=got / float(exp) - 1))
             ok = all(abs(x["dev"]) < 0.005 for x in rows)
-            report(f"S2_{case}_{r}", ok, rows=rows)
+            report(f"S2{tag}_{case}_{r}", ok, rows=rows)
             if r == "B1":   # S3a from the same run
                 devs = []
                 for z in zs:
@@ -91,10 +95,21 @@ def s2():
                     a = 1 / (1 + z)
                     devs.append(st["total_weight"] * st["m_init"] / st["n0"] / float(b.m(a)) - 1)
                 st0 = m["stats"][0.0]
-                report(f"S3a_{case}", max(abs(d) for d in devs) < 1e-6, rel_dev=devs, injected=st0["injected"],
+                report(f"S3a{tag}_{case}", max(abs(d) for d in devs) < 1e-6, rel_dev=devs, injected=st0["injected"],
                        misplaced_rho_m0V=st0["misplaced"], misplaced_over_removed=(
                            st0["misplaced"] / float(b.m(1 / (1 + P1["z2"])) - b.m(1 / (1 + P1["z1"])))
                            if case == "flipped_P1" else None))
+
+
+def s2_split4():
+    """S2 and S3a for B1, B2 rerun with 4 created particles per unit created weight (d_inject: the onset deviation
+    falls with the number of created particles). Marks unchanged."""
+    s2(("B1", "B2"), dict(split=4), "_split4")
+
+
+def d_split16():
+    """Diagnostic, no mark: S2 onset B1, B2 with split = 16 (convergence in the number of created particles)."""
+    s2(("B1", "B2"), dict(split=16), "_split16", cases=("onset_nu+0.05",))
 
 
 def zhai_bg(xi=-0.27, om=0.2191, h=0.7063):

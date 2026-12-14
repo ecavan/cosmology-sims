@@ -164,3 +164,22 @@ Results:
   in D, and the linear prediction already lies above the mark's upper edge. Possible reasons, not checked: their
   f(a) table (they say it reproduces Eq. 25 to "<1 %", ours does so exactly), their normalisation at z ~ 1100 vs our
   a = 1e-3, or a difference in the background.
+
+## B1 onset bias (ruling 4)
+
+Diagnostic `d_inject` (onset nu = 0.05, 200 steps, no mark; dev at z = 1 / 0.5 / 0, S2's numbers in brackets):
+
+| Run | z = 1 | z = 0.5 | z = 0 |
+|---|---|---|---|
+| B1, flow velocity on a 256^3 mesh (2x finer) | -0.08 % | -0.32 % | -0.82 % [-0.76 %] |
+| B1, 4x more created particles (split = 4) | -0.18 % | -0.26 % | -0.36 % [-0.76 %] |
+| B2, split = 4 | -0.05 % | -0.09 % | -0.16 % [-0.44 %] |
+
+- Smoothing of created velocities, the first suspect, is ruled out: a 2x finer flow mesh changes nothing
+  (-0.82 % vs -0.76 %). B2, whose created particles carry no velocity, was also off, which pointed elsewhere.
+- The deviation falls with the number of created particles. Taking off the part that falls with the step size
+  (d_steps: about 0.12 % for B1 and 0.07 % for B2 at z = 0), the rest goes from 0.64 % to 0.24 % (B1) and from
+  0.37 % to 0.09 % (B2) for 4x the particles: close to 1 / N_created. A discreteness effect of injection, sign
+  negative; its mechanism is not identified.
+- Action: S2 and S3a for B1, B2 (onset and flipped) rerun with split = 4, marks unchanged (`s2_split4`); and a
+  convergence diagnostic with split = 16 (`d_split16`, onset only, no mark). Written before either was run.
