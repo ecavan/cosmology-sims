@@ -178,6 +178,26 @@ def s5b():
     report("S5b", 1.10 <= r <= 1.16, ratio_k_le_0p2=r, ic_scale=scale, linear_C_without_deltaG=lin)
 
 
+def d_steps():
+    """Diagnostic, no pass mark: S2's onset B1/B2 deviation at 200 vs 400 steps (time-splitting error?)."""
+    zs = (1.0, 0.5, 0.0)
+    bg = onset_bg(0.05)
+    tw = L.twin(bg)
+    for steps in (200, 400):
+        kw = dict(n=128, box=1000.0, steps=steps, z_out=zs, base=cs.Cosmology(omega_m=float(tw.om0), sigma8=0.0811))
+        t = sim.run(tw, "A", tw, mode_twin=True, **kw)
+        ft = t["gravity"].pm.growth(sim.A_INIT)[1]
+        gt = L.solve(tw, "A", list(zs) + [1 / sim.A_INIT - 1], start=(sim.A_INIT, ft))
+        for r in ("B1", "B2"):
+            m = sim.run(bg, r, tw, **kw)
+            fm = m["gravity"].pm.growth(sim.A_INIT)[1]
+            gm = L.solve(bg, r, list(zs) + [1 / sim.A_INIT - 1], start=(sim.A_INIT, fm))
+            devs = [sim.large_scale_ratio(m["spectra"][z], t["spectra"][z], 0.03) /
+                    float(((gm.D[i] / gm.D[-1]) / (gt.D[i] / gt.D[-1])) ** 2) - 1 for i, z in enumerate(zs)]
+            res[f"d_steps_{steps}_{r}"] = devs
+            print(f"d_steps {steps} {r} dev(z=1,0.5,0) = {devs}", flush=True)
+
+
 def s6():
     import stats
     zs = (0.5, 0.0)
