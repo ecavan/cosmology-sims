@@ -9,9 +9,11 @@ Branch `paper3-stage0` (Stage 1 continues on it). Section 8: stop and report aft
   - Per-particle weights; with none set, the 2.1.4 code path is unchanged.
   - Creation: after each step, ceil(dW) particles of weight dW / ceil(dW) are placed at R3 low-discrepancy points.
     They take the local mass-weighted momentum (B1) or zero momentum (B2).
-  - Removal: the same mass is taken from every NGP cell, capped at the cell's mass. The shortfall is taken from
-    all particles in proportion to their weight and reported as misplaced mass. Removed matter keeps its velocity
-    (ruling 1).
+  - Removal (second version, after S2 failed with the first): each particle loses the fraction r / rho_s(x_i),
+    with rho_s the TSC-smoothed weight density at the particle, capped at 1. The shortfall is taken from all
+    particles in proportion to their weight and reported as misplaced mass. Removed matter keeps its velocity
+    (ruling 1). The first version took the same mass from every NGP cell; it followed particle discreteness
+    (see S2 below).
   - The force is recomputed after each change. Python: `Pm.set_exchange(mode, target, massless)`, `Pm.weights()`,
     `Pm.exchange_stats()`.
 - Reading C: `mg=` with a scale-independent g(a), on C's own background from `linear.running_g_own`.
@@ -38,3 +40,85 @@ Known before running:
 - S5b leaves out Bibiano & Croton's delta G/G term (their Eq. 33, a tabulated f(a)), which the proposal's C does not
   have. A miss here may come from that.
 - S4 rests on the assumptions listed.
+
+## Results (2026-12-14)
+
+Raw outputs: `paper3/out/stage1_*.json` and `.log`. "dev" is sim / ODE - 1. Every S2/S6 number is a single
+realisation (seed 0, 128^3, 1000 Mpc/h); the ratio to the twin with the same phases cancels most cosmic variance,
+so no SE is quoted for them. Halo counts carry Poisson SEs.
+
+Summary: S1, S3, S5a, S6 pass. S2 passes for 7 of 8 cases; onset B1 fails. S4 (ii) and S5b fail.
+
+| Test | Result | Mark | Verdict |
+|---|---|---|---|
+| S1a | positions identical (max dx = 0) | bitwise | PASS |
+| S1b | positions identical; g - 1 = 0 | bitwise | PASS (second run; see below) |
+| S1c B1, B2 | P(k) identical, positions identical | < 1e-6 | PASS |
+| S3b | first N0 positions and weighted P(k) identical; 60614 particles injected; intended weight 322737.121 = expected | bitwise | PASS |
+| S5a | max rel. diff g 6.4e-15, E 1.2e-14 | < 1e-6 | PASS |
+| S3a onset B1 | max \|rel. dev\| 6.8e-11; 484783 injected; misplaced 0 (no removal) | < 1e-6 | PASS |
+| S3a flipped B1 | max \|rel. dev\| 8.0e-11; 444529 injected; misplaced 0 | < 1e-6 | PASS |
+| S6 LCDM twin | f_theta dev +0.14 % (z = 0.5), +0.11 % (z = 0) | 1 % | PASS |
+| S6 B1 onset | f_theta dev -0.27 % (z = 0.5), -0.82 % (z = 0) | 1 % | PASS |
+
+S2 (P ratio to the twin over k <= 0.03 h/Mpc vs [D/D_twin]^2; dev at z = 1 / 0.5 / 0):
+
+| Case | dev z = 1 | z = 0.5 | z = 0 | Verdict |
+|---|---|---|---|---|
+| onset A | +0.004 % | +0.004 % | +0.002 % | PASS |
+| onset B1 | -0.11 % | -0.35 % | **-0.76 %** | **FAIL** |
+| onset B2 | +0.03 % | -0.14 % | -0.44 % | PASS |
+| onset C | +0.004 % | +0.005 % | +0.006 % | PASS |
+| flipped A | +0.005 % | +0.006 % | +0.007 % | PASS |
+| flipped B1 | +0.11 % | -0.12 % | -0.25 % | PASS (second run) |
+| flipped B2 | +0.17 % | +0.09 % | +0.09 % | PASS (second run) |
+| flipped C | -0.001 % | +0.000 % | +0.001 % | PASS |
+
+S4: (i) P_IDE/P_LCDM = 2.53, 2.11, 2.10, 1.93 in the four bins at k <= 0.1 h/Mpc: PASS. (ii) N_IDE = 2698 vs
+ST 2737; N_LCDM = 3885 vs ST 3672; ratio of ratios 0.93 +- 0.02 (Poisson): **FAIL** (mark [0.45, 0.80]).
+Particle-mass change m_c(early)/m_c(0) = 1.370, as theirs.
+
+S5b: P_C/P_LCDM over k <= 0.2 h/Mpc at z = 0 = 1.043: **FAIL** (mark [1.10, 1.16]). Our linear C without
+delta G predicts 1.067 for the same normalisation.
+
+### Failures and what was done (none of the marks was changed)
+
+1. S1b, first run: NaN positions. C's background was built only for 9e-4 < a <= 1, but the core's growth table
+   spans 1e-4 to 4. Fixed by extending the background to 5e-5 < a < 4.5 (the forward part uses nu(1)). Rerun:
+   bitwise. A range bug in my code, not in the physics.
+2. S2 flipped B1 and B2, first run: +60 to +80 % off. Removal took the same mass from each NGP cell; at
+   sigma8 = 0.08 and 7.8 Mpc/h cells, the cells' particle counts are mostly shot noise, so the cap bit in 26 % of
+   the removed mass and removal imprinted the particle grid's discreteness. That is not the uniform removal the
+   reading means. Rewrote removal on the TSC-smoothed density (see Code). Rerun: both pass, misplaced mass 0.
+   First-run outputs kept as `stage1_s2_run1_ngp_removal.*`.
+3. S2 onset B1: -0.76 % at z = 0, not fixed. Diagnostic (`d_steps`, 400 steps instead of 200): B1 -0.76 % ->
+   -0.64 %, B2 -0.44 % -> -0.37 %. The error is not mainly time-step splitting. It grows with the injected mass
+   (B1 onset injects more than flipped by z = 0) and is larger for B1, whose new particles copy the TSC-smoothed
+   local momentum. Suspects: the smoothing of injected velocities (which lowers the new particles' velocity
+   divergence at the scales near the cell size, and through mode coupling a little at k <= 0.03), and injection
+   once per step after the kick. Not yet tested. S6 shows the same deficit in f_theta (-0.82 %, inside its 1 %
+   mark).
+4. S4 (ii): the halo deficit of Zhai et al. is not reproduced. Our IDE run has 0.93 +- 0.02 of the ST-expected
+   halo-count ratio; theirs ~0.6. Candidate reasons, none tested: their delta Q (perturbed coupling) is not stated
+   and we have none; their ICs and normalisation; Despali vs Sheth-Tormen; HOP vs FoF; RAMSES vs PM at 256^3.
+   Mass scaling (reading A) on our side reproduces their background and large-scale enhancement but not their
+   halo deficit.
+5. S5b: ratio 1.043 vs theirs ~1.13. Two parts:
+   - The proposal's reading C has no delta G/G term. Bibiano & Croton's simulations include one (their Eq. 33).
+     Without it our linear prediction is already only 1.067; their sigma8 ratio squared,
+     (0.8916 / 0.8344)^2 = 1.14, needs roughly double our linear effect. So reading C, as the proposal defines
+     it, is not the model Bibiano & Croton simulated, and S5b cannot pass by construction.
+   - Our own simulation is 2.4 % below our own linear prediction at k <= 0.2 h/Mpc. S2 shows the C code matches
+     linear theory to 1e-5 at k <= 0.03, so this is most likely the k range (mildly non-linear at z = 0 up to
+     k = 0.2) rather than a code fault. Not checked separately.
+
+### What changes the plan
+
+- Reading C: either add a delta G term (Bibiano & Croton's form, or a derivation of our own) or state that C is a
+  homogeneous-G toy and not their model. Needs a ruling before production.
+- Reading A vs Zhai et al.: no halo deficit appears from mass scaling alone. The proposal's use of their result as
+  a check of reading A does not hold as written.
+- For reading B, f_theta_pi - f_delta = psi is an identity (exact mass continuity), so the proposal's non-linear
+  f_theta - f_delta question is empty for the momentum statistic. See PREDICTIONS.md P3.
+- Reading B1 onset is 0.76 % off at z = 0 against a 0.5 % mark. Production B1 numbers at the sub-percent level
+  would carry this as a known bias until it is found.
