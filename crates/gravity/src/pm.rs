@@ -496,8 +496,9 @@ impl Pm {
 /// - creation: ceil(dW) particles of weight dW / ceil(dW) at the next points of the R3 low-discrepancy sequence
 ///   (Roberts 2018), with the local mass-weighted momentum (mode 1, B1: created with the flow) or at rest (mode 2,
 ///   B2); for massless = true they get weight 0 (test 3: bookkeeping and injection without gravity);
-/// - removal (target falling): the same mass per nm^3 NGP cell, capped at the cell's mass; the shortfall (the
-///   misplaced mass) is taken from all particles in proportion to their weight and summed in `misplaced`. Removed
+/// - removal (target falling): the same mass per unit volume at the mesh resolution (TSC-smoothed density), capped
+///   at the local mass; the shortfall (the misplaced mass) is taken from all particles in proportion to their weight
+///   and summed in `misplaced`. Removed
 ///   matter leaves with the local velocity (momenta unchanged), in both modes.
 /// The force is recomputed after a change. Not with COLA; not saved by checkpoints.
 pub struct Exchange {
@@ -626,32 +627,37 @@ impl Pm {
         out.iter().map(|o| if o[3] > 1e-12 { [o[0] / o[3], o[1] / o[3], o[2] / o[3]] } else { [0.0; 3] }).collect()
     }
 
-    /// Remove weight `dw` uniformly per NGP cell, capped at each cell's weight; the shortfall comes from everyone.
+    /// Remove weight `dw` uniformly in space at the mesh resolution: each particle loses the fraction r / rho_s(x_i)
+    /// of its weight, with rho_s the TSC-deposited weight per cell interpolated (TSC) at the particle and r = dw / nm^3,
+    /// capped at 1; the cap's shortfall and the kernel's small mismatch are taken from all particles in proportion to
+    /// their weight, and the cap's part is summed in `misplaced`. (An NGP version, the first one, failed S2: at
+    /// linear amplitude cells hold 0, 1 or 2 particles and per-cell removal followed the particle discreteness.)
     fn remove(&mut self, ex: &mut Exchange, dw: f64) {
         let nm = self.nm;
-        let mut cell_w = vec![0.0f64; nm * nm * nm];
-        let mut cell_of = vec![0usize; self.particles()];
+        let mut rho = vec![0.0f64; nm * nm * nm];
         let w = &self.w;
-        deposit_with(&self.x, self.boxl, nm, 1, |ip, c, _| {
-            cell_w[c] += w[ip] as f64;
-            cell_of[ip] = c;
-        });
+        deposit_with(&self.x, self.boxl, nm, 3, |ip, c, wt| rho[c] += wt * w[ip] as f64);
+        let mut rho_i = vec![0.0f64; self.particles()];
+        deposit_with(&self.x, self.boxl, nm, 3, |ip, c, wt| rho_i[ip] += wt * rho[c]);
         let r = dw / (nm * nm * nm) as f64;
-        let mut short = 0.0;
-        let keep: Vec<f64> = cell_w.iter().map(|&m| {
-            if m > r { 1.0 - r / m } else { short += r - m; 0.0 }
-        }).collect();
-        for (wi, &c) in self.w.iter_mut().zip(&cell_of) {
-            *wi = (*wi as f64 * keep[c]) as f32;
-        }
-        if short > 0.0 {
-            let tot: f64 = self.w.iter().map(|&v| v as f64).sum();
-            let s = (tot - short) / tot;
-            for wi in self.w.iter_mut() {
-                *wi = (*wi as f64 * s) as f32;
+        let (mut removed, mut capped) = (0.0, 0.0);
+        for (wi, &ri) in self.w.iter_mut().zip(&rho_i) {
+            let old = *wi as f64;
+            let frac = if ri > 0.0 { r / ri } else { f64::INFINITY };
+            let cut = frac.min(1.0);
+            if frac > 1.0 && old > 0.0 {
+                capped += old * (frac.min(1e30) - 1.0);
             }
-            ex.misplaced += short * ex.m_init / ex.n0 as f64;
+            removed += old * cut;
+            *wi = (old * (1.0 - cut)) as f32;
         }
+        let residual = dw - removed;
+        let tot: f64 = self.w.iter().map(|&v| v as f64).sum();
+        let s = (tot - residual) / tot;
+        for wi in self.w.iter_mut() {
+            *wi = (*wi as f64 * s) as f32;
+        }
+        ex.misplaced += capped.min(dw) * ex.m_init / ex.n0 as f64;
     }
 }
 
