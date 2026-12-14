@@ -148,8 +148,9 @@ class Growth:
         return s8_twin_today * self.D / twin_D0
 
 
-def solve(bg, reading, z):
-    """Growth of `reading` on background `bg` at redshifts z, from the growing mode at a_init."""
+def solve(bg, reading, z, start=None):
+    """Growth of `reading` on background `bg` at redshifts z, from the growing mode at A_INIT, or from
+    start = (a0, f_delta0): delta = a0, theta = -(f_delta0 + sB psi) a0 (e.g. an N-body run's initial conditions)."""
     sB, sD = READINGS[reading]
     if reading != "C" and bg.g(0.5) != 1.0:
         raise ValueError("readings A, B1, B2 need g = 1")
@@ -169,7 +170,11 @@ def solve(bg, reading, z):
     b = 2 + L0 + sD * max(ps0, 0.0) - sB * ps0
     q = (-b + np.sqrt(b * b + 4 * S0)) / 2
     y = np.array([a0, -q * a0])
-    edges = [xa, *sorted(np.log(c) for c in bg.cuts if A_INIT < c < 1), 0.0]
+    if start is not None:
+        a0, fd0 = start
+        xa = np.log(a0)
+        y = np.array([a0, -(fd0 + sB * float(bg.psi(a0))) * a0])
+    edges = [xa, *sorted(np.log(c) for c in bg.cuts if np.exp(xa) < c < 1), 0.0]
     xz = np.log(1 / (1 + z))
     D, th = np.empty_like(z), np.empty_like(z)
     for lo, hi in zip(edges[:-1], edges[1:]):

@@ -12,6 +12,7 @@ tables: `paper3/stage0_tables.py` -> `paper3/out/`.
 | L3 | constant nu = 0.02 from a_init vs `cs.growth(model="rvm")`: A vs `rvm_growth="local"`, B1 vs `"homogeneous"` | max rel. diff of D(z)/D(0) and f(z), z in [0, 3], < 1e-3 |
 | L4 | paper one's flipped best fit (switches 1.22, 2.16, velocity rate) vs the published curve `paper/fig_p1_growth_paper.csv` (both its velocity and its density f sigma8) | max rel. diff over its 403 z in [0, 2] < 1e-3 |
 | L6 | (added 2026-12-14 after the user's ruling: B2 falls back to B1 where psi < 0) constant nu = -0.05 from a_init: B2 vs B1 | max rel. diff of D, f_delta, f_theta < 1e-10 |
+| L7 | (added 2026-12-14 for Stage 1) `solve(start=(A_INIT, f))` with the default growing mode's f reproduces the default start, onset nu = 0.05, A/B1/B2 | max rel. diff of D < 1e-10 |
 | L5 | C's own background, constant nu = 0.05 from a_init: the module (g from the history integral 1/g = 1 + int nu dlnE^2) vs an independent solve_ivp of dE^2/dlna = -3 Om a^-3 g with the algebraic g = 1/(1 + nu ln E^2) | max rel. diff of E(z) and g(z), z in [0, 3], < 1e-6 |
 
 ## Test results

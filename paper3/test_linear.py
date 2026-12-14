@@ -101,3 +101,13 @@ def test_L6_b2_falls_back_to_b1_when_psi_negative():
     for k in ("D", "f_delta", "f_theta"):
         print("L6", k, rel(getattr(g2, k), getattr(g1, k)))
         assert rel(getattr(g2, k), getattr(g1, k)) < 1e-10, k
+
+
+def test_L7_start_option():
+    bg = L.onset(0.31, 0.05, 3.0)
+    for r in ("A", "B1", "B2"):
+        g0 = L.solve(bg, r, Z)
+        f0 = L.solve(bg, r, [1 / L.A_INIT - 1]).f_delta[0]
+        g1 = L.solve(bg, r, Z, start=(L.A_INIT, f0))
+        print("L7", r, rel(g1.D, g0.D))
+        assert rel(g1.D, g0.D) < 1e-10, r
