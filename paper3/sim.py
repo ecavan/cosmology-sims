@@ -41,7 +41,7 @@ def cosmo_for(bg, reading, base, lcdm=False):
 
 
 def run(bg, reading, twin, *, n=128, box=1000.0, seed=1, steps=200, z_out=(0.0,), base=None, threads=None,
-        mode_twin=False, extra_scale=1.0, massless_target=None, deconv=2, no_matter=False):
+        mode_twin=False, extra_scale=1.0, massless_target=None, deconv=2, no_matter=False, exchange_kw=None):
     """Run `reading` on `bg` (or the twin itself with mode_twin=True). Returns spectra, positions at the last z, stats.
     extra_scale multiplies the model's initial amplitude (C from early times: its linear growth before a_init)."""
     base = base or cs.Cosmology(omega_m=float(twin.om0), sigma8=0.811)
@@ -60,7 +60,7 @@ def run(bg, reading, twin, *, n=128, box=1000.0, seed=1, steps=200, z_out=(0.0,)
         g._delta0 = delta0 * (ic_growth(twin) / ic_growth(bg)) * extra_scale
     pm = g.pm
     if reading in ("B1", "B2") and not mode_twin:
-        pm.set_exchange(1 if reading == "B1" else 2, _sc(bg.m))
+        pm.set_exchange(1 if reading == "B1" else 2, _sc(bg.m), **(exchange_kw or {}))
     if massless_target is not None:
         pm.set_exchange(1, _sc(massless_target), massless=True)
     out = {"spectra": {}, "stats": {}}

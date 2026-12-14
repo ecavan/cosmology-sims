@@ -140,6 +140,53 @@ def running_g_own(om, nu, cuts=()):
                       lambda a: (lambda v: -1.5 * om / np.asarray(a, float) ** 3 / v[1] / v[0])(ev(a)))
 
 
+def bc_delta_g(bg, a0=6e-5, n=20001):
+    """Bibiano & Croton (2016) delta G on reading C's own background `bg` (running_g_own, no cuts): C_BC.
+    Their Eq. 25 (third order, here in x = ln a) gives delta_m; their Eq. 23 then gives
+    delta G/G = [delta_xx + (2 + dlnE/dlna) delta_x] / (3/2 Om~) - delta, with Om~ = g Om0 a^-3 / E^2.
+    The flat sum rule Om~ + OL~ = 1 turns their Eq. 33 into f = (delta G/G) / delta, so G~ = G (1 + f) (Eq. 35).
+    Their Eq. 24, d(delta G)/da = -G' delta, is integrated alongside as a check (L9). Their f(a) is a table we
+    do not have; this rebuilds it by their recipe. Starts on the growing mode with frozen coefficients at a0.
+    Returns (g_eff(a) = g (1 + f), table dict)."""
+    if bg.cuts:
+        raise ValueError("C_BC: constant nu only")
+
+    def coef(x):
+        a = np.exp(x)
+        L, g, nu = float(bg.dlne(a)), float(bg.g(a)), float(bg.nu(a))
+        om = float(bg.om_a(a)) * g
+        aom = om * (-3 - 2 * g * nu * L - 2 * L)          # a dOm~/da
+        return L, g, nu, om, 0.5 * (16 - 9 * om), 1.5 * (8 - 11 * om + 3 * om**2 - aom)
+
+    def rhs(x, y):
+        L, g, nu, om, c2, c1 = coef(x)
+        d, d1, d2, yg = y
+        d3 = 3 * d2 - 2 * d1 - c2 * (d2 - d1) - c1 * d1
+        return [d1, d2, d3, 2 * g * g * nu * L * d]       # yg = delta G / G0: d yg/dx = -(dg/dx) delta
+
+    def dg_over_g(x, d, d1, d2):
+        L, g, nu, om, _, _ = coef(x)
+        return (d2 + (2 + L) * d1) / (1.5 * om) - d
+
+    x0 = np.log(a0)
+    _, _, _, _, c2, c1 = coef(x0)
+    p = max(np.roots([1, c2 - 3, 2 - c2 + c1, 0]).real)  # delta = a^p: p^3 = (3 - c2) p^2 + (c2 - 2 - c1) p
+    y0 = [a0**p, p * a0**p, p * p * a0**p, 0.0]
+    y0[3] = float(bg.g(a0)) * dg_over_g(x0, *y0[:3])
+    xs = np.linspace(x0, 0.0, n)
+    r = solve_ivp(rhs, (x0, 0.0), y0, method="DOP853", rtol=1e-12, atol=1e-30, t_eval=xs)
+    d, d1, d2, yg = r.y
+    f23 = np.array([dg_over_g(x, *v) for x, v in zip(xs, zip(d, d1, d2))]) / d
+    f24 = yg / np.array([float(bg.g(np.exp(x))) for x in xs]) / d
+    from scipy.interpolate import CubicSpline
+    fs = CubicSpline(xs, f23)
+
+    def g_eff(a):
+        x = np.clip(np.log(np.asarray(a, float)), x0, 0.0)
+        return bg.g(np.exp(x)) * (1 + fs(x))
+    return g_eff, dict(x=xs, delta=d, f_eq23=f23, f_eq24=f24)
+
+
 @dataclass
 class Growth:
     z: np.ndarray

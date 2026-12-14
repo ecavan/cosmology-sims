@@ -31,7 +31,7 @@ B2 lies below B1, by about half again of the B1-A gap.
 
 ## P3. f_theta - f_delta
 
-**This prediction changes the proposal's framing.** For reading B the continuity equation with uniform creation is
+**Accepted by ruling 3 (2026-12-14).** **This prediction changes the proposal's framing.** For reading B the continuity equation with uniform creation is
 exact at all scales: delta' = -theta_pi - psi delta, with theta_pi = div[(1 + delta) v]/(aH), the statistic of
 `stats.py`. Therefore
 f_theta_pi - f_delta = psi **identically** at every k, with f_theta_pi = -P_{delta theta_pi}/P_{delta delta} and

@@ -515,13 +515,17 @@ pub struct Exchange {
     pub injected: usize,
     /// cumulative misplaced mass of capped removal, in units of rho_m0 V
     pub misplaced: f64,
+    /// mesh for the B1 flow momentum (0: the force mesh); diagnostic of the smoothing of created velocities
+    pub flow_nm: usize,
+    /// created particles per unit of created weight (1: ceil(dW) particles); diagnostic of injection noise
+    pub split: usize,
 }
 
 impl Exchange {
     pub fn new(mode: u8, target: Box<dyn Fn(f64) -> f64 + Send + Sync>, a_init: f64, n0: usize, massless: bool) -> Self {
         assert!(mode == 1 || mode == 2, "mode 1 (B1) or 2 (B2)");
         let m_init = target(a_init);
-        Exchange { mode, target, m_init, n0, massless, seq: 0, intended: n0 as f64, injected: 0, misplaced: 0.0 }
+        Exchange { mode, target, m_init, n0, massless, seq: 0, intended: n0 as f64, injected: 0, misplaced: 0.0, flow_nm: 0, split: 1 }
     }
 }
 
@@ -567,7 +571,7 @@ impl Pm {
             let cur: f64 = self.w.iter().map(|&v| v as f64).sum();
             let dw = goal - cur;
             if dw > tol {
-                let k = dw.ceil();
+                let k = (dw * ex.split as f64).ceil();
                 self.inject(&mut ex, dw, dw / k);
             } else if dw < -tol {
                 self.remove(&mut ex, -dw);
@@ -582,14 +586,14 @@ impl Pm {
     }
 
     fn inject(&mut self, ex: &mut Exchange, dw: f64, weight: f64) {
-        let k = dw.ceil() as usize;
+        let k = (dw * ex.split as f64).ceil() as usize;
         let boxl = self.boxl;
         let pos: Vec<[f64; 3]> = (0..k).map(|i| {
             let u = r3(ex.seq + i as u64);
             [u[0] * boxl, u[1] * boxl, u[2] * boxl]
         }).collect();
         ex.seq += k as u64;
-        let mom = if ex.mode == 1 { self.flow_momentum(&pos) } else { vec![[0.0; 3]; k] };
+        let mom = if ex.mode == 1 { self.flow_momentum(&pos, if ex.flow_nm > 0 { ex.flow_nm } else { self.nm }) } else { vec![[0.0; 3]; k] };
         if self.w.is_empty() {
             self.w = vec![1.0; self.particles()];
         }
@@ -606,8 +610,7 @@ impl Pm {
 
     /// Mass-weighted momentum at `pos`: TSC deposits of w p and w on the force mesh, TSC-interpolated, divided.
     /// Zero where there is no mass.
-    fn flow_momentum(&self, pos: &[[f64; 3]]) -> Vec<[f64; 3]> {
-        let nm = self.nm;
+    fn flow_momentum(&self, pos: &[[f64; 3]], nm: usize) -> Vec<[f64; 3]> {
         let mut f = vec![[0.0f64; 4]; nm * nm * nm];
         let (w, p) = (&self.w, &self.p);
         deposit_with(&self.x, self.boxl, nm, 3, |ip, c, wt| {

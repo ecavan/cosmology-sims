@@ -1,5 +1,6 @@
 """Stage 0 tests L1-L5; pass marks in paper3/STAGE0.md, fixed before the first run."""
 import csv
+import dataclasses
 from pathlib import Path
 
 import numpy as np
@@ -111,3 +112,44 @@ def test_L7_start_option():
         g1 = L.solve(bg, r, Z, start=(L.A_INIT, f0))
         print("L7", r, rel(g1.D, g0.D))
         assert rel(g1.D, g0.D) < 1e-10, r
+
+
+def _bc():
+    bg = L.running_g_own(0.3175, lambda a: -0.004 + 0 * np.asarray(a, float))
+    return bg, *L.bc_delta_g(bg)
+
+
+@pytest.mark.xfail(strict=True, reason="failed its mark at 2.5e-5 (2026-12-14): solve()'s frozen-coefficient start "
+                   "at a = 1e-3 has f_delta 1.013151 vs Eq. 25's 1.013214; kept as a record, see L8b")
+def test_L8_c_bc_second_order_reproduces_eq25():
+    """Bibiano & Croton: Eq. 23 with G~ = G (1 + f) gives the Eq. 25 growth. Mark (fixed before running): 1e-5."""
+    bg, g_eff, t = _bc()
+    bgb = dataclasses.replace(bg, g=g_eff)
+    zz = np.array([100.0, 10.0, 1.0, 0.0])
+    D = L.solve(bgb, "C", list(zz) + [1 / L.A_INIT - 1]).D
+    d25 = np.interp(np.log(1 / (1 + np.append(zz, 1 / L.A_INIT - 1))), t["x"], t["delta"])
+    print("L8", rel(D[:-1] / D[-1], d25[:-1] / d25[-1]))
+    assert rel(D[:-1] / D[-1], d25[:-1] / d25[-1]) < 1e-5
+
+
+def test_L9_c_bc_eq23_and_eq24_agree():
+    """f from Eq. 23 (inverted) vs Eq. 24 (integrated), a in [1e-3, 1]. Mark (fixed before running): 1e-6 absolute."""
+    bg, g_eff, t = _bc()
+    sel = t["x"] >= np.log(1e-3)
+    dev = np.max(np.abs(t["f_eq23"][sel] - t["f_eq24"][sel]))
+    print("L9", dev)
+    assert dev < 1e-6
+
+
+def test_L8b_c_bc_from_eq25_start():
+    """Added after L8 failed (its diagnosis): as L8, but solve() starts from Eq. 25's own f_delta at a = 1e-3.
+    Same mark, 1e-5."""
+    bg, g_eff, t = _bc()
+    bgb = dataclasses.replace(bg, g=g_eff)
+    zz = np.array([100.0, 10.0, 1.0, 0.0, 1 / L.A_INIT - 1])
+    x = np.log(1 / (1 + zz))
+    d25 = np.interp(x, t["x"], t["delta"])
+    f0 = np.interp(x[-1], t["x"], np.gradient(t["delta"], t["x"])) / d25[-1]
+    D = L.solve(bgb, "C", zz, start=(L.A_INIT, f0)).D
+    print("L8b", rel(D[:-1] / D[-1], d25[:-1] / d25[-1]))
+    assert rel(D[:-1] / D[-1], d25[:-1] / d25[-1]) < 1e-5

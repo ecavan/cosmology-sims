@@ -284,15 +284,21 @@ impl PyPm {
     /// Paper 3, reading B: uniform exchange (gravity::pm::Exchange). mode 1 = B1 (created with the local flow),
     /// 2 = B2 (created at rest); target(a) = a^3 rho_m(a) / rho_m0 (usually the background's m(a)); massless: injected
     /// particles weigh nothing (test). Call before the first step.
-    #[pyo3(signature = (mode, target, massless=false))]
-    fn set_exchange(&mut self, py: Python<'_>, mode: u8, target: Py<PyAny>, massless: bool) -> PyResult<()> {
+    /// flow_mesh (B1 flow-momentum mesh, 0 = force mesh) and split (created particles per unit weight) are diagnostics.
+    #[pyo3(signature = (mode, target, massless=false, flow_mesh=0, split=1))]
+    fn set_exchange(&mut self, py: Python<'_>, mode: u8, target: Py<PyAny>, massless: bool, flow_mesh: usize, split: usize) -> PyResult<()> {
         if !(mode == 1 || mode == 2) {
             return Err(PyValueError::new_err("mode is 1 (B1) or 2 (B2)"));
         }
         if self.inner.cola.is_some() {
             return Err(PyValueError::new_err("exchange is for plain PM"));
         }
-        let ex = gravity::pm::Exchange::new(mode, py_fn(target, "exchange target"), self.inner.a, self.inner.particles(), massless);
+        if split == 0 {
+            return Err(PyValueError::new_err("split >= 1"));
+        }
+        let mut ex = gravity::pm::Exchange::new(mode, py_fn(target, "exchange target"), self.inner.a, self.inner.particles(), massless);
+        ex.flow_nm = flow_mesh;
+        ex.split = split;
         self.inner.set_exchange(ex);
         Ok(())
     }

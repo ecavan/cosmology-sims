@@ -122,3 +122,45 @@ delta G predicts 1.067 for the same normalisation.
   f_theta - f_delta question is empty for the momentum statistic. See PREDICTIONS.md P3.
 - Reading B1 onset is 0.76 % off at z = 0 against a 0.5 % mark. Production B1 numbers at the sub-percent level
   would carry this as a known bias until it is found.
+
+## Rulings after the checkpoint (2026-12-14, Eli, relayed from another session)
+
+1. Reading C: add Bibiano & Croton's delta G/G (their Eq. 33) as a second variant, C_BC, with a test. Keep
+   uniform-G C, labelled as this paper's own model, not theirs. Re-run S5b against C_BC, mark unchanged.
+2. Zhai et al.: the halo-deficit check (S4 (ii)) is dropped as a pass mark. Its result stands as measured
+   (0.93 +- 0.02 against [0.45, 0.80], FAIL) and is recorded as unexplained: their perturbed coupling delta Q is not
+   stated. It does not block production.
+3. Velocity question: P3 accepted. f_theta_pi - f_delta = psi is exact for reading B; the redshift-space quadrupole
+   is the observable.
+4. Reading B1 onset bias: chase it before production, starting with the smoothing of created velocities. Marks
+   stay fixed; the result is recorded either way.
+5. Push paper3-stage0 (done, only that branch).
+
+## C_BC (ruling 1)
+
+`linear.bc_delta_g(bg)`: on C's own background, solve Bibiano & Croton's Eq. 25 (third order) from the growing
+mode at a = 6e-5; their Eq. 23 then gives delta G/G, and with the flat sum rule (Om~ + OL~ = 1) their Eq. 33 is
+f = (delta G/G) / delta. G~ = G (1 + f) (Eq. 35) goes into the run as mg = g (1 + f), scale-independent. Their f(a)
+is a table not given in the paper; this rebuilds it by their recipe. Their Eq. 24 (delta_m = -(delta G)'/G') is
+integrated alongside as a check. Equations transcribed from the arXiv HTML of 1605.00714 (v1). For nu = -0.004:
+f = 0.0132 at a = 1e-3, 0.0125 at 0.1, 0.0119 at 0.5, 0.0109 at 1.
+
+Pass marks (fixed before running; I had printed f from both equations once, before writing L9's mark):
+
+| Test | What | Mark |
+|---|---|---|
+| L8 | `solve(C, g = g_eff)` (its own frozen-coefficient start at a = 1e-3) vs Eq. 25, D(z)/D(a = 1e-3) at z = 100, 10, 1, 0 | max rel. diff < 1e-5 |
+| L9 | f from Eq. 23 vs f from Eq. 24, a in [1e-3, 1] | max abs. diff < 1e-6 |
+| S5b_bc | S5b with C_BC in place of C, same setup and normalisation | [1.10, 1.16], unchanged |
+
+Results:
+- L9: 2.7e-12. PASS.
+- L8: 2.5e-5. **FAIL.** Diagnosis: `solve()` starts on a growing mode with frozen coefficients at a = 1e-3,
+  f_delta = 1.013151, where Eq. 25 has 1.013214. That shifts all later D by a constant 2.5e-5. Started from Eq. 25's
+  own f_delta (test L8b, added after the diagnosis, same mark): 3.7e-8, PASS. L8 stays in the suite as a strict
+  xfail. The same frozen start sits under every C run's normalisation; 2.5e-5 is far below any simulation mark.
+- Linear prediction for S5b_bc, written before its run: P_C_BC / P_LCDM = 1.181 (uniform-G C: 1.067). Their
+  Table 2 sigma8 ratio squared is 1.142. So with their delta G our linear growth overshoots theirs by about 1.7 %
+  in D, and the linear prediction already lies above the mark's upper edge. Possible reasons, not checked: their
+  f(a) table (they say it reproduces Eq. 25 to "<1 %", ours does so exactly), their normalisation at z ~ 1100 vs our
+  a = 1e-3, or a difference in the background.

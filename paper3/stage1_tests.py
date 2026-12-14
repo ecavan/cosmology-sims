@@ -178,6 +178,32 @@ def s5b():
     report("S5b", 1.10 <= r <= 1.16, ratio_k_le_0p2=r, ic_scale=scale, linear_C_without_deltaG=lin)
 
 
+def s5b_bc():
+    """S5b rerun against C_BC (Bibiano & Croton's delta G, linear.bc_delta_g), the mark unchanged: [1.10, 1.16]."""
+    import dataclasses
+    nu, om, h = -0.004, 0.3175, 0.6711
+    base = cs.Cosmology(h=h, omega_m=om, omega_b=0.049, ns=0.9624, sigma8=0.8344)
+    tw = L.lcdm(om)
+    bgc = L.running_g_own(om, lambda a: nu + 0 * np.asarray(a, float))
+    g_eff, t = L.bc_delta_g(bgc)
+    bgb = dataclasses.replace(bgc, g=g_eff)
+    zi = 1 / sim.A_INIT - 1
+    x3 = np.log(L.A_INIT)
+    f3 = np.interp(x3, t["x"], np.gradient(t["delta"], t["x"])) / np.interp(x3, t["x"], t["delta"])
+    gb = L.solve(bgb, "C", [zi, 0.0], start=(L.A_INIT, f3))
+    gt = L.solve(tw, "A", [zi, 0.0])
+    scale = float(gb.D[0] / gt.D[0])
+    lin = float((gb.D[1] / gt.D[1]) ** 2)
+    print(f"S5b_bc linear prediction (before the run): P ratio {lin:.4f}, ic_scale {scale:.5f}", flush=True)
+    kw = dict(n=256, box=1024.0, steps=200, z_out=(0.0,), base=base)
+    tr = sim.run(tw, "A", tw, mode_twin=True, **kw)
+    m = sim.run(bgb, "C", tw, extra_scale=scale, **kw)
+    r = sim.large_scale_ratio(m["spectra"][0.0], tr["spectra"][0.0], 0.2)
+    rl = sim.large_scale_ratio(m["spectra"][0.0], tr["spectra"][0.0], 0.03)
+    report("S5b_bc", 1.10 <= r <= 1.16, ratio_k_le_0p2=r, ratio_k_le_0p03=rl, ic_scale=scale, linear_C_bc=lin,
+           f_today=float(t["f_eq23"][-1]))
+
+
 def d_steps():
     """Diagnostic, no pass mark: S2's onset B1/B2 deviation at 200 vs 400 steps (time-splitting error?)."""
     zs = (1.0, 0.5, 0.0)
@@ -196,6 +222,27 @@ def d_steps():
                     float(((gm.D[i] / gm.D[-1]) / (gt.D[i] / gt.D[-1])) ** 2) - 1 for i, z in enumerate(zs)]
             res[f"d_steps_{steps}_{r}"] = devs
             print(f"d_steps {steps} {r} dev(z=1,0.5,0) = {devs}", flush=True)
+
+
+def d_inject():
+    """Diagnostic, no pass mark: S2's onset B deviation with the B1 flow velocity on a 2x finer mesh (smoothing of
+    created velocities) and with 4x more, lighter created particles (injection noise). 200 steps, as S2."""
+    zs = (1.0, 0.5, 0.0)
+    bg = onset_bg(0.05)
+    tw = L.twin(bg)
+    kw = dict(n=128, box=1000.0, steps=200, z_out=zs, base=cs.Cosmology(omega_m=float(tw.om0), sigma8=0.0811))
+    t = sim.run(tw, "A", tw, mode_twin=True, **kw)
+    ft = t["gravity"].pm.growth(sim.A_INIT)[1]
+    gt = L.solve(tw, "A", list(zs) + [1 / sim.A_INIT - 1], start=(sim.A_INIT, ft))
+    for r, name, ex in (("B1", "flow256", dict(flow_mesh=256)), ("B1", "split4", dict(split=4)),
+                        ("B2", "split4", dict(split=4))):
+        m = sim.run(bg, r, tw, exchange_kw=ex, **kw)
+        fm = m["gravity"].pm.growth(sim.A_INIT)[1]
+        gm = L.solve(bg, r, list(zs) + [1 / sim.A_INIT - 1], start=(sim.A_INIT, fm))
+        devs = [sim.large_scale_ratio(m["spectra"][z], t["spectra"][z], 0.03) /
+                float(((gm.D[i] / gm.D[-1]) / (gt.D[i] / gt.D[-1])) ** 2) - 1 for i, z in enumerate(zs)]
+        res[f"d_inject_{r}_{name}"] = devs
+        print(f"d_inject {r} {name} dev(z=1,0.5,0) = {devs}", flush=True)
 
 
 def s6():
