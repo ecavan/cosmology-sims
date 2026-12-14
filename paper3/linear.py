@@ -31,8 +31,11 @@ class Background:
     nu: callable                 # nu(a), for running G
     cuts: tuple = ()             # a where psi or nu jumps
     g: callable = field(default=lambda a: 1.0)   # G/G0 of this background (1 unless running G)
+    dlne_exact: callable = None  # dlnE/dlna if known in closed form
 
-    def dlne(self, a, eps=1e-6):
+    def dlne(self, a, eps=1e-4):
+        if self.dlne_exact is not None:
+            return self.dlne_exact(a)
         return (np.log(self.e(a * np.exp(eps))) - np.log(self.e(a * np.exp(-eps)))) / (2 * eps)
 
     def om_a(self, a):
@@ -44,13 +47,19 @@ def _step(nu, a_on):
 
 
 def lcdm(om):
-    return Background(lambda a: np.sqrt(om / a**3 + 1 - om), om, lambda a: 1.0 + 0 * a, lambda a: 0 * a, lambda a: 0 * a)
+    e = lambda a: np.sqrt(om / a**3 + 1 - om)
+    return Background(e, om, lambda a: 1.0 + 0 * a, lambda a: 0 * a, lambda a: 0 * a,
+                      dlne_exact=lambda a: -1.5 * om / a**3 / e(a) ** 2)
 
 
 def onset(om, nu, z_on):
     """Constant nu for a >= a_on, LCDM before (sec. 3.1). om: Omega_m today. z_on = inf: exchange from a = 0."""
     a_on = 1 / (1 + z_on)
     x = -3 * (1 - nu)
+    if a_on == 0:
+        e = lambda a: np.sqrt(1 + om / (1 - nu) * (np.asarray(a, float) ** x - 1))
+        return Background(e, om, lambda a: np.asarray(a, float) ** (3 * nu), lambda a: 3 * nu + 0 * np.asarray(a),
+                          lambda a: nu + 0 * np.asarray(a), dlne_exact=lambda a: -1.5 * om * a**x / e(a) ** 2)
     e2on = 1 + om / (1 - nu) * (a_on**x - 1)
     m_on = a_on ** (3 * nu)
     def e(a):
@@ -59,7 +68,9 @@ def onset(om, nu, z_on):
         early = e2on + om * m_on * (a**-3 - a_on**-3)       # vacuum frozen, matter ~ a^-3
         return np.sqrt(np.where(a >= a_on, late, early))
     m = lambda a: np.where(np.asarray(a) >= a_on, np.asarray(a, float) ** (3 * nu), m_on)
-    return Background(e, om, m, _step(3 * nu, a_on), _step(nu, a_on), (a_on,) if a_on > A_INIT else ())
+    dlne = lambda a: -1.5 * om * np.where(np.asarray(a) >= a_on, np.asarray(a, float) ** x, m_on / np.asarray(a, float) ** 3) / e(a) ** 2
+    return Background(e, om, m, _step(3 * nu, a_on), _step(nu, a_on), (a_on,) if a_on > A_INIT else (),
+                      dlne_exact=dlne)
 
 
 def flipped(h, omega_b, omega_bc_star, nu, z1, z2):
@@ -79,7 +90,7 @@ def twin(bg):
     return lcdm(bg.om0 * float(bg.m(A_INIT)))
 
 
-def _g_table(bg, n=4001):
+def _g_table(bg, n=20001):
     """ln a grid and g = 1 / (1 + int_1^a nu dlnE^2); midpoint rule on a grid that contains the cuts."""
     x = np.unique(np.concatenate([np.linspace(np.log(A_INIT), 0, n), np.log(bg.cuts)]))
     am = np.exp(0.5 * (x[1:] + x[:-1]))
@@ -92,27 +103,32 @@ def running_g_on(bg):
     """C on the exchange background (phenomenological head-to-head): E of bg, matter conserved, g = G/G0."""
     x, g = _g_table(bg)
     return Background(bg.e, bg.om0, lambda a: 1.0 + 0 * np.asarray(a), lambda a: 0 * np.asarray(a), bg.nu, bg.cuts,
-                      lambda a: np.interp(np.log(a), x, g))
+                      lambda a: np.interp(np.log(a), x, g), bg.dlne)
 
 
 def running_g_own(om, nu, cuts=()):
     """C's self-consistent background: matter conserved, w = -1 vacuum, G = G0 g. Raychaudhuri + Bianchi give
     dE^2/dlna = -3 Om a^-3 g, with 1/g = 1 + int_1^a nu dlnE^2; integrated back from a = 1 (E = g = 1)."""
-    edges = sorted({0.0, np.log(A_INIT), *(np.log(c) for c in cuts)}, reverse=True)
-    xs, ys, y = [], [], [1.0, 1.0]
+    edges = sorted({0.0, np.log(A_INIT) - 0.1, *(np.log(c) for c in cuts)}, reverse=True)   # margin for dlne at a_init
+    segs, y = [], [1.0, 1.0]
     for hi, lo in zip(edges[:-1], edges[1:]):            # backwards from a = 1
         def rhs(x, y):
             de2 = -3 * om * np.exp(-3 * x) / y[1]
             return [de2, float(nu(np.exp(np.clip(x, lo + 1e-9, hi - 1e-9)))) * de2 / y[0]]
-        r = solve_ivp(rhs, (hi, lo), y, method="DOP853", rtol=1e-12, atol=1e-14, dense_output=True)
-        t = np.linspace(lo, hi, 2001)
-        xs.append(t); ys.append(r.sol(t)); y = r.y[:, -1]
-    x, yy = np.concatenate(xs), np.concatenate(ys, axis=1)
-    o = np.argsort(x, kind="stable")
-    x, e2, inv = x[o], yy[0][o], yy[1][o]
-    lin = lambda a, v: np.interp(np.log(a), x, v)
-    return Background(lambda a: np.sqrt(lin(a, e2)), om, lambda a: 1.0 + 0 * np.asarray(a),
-                      lambda a: 0 * np.asarray(a), nu, tuple(cuts), lambda a: 1 / lin(a, inv))
+        r = solve_ivp(rhs, (hi, lo), y, method="DOP853", rtol=1e-13, atol=1e-16, dense_output=True)
+        segs.append((lo, r.sol)); y = r.y[:, -1]
+
+    def ev(a):                                           # (E^2, 1/g) from the dense output of a's segment
+        x = np.log(np.asarray(a, float))
+        out = np.empty((2,) + x.shape)
+        for lo, sol in segs[::-1]:                       # increasing lo; later segments overwrite
+            sel = x >= lo
+            if sel.any():
+                out[:, sel] = sol(x[sel]).reshape(2, -1)
+        return out
+    return Background(lambda a: np.sqrt(ev(a)[0]), om, lambda a: 1.0 + 0 * np.asarray(a),
+                      lambda a: 0 * np.asarray(a), nu, tuple(cuts), lambda a: 1 / ev(a)[1],
+                      lambda a: (lambda v: -1.5 * om / np.asarray(a, float) ** 3 / v[1] / v[0])(ev(a)))
 
 
 @dataclass

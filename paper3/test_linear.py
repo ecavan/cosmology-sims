@@ -28,6 +28,7 @@ def test_L1_nu_zero_is_lcdm():
     for b, r in cases:
         g = L.solve(b, r, Z)
         for k in ("D", "f_delta", "f_theta"):
+            print("L1", r, k, rel(getattr(g, k), getattr(ref, k)))
             assert rel(getattr(g, k), getattr(ref, k)) < 1e-10, (r, k)
 
 
@@ -52,6 +53,7 @@ def test_L2_proposal_second_order(reading):
     r = solve_ivp(rhs, (np.log(L.A_INIT), 0), [L.A_INIT, L.A_INIT * g0.f_delta[0]], method="DOP853",
                   rtol=1e-12, atol=1e-18, dense_output=True)
     D2 = r.sol(np.log(1 / (1 + Z)))[0]
+    print("L2", reading, rel(D2, g.D))
     assert rel(D2, g.D) < 1e-6
 
 
@@ -62,6 +64,7 @@ def test_L3_constant_nu_vs_cs_growth():
     for reading, mode in (("A", "local"), ("B1", "homogeneous")):
         ref = cs.growth(c, k=0.1, z=Z, rvm_growth=mode, growth_rate="density")
         g = L.solve(bg, reading, Z)
+        print("L3", reading, rel(g.D / g.D0, ref.D[0]), rel(g.f_delta, ref.f[0]))
         assert rel(g.D / g.D0, ref.D[0]) < 1e-3, reading
         assert rel(g.f_delta, ref.f[0]) < 1e-3, reading
 
@@ -76,6 +79,7 @@ def test_L4_paper_one_flipped_curve():
         g = L.solve(bg, "B1", z)
         fs8 = S8_P1 * g.D / g.D0 * getattr(g, attr)
         assert len(z) == 403, (kind, len(z))
+        print("L4", kind, rel(fs8, y))
         assert rel(fs8, y) < 1e-3, kind
 
 
@@ -86,5 +90,6 @@ def test_L5_running_g_own_background():
                   method="DOP853", rtol=1e-12, atol=1e-14, dense_output=True)
     a = 1 / (1 + Z)
     e2 = r.sol(np.log(a))[0]
+    print("L5", rel(bg.e(a), np.sqrt(e2)), rel(bg.g(a), 1 / (1 + nu * np.log(e2))))
     assert rel(bg.e(a), np.sqrt(e2)) < 1e-6
     assert rel(bg.g(a), 1 / (1 + nu * np.log(e2))) < 1e-6
