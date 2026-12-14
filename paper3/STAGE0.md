@@ -98,7 +98,13 @@ normalisations:
 - **fixed primordial:** the same initial amplitude as the LCDM twin, whose sigma8(0) = 0.811.
 
 The cases:
-- `flipped_P1`: paper one's best fit, B1 with the velocity rate: h = 0.6798, omega_b = 0.02222,
+- (Rerun 2026-12-14 with the user's rulings: B2 falls back to B1 where psi < 0; B readings dropped for constant
+nu < 0; a second twin, `LCDM_twin_today`, matched to the model's Omega_m today, with ratio columns `*_over_twin` and
+`*_over_twin_today`. C_own is the physical running-G model, built on this paper's extension 1/g = 1 + int nu dlnE^2,
+which is not a published form (TODO: compare with Bibiano & Croton, Stage 1 test 5). C_exch_stress is a stress test
+only.)
+
+`flipped_P1`: paper one's best fit, B1 with the velocity rate: h = 0.6798, omega_b = 0.02222,
   omega_bc_star = 0.14153, nu = 0.0880, switches 1.22 and 2.16.
 - `onset_nu±0.02/0.05_zon3`: constant nu after z_on = 3.
 
@@ -117,37 +123,45 @@ Checks:
 ## The three questions (item 3)
 
 **Q1. Do lensing and RSD move in opposite directions between readings?** Not in general. The answer depends on the
-pair of readings and on the normalisation, so the "opposite pull" cannot be a premise. Values are f_theta sigma8 at
-z = 0.5 and the lensing ratio:
+pair of readings and on the normalisation, so the "opposite pull" cannot be a premise. Values are f_theta sigma8
+at z = 0.5 and the lensing ratio (rerun with ruling 1):
 
 | Pair | Case | Fixed sigma8 today: RSD / lensing | Fixed primordial: RSD / lensing |
 |---|---|---|---|
-| A -> B1 | flipped P1 | +14 % / +4 % (same) | +2.0 % / -6.9 % (**opposite**) |
+| A -> B1 | flipped P1 | +14 % / +4.1 % (same) | +2.0 % / -6.9 % (**opposite**) |
 | A -> B1 | nu = 0.05 | +11 % / +2.0 % (same) | -5.1 % / -12.7 % (same) |
-| B1 -> B2 | flipped P1 | -2.4 % / +1.0 % (opposite, small) | -2.9 % / +0.4 % (opposite, tiny) |
+| B1 -> B2 | flipped P1 | -4.6 % / +1.2 % (opposite, small) | -8.0 % / -2.4 % (same) |
 | B1 -> B2 | nu = 0.05 | -4.1 % / +0.9 % (opposite, small) | -9.0 % / -4.3 % (same) |
 | twin -> B1 | flipped P1 | +11 % / +11 % (same) | -16 % / -16 % (same) |
 | twin -> B1 | nu = 0.05 | +10 % / +19 % (same) | -7.6 % / -0.02 % (lensing flat) |
+| twin_today -> B1 | flipped P1 | +8.3 % / +0.5 % (lensing flat) | -20 % / -26 % (same) |
+| twin_today -> B1 | nu = 0.05 | +6.1 % / +0.2 % (lensing flat) | -15 % / -20 % (same) |
+| twin_today -> B1 | nu = 0.02 | +2.4 % / +0.1 % (lensing flat) | -6.4 % / -8.5 % (same) |
 
 The overnight toy's f_theta of 0.54 against 0.52 is borne out in direction (B1 with nu = 0.05: f_theta(0) = 0.607
 against 0.522). As suspected, though, sigma8 moves in the same direction at fixed amplitude, so f sigma8 and lensing
 move together relative to LCDM.
 
-One clean result for constant nu: in B1 at fixed primordial amplitude, the lensing amplitude equals LCDM's to 0.1 %
-(ratios 0.9988 to 1.0001 for nu = ±0.02 and ±0.05). Uniform creation adds smooth matter, which does not lens, and
-leaves the clustered mass almost unchanged. RSD still moves, by -8 % to +8 %. So in B1 the "lensing and RSD
-disagree" signature appears as lensing at LCDM while RSD shifts, not as two opposite shifts. This does not hold for
-the flipped model (-16 %), whose twin's expansion differs much more.
+The cleanest result holds against both twins: **in B1 the lensing amplitude stays at LCDM's while RSD moves.**
+- Against the same-early-matter twin at fixed primordial amplitude: lensing within 0.1 % for constant nu =
+  ±0.02 and ±0.05.
+- Against the same-Omega_m-today twin at fixed sigma8 today: lensing within 0.5 % for every case, including the
+  flipped fit, while RSD moves by +2 % to +8 %.
+
+Uniform creation adds smooth matter, which does not lens. Reading A does not do this: at fixed sigma8 today against
+twin_today, lensing moves by -0.7 % to -3.4 % and RSD by -1.8 % to -5.0 %, in the same direction. The B1 signature
+is "lensing at LCDM, RSD shifted", not two opposite shifts.
 
 **Q2. How far apart are A, B1 and B2 in f sigma8 at z < 1?** Far apart: much more than 1 % and comparable to the
 error on a single point. The table gives the maximum over z in [0.02, 1] of |f sigma8_X / f sigma8_Y - 1| at fixed
-sigma8 today. Posterior values come from 100 draws of paper one's chain (seed 0), as median [quartiles], n = 100:
+sigma8 today, with B2 following ruling 1. Posterior values come from 100 draws of paper one's chain (seed 0), as
+median [quartiles], n = 100:
 
 | Pair | Posterior | Best fit |
 |---|---|---|
 | A vs B1 | 12.7 % [8.8, 14.6] | 12.8 % |
-| B2 vs B1 | 9.1 % [6.3, 10.5] | 9.2 % |
-| A vs B2 | 16.6 % [11.6, 19.1] | |
+| B2 vs B1 | 10.4 % [7.2, 12.0] | 10.5 % |
+| A vs B2 | 13.5 % [9.4, 15.6] | |
 
 The Gold-2017 fractional errors at z < 1 are 16 % [13.6, 24.7], n = 17. But with sigma8 free, the readings are
 almost degenerate with the amplitude:
@@ -156,15 +170,14 @@ almost degenerate with the amplitude:
 |---|---|---|
 | A | 13.30 | 0.760 |
 | B1 | 12.74 | 0.675 |
-| B2 | 11.64 | 0.712 |
+| B2 | 11.66 | 0.726 |
 
-The difference in chi2 is at most 1.7 across all 18 points. Current RSD data cannot separate the readings, but they
-shift the inferred sigma8 by up to 0.085, which is about 2.2 times paper one's error of 0.038. The B2 numbers use
-the formula as written, including the anti-drag in the negative phase (point 2 of the equation check).
+The difference in chi2 is at most 1.6 across all 18 points. Current RSD data cannot separate the readings, but they
+shift the inferred sigma8 by up to 0.085, which is about 2.2 times paper one's error of 0.038.
 
 **Q3. What does reading B do in the negative-nu phase?**
 - **Linear theory has no pathology.** Removal raises the density contrast. Between z2 and z1, delta grows by a
-  factor of 1.515 (B1) and 1.533 (B2), against 1.396 (A).
+  factor of 1.515 in B1 and in B2 (B2 equals B1 there by ruling 1), against 1.396 in A.
 - **The non-linear problem is real but small for the flipped best fit.** The phase removes 8.9 % of the mean
   matter density. I estimated how much space that would push negative with a lognormal cell PDF built from linear
   sigma(R), which is crude at sigma > 1; Stage 1 will measure it from the particles. For a 2 Mpc/h mesh cell
@@ -180,21 +193,29 @@ the formula as written, including the anti-drag in the negative phase (point 2 o
   - For constant nu < 0, use option 3: state that reading B is ill-defined for sustained decay. This is consistent
     with the proposal already running A and C only there.
   - In B2's negative phase, take the removed matter's velocity as the local one, i.e. B1, so there is no anti-drag.
+- **The user ruled (2026-12-14) as recommended.** B2 falls back to B1 for psi < 0. The flipped model caps removal at
+  the local density and reports the misplaced mass. Constant nu < 0 to today: B is ill-defined and only A and C are
+  run.
 
 ## Headline (item 4)
 
-The readings do **not** agree to 1 %. In f sigma8 at fixed sigma8 today they differ by 9 to 17 % at z < 1 for
-paper one's coupling, and in the lensing amplitude by up to 7 %. The "ambiguity does not matter" outcome is
-excluded at the linear level.
+The readings do **not** agree to 1 %. In f sigma8 at fixed sigma8 today they differ by 10 to 14 % at z < 1 for
+paper one's coupling (posterior medians, n = 100), and in the lensing amplitude by up to 7 %. The "ambiguity does
+not matter" outcome is excluded at the linear level.
 
-The honest headline is narrower than "different predictions". The readings are nearly degenerate with sigma8 in
-current RSD data (delta chi2 <= 1.7), and they move the inferred sigma8 and S8 by more than 2 sigma. The paper's
-case therefore rests on what linear theory cannot give and simulations can:
-- the shape of the non-linear P(k) ratio at fixed sigma8;
-- f_theta - f_delta beyond linear scales;
-- halo abundances.
+The headline is narrower than "different predictions". The readings are nearly degenerate with sigma8 in current
+RSD data (delta chi2 <= 1.6), and they move the inferred sigma8 and S8 by more than 2 sigma. The paper's case
+therefore rests on two things:
+- The linear signature that survives both twins: under B1, lensing stays at LCDM's within 0.5 % while f sigma8
+  moves by 2 to 8 % (Q1).
+- What linear theory cannot give and the simulations can: the shape of the non-linear P(k) ratio at fixed sigma8,
+  f_theta - f_delta beyond linear scales, and halo abundances.
 
-Lensing at LCDM while RSD moves (Q1, B1) is the cleanest linear signature to carry into Stage 1.
+## Decisions (user rulings, 2026-12-14)
 
-C_exch is far from every other curve (+50 % lensing at nu = 0.05). It is a stress test, not a physical model; label
-it as such or drop it. C on its own background stays within 2 to 5 % of LCDM.
+1. B2 falls back to B1 where psi < 0, which `linear.py` implements and L6 tests. The flipped model caps removal and
+   reports the misplaced mass (Stage 1 code). Constant nu < 0 to today: A and C only.
+2. C uses this paper's extension 1/g = 1 + int nu dlnE^2. It is labelled as ours, not a published form, with a TODO
+   to check it against Bibiano & Croton. C_own is the physical C; C_exch is kept as a labelled stress test only.
+3. The primary twin has the same early matter density (the same initial conditions). The secondary twin matches each
+   model's Omega_m today. Both are reported.
