@@ -178,6 +178,26 @@ def s5b():
     report("S5b", 1.10 <= r <= 1.16, ratio_k_le_0p2=r, ic_scale=scale, linear_C_without_deltaG=lin)
 
 
+def s6():
+    import stats
+    zs = (0.5, 0.0)
+    bg = onset_bg(0.05)
+    tw = L.twin(bg)
+    kw = dict(n=128, box=1000.0, steps=200, base=cs.Cosmology(omega_m=float(tw.om0), sigma8=0.0811))
+    for name, b, r, twin_mode in (("LCDM_twin", tw, "A", True), ("B1_onset_nu+0.05", bg, "B1", False)):
+        rows = []
+        o = sim.run(b, r, tw, mode_twin=twin_mode, z_out=(), **kw)
+        g = o["gravity"]
+        f0 = g.pm.growth(sim.A_INIT)[1]
+        lin = L.solve(b, r, list(zs), start=(sim.A_INIT, f0))
+        for i, z in enumerate(zs):
+            g.run_to(z)
+            dk, tk = stats.fields_k(g.pm, 128, 1000.0, 1 / (1 + z), lambda a: float(b.e(a)))
+            ft = stats.f_theta(stats.spectra(dk, tk, 128, 1000.0), 0.03)
+            rows.append(dict(z=z, sim=ft, ode=float(lin.f_theta[i]), dev=ft / float(lin.f_theta[i]) - 1))
+        report(f"S6_{name}", all(abs(x["dev"]) < 0.01 for x in rows), rows=rows)
+
+
 if __name__ == "__main__":
     which = sys.argv[1]
     globals()[which]()
