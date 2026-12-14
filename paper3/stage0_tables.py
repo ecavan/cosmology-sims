@@ -24,33 +24,49 @@ CHAIN = HERE.parents[1] / "cosmology-sims" / "paper" / "out" / \
     "chain_p1_flipped_fixed_bao+sn+cmb+fsigma8_homogeneous_velocity.npy"   # h, omega_b, omega_bc_star, nu_f, sigma8
 
 
-def readings(bg, nu_fn=None):
-    """{name: (background, reading)}: A, B1, B2 on bg; C on bg (phenomenological) and on its own background."""
-    tw = L.twin(bg)
-    return {"A": (bg, "A"), "B1": (bg, "B1"), "B2": (bg, "B2"), "C_exch": (L.running_g_on(bg), "C"),
-            "C_own": (L.running_g_own(tw.om0, bg.nu, bg.cuts), "C"), "LCDM_twin": (tw, "A")}
+def readings(bg, b_defined=True):
+    """{name: (background, reading)}. B readings only where defined (not for constant nu < 0 to today, ruling 1).
+    C_own is the physical running-G model; C_exch_stress is a labelled stress test, not a model."""
+    out = {"A": (bg, "A")}
+    if b_defined:
+        out.update(B1=(bg, "B1"), B2=(bg, "B2"))
+    out.update(C_own=(L.running_g_own(L.twin(bg).om0, bg.nu, bg.cuts), "C"),
+               C_exch_stress=(L.running_g_on(bg), "C"), LCDM_twin=(L.twin(bg), "A"),
+               LCDM_twin_today=(L.lcdm(bg.om0), "A"))
+    return out
 
 
-def table(case, bg):
-    rows, rs = [], readings(bg)
-    gt = L.solve(rs["LCDM_twin"][0], "A", ZT)
-    s8t = lambda z: S8_REF * L.solve(rs["LCDM_twin"][0], "A", z).D / gt.D0
-    lt_today = L.lensing_amplitude(rs["LCDM_twin"][0], s8t)
+def table(case, bg, b_defined=True):
+    """Ratios to two twins: `twin` (same early matter density, primary) and `twin_today` (same Omega_m today,
+    secondary). Fixed primordial for twin_today means the same delta at a_init; its different early matter density
+    (transfer function) is ignored, so treat those columns as indicative."""
+    rows, rs = [], readings(bg, b_defined)
+    ref = {}
+    for t in ("LCDM_twin", "LCDM_twin_today"):
+        tb = rs[t][0]
+        gt = L.solve(tb, "A", ZT)
+        lt = L.lensing_amplitude(tb, lambda z, tb=tb, d0=gt.D0: S8_REF * L.solve(tb, "A", z).D / d0)
+        ref[t] = (gt, lt)
+    gt0 = ref["LCDM_twin"][0]
     for name, (b, r) in rs.items():
         g = L.solve(b, r, ZT)
-        s_today = S8_REF * g.D / g.D0
-        s_prim = S8_REF * g.D / gt.D0
-        lens = {}
-        for norm_, fn in (("today", lambda z: S8_REF * L.solve(b, r, z).D / g.D0),
-                          ("prim", lambda z: S8_REF * L.solve(b, r, z).D / gt.D0)):
-            lens[norm_] = L.lensing_amplitude(b, fn) / lt_today
+        row0 = {}
+        for t, tag in (("LCDM_twin", ""), ("LCDM_twin_today", "_twin_today")):
+            gt, lt = ref[t]
+            s_today, s_prim = S8_REF * g.D / g.D0, S8_REF * g.D / gt.D0
+            st_today = S8_REF * gt.D / gt.D0
+            for norm_, s, fn in (("today", s_today, lambda z: S8_REF * L.solve(b, r, z).D / g.D0),
+                                 ("prim", s_prim, lambda z, gt=gt: S8_REF * L.solve(b, r, z).D / gt.D0)):
+                row0[f"fs8_{norm_}_over{tag or '_twin'}"] = g.f_theta * s / (gt.f_theta * st_today)
+                row0[f"lens_{norm_}_over{tag or '_twin'}"] = L.lensing_amplitude(b, fn) / lt
+        s_today, s_prim = S8_REF * g.D / g.D0, S8_REF * g.D / gt0.D0
         for i, z in enumerate(ZT):
-            rows.append(dict(case=case, reading=name, z=z, D_over_D0=g.D[i] / g.D0, D_over_twinD0=g.D[i] / gt.D0,
+            rows.append(dict(case=case, reading=name, z=z, D_over_D0=g.D[i] / g.D0, D_over_twinD0=g.D[i] / gt0.D0,
                              f_delta=g.f_delta[i], f_theta=g.f_theta[i], psi=g.f_theta[i] - g.f_delta[i],
                              sigma8_fixed_today=s_today[i], fs8_fixed_today=g.f_theta[i] * s_today[i],
                              sigma8_fixed_prim=s_prim[i], fs8_fixed_prim=g.f_theta[i] * s_prim[i],
                              S8_fixed_today=S8_REF * np.sqrt(b.om0 / 0.3), S8_fixed_prim=s_prim[0] * np.sqrt(b.om0 / 0.3),
-                             lens_ratio_fixed_today=lens["today"], lens_ratio_fixed_prim=lens["prim"]))
+                             **{k: (v[i] if np.ndim(v) else v) for k, v in row0.items()}))
     return rows
 
 
@@ -64,7 +80,7 @@ for nu in (0.02, 0.05, -0.02, -0.05):
 
 rows = []
 for case, mk in CASES.items():
-    rows += table(case, mk())
+    rows += table(case, mk(), b_defined=not case.startswith("onset_nu-"))
 with open(OUT / "stage0_table.csv", "w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=list(rows[0]))
     w.writeheader()
