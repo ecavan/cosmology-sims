@@ -250,3 +250,34 @@ Conclusion for ruling 1: with correct initial velocities the simulations follow 
 already (1.181 vs 1.142), not in the N-body code. Their f(a) table is not published; candidate causes are listed
 above (their table's accuracy, their normalisation at z ~ 1100, background details). The earlier S5b_bc PASS
 (1.152) came from the IC error and is withdrawn.
+
+## Ruling 6: both versions of reading C go to production (2026-12-14, late; Eli, relayed from another session)
+
+Decision record. Context: after S7, C_BC with its f(a) rebuilt from Bibiano & Croton's Eqs. 23-25 and 33 gives
+P_C_BC / P_LCDM = 1.187 (linear 1.181), above their 13 % (Table 2 sigma8 ratio squared 1.142); uniform-G C gives
+1.069 (linear 1.067). Options put to him: run C_BC as rebuilt and report the gap; ask the authors for their table;
+or run uniform-G C only.
+
+Ruling:
+1. Production runs **both** versions of C.
+   - **C_BC**, as rebuilt here, for the head-to-head with Bibiano & Croton. The paper reports the gap and says
+     plainly that their f(a) table is not published and was rebuilt from their Eqs. 23-25 and 33.
+   - **Uniform-G C** (C_own, `running_g_own`), labelled as this paper's own model, not a published one, on every
+     production coupling.
+2. The authors are not contacted.
+3. Predictions for A, B1, B2, uniform-G C and C_BC are frozen in PREDICTIONS.md before any production run
+   (section 8), and work stops before production until Eli gives the go-ahead.
+
+Consequences:
+- **The C_BC gap is a recorded, unresolved comparison, not a pass mark.** S5b_bc_v stays a FAIL in the record
+  (1.187 against [1.10, 1.16]). It is already in linear theory (1.181 against their 1.142), and the simulations
+  follow our linear theory to 0.2 % at k <= 0.03, so it comes from the rebuilt f(a) or their setup, not the N-body
+  code. Candidate causes, none tested: their table's accuracy ("<1 %" to Eq. 25), their normalisation at z ~ 1100
+  against our a = 1e-3, details of the background.
+- **C_BC is defined for constant nu from early times only** (`bc_delta_g` raises when the background has a
+  switch; their Eq. 25 assumes constant nu). Production C_BC is therefore the H1 head-to-head (nu = -0.004, S5b's
+  setup). Running it on the onset (z_on = 3) or flipped couplings would need a new derivation of delta G across a
+  switch, which nothing in the repo provides. That needs a ruling of its own; it is not assumed here.
+- Every production C and C_BC run uses `ic_f` (S7).
+- No new code, test or pass mark comes with this ruling.
+

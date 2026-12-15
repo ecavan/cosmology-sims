@@ -1,21 +1,42 @@
 # Paper 3 predictions, registered before any production run
 
-Status: draft of 2026-12-14. It is committed now and frozen by a commit tagged in this file's history immediately
-before the first production run. Every reading that fails will be reported. Numbers come from `paper3/linear.py` and
-Stage 0 (`out/stage0_table.csv`) unless marked as a halo-model guess.
+Status: **FROZEN 2026-12-15**, before any production run (section 8; ruling 6 in STAGE1.md). The frozen text is
+this file as of the commit whose message starts "paper3: freeze PREDICTIONS.md". Nothing above the "Changes after
+the freeze" section at the end may be edited; anything added later goes in that section, dated and with its reason.
+Every reading that fails will be reported. Numbers come from `paper3/linear.py`, Stage 0 (`out/stage0_table.csv`)
+and Stage 1 (`out/stage1_*.json`) unless marked as a halo-model guess.
+
+Readings covered: A, B1, B2, uniform-G C (this paper's own running-G model, `C_own` in the Stage 0 table) and C_BC
+(Bibiano & Croton's delta G/G with their f(a) rebuilt here; constant nu only, see P6).
 
 Production setup assumed (PROPOSAL.md section 5):
 - 256^3 particles, 512 Mpc/h box, 200 steps from z = 49, paired and fixed.
 - Twins with the same early matter density and the same phases.
-- Couplings: the flipped P1 fit, and nu = ±0.02, ±0.05 with z_on = 3; B for nu > 0 only.
+- Couplings: the flipped P1 fit, and nu = ±0.02, ±0.05 with z_on = 3; B for nu > 0 only; uniform-G C on all of
+  them. C_BC only in the Bibiano & Croton H1 head-to-head (P6).
+- B runs use split = 4 (STAGE1.md, ruling 4). C and C_BC runs set the initial velocities with `ic_f` (S7).
 
 ## P1. Linear scales
 
 For each variant and z in {2, 1, 0.5, 0}, P_model/P_twin over k <= 0.05 h/Mpc equals the ODE's [D_model/D_twin]^2
 (fixed primordial amplitude, the run's own start) within 1 %. Expected values come from `linear.solve`.
 
-Caveat from S2: B on the onset model was 0.4 to 0.8 % low at z = 0 in the linear test (see STAGE1.md). If that is
-not fixed, B is expected near the edge of this mark at z = 0.
+Caveat from S2: with split = 4, B on onset-like histories carries a stated systematic of about -0.3 % in P at
+z = 0 (B1 -0.32 %, B2 -0.13 % at split = 16; STAGE1.md). It is inside this mark and is reported with the B numbers.
+
+For orientation, uniform-G C's [D_C/D_twin]^2 from Stage 0 (growing mode at a = 1e-3; the check itself uses
+`linear.solve` from the run's own start):
+
+| Case | z = 2 | z = 1 | z = 0.5 | z = 0 |
+|---|---|---|---|---|
+| flipped P1 | 1.011 | 1.014 | 1.002 | 0.987 |
+| nu = +0.05 | 0.968 | 0.941 | 0.924 | 0.910 |
+| nu = +0.02 | 0.986 | 0.974 | 0.967 | 0.961 |
+| nu = -0.02 | 1.016 | 1.030 | 1.038 | 1.045 |
+| nu = -0.05 | 1.044 | 1.083 | 1.107 | 1.127 |
+
+S7b found C within 0.01 % of linear theory at k <= 0.03 once `ic_f` is used, so for uniform-G C this prediction
+is expected to hold well inside 1 %.
 
 ## P2. Reading B against A at fixed sigma8 today
 
@@ -39,7 +60,7 @@ f_delta = <delta' delta>/<delta delta>.
 - The proposal's "falls towards zero inside haloes" does not apply to this statistic.
 - Prediction: within 2 % of psi for k <= k_Nyq/3 at all z, for B1 and B2. Any larger deviation is numerical: injection
   discreteness, or the removal cap in the flipped model.
-- For A and C the difference is 0 within 2 % of psi.
+- For A, uniform-G C and C_BC the difference is 0 within 2 % of psi.
 
 f_delta will be measured from closely spaced outputs, (1/2) dlnP/dlna.
 
@@ -58,7 +79,7 @@ Fixed primordial amplitude, relative to the twin. These are Sheth-Tormen numbers
 with Omega_m differences ignored: a rough halo-model guess. Values are n(M) ratios at M = 1e13 / 1e14 / 3e14
 Msun/h, z = 0:
 
-| Case | A | B1 | B2 | C_own |
+| Case | A | B1 | B2 | uniform-G C |
 |---|---|---|---|---|
 | flipped P1 | 0.93 / 0.72 / 0.55 | 0.86 / 0.53 / 0.31 | 0.83 / 0.47 / 0.25 | 1.00 / 0.99 / 0.98 |
 | nu = 0.05 | 0.99 / 0.96 / 0.93 | 0.93 / 0.70 / 0.51 | 0.89 / 0.61 / 0.39 | 0.99 / 0.92 / 0.86 |
@@ -74,3 +95,35 @@ Msun/h, z = 0:
 
 Under 1 % of the removed mass in production at sigma8 = 0.811. This rests on the Stage 0 lognormal estimate of
 0.05 % at 2 Mpc/h. To be measured.
+
+## P6. Reading C, both versions (ruling 6)
+
+Uniform-G C is this paper's own model, not a published one. C_BC is Bibiano & Croton's running-G model with their
+delta G/G (Eq. 33), with their unpublished f(a) table rebuilt from their Eqs. 23-25 and 33. C_BC is defined only
+for constant nu from early times (`linear.bc_delta_g` refuses a background with a switch), so it is not run on the
+onset or flipped couplings; extending it would need a ruling and a derivation that the repo does not have.
+
+Head-to-head, Bibiano & Croton H1: nu = -0.004, their cosmology, S5b's setup (256^3, 1024 Mpc/h, z = 49, 200
+steps, normalised at z ~ 1000 with the same LCDM phases), `ic_f` on. P_model / P_LCDM at z = 0, mode-weighted:
+
+| Variant | linear | Stage 1 sim, k <= 0.03 | Stage 1 sim, k <= 0.2 | Bibiano & Croton |
+|---|---|---|---|---|
+| uniform-G C | 1.067 | 1.066 | 1.069 | 1.142 (Table 2 sigma8 ratio squared; "13 %" in the text) |
+| C_BC | 1.181 | 1.179 | 1.187 | 1.142 |
+
+Predictions:
+- Over k <= 0.03, each variant within 0.5 % of its linear value (S2's mark; Stage 1 was within 0.2 %).
+- Over k <= 0.2, uniform-G C in [1.06, 1.08] and C_BC in [1.17, 1.20]. These ranges bracket the linear and Stage 1
+  values above; they are not derived from a non-linear model.
+- **Against Bibiano & Croton:** C_BC above their 1.142 by 3 to 5 % in P, and uniform-G C below it by 6 to 8 %. This
+  is a recorded, unresolved comparison, not a pass mark. Its source is already in linear theory (rebuilt f(a), or
+  their normalisation or background), not in the N-body code. The paper states that their table is not published.
+- Haloes: both variants have more haloes than LCDM at high mass, C_BC more than uniform-G C (their linear amplitude
+  is higher). No halo-model numbers were computed for H1 in Stage 0, so no size is predicted here.
+
+Uniform-G C on the production couplings: P1 (table above), P3 (difference 0) and P4 (the uniform-G C column).
+
+## Changes after the freeze
+
+None yet.
+
