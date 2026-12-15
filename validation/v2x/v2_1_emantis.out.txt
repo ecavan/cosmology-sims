@@ -9,3 +9,8 @@ F4: z = 1.0 at 2638 s
 F4: z = 0.0 at 5529 s
 F4 z = 1.0: worst |sim / e-MANTIS - 1| = 0.0026 at k = 0.050 (sim 1.0271, emu 1.0244); at k = 0.5: sim 1.1957, emu 1.1953: PASS
 F4 z = 0.0: worst |sim / e-MANTIS - 1| = 0.0143 at k = 0.454 (sim 1.4005, emu 1.3807); at k = 0.5: sim 1.4035, emu 1.3913: PASS
+F6: z = 1.0 at 1479 s
+F6: z = 0.0 at 2336 s
+F6 z = 1.0: worst |sim / e-MANTIS - 1| = 0.0005 at k = 0.222 (sim 1.0027, emu 1.0032); at k = 0.5: sim 1.0078, emu 1.0075: PASS
+F6 z = 0.0: worst |sim / e-MANTIS - 1| = 0.0029 at k = 0.491 (sim 1.0201, emu 1.0172); at k = 0.5: sim 1.0201, emu 1.0172: PASS
+V2.1/V2.2 all PASS
