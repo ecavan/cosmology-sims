@@ -124,18 +124,11 @@ def s8_scale(bg, r, tw, base):
 
 
 def halo_masses(pm, box, n, om0):
-    """FoF (b = 0.2 of the initial mean spacing box/n), masses = Omega_m0 rho_crit V x (group weight / total weight).
-    With equal weights and n^3 particles this is cs.find_halos(min_members=1) exactly; for B it counts injected
-    particles by weight. Returns (mass, members) of groups with >= 100 members."""
-    from cosmology_sims import _core
-    from cosmology_sims.constants import RHO_CRIT
-    x = np.ascontiguousarray(pm.positions(), dtype=np.float32)
-    w = np.asarray(pm.weights(), float)
-    labels, sizes = _core.fof(x, float(box), 0.2 * box / n)
-    labels, sizes = np.asarray(labels), np.asarray(sizes)
-    gw = np.bincount(labels, w, len(sizes))
-    keep = sizes >= 100
-    return om0 * RHO_CRIT * box**3 * gw[keep] / w.sum(), sizes[keep]
+    """FoF (b = 0.2 of the initial mean spacing box/n), masses = Omega_m0 rho_crit V x (group weight / total weight),
+    >= 100 members counted in particles (cs.find_halos with weights). Returns (mass, members)."""
+    import cosmology_sims as cs
+    h = cs.find_halos(pm.positions(), box, 0.2, 100, om0, weights=pm.weights(), n_lattice=n)
+    return h.mass, h.members
 
 
 def run_job(job, threads):
