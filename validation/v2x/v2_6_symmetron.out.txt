@@ -1,0 +1,4 @@
+V2.6 a = 0.7500: worst |chi - tanh profile| = 2.28e-3; spread across y, z 0.0e0
+V2.6 a = 1.0000: worst |chi - tanh profile| = 3.72e-3; spread across y, z 0.0e0
+V2.6 worst 3.72e-3 (mark 1e-2): PASS
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 194.40s
