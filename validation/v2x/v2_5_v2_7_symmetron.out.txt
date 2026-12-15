@@ -1,0 +1,12 @@
+V2.5 dt = 0.4 dx: a = 0.6000 (ref a 0.600013), chi = -0.561636, ODE 0.592338, rel diff 1.95e0
+V2.5 dt = 0.4 dx: a = 0.8000 (ref a 0.800024), chi = -0.841836, ODE 0.920503, rel diff 1.91e0
+V2.5 dt = 0.4 dx: a = 1.0000 (ref a 1.000044), chi = -0.942294, ODE 0.935374, rel diff 2.01e0
+V2.5 dt = 0.1 dx: a = 0.6000 (ref a 0.600004), chi = 0.632096, ODE 0.593808, rel diff 6.45e-2
+V2.5 dt = 0.1 dx: a = 0.8000 (ref a 0.800000), chi = 0.910324, ODE 0.920171, rel diff 1.07e-2
+V2.5 dt = 0.1 dx: a = 1.0000 (ref a 1.000010), chi = 0.914727, ODE 0.931973, rel diff 1.85e-2
+V2.5 dt = 0.04 dx: a = 0.6000 (ref a 0.600002), chi = 0.599168, ODE 0.594104, rel diff 8.52e-3
+V2.5 dt = 0.04 dx: a = 0.8000 (ref a 0.800000), chi = 0.919619, ODE 0.920171, rel diff 6.00e-4
+V2.5 dt = 0.04 dx: a = 1.0000 (ref a 1.000004), chi = 0.928687, ODE 0.931295, rel diff 2.80e-3
+V2.5 worst rel diff at the marked step (dt = 0.4 dx): 2.01e0 (mark 1e-3): FAIL
+.V2.7 20 periods from a = 0.5 to 0.5377: worst |period / (2 pi L_C / a) - 1| = 4.65e-4 (mark 2e-2): PASS
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 329.36s

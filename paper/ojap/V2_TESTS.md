@@ -13,9 +13,9 @@ Table III/IV or the "What is not validated" list of paper/ojap/main.tex; a failu
 | V2.6 | symmetron, static planar wall in vacuum vs tanh(a x / (2 L_C)) (= phi0 tanh(x_phys / (sqrt(2) lambda))) | wall pair (planar, along x) on a 128^3 lattice, dx = L_C / 2 (box 64 L_C, walls 32 L_C apart; 4 cells per wall width 2 L_C / a at a = 1), L_C = 1 Mpc/h, eps = -1, dt = 0.4 dx, started at rest on the profile at a = 0.5, evolved to a = 1; compared at a = 0.75 and 1 with the product of the two tanh profiles | profile within 1 % of phi0 |
 | V2.7 | symmetron, free oscillation of a homogeneous field about its minimum in vacuum vs the linear frequency omega = a / L_C (conformal) | homogeneous chi = 1 + 1e-3 at a = 0.5, eps = -1, other settings as V2.5; period from successive zero crossings of chi - 1 over ~20 periods | period within 2 % |
 
-Amended 2026-12-15 16:35 UTC, after the V2.1 runs had started but before any result: the V2.1 setup said "PM-200",
+Amended 2026-12-15 (commit 0f7643a, 16:11 UTC), after the V2.1 runs had started but before any result: the V2.1 setup said "PM-200",
 which is not B7.2's setup (100 steps); corrected to B7.2's. V2.5-V2.7 setups made specific (the default z_* = -0.3
-never breaks before z = 0). No pass mark changed. Amended again 16:45 UTC, before V2.6 ran: the first V2.6 box (64 cells of L_C/8 = 8 L_C) is
+never breaks before z = 0). No pass mark changed. Amended again (commit 673107c, 16:13 UTC), before V2.6 ran: the first V2.6 box (64 cells of L_C/8 = 8 L_C) is
 narrower than two wall widths (2 L_C / a = 4 L_C at a = 0.5), so it was enlarged; then, before running, the spacing was raised to L_C / 2 so that the walls are 8 widths apart
 and do not attract over the run.
 

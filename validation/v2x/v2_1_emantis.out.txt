@@ -1,0 +1,3 @@
+GR: z = 1.0 at 347 s
+GR: z = 0.0 at 433 s
+emantis 1.4.0, cosmology-sims 2.1.4
