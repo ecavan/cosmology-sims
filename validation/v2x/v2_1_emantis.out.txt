@@ -1,3 +1,7 @@
 GR: z = 1.0 at 347 s
 GR: z = 0.0 at 433 s
 emantis 1.4.0, cosmology-sims 2.1.4
+F5: z = 1.0 at 1508 s
+F5: z = 0.0 at 2960 s
+F5 z = 1.0: worst |sim / e-MANTIS - 1| = 0.0049 at k = 0.491 (sim 1.0562, emu 1.0511); at k = 0.5: sim 1.0562, emu 1.0511: PASS
+F5 z = 0.0: worst |sim / e-MANTIS - 1| = 0.0132 at k = 0.454 (sim 1.1418, emu 1.1269); at k = 0.5: sim 1.1465, emu 1.1322: PASS

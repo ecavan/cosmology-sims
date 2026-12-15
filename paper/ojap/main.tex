@@ -230,7 +230,10 @@ Redshift space & $P_0$, $P_2$ against Kaiser \cite{Kaiser1987} at $\sigma_8/10$ 
 \multicolumn{4}{l}{\emph{Fields}}\\
 Chameleon & uniform density; small bump against Yukawa; sphere against the radial ODE & $10^{-4}$; 1\%; 2\% & $2.4\times10^{-15}$; 0.36\%; 0.18\% \\
  & thin shell against Ref.~\cite{KhouryWeltman2004} & 15\% & \textbf{fail}: outside that solution's validity \\
-Symmetron & against the earlier reference solver (regression only) & bitwise & bitwise; \slot{V2: physics tests, Sec.~\ref{sec:notvalidated}} \\
+Symmetron & against the earlier reference solver (regression) & bitwise & bitwise \\
+ & static planar wall pair in vacuum against $\tanh(a x/2L_C)$, $a = 0.5 \to 1$ & $10^{-2}$ & $3.7\times10^{-3}$ \\
+ & homogeneous oscillation about the minimum: period against $2\pi L_C/a$ & 2\% & 0.05\% \\
+ & homogeneous field through symmetry breaking against the background ODE, default step & $10^{-3}$ & \textbf{fail}: opposite vacuum (Sec.~\ref{sec:notvalidated}) \\
 Global strings & profile against the ODE; winding conserved & $10^{-3}$; exact & $2\times10^{-4}$; exact \\
  & scaling $\xi$ against Ref.~\cite{Hiramatsu2011} & in band & \textbf{not reached} at $512^3$ \\
 \multicolumn{4}{l}{\emph{Inference}}\\
@@ -269,7 +272,7 @@ We narrow the claims to what the tests support, and list tests that would widen 
 \begin{itemize}
 \item \emph{Screened gravity at other parameters and redshifts.} Nonlinear boosts are validated only for $|f_{R0}| = 10^{-5}$ and $r_cH_0 = 1$, at $z = 0$, for $k \le 0.5\hMpc$. At $|f_{R0}| = 10^{-6}$ a $64^3$ run gives about three times the e-MANTIS boost at $k \sim 1\hMpc$; that value should not be used. Proposed: $|f_{R0}| = 10^{-4}, 10^{-6}$ and $r_cH_0 = 0.5, 2$ against the same emulators at $z = 0$ and 1, at the resolution of Fig.~\ref{fig:emulators}, same 2 per cent mark. \slot{V2}
 \item \emph{COLA with the screened solvers.} The code allows it, and it is untested. Proposed: COLA-20 against PM-200 for $f(R)$ and nDGP, as for GR. Until then, use particle-mesh stepping for screened gravity. \slot{V2}
-\item \emph{Symmetron dynamics.} The field module is tested only bitwise against an earlier solver by the same author, which checks the implementation but not the physics. Proposed: (i) a homogeneous field at uniform density against the background ODE, through symmetry breaking; (ii) a static planar wall against $\phi = \phi_0 \tanh(x/\sqrt2\lambda)$; (iii) a wall's free oscillation frequency against linear theory. \slot{V2} The field does not act back on the matter.
+\item \emph{Symmetron dynamics at the default time step.} The wall profile and the oscillation frequency about the minimum pass (Table~\ref{tab:validation2}). A homogeneous field taken through symmetry breaking does not: at the default step ($\Delta\eta = 0.4\,\Delta x$) it settles in the opposite vacuum to the ODE ($\chi = -0.94$ against $+0.94$ at $a = 1$), and its oscillation about the minimum is out of phase ($|\chi| = 0.84$ against 0.92 at $a = 0.8$). Before breaking, the field oscillates with tiny amplitude at a high frequency, and the leapfrog's phase error over many periods decides its sign when the symmetry breaks. The solver converges to the ODE as the step shrinks: within 6.5 per cent at $0.1\,\Delta x$ and within 0.85 per cent at $0.04\,\Delta x$. In a cosmological run the initial field is noise, so the sign of each domain is random in any case, but quantities that depend on the phase of the field's oscillation after breaking are not validated at the default step. The field does not act back on the matter.
 \item \emph{Supernova compilations.} Four are shipped; three are reproduced (Table~\ref{tab:validation}). DES-Dovekie is not yet checked against a published result.
 \item \emph{Global strings.} The network does not reach the scaling regime at $512^3$; scaling is not claimed.
 \item \emph{Cosmic chronometers.} Not shipped: the published result could not be reproduced from the public covariance.
