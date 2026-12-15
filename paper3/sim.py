@@ -41,12 +41,13 @@ def cosmo_for(bg, reading, base, lcdm=False):
 
 
 def run(bg, reading, twin, *, n=128, box=1000.0, seed=1, steps=200, z_out=(0.0,), base=None, threads=None,
-        mode_twin=False, extra_scale=1.0, massless_target=None, deconv=2, no_matter=False, exchange_kw=None, ic_f=None):
+        mode_twin=False, extra_scale=1.0, massless_target=None, deconv=2, no_matter=False, exchange_kw=None, ic_f=None, paired=False):
     """Run `reading` on `bg` (or the twin itself with mode_twin=True). Returns spectra, positions at the last z, stats.
-    extra_scale multiplies the model's initial amplitude (C from early times: its linear growth before a_init)."""
+    extra_scale multiplies the model's initial amplitude (C from early times: its linear growth before a_init).
+    paired=True flips the twin's phases (Angulo & Pontzen 2016); the model copies the twin's delta0, so it inherits the flip."""
     base = base or cs.Cosmology(omega_m=float(twin.om0), sigma8=0.811)
     tw = cs.Gravity(cosmo_for(twin, "A", base, lcdm=True), n=n, box=box, seed=seed, a_init=A_INIT, steps=steps, fixed=True,
-                    threads=threads, deconv=deconv)
+                    paired=paired, threads=threads, deconv=deconv)
     delta0 = tw.delta0
     if mode_twin:
         g = tw
