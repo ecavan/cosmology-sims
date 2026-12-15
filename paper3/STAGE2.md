@@ -464,3 +464,146 @@ Removed mass = m(a_z2) - m(a_z1) = 0.07918 (rho_m0 V units, as S3a).
 
 Haloes (>= 100 particles, all above ~5e14 Msun/h in this box; 'high mass' read as every scored halo), pooled counts: LCDM 12982, uniform-G C 15062, C_BC 18688: PASS (C > LCDM and C_BC > C).
 
+
+## Re-scored after measurement fixes (2026-12-15, Eli's rulings)
+
+The original scores above are kept unchanged. Ruling scope: no new production sims and no emulator runs; re-measure
+from the saved snapshots (~/p3/out/snapshots, pod home).
+
+**What the snapshots contain:** one realisation (seed 1, + phase) per configuration, at z = 0 only, with positions
+(and weights for B) but no momenta. That is 30 snapshots.
+- Re-measurable from them: P(k) and haloes at z = 0.
+- Not re-measurable: anything at z = 2, 1 or 0.5, f_delta, theta_pi, and the RSD multipoles (these need momenta).
+- No new runs were made to fill these gaps.
+
+### 1. Weight audit (commits f4d9cdd, acdfcf6)
+
+Each function has a test: half the particles split into coincident weight-0.5 copies must give the same result as the
+unweighted box.
+
+| function | weighted before? | used in production | fix | test |
+|---|---|---|---|---|
+| core `pm.deposit` (P(k), every z) | yes (weights, normalised by the mean weight per lattice site) | yes | none | `crates/gravity/tests/weights_exchange.rs` (orders 1-3, max diff < 1e-9) |
+| `stats.fields_k` / `spectra` (theta_pi, P3) | yes | yes | none | `paper3/test_weights.py::test_fields_k_spectra` |
+| `production.halo_masses` (P4, P6 haloes) | yes (summed weight, initial-lattice linking length, floor in particles) | yes | now routed through `cs.find_halos(weights=, n_lattice=)`; same numbers | `test_production_halo_masses` |
+| **`cs.find_halos`** | **no**: linking length from the current particle count, mass = members x a fixed particle mass | not by production | weights and n_lattice added; unchanged without them | `test_find_halos_weighted_masses` (also shows the old call is wrong on a split box) |
+| **`cs.rsd_multipoles`** | **no**: every particle deposited with weight 1 | **yes (P3 RSD)** | deposits with `pm.weights()` | `test_rsd_multipoles_weighted` (also shows the old result differs) |
+| sigma8 matching (`production.s8_scale`) | n/a: linear theory (two `linear.solve` growth factors), no particles | yes | none | not applicable |
+
+Functions that were wrong: **cs.rsd_multipoles** (affects the production RSD number) and **cs.find_halos** (not used
+by production).
+
+**Snapshot check:**
+- On all 30 snapshots, the weighted CIC P(k) with the fixed code equals the stored production P(k) at z = 0: max
+  |relative deviation| 4e-16 over k <= 0.05 and over 0.5 < k <= 1.
+- cs.find_halos with weights gives exactly the stored halo catalogue (same count, masses equal to 2e-16).
+- So every stored P(k), theta_pi and halo number was already weighted. P1, P2, P4, P6 and the P3 f-statistic do not
+  change.
+- The one affected number, the P3 RSD ratio (+22.8 %), cannot be re-measured from these snapshots (no momenta).
+
+### 2. P5 counter (commit acdfcf6)
+
+`removal_cap_is_counted` forces the cap (60 particles packed in one cell, 4 isolated, half the mass removed): it
+fires, `misplaced` > 0, and the total weight still reaches the target. A uniform lattice with 10 % removal never
+caps, and `misplaced` stays exactly 0.
+
+**The production zero is real and structural:**
+- A particle's TSC-smoothed density at its own position includes its self-term of about 0.21 w_i.
+- The per-step removal per cell is about 1e-3 of the mean (0.079 rho_m0 V removed over the z 2.16 -> 1.22 window).
+- So r / rho_i > 1 would need w_i below about 0.005, which never happens.
+
+### 3. Flipped-B linear deficit: traced, not fixed (the 1 % mark unchanged)
+
+The deficit is unchanged after the fixes (the deposit was already weighted).
+
+**Timing:** it builds up only in the removal window. The flipped history removes mass from z2 = 2.16 to z1 = 1.22:
+- dev -0.13 % at z = 2;
+- -1.27 % (B1) and -1.21 % (B2) at z = 1;
+- flat after that (-1.22 %, -1.25 %).
+
+Onset B, which only creates mass, is within 0.2 %.
+
+**Cause: `Pm::remove`'s TSC kernel mismatch.**
+- Each particle loses r / rho_i of its weight. The removal is uniform per volume only if S = sum_i w_i / rho_i equals
+  the mesh volume nm^3.
+- The rest of each step's removal, dW (1 - S / nm^3), is then taken from all particles in proportion to weight, which
+  leaves delta unchanged.
+- In the linear ODE all of the removed mass is uniform per volume, and that removal boosts delta.
+- Measured on the z = 0 snapshots at the production mesh (nm = 256, 2 Mpc/h; diagnostic only):
+
+| snapshot | R = S / nm^3 |
+|---|---|
+| twin | 0.686 |
+| A flipped | 0.692 |
+| B1 flipped | 0.823 |
+
+  So 18-31 % of a late-time removal step is proportional, not uniform. On a 64^3 mesh R is 0.87-0.90.
+- The P ratio to the twin rises by about 7.8 % across the window in the ODE (1.0085 -> 1.0872). A 15-30 % shortfall
+  of that boost predicts roughly -1.2 % to -2.3 %, as measured (-1.2 %).
+- Stage 1's S2 passed at -0.3 % because it ran at sigma8 = 0.0811 on a 7.8 Mpc/h mesh, where the density is smooth on
+  the mesh scale and R is about 1.
+
+**This is a property of the removal scheme at production resolution and amplitude, not of the physics.**
+- No code was changed.
+- Question for Eli: should removal be made exactly uniform per volume (for example, distribute each cell's shortfall
+  to neighbouring cells rather than to all particles, or remove on a coarser mesh), with an S2-type test at
+  production amplitude?
+
+### 4. P2 created-particle velocities (ruling 6; commit 490887f)
+
+After the fixes, B1 is still above A at fixed sigma8 (the P(k) is unchanged).
+
+`created_particle_momenta`: in a box moving with one uniform momentum, every particle created by B1 carries exactly
+that momentum, and every particle created by B2 is at rest. The total weight reaches the target.
+- No velocity bug was found.
+- B1 creates matter at uniformly spaced positions (the R3 sequence, by design: "uniform creation"), with the local
+  mass-weighted momentum smoothed on the force mesh.
+- Question for Eli: whether B1's excess small-scale power comes from this design (new mass appears at uniform
+  positions and then falls in) or from the halo-model expectation, is for you. Per the ruling, the halo-model
+  reasoning is not changed.
+
+### 5. Post-freeze P3 statistic (PREDICTIONS.md, Changes after the freeze (b); no pass mark)
+
+D = [f_theta_pi - f_delta]_B - [f_theta_pi - f_delta]_A, paired per realisation (paper3/post_freeze_p3.py, all
+8 realisations, k <= k_Nyq/3):
+
+| reading | coupling | z | psi | D ± SE (n) | D / psi | max_k \|mean D - psi\| |
+|---|---|---|---|---|---|---|
+| B1 | flipped | 0.5 | +0.2641 | +0.2654 ± 0.0000 (8) | 1.005 | 0.0020 |
+| B1 | flipped | 0.0 | +0.2641 | +0.2649 ± 0.0000 (8) | 1.003 | 0.0015 |
+| B1 | nu+0.02 | 0.5 | +0.0600 | +0.0603 ± 0.0000 (8) | 1.005 | 0.0005 |
+| B1 | nu+0.02 | 0.0 | +0.0600 | +0.0602 ± 0.0001 (8) | 1.003 | 0.0012 |
+| B1 | nu+0.05 | 0.5 | +0.1500 | +0.1508 ± 0.0001 (8) | 1.005 | 0.0012 |
+| B1 | nu+0.05 | 0.0 | +0.1500 | +0.1505 ± 0.0002 (8) | 1.003 | 0.0014 |
+| B2 | flipped | 0.5 | +0.2641 | +0.2641 ± 0.0000 (8) | 1.000 | 0.0003 |
+| B2 | flipped | 0.0 | +0.2641 | +0.2639 ± 0.0000 (8) | 0.999 | 0.0012 |
+| B2 | nu+0.02 | 0.5 | +0.0600 | +0.0599 ± 0.0000 (8) | 0.999 | 0.0003 |
+| B2 | nu+0.02 | 0.0 | +0.0600 | +0.0600 ± 0.0001 (8) | 1.000 | 0.0012 |
+| B2 | nu+0.05 | 0.5 | +0.1500 | +0.1499 ± 0.0001 (8) | 0.999 | 0.0008 |
+| B2 | nu+0.05 | 0.0 | +0.1500 | +0.1499 ± 0.0002 (8) | 0.999 | 0.0007 |
+
+With the common floor removed, B's difference equals psi to 0.5 % or better.
+
+### 6. Re-scored verdicts next to the originals
+
+| prediction | original | re-scored | why |
+|---|---|---|---|
+| P1 linear (1 %) | FAIL (60/64; flipped B about -1.2 %) | **FAIL**, unchanged (60/64) | P(k) was already weighted (snapshot check 30/30). Cause of the 4 fails traced (section 3). |
+| P2 B vs A at fixed sigma8 | FAIL (all 3; B1/A 1.015-1.028) | **FAIL**, unchanged | same P(k); velocities checked (section 4) |
+| P3 f_theta_pi - f_delta (2 %) | FAIL (25/36) | **FAIL** as frozen (ruling 5b) | theta_pi was weighted. Post-freeze D/psi = 0.999-1.005 (section 5). |
+| P3 RSD P2/P0 (+4 to +6 %) | FAIL (+22.8 ± 0.2 %) | **not re-measurable**: the original value is invalid (unweighted rsd_multipoles), and the snapshots have no momenta | needs new runs (not authorised): question |
+| P4 sign | FAIL ('phys' 10/21, 'count' 18/24) | **FAIL** ('phys' 10/21) | ruling 5a: weighted physical mass only; stored masses verified |
+| P4 size (x1.5) | FAIL (0/25 'phys') | **FAIL** (0/25) | as above |
+| P4 B deeper than A | FAIL (strict; 'phys' 5/6) | **FAIL** (5/6) | as above |
+| P4 fixed sigma8 within 10 % | FAIL (7/12) | **FAIL** (7/12) | as above |
+| P5 misplaced < 1 % | PASS (exact 0) | **PASS**: counter verified live; the zero is real (section 2) | |
+| P6 H1 | PASS | **PASS**, unchanged | P(k) and haloes verified |
+
+### Open questions for Eli
+
+1. The P3 RSD number can only be re-measured with momenta. Rerun the 16 B1/A s8 jobs at z = 0.5 with the weighted
+   rsd_multipoles? These would be new production runs, about 16 x 15 min.
+2. The flipped-B removal non-uniformity (section 3): fix `Pm::remove` (with an S2-type test at production amplitude)
+   before any re-run?
+3. P2: B1 above A at fixed sigma8 is not a velocity bug. Should the uniform-position creation be kept as the B1
+   definition?
