@@ -125,5 +125,25 @@ Uniform-G C on the production couplings: P1 (table above), P3 (difference 0) and
 
 ## Changes after the freeze
 
-None yet.
+### 2026-12-15 (Eli's rulings on the production-round report; recorded after the production round was scored)
+
+Nothing above this section is changed. The original scores stay in STAGE2.md, and the re-scored numbers are added in a
+separate dated section there.
+
+**(a) P4: the halo mass is the weighted (physical) mass.**
+- A FoF group's mass = (sum of its members' weights / total weight) x Omega_m(today of the run) rho_crit V.
+- The linking length is 0.2 x the mean interparticle spacing of the initial n^3 lattice.
+- The 100-particle floor is counted in particles (members), not in weight.
+- Reason: the frozen text did not fix a mass convention. STAGE2.md scored two conventions ('phys' and 'count') and
+  counted a pass only if both passed. Eli rules that 'phys' (weighted, physical) is the one meant. For reading B, a
+  count-based mass would count the lighter created particles as whole ones.
+
+**(b) P3 stays FAIL as frozen.**
+- The frozen statistic (f_theta_pi - f_delta within 2 % of |psi| of its target, for every reading) is not changed and
+  its FAIL stands.
+- Added, labelled post-freeze and with no pass mark: D(k) = [f_theta_pi - f_delta]_B - [f_theta_pi - f_delta]_A, paired
+  per realisation (same phases, same coupling, fixed amplitude), compared with psi.
+- Reason: STAGE2.md found a residual of about 0.0015-0.002 in every reading, A and C included, consistent with the
+  f_delta finite-difference floor. The difference against A removes that common floor.
+- Computed by paper3/post_freeze_p3.py; reported in STAGE2.md's re-scored section.
 
