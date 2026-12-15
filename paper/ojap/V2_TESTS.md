@@ -5,12 +5,16 @@ Table III/IV or the "What is not validated" list of paper/ojap/main.tex; a failu
 
 | Test | What | Setup | Pass mark |
 |---|---|---|---|
-| V2.1 | screened f(R) boost P_fR/P_GR vs e-MANTIS, \|f_R0\| = 1e-4 and 1e-6, z = 0 and 1 | as B7.2: 256^3, 512 Mpc/h, PM-200, one realisation, GR run from the same ICs; only parameter values inside e-MANTIS's stated range | max \|diff\| <= 2 % for k <= 0.5 h/Mpc, each case |
+| V2.1 | screened f(R) boost P_fR/P_GR vs e-MANTIS, \|f_R0\| = 1e-4 and 1e-6, z = 0 and 1 | as B7.2: 256^3, 512 Mpc/h, seed 1, 100 PM steps from a = 0.02, one realisation, GR run from the same ICs; only parameter values inside e-MANTIS's stated range (log10 fR0 in [4, 7], a >= 1/3: all cases inside) | max \|diff\| <= 2 % for k <= 0.5 h/Mpc, each case |
 | V2.2 | F5 boost vs e-MANTIS at z = 1 | as V2.1 | 2 %, k <= 0.5 |
 | V2.3 | nDGP boost P/P_GR vs nDGPemu, r_cH0 = 0.5 and 2, z = 0 and 1; r_cH0 = 1 at z = 1 | as B8.3; only values inside nDGPemu's stated range | 2 %, k <= 0.5 |
 | V2.4 | COLA-20 with the screened solvers vs PM-200 from the same Zel'dovich start, F5 and r_cH0 = 1, z = 0 | as D4: 128^3, 256 Mpc/h, 3 seeds | P(k) within 1 % for k <= 0.5 h/Mpc (mean over seeds) |
-| V2.5 | symmetron, homogeneous: field in a uniform density through symmetry breaking vs the background ODE | 32^3, uniform density, default couplings | max rel. diff of phi(a) <= 1e-3 after breaking |
-| V2.6 | symmetron, static planar wall vs phi0 tanh(x / (sqrt(2) lambda)) in vacuum | 1D-like box, wall resolved by >= 8 cells | profile within 1 % of phi0 |
-| V2.7 | symmetron, free oscillation of a homogeneous field about its minimum vs the linear frequency | as V2.5 | period within 2 % |
+| V2.5 | symmetron, homogeneous: field in a uniform density through symmetry breaking vs the background ODE | the package's solver (crates/fields Symmetron) on 8^3, uniform density, homogeneous start chi = 1e-4 at a = 0.1, L_C = 1 Mpc/h, z_* = 1, dx = 0.5 L_C, dt = 0.4 dx; reference: RK4 of the same ODE at 1/50 of the step; compared at a = 0.6, 0.8, 1 | max rel. diff of phi(a) <= 1e-3 after breaking |
+| V2.6 | symmetron, static planar wall in vacuum vs tanh(a x / (2 L_C)) (= phi0 tanh(x_phys / (sqrt(2) lambda))) | wall pair in a 64 x 4 x 4 box, L_C = 1 Mpc/h, dx = L_C / 8, eps = -1, started on the profile at a = 0.5, evolved to a = 1 | profile within 1 % of phi0 |
+| V2.7 | symmetron, free oscillation of a homogeneous field about its minimum in vacuum vs the linear frequency omega = a / L_C (conformal) | homogeneous chi = 1 + 1e-3 at a = 0.5, eps = -1, other settings as V2.5; period from successive zero crossings of chi - 1 over ~20 periods | period within 2 % |
+
+Amended 2026-12-15 16:35 UTC, after the V2.1 runs had started but before any result: the V2.1 setup said "PM-200",
+which is not B7.2's setup (100 steps); corrected to B7.2's. V2.5-V2.7 setups made specific (the default z_* = -0.3
+never breaks before z = 0). No pass mark changed.
 
 Any parameter outside an emulator's range is dropped before running and listed as not tested.
