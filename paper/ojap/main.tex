@@ -1,0 +1,413 @@
+% cosmology-sims software paper, revised for the Open Journal of Astrophysics (OJAp).
+% Rebuilt from the v2.1.4 draft PDF (2026-12-13); the original LaTeX source is not in the repository.
+% OJAp is an arXiv overlay: the paper goes to arXiv (astro-ph.IM, cross-list astro-ph.CO) first.
+% Class: revtex4-2. The OJAp template (openjournal.cls, Overleaf "Template OJA") is a revtex wrapper;
+% switching is a one-line change: \documentclass{openjournal}.
+%
+% Marked slots (yellow boxes, \slot{...}) wait on:
+%   [BENCH]  the head-to-head benchmark against FML / MG-PICOLA (separate thread, own branch);
+%   [P3]     the first production round of the energy-exchange runs (paper3-stage0, pods);
+%   [V2]     the extra validation tests proposed in Sec. 4.3 (not yet run);
+%   [REL]    the release that carries the energy-exchange code (planned v2.2; not on main yet).
+\documentclass[aps,prd,onecolumn,nofootinbib,superscriptaddress,11pt]{revtex4-2}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor={blue!50!black},citecolor={blue!50!black},urlcolor={blue!50!black}]{hyperref}
+\usepackage{listings}
+
+\graphicspath{{../}}
+\newcommand{\slot}[1]{{\sffamily\bfseries\color{orange!75!black}[#1]}}
+\newcommand{\hMpc}{\,h\,\mathrm{Mpc}^{-1}}
+\newcommand{\Mpch}{\,h^{-1}\,\mathrm{Mpc}}
+\newcommand{\code}[1]{\texttt{#1}}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,frame=single,framerule=0.3pt}
+
+\begin{document}
+
+\title{cosmology-sims: one model object from expansion history to modified-gravity simulations and data fits, with particle-mesh simulations of non-conserved matter}
+
+\author{Elijah Cavan}
+\email{eli\_cavan@live.ca}
+\affiliation{Independent researcher, Montr\'eal, QC, Canada}
+
+\date{\today}
+
+\begin{abstract}
+\code{cosmology-sims} is an open-source Python package with a Rust core for taking a dark-energy or modified-gravity model from its definition to $N$-body simulations and fits to data on one machine. A model is one object: an expansion history, a scalar potential, or a scale- and time-dependent gravitational coupling $G_{\rm eff}(k,a)$. The same object feeds a linear-growth solver, particle-mesh and COLA simulations, summary statistics, and likelihoods for BAO, supernova, compressed-CMB and $f\sigma_8$ data. The numerical methods are standard ones, and most of the package integrates them. Two things are not standard. First, the nonlinear quasi-static equations of screened $f(R)$ and nDGP gravity are solved on the force mesh at every step, rather than approximated by a screening factor. Second, the package simulates matter that is not conserved because it exchanges energy with a decaying vacuum, in three readings: particle masses that change with time, particles created and removed uniformly in space, and a running Newton constant. On large scales each reading reproduces its linear growth to better than 0.4 per cent. For established models, the screened power-spectrum boosts agree with the e-MANTIS and nDGPemu emulators to 1.3 and 0.8 per cent for $k \le 0.5\hMpc$ at $z=0$; \slot{BENCH: one sentence on the head-to-head with FML/MG-PICOLA}. A 20-step COLA run with $512^3$ particles takes about seven minutes on a laptop. Every test had a pass mark fixed before it ran; we list which features are validated, over which range, and which tests failed.
+\end{abstract}
+
+\keywords{methods: numerical; cosmology: theory; large-scale structure of Universe; dark energy; modified gravity}
+
+\maketitle
+
+% ---------------------------------------------------------------------------
+\section{Introduction}
+\label{sec:intro}
+
+The DESI baryon-acoustic-oscillation results have made evolving dark energy a live question, and with it a steady flow of proposed models \cite{DESIDR2}. Testing one properly takes four steps: derive its background and linear growth, simulate structure formation where linear theory fails, measure observables, and fit to data. Mature tools exist for each step. Boltzmann codes handle linear theory \cite{CAMB,CLASS}, samplers handle inference \cite{Cobaya,emcee}, and several $N$-body codes implement modified gravity, from adaptive-mesh and moving-mesh codes that solve the screened field equations in full \cite{ECOSMOG,MGGADGET,ISIS,Ruan2022,HernandezAguayo2022} to fast COLA codes that approximate them \cite{MGPICOLA,FML,HiCOLA}. They are separate programs, mostly compiled, and each step is configured anew for each model.
+
+\code{cosmology-sims} puts the four steps behind one Python interface and one model object (Fig.~\ref{fig:loop}). The same \code{Cosmology} that defines the background feeds the growth solver, the initial conditions, the simulation and the likelihood, so the steps cannot silently disagree about the model. Its intended user has a model and no simulation group: every example runs on a laptop in seconds to minutes, and prebuilt wheels install with \code{pip install cosmology-sims} without a compiler.
+
+\paragraph*{What is integration and what is new.} We state this plainly, because it decides what the paper claims.
+\begin{itemize}
+\item \emph{Integration of known methods.} Particle-mesh and COLA time stepping \cite{COLA}, Lagrangian-perturbation-theory initial conditions with fixed and paired amplitudes \cite{AnguloPontzen2016}, friends-of-friends haloes \cite{Davis1985}, a spherical void finder \cite{Padilla2005}, redshift-space multipoles, and Gaussian likelihoods with an ensemble sampler \cite{emcee} are all standard. Here they are reimplemented in Rust and share one model object. This is the main convenience of the package and not a methodological advance.
+\item \emph{Screened gravity solved on the mesh.} For Hu--Sawicki $f(R)$ \cite{HuSawicki2007} and the normal branch of DGP \cite{DGP}, the nonlinear quasi-static field equations are solved on the particle-mesh force grid at every force evaluation by Newton--Krylov iteration (Sec.~\ref{sec:solvers}). The adaptive-mesh codes do the same on refined grids \cite{ECOSMOG,Winther2015}; the COLA codes most often used for fast runs instead apply an approximate screening factor to the linear fifth force \cite{WintherFerreira2015,MGPICOLA}. A full quasi-static solve at particle-mesh resolution costs 4.4 times a GR run for $f(R)$ and 29 times for nDGP (Sec.~\ref{sec:perf}). \slot{BENCH: what the head-to-head shows about this trade-off.}
+\item \emph{Non-conserved matter.} The package simulates a running vacuum whose decay changes the matter density, $\dot\rho_m + 3H\rho_m = Q \neq 0$ (Sec.~\ref{sec:exchange}). Of its three readings, a time-dependent particle mass is the scheme of coupled-dark-energy simulations \cite{Baldi2010}, and a running Newton constant is the scheme of Ref.~\cite{BibianoCroton2016}. The third, in which matter is created and removed uniformly in space with or without the local flow velocity, is to our knowledge not available in any public $N$-body code. It is the reading in which the velocity and density growth rates differ, $f_\theta = f_\delta + \psi$, which is what redshift-space distortions measure \cite{KoyamaMaartensSong2009,PaperOne}. \slot{REL: available from version 2.2}.
+\item \emph{A dated record of known-answer tests.} Each test has a pass mark fixed before it ran, and the public record keeps the tests that failed, with their diagnoses (Sec.~\ref{sec:validation}).
+\end{itemize}
+
+\paragraph*{Neighbouring codes.} \code{pmwd} \cite{pmwd} and \code{JaxPM} \cite{JaxPM} are differentiable particle-mesh codes for GPUs and field-level inference; they have no modified gravity or data likelihoods. MG-PICOLA \cite{MGPICOLA}, its successor FML \cite{FML} and Hi-COLA \cite{HiCOLA}, built on FML for reduced Horndeski theories, cover more models and scale to larger runs with MPI. \code{CosmoDS} \cite{CosmoDS} couples a dynamical-systems analysis of the background to Cobaya and stops before structure formation. For a dynamic symmetron field, \code{asevolution} \cite{asevolution,asimulation} is a relativistic $N$-body code in which the field also acts on the matter; the field module here is a single-machine version without that back-reaction. Table~\ref{tab:landscape} summarises the differences and Sec.~\ref{sec:bench} compares cost and accuracy directly. \slot{BENCH}
+
+The package grew out of two research projects: a running-vacuum analysis of DESI data \cite{PaperOne}, whose code is the tagged version 1.0.1 \cite{csims101}, and work on symmetron domain walls in the cosmic web. This paper describes version 2.1.4 \cite{csims214} and the energy-exchange code \slot{REL}.
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig1_loop.pdf}
+\caption{The path from a model to a fit, and the function that performs each step. One \code{Cosmology} object is passed through every step.}
+\label{fig:loop}
+\end{figure}
+
+% ---------------------------------------------------------------------------
+\section{Software description}
+\label{sec:software}
+
+\subsection{Architecture}
+A Rust workspace holds the numerical kernels: FFT-based Poisson solves, particle deposit and interpolation, time stepping, the nonlinear field solvers, and lattice field evolution. PyO3 exposes them to a thin Python layer that owns the model definitions, the likelihoods, plotting and the command line. Wheels are built against the stable Python ABI for Linux (x86\_64, aarch64) and macOS (x86\_64, arm64), so one wheel per platform serves Python $\ge 3.9$. Continuous integration runs the Rust tests, the Python tests and three examples on all four platforms.
+
+\subsection{Solvers for screened gravity}
+\label{sec:solvers}
+The screened models are solved on the force mesh at every force evaluation. For Hu--Sawicki $f(R)$ the quasi-static scalaron equation \cite{Oyaizu2008} is solved by Newton iteration, each linear step by Jacobi-preconditioned conjugate gradients, warm-started from the previous time step. For nDGP the brane-bending mode with Vainshtein screening \cite{Winther2015} is solved by Newton iteration with BiCGSTAB, preconditioned by the exact FFT inverse of the discrete Laplacian. Neither solver is multigrid. Both are available with particle-mesh stepping; COLA stepping with the screened solvers runs but is not validated (Sec.~\ref{sec:notvalidated}).
+
+\subsection{Functionality}
+\begin{table}[h]
+\centering\small
+\begin{tabular}{p{0.2\textwidth}p{0.74\textwidth}}
+\toprule
+Models & $\Lambda$CDM, $w_0w_a$, running vacuum; any user $E(z)$; quintessence from a potential $V(\phi)$; a Yukawa coupling, linearised or screened $f(R)$, nDGP, a user $G_{\rm eff}(k,a)$ or a table; energy exchange between vacuum and matter (Sec.~\ref{sec:exchange}) \slot{REL} \\
+Linear theory & scale-dependent $D$, $f$ and $f\sigma_8$; the velocity growth rate $f_\theta = f_\delta + \psi$ under energy exchange \\
+Initial conditions & Zel'dovich or 2LPT; fixed-amplitude and paired realisations \cite{AnguloPontzen2016}; Eisenstein--Hu, tabulated, CAMB or CLASS input spectra \\
+Gravity & particle-mesh and COLA \cite{COLA} stepping; screened $f(R)$ and nDGP; checkpoints and bitwise restart; Gadget-2 snapshots \cite{GADGET2} \\
+Fields & a symmetron \cite{Symmetron} evolved on the particle-mesh density, with domain-wall detection; static chameleon and dilaton solvers; a global-string lattice \\
+Observables & matter power spectrum, friends-of-friends haloes and mass functions, voids, redshift-space multipoles, side-by-side comparison \\
+Inference & DESI DR2 BAO, four supernova compilations, a compressed CMB prior and $f\sigma_8$; optional BBN and SH0ES priors; best fit by Nelder--Mead, chains with \code{emcee} \\
+Workflow & command line: \code{new}, \code{run}, \code{fit}, \code{simulate}, \code{compare}, \code{estimate}, \code{report} \\
+\bottomrule
+\end{tabular}
+\caption{What the package does. Table~\ref{tab:validation} lists which of these are validated, and how.}
+\label{tab:functionality}
+\end{table}
+
+\subsection{Hand-off to production codes}
+\code{Gravity.save\_gadget} writes the particles as a Gadget-2 format-1 snapshot \cite{GADGET2}, readable by Gadget-4, \code{pynbody} and most analysis tools. It works at any point in a run, including before the first step, where it writes the initial conditions at the starting redshift ($z=49$ by default). A model explored here can therefore be passed on as evolved snapshots or as initial conditions for a tree or adaptive-mesh code. The export passes on one run at its own resolution; it does not provide the same realisation at a different resolution.
+
+\subsection{A minimal session}
+\begin{lstlisting}[language=Python]
+import cosmology_sims as cs
+
+cosmo = cs.Cosmology(model="cpl", w0=-0.85, wa=-0.6)
+gr    = cs.Gravity(cosmo, n=128, box=256).run_to(z=0)
+fr    = cs.FofRGravity(cosmo, 1e-5, n=128, box=256).run_to(z=0)
+cs.compare([gr, fr], labels=["GR", "f(R)"], path="compare.png")
+\end{lstlisting}
+
+% ---------------------------------------------------------------------------
+\section{Simulating non-conserved matter}
+\label{sec:exchange}
+\slot{REL: this section describes code on the development branch that is planned for version 2.2.}
+
+\subsection{The model}
+In a running vacuum the vacuum energy density follows the expansion rate, $\rho_\Lambda(H) = \rho_{\Lambda 0} + 3\nu (H^2 - H_0^2)/(8\pi G)$ \cite{SolaRVM2022}. If the Newton constant is fixed, energy conservation moves energy between vacuum and matter,
+\begin{equation}
+\dot\rho_m + 3H\rho_m = -\dot\rho_\Lambda \equiv Q ,
+\qquad
+\psi \equiv \frac{d\ln (a^3\rho_m)}{d\ln a},
+\label{eq:exchange}
+\end{equation}
+with $\psi \simeq 3\nu$ for constant $\nu$ to first order in $\nu$. In the alternative reading the matter is conserved and $G$ runs instead. Background and linear growth for both readings, including the flipped model of Ref.~\cite{PaperOne} in which $\nu$ changes sign at two redshifts, are in the released package.
+
+How the exchanged matter is distributed in space is not fixed by Eq.~\eqref{eq:exchange}. With $\theta \equiv \nabla\cdot\mathbf{v}/(aH)$ and primes denoting $d/d\ln a$, the continuity and Euler equations with a source give, on linear scales:
+\begin{itemize}
+\item \textbf{A, mass scaling}: the created matter follows the local density, $\delta Q = Q\delta$, and moves with the flow. Then $\delta' = -\theta$ and the Euler equation is unchanged. In a simulation every particle's mass is multiplied by $m(a) = a^3\rho_m/\rho_{m0}$.
+\item \textbf{B1, uniform creation with the flow}: $\delta Q = 0$, and created matter takes the local velocity. Then $\delta' = -\theta - \psi\delta$, so $f_\theta = f_\delta + \psi$.
+\item \textbf{B2, uniform creation at rest}: $\delta Q = 0$, and created matter has no peculiar velocity, which adds a drag $-\psi\theta$ to the Euler equation. Defined for $\psi > 0$; where $\psi < 0$ removed matter leaves with its own velocity, which is B1.
+\item \textbf{C, running $G$}: matter is conserved and $G_{\rm eff}(a) = G\,g(a)$ with $1/g = 1 + \int \nu\, d\ln E^2$, on its own background. A second version, C$_{\rm BC}$, adds the $\delta G/G$ term of Ref.~\cite{BibianoCroton2016}; it is defined for constant $\nu$ only.
+\end{itemize}
+
+\subsection{Implementation}
+Reading A uses \code{Cosmology(E=..., matter=m)}, which scales the Poisson source by $m(a)$; it is in version 2.1.4. Reading B gives particles individual weights. After each step, $\lceil \Delta W \rceil$ particles of total weight $\Delta W$ are placed at points of a low-discrepancy sequence, with the mass-weighted local momentum (B1) or none (B2). Removal takes from each particle the fraction $r/\rho_s(\mathbf{x}_i)$ of its weight, where $\rho_s$ is the TSC-smoothed weight density, capped at one; any shortfall is taken from all particles in proportion and reported. The force is recomputed after each change, and a \code{split} parameter creates more, lighter particles. Reading C passes a scale-independent $g(a)$ through the $G_{\rm eff}$ interface, and the initial velocities are set from C's own growing mode. Each run has a $\Lambda$CDM twin with the same phases and the same primordial amplitude.
+
+\subsection{Tests}
+Table~\ref{tab:exchange} lists the tests of this code; the full record is in the repository (\code{paper3/STAGE0.md}, \code{STAGE1.md}). The linear-theory module agrees with the released growth solver and with the published curve of Ref.~\cite{PaperOne} to $10^{-6}$. On large scales ($k \le 0.03\hMpc$) every reading follows its own linear growth within 0.4 per cent at $z = 1$, 0.5 and 0 once reading B uses \code{split} $= 4$; without it, B1 with a late onset missed the 0.5 per cent mark at $z = 0$ ($-0.76$ per cent), a discreteness effect of injection that falls as $1/N_{\rm created}$. With $\nu = 0$ each reading reproduces $\Lambda$CDM bitwise or to $10^{-6}$, and created particles without gravity leave the original particles untouched.
+
+Two comparisons with published simulations did not pass, and both are kept. Mass scaling reproduces the background and the large-scale power enhancement of the interacting-dark-energy runs of Ref.~\cite{Zhai2026}, but not their deficit of massive haloes ($0.93 \pm 0.02$ of the Sheth--Tormen expectation against their $\sim 0.6$); their perturbed coupling $\delta Q$ is not stated and we have none. For Ref.~\cite{BibianoCroton2016}, whose $\delta G/G$ table is not published and was rebuilt here from their equations, C$_{\rm BC}$ gives $P/P_{\Lambda\rm CDM} = 1.187$ at $k \le 0.2\hMpc$ against their $\sim 1.13$; the gap is already present in our linear theory (1.181 against their $\sigma_8$ ratio squared, 1.142), and the simulation follows that linear theory to 0.2 per cent.
+
+\begin{table}
+\centering\footnotesize
+\begin{tabular}{p{0.06\textwidth}p{0.47\textwidth}p{0.17\textwidth}p{0.22\textwidth}}
+\toprule
+Test & What & Pass mark & Result \\
+\midrule
+L1 & $\nu = 0$: A, B1, B2, C equal $\Lambda$CDM ($D$, $f_\delta$, $f_\theta$) & $10^{-10}$ & pass, $4.8\times10^{-11}$ \\
+L3 & constant $\nu$: A and B1 against the released \code{cs.growth} & $10^{-3}$ & pass, $\le 9\times10^{-11}$ \\
+L4 & B1 for the flipped fit against the published $f\sigma_8(z)$ \cite{PaperOne} & $10^{-3}$ & pass, $1.7\times10^{-6}$ \\
+L5 & C background against an independent ODE solve & $10^{-6}$ & pass, $10^{-13}$ \\
+S1 & $\nu = 0$ simulations of A, B1, B2, C against plain runs & bitwise / $10^{-6}$ & pass \\
+S2 & $P_{\rm model}/P_{\rm twin}$ at $k \le 0.03\hMpc$ against linear $[D/D_{\rm twin}]^2$, $z = 1, 0.5, 0$; onset ($\nu = 0.05$, $z_{\rm on} = 3$) and flipped histories & 0.5\% & pass for A, C: $< 0.01\%$; B: $\le 0.36\%$ with \code{split} $=4$; first run of B1 onset: fail, $-0.76\%$ \\
+S3 & B mass bookkeeping; injection without gravity & $10^{-6}$; bitwise & pass, $\le 9\times10^{-11}$; bitwise \\
+S4 & A against Ref.~\cite{Zhai2026}: large-scale enhancement; halo deficit & $>1$; [0.45, 0.80] & pass; fail, $0.93\pm0.02$ (mark dropped, result kept) \\
+S5 & C against Ref.~\cite{BibianoCroton2016}: background; $P/P_{\Lambda\rm CDM}$ at $k\le 0.2$ & $10^{-6}$; [1.10, 1.16] & pass; fail: C 1.069, C$_{\rm BC}$ 1.187 \\
+S6 & momentum-divergence estimator: $f_\theta$ from simulations against linear theory & 1\% & pass, $\le 0.82\%$ \\
+S7 & C with growing-mode initial velocities against linear theory & 0.5\% & pass, $\le 0.01\%$ \\
+\bottomrule
+\end{tabular}
+\caption{Tests of the energy-exchange code. Marks were fixed before each test ran; S2 and S6 are single realisations whose ratio to a same-phase twin cancels most cosmic variance.}
+\label{tab:exchange}
+\end{table}
+
+\subsection{First production results}
+\slot{P3: production round 1 (256$^3$ particles, 512$\Mpch$ box, paired and fixed, four seed pairs). The predictions were registered before any production run (\code{paper3/PREDICTIONS.md}, frozen 2026-12-15). Planned figure: $P_{\rm model}/P_{\rm twin}(k)$ at $z = 0$ for A, B1, B2, C against linear theory, and $P_{\rm B1}/P_{\rm A}$ at fixed $\sigma_8$ (prediction P2). Planned check: $f_\theta - f_\delta = \psi$ measured from the runs (prediction P3). Each prediction reported as pass or fail.}
+
+\begin{figure}[h]
+\centering
+\fbox{\parbox[c][0.25\textheight][c]{0.9\textwidth}{\centering\slot{P3: figure from the first production round}}}
+\caption{\slot{P3} Nonlinear power in the energy-exchange readings relative to a $\Lambda$CDM twin with the same phases and early matter density.}
+\label{fig:exchange}
+\end{figure}
+
+% ---------------------------------------------------------------------------
+\section{Validation}
+\label{sec:validation}
+
+\subsection{Method}
+Each test was given a numerical pass mark before it was run, and the record (\code{STATUS.md} in the repository) is dated. The record keeps every test, including those that failed and the marks that were replaced because the test was badly designed, with the original kept beside the replacement. Reference values come from the cited papers' text or tables, from the cited public codes run unmodified, or from analytic solutions. Table~\ref{tab:validation} maps each claimed feature to its test.
+
+\begin{table}
+\centering\footnotesize
+\begin{tabular}{p{0.2\textwidth}p{0.36\textwidth}p{0.13\textwidth}p{0.23\textwidth}}
+\toprule
+Feature & Test and reference & Pass mark & Result \\
+\midrule
+\multicolumn{4}{l}{\emph{Background and linear theory}}\\
+Background & against version 1.0.1 & $10^{-12}$ & bitwise \\
+Linear growth & $\Lambda$CDM $f(z)$ against $\Omega_m(z)^{0.55}$, $z = 0$--2 & 1\% & 0.50\% \\
+Linear growth, MG & four modified-gravity growth paths against each other & $10^{-8}$ & $6\times10^{-13}$ \\
+Running-vacuum growth & $\nu \to 0$ limit; matter-era $f \to 1 - 3\nu$; switches converge to the jump solution & $10^{-8}$; $10^{-3}$; $10^{-4}$ & pass; $5\times10^{-5}$; $10^{-5}$ \\
+Quintessence & constant $V$ against $\Lambda$CDM; thawing $w(a)$ against Ref.~\cite{ScherrerSen2008} & $10^{-8}$; $|\Delta w| \le 0.005$ & $1.3\times10^{-15}$; 0.0029 \\
+\multicolumn{4}{l}{\emph{Initial conditions}}\\
+2LPT & second-order growth against $-\tfrac37 D_1^2\Omega_m^{-1/143}$; convergence of the start & 1\%; strict decrease & $1.8\times10^{-4}$; 10.3, 5.4, 2.2\% \\
+Input spectra & initial $P(k)$ against a CAMB table & 1\% per shell & 0.58\% \\
+Fixed amplitudes & initial $P(k)$ against input & $10^{-6}$ & $6\times10^{-14}$ \\
+Paired and fixed & variance reduction per shell, $k < 0.1\hMpc$, $z = 0$ & $\ge 3\times$ & \textbf{fail}: 772$\times$ to 2.8$\times$ \\
+\multicolumn{4}{l}{\emph{Gravity}}\\
+Time stepping & COLA-20 against PM-200, same start, $k \le 0.5\hMpc$ & 1\% & 0.52\% \\
+Linear MG in simulations & paired $P_{\rm MG}/P_{\rm GR}$ at $\sigma_8/10$ against linear theory: Yukawa, $f(R)$, linearised Hu--Sawicki & 0.5\% & $\le 0.21\%$ \\
+User $E(a)$, $G_{\rm eff}$ & $w_0w_a$ at $\sigma_8/10$ against the growth ODE; user $G_{\rm eff}$ against built-in & 0.5\%; $10^{-6}$ & 0.003\%; $3\times10^{-8}$ \\
+Screened $f(R)$ & linear limit at $k < 0.05$; $|f_{R0}| = 10^{-5}$ boost against e-MANTIS \cite{eMANTIS}, $k \le 0.5$ & 2\%; 2\% & 0.29\%; 1.32\% \\
+nDGP & Vainshtein top hat against the spherical solution; linear limit; $r_cH_0 = 1$ boost against nDGPemu \cite{nDGPemu} & 5\%; 2\%; 2\% & 1.4\%; 0.22\%; 0.83\% \\
+Restart & stop at $z = 1$, resume to $z = 0$, five gravity models & bitwise & bitwise \\
+Gadget export & snapshot read back with an independent reader and \code{pynbody} & bitwise & bitwise \\
+\bottomrule
+\end{tabular}
+\caption{Each claimed feature and the test behind it (continued in Table~\ref{tab:validation2}). Pass marks were fixed before each test ran. ``Bitwise'' means identical floating-point output. Failures are in bold and are discussed in the text.}
+\label{tab:validation}
+\end{table}
+
+\begin{table}
+\centering\footnotesize
+\begin{tabular}{p{0.2\textwidth}p{0.36\textwidth}p{0.13\textwidth}p{0.23\textwidth}}
+\toprule
+Feature & Test and reference & Pass mark & Result \\
+\midrule
+\multicolumn{4}{l}{\emph{Observables}}\\
+Haloes & FoF membership against brute force; $512^3$ mass function against Ref.~\cite{Watson2013} & exact; 20\%/bin & exact; 0.92--1.14 \\
+ & $256^3$ mass function against Sheth--Tormen \cite{ShethTormen1999} & 20\%/bin & \textbf{fail}: 16--65\% excess $>10^{14}M_\odot/h$ \\
+Voids & four planted spherical voids & centre 1 cell; radius 5\% & 0.5 cell; 2.5\% \\
+Redshift space & $P_0$, $P_2$ against Kaiser \cite{Kaiser1987} at $\sigma_8/10$ & 2\% & 0.09\%, 0.68\% \\
+\multicolumn{4}{l}{\emph{Fields}}\\
+Chameleon & uniform density; small bump against Yukawa; sphere against the radial ODE & $10^{-4}$; 1\%; 2\% & $2.4\times10^{-15}$; 0.36\%; 0.18\% \\
+ & thin shell against Ref.~\cite{KhouryWeltman2004} & 15\% & \textbf{fail}: outside that solution's validity \\
+Symmetron & against the earlier reference solver (regression only) & bitwise & bitwise; \slot{V2: physics tests, Sec.~\ref{sec:notvalidated}} \\
+Global strings & profile against the ODE; winding conserved & $10^{-3}$; exact & $2\times10^{-4}$; exact \\
+ & scaling $\xi$ against Ref.~\cite{Hiramatsu2011} & in band & \textbf{not reached} at $512^3$ \\
+\multicolumn{4}{l}{\emph{Inference}}\\
+Likelihoods & $\chi^2$ against version 1.0.1 & $10^{-8}$ & bitwise \\
+DESI DR2 & $\Lambda$CDM, BAO only: $\Omega_m$ \cite{DESIDR2} & within $1\sigma$ & $0.2977 \pm 0.0084$ vs $0.2975 \pm 0.0086$ \\
+ & $w_0w_a$, BAO + Pantheon+ \cite{Pantheon}: $w_0$ & within $1\sigma$ & $-0.878 \pm 0.061$ vs $-0.888^{+0.055}_{-0.064}$ \\
+Supernovae & Union3 \cite{Union3} and DES-SN5YR \cite{DES5Y} SN-only $\Omega_m$ & rounding & 0.3560 (0.356); 0.3524 (0.352) \\
+$f\sigma_8$ & Gold-2017 best fit and Planck $\chi^2$ \cite{Gold2017} & rounding & 11.766 (11.8); 22.814 (22.8) \\
+BBN prior & DESI + BBN $\Lambda$CDM & $H_0$ within 0.005 & \textbf{fail}: 68.545 vs 68.51 ($0.06\sigma$) \\
+\bottomrule
+\end{tabular}
+\caption{Table~\ref{tab:validation}, continued. Full details, scripts and run logs: \code{STATUS.md} and \code{validation/} in the repository.}
+\label{tab:validation2}
+\end{table}
+
+\subsection{Nonlinear accuracy}
+Figure~\ref{fig:steps} shows the time-stepping error against step count: against a 400-step particle-mesh reference ($128^3$, $256\Mpch$, 3 seeds), the largest error in $P(k)$ for $k \le 0.5\hMpc$ is $0.48 \pm 0.04$ per cent for COLA with 20 steps and $7.7 \pm 0.7$ per cent for particle-mesh with 20 steps. Figure~\ref{fig:emulators} compares the screened boosts with two public emulators built from independent codes, using $256^3$ particles in a $512\Mpch$ box and one realisation, each modified-gravity run paired with a GR run from the same initial conditions. For $|f_{R0}| = 10^{-5}$ the largest difference from e-MANTIS \cite{eMANTIS}, calibrated on ECOSMOG \cite{ECOSMOG}, is 1.32 per cent for $k \le 0.5\hMpc$, growing steadily with $k$. For $r_cH_0 = 1$ the largest difference from nDGPemu \cite{nDGPemu} is 0.83 per cent, scattered about zero; that emulator was itself trained on COLA runs and checked against a full $N$-body code \cite{nDGPemu}. Both marks were set at 2 per cent before the runs. \slot{V2: the same comparison at further parameter values and at $z = 1$, Sec.~\ref{sec:notvalidated}.}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.62\textwidth]{fig5_steps.pdf}
+\caption{Largest power-spectrum error for $k \le 0.5\hMpc$ against step count, relative to a 400-step particle-mesh run.}
+\label{fig:steps}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig_validation_emulators.pdf}
+\caption{Power-spectrum boost $P/P_{\rm GR}$ at $z = 0$ from the package (solid) and from public emulators (dashed): screened $f(R)$ with $|f_{R0}| = 10^{-5}$ against e-MANTIS (left) and nDGP with $r_cH_0 = 1$ against nDGPemu (right). Lower panels: percentage difference, with the 2 per cent pass mark and $k = 0.5\hMpc$ marked.}
+\label{fig:emulators}
+\end{figure}
+
+\subsection{What is not validated}
+\label{sec:notvalidated}
+We narrow the claims to what the tests support, and list tests that would widen them.
+\begin{itemize}
+\item \emph{Screened gravity at other parameters and redshifts.} Nonlinear boosts are validated only for $|f_{R0}| = 10^{-5}$ and $r_cH_0 = 1$, at $z = 0$, for $k \le 0.5\hMpc$. At $|f_{R0}| = 10^{-6}$ a $64^3$ run gives about three times the e-MANTIS boost at $k \sim 1\hMpc$; that value should not be used. Proposed: $|f_{R0}| = 10^{-4}, 10^{-6}$ and $r_cH_0 = 0.5, 2$ against the same emulators at $z = 0$ and 1, at the resolution of Fig.~\ref{fig:emulators}, same 2 per cent mark. \slot{V2}
+\item \emph{COLA with the screened solvers.} The code allows it, and it is untested. Proposed: COLA-20 against PM-200 for $f(R)$ and nDGP, as for GR. Until then, use particle-mesh stepping for screened gravity. \slot{V2}
+\item \emph{Symmetron dynamics.} The field module is tested only bitwise against an earlier solver by the same author, which checks the implementation but not the physics. Proposed: (i) a homogeneous field at uniform density against the background ODE, through symmetry breaking; (ii) a static planar wall against $\phi = \phi_0 \tanh(x/\sqrt2\lambda)$; (iii) a wall's free oscillation frequency against linear theory. \slot{V2} The field does not act back on the matter.
+\item \emph{Supernova compilations.} Four are shipped; three are reproduced (Table~\ref{tab:validation}). DES-Dovekie is not yet checked against a published result.
+\item \emph{Global strings.} The network does not reach the scaling regime at $512^3$; scaling is not claimed.
+\item \emph{Cosmic chronometers.} Not shipped: the published result could not be reproduced from the public covariance.
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+\section{Comparison with existing codes}
+\label{sec:bench}
+
+\begin{table}
+\centering\footnotesize
+\begin{tabular}{p{0.15\textwidth}p{0.11\textwidth}p{0.19\textwidth}p{0.13\textwidth}p{0.1\textwidth}p{0.1\textwidth}p{0.1\textwidth}}
+\toprule
+Code & Method & Screening & Dynamic field & Non-conserved matter & Data fits & Install \\
+\midrule
+ECOSMOG, MG-GADGET, MG-AREPO \cite{ECOSMOG,MGGADGET,HernandezAguayo2022} & AMR / tree / moving mesh & full, refined grids & no & no & no & build, MPI \\
+MG-PICOLA, FML \cite{MGPICOLA,FML} & COLA & approximate \cite{WintherFerreira2015} & no & no & no & build, MPI \\
+Hi-COLA \cite{HiCOLA} & COLA & approximate & no & no & no & build \\
+asevolution \cite{asevolution} & relativistic PM & -- & yes, with back-reaction & no & no & build, MPI \\
+coupled-DE $N$-body \cite{Baldi2010} & tree & -- & no & variable mass & no & \slot{CHECK} \\
+pmwd, JaxPM \cite{pmwd,JaxPM} & PM, differentiable & none (GR) & no & no & field level & pip, GPU \\
+cosmology-sims & PM, COLA & full, force mesh & yes, one-way & yes & yes & pip \\
+\bottomrule
+\end{tabular}
+\caption{Capabilities of neighbouring codes, as described in their papers. \slot{CHECK: every cell against each code's current documentation, in particular screening in FML and Hi-COLA, non-static solvers in the AMR codes, and whether the coupled-DE code is public.}}
+\label{tab:landscape}
+\end{table}
+
+\slot{BENCH: head-to-head with FML COLA or MG-PICOLA. GR, $|f_{R0}| = 10^{-5}$ and $r_cH_0 = 1$; same initial conditions passed through the Gadget export where possible; 3 seeds; $P/P_{\rm GR}$ at $k = 0.1$, 0.3, 1$\hMpc$, wall time and peak memory on one machine; pass marks fixed before the runs. Table and figure to be filled from the benchmark branch.}
+
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{llccccc}
+\toprule
+Model & Code & $k = 0.1$ & $k = 0.3$ & $k = 1$ & Wall time (s) & Peak memory (GB) \\
+\midrule
+GR & cosmology-sims & -- & -- & -- & \slot{BENCH} & \slot{BENCH} \\
+GR & \slot{FML / MG-PICOLA} & -- & -- & -- & \slot{BENCH} & \slot{BENCH} \\
+$f(R)$, $10^{-5}$ & cosmology-sims & \slot{} & \slot{} & \slot{} & \slot{} & \slot{} \\
+$f(R)$, $10^{-5}$ & \slot{FML / MG-PICOLA} & \slot{} & \slot{} & \slot{} & \slot{} & \slot{} \\
+nDGP, $r_cH_0 = 1$ & cosmology-sims & \slot{} & \slot{} & \slot{} & \slot{} & \slot{} \\
+nDGP, $r_cH_0 = 1$ & \slot{FML / MG-PICOLA} & \slot{} & \slot{} & \slot{} & \slot{} & \slot{} \\
+\bottomrule
+\end{tabular}
+\caption{\slot{BENCH} Boost $P/P_{\rm GR}$ at $z = 0$ (mean $\pm$ standard error over 3 seeds), wall time and peak memory for the same runs in both codes.}
+\label{tab:bench}
+\end{table}
+
+% ---------------------------------------------------------------------------
+\section{Illustrative examples}
+\label{sec:examples}
+
+\subsection{One model, the whole loop}
+Figure~\ref{fig:wholeloop} takes a $w_0w_a$ model with $(w_0, w_a) = (-0.85, -0.6)$ through every step. The expansion rate departs from $\Lambda$CDM by at most 1.6 per cent (panel a). With the same primordial amplitude, $f\sigma_8$ changes by under 2 per cent (panel b). In simulations of $256^3$ particles in a $512\Mpch$ box, with the same seeds for both models, the power-spectrum ratio at $z = 0$ sits at its linear value, 1.0115, on large scales and rises to $1.0175 \pm 0.0003$ at $k = 1\hMpc$ (mean $\pm$ standard error over 3 seeds; panel c). Panel d is the posterior from DESI DR2 BAO and Pantheon+: $w_0 = -0.878 \pm 0.061$, $w_a = -0.34 \pm 0.36$.
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{fig2_loop.pdf}
+\caption{One model through the whole loop: (a) expansion rate relative to $\Lambda$CDM, (b) $f\sigma_8(z)$ with a compilation of measurements \cite{Gold2017} shown for scale, not fitted, (c) simulated power-spectrum ratio, (d) posterior from BAO and supernovae (68 and 95 per cent).}
+\label{fig:wholeloop}
+\end{figure}
+
+\subsection{Four laws of gravity from the same initial conditions}
+Figure~\ref{fig:gravity} compares a Yukawa coupling, linearised and screened Hu--Sawicki $f(R)$ with $|f_{R0}| = 10^{-5}$, and nDGP with $r_cH_0 = 1$, each run from the same seeds as GR with $256^3$ particles in a $256\Mpch$ box. The Yukawa coupling used here is Newtonian inside its range and enhanced by $1+\beta$ beyond it, so it lifts only the largest scales. $f(R)$ lifts small scales, and screening removes part of that: at $k = 0.3\hMpc$ the ratio to GR is $1.169 \pm 0.002$ without screening and $1.108 \pm 0.001$ with it. nDGP lifts all scales by a similar amount, $1.157 \pm 0.004$ at $k = 0.3$.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.7\textwidth]{fig3_gravity.pdf}
+\caption{Power-spectrum ratios to GR at $z = 0$ from identical initial conditions, at $k = 0.1$, 0.3 and $1\hMpc$ ($256^3$ particles, $256\Mpch$ box, 200 particle-mesh steps; mean $\pm$ standard error over 3 seeds).}
+\label{fig:gravity}
+\end{figure}
+
+\subsection{A field on the cosmic web}
+Figure~\ref{fig:symmetron} shows a symmetron field evolved with its full second-order equation of motion on the particle-mesh density, which is updated as the particles move. The field stays at zero in dense regions and takes one of two signs in voids, and domain walls form where regions of opposite sign meet. The field does not act on the particles, so the module describes where and when the symmetry breaks on a given matter distribution, not the fifth force that follows.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.85\textwidth]{fig4_symmetron.pdf}
+\caption{Left: smoothed density in a $256\Mpch$ box. Right: the symmetron field on that density, with domain walls in black.}
+\label{fig:symmetron}
+\end{figure}
+
+% ---------------------------------------------------------------------------
+\section{Performance}
+\label{sec:perf}
+Table~\ref{tab:timing} gives wall time and peak memory on one node with 8 threads, measured with version 2.1.3; the solvers are unchanged in 2.1.4. A 20-step COLA run with $256^3$ particles takes 45\,s and 2.7\,GB; a 200-step particle-mesh run with $512^3$ particles takes 42\,min and 14.5\,GB. At $128^3$ the screened $f(R)$ solver costs 4.4 times a GR run and the nDGP solver 29 times. A 20-step COLA run at $512^3$ takes about seven minutes on a laptop ($412 \pm 32$\,s and $23 \pm 1$\,GB on an Apple M4 Pro), so one machine can produce over a thousand runs a week. The package's memory estimate is within 10 per cent for COLA at $256^3$ and above, and low by a factor 1.2--1.3 for particle-mesh runs at $256^3$ and $512^3$. \slot{P3: cost per energy-exchange run relative to GR.}
+
+\begin{table}
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Method & $N$ & Wall time (s) & Peak memory (GB) & Peak / estimate \\
+\midrule
+PM, 200 steps & $64^3$ & $4.614 \pm 0.019$ & 0.051 & 0.30 \\
+PM, 200 steps & $128^3$ & $34.96 \pm 0.02$ & 0.250 & 0.78 \\
+PM, 200 steps & $256^3$ & $294.65 \pm 0.73$ & 1.835 & 1.20 \\
+PM, 200 steps & $512^3$ & $2490.4 \pm 2.4$ & 14.518 & 1.30 \\
+COLA, 20 steps & $64^3$ & $0.684 \pm 0.001$ & 0.067 & 0.68 \\
+COLA, 20 steps & $128^3$ & $5.337 \pm 0.012$ & 0.360 & 0.87 \\
+COLA, 20 steps & $256^3$ & $45.19 \pm 0.13$ & 2.709 & 0.92 \\
+COLA, 20 steps & $512^3$ & $381.74 \pm 0.96$ & 21.499 & 0.92 \\
+screened $f(R)$, PM, 200 steps & $128^3$ & $154.60 \pm 0.29$ & 0.343 & 0.83 \\
+nDGP, PM, 200 steps & $128^3$ & $1000.3 \pm 1.2$ & 0.437 & 0.89 \\
+\bottomrule
+\end{tabular}
+\caption{Wall time of the \code{run\_to} call and peak resident memory (GR unless stated; box $256\Mpch$, $z = 0$, 8 threads, one run at a time) on a 96-core Arm Neoverse-V3 node with 185\,GB of memory, cosmology-sims 2.1.3. Mean $\pm$ standard error over 3 repeats. The last column is the peak memory divided by the package's own estimate.}
+\label{tab:timing}
+\end{table}
+
+% ---------------------------------------------------------------------------
+\section{Scope}
+\label{sec:scope}
+\code{cosmology-sims} is a research tool for exploring models on one machine. Three separate limits define its range.
+
+\paragraph*{Method.} Forces are computed on a mesh, so the force resolution is one mesh cell. Halo interiors are not resolved, and the high-mass halo abundance at $256^3$ is overestimated. There are no baryons and no massive-neutrino particles.
+
+\paragraph*{Software.} A run uses the memory of one machine: 80 to 110 bytes per particle for particle-mesh runs and about 170 for COLA, so $512^3$ needs 15 to 23\,GB. Grid sizes are powers of two. $1024^3$ would need roughly 90 to 190\,GB and has not been run. The CMB enters fits as a compressed prior on $(\theta_*, \omega_b, \omega_{bc})$, not a full likelihood; with BAO alone, $H_0$ is set by the prior on $\omega_b$ and should not be quoted.
+
+\paragraph*{Validated range.} Power-spectrum boosts are validated for $k \le 0.5\hMpc$ at $z = 0$, for $|f_{R0}| = 10^{-5}$ and $r_cH_0 = 1$. Other parameter values, smaller scales, other redshifts and COLA combined with the screened solvers are not validated (Sec.~\ref{sec:notvalidated}). The energy-exchange readings are validated on linear scales; their nonlinear results are the subject of the production runs \slot{P3}.
+
+Beyond these limits, the Gadget export hands the model to a production code.
+
+% ---------------------------------------------------------------------------
+\section{Conclusions}
+\label{sec:conclusions}
+\code{cosmology-sims} passes one model object from its expansion history to linear growth, particle-mesh and COLA simulations, summary statistics and fits to data, behind a single install command. Most of what it does integrates standard methods. What it adds is a quasi-static solve of screened $f(R)$ and nDGP gravity on the force mesh at particle-mesh cost, and simulations of non-conserved matter in three readings, one of which, uniform creation and removal, we have not found in another public code. Its screened boosts agree with two independent emulators to 1.3 and 0.8 per cent for $k \le 0.5\hMpc$ at $z = 0$ \slot{BENCH}, its energy-exchange readings follow their linear growth to 0.4 per cent on large scales, and its likelihoods reproduce published DESI DR2 posteriors. The record of tests keeps the failures. Results that need halo interiors, baryons, a fifth force from a dynamic field, or percent-level accuracy beyond $k \simeq 0.5\hMpc$ need a production code, and the Gadget export is the route to one.
+
+% ---------------------------------------------------------------------------
+\section*{Software and data availability}
+The code is public under the MIT licence at \url{https://github.com/ecavan/cosmology-sims}, with documentation at \url{https://ecavan.github.io/cosmology-sims/}. Version 2.1.4 is archived at \href{https://doi.org/10.5281/zenodo.25139385}{doi:10.5281/zenodo.25139385} \cite{csims214}; the all-versions DOI is \href{https://doi.org/10.5281/zenodo.24347604}{10.5281/zenodo.24347604}. \slot{REL: version and DOI with the energy-exchange code.} The scripts that produce every figure are in the \code{paper/} directory, and every validation script and run log is under \code{validation/}.
+
+\section*{Use of AI tools}
+The package was developed with Claude, a large language model by Anthropic, used through an agentic coding tool. It restructured the author's earlier solvers into the Rust crates and the Python package, wrote the newer modules, tests, validation scripts, examples and documentation, and ran the tests; a second session reviewed results and proposed pass marks. Reference values for tests were read from the cited papers or produced by the cited codes. The same tool was used to draft and edit this manuscript. The author set the scope, decided which physics enters and what is released, checked the results, and takes full responsibility for the code and the content of this article. The repository carries the full disclosure (\code{docs/ai\_disclosure.md}).
+
+\section*{Acknowledgments}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors. The author declares no competing interests.
+
+\bibliographystyle{apsrev4-2}
+\bibliography{refs}
+
+\end{document}
