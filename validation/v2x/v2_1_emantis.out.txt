@@ -5,3 +5,7 @@ F5: z = 1.0 at 1508 s
 F5: z = 0.0 at 2960 s
 F5 z = 1.0: worst |sim / e-MANTIS - 1| = 0.0049 at k = 0.491 (sim 1.0562, emu 1.0511); at k = 0.5: sim 1.0562, emu 1.0511: PASS
 F5 z = 0.0: worst |sim / e-MANTIS - 1| = 0.0132 at k = 0.454 (sim 1.1418, emu 1.1269); at k = 0.5: sim 1.1465, emu 1.1322: PASS
+F4: z = 1.0 at 2638 s
+F4: z = 0.0 at 5529 s
+F4 z = 1.0: worst |sim / e-MANTIS - 1| = 0.0026 at k = 0.050 (sim 1.0271, emu 1.0244); at k = 0.5: sim 1.1957, emu 1.1953: PASS
+F4 z = 0.0: worst |sim / e-MANTIS - 1| = 0.0143 at k = 0.454 (sim 1.4005, emu 1.3807); at k = 0.5: sim 1.4035, emu 1.3913: PASS
