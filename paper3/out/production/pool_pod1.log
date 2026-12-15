@@ -189,3 +189,48 @@
 2026-12-15T17:19:26+00:00 start A_nu+0.05_s8_s4p
 2026-12-15T17:19:48+00:00 end A_nu+0.02_s8_s2p rc=0
 2026-12-15T17:19:48+00:00 start A_nu-0.02_fa_s1p
+2026-12-15T17:22:32+00:00 end A_nu+0.02_s8_s3p rc=0
+2026-12-15T17:22:32+00:00 start A_nu-0.02_fa_s2p
+2026-12-15T17:24:02+00:00 end A_nu+0.05_fa_s2p rc=0
+2026-12-15T17:24:02+00:00 start A_nu-0.02_fa_s3p
+2026-12-15T17:24:02+00:00 end A_nu+0.02_s8_s4p rc=0
+2026-12-15T17:24:02+00:00 start A_nu-0.02_fa_s4p
+2026-12-15T17:24:07+00:00 end A_nu+0.05_fa_s3p rc=0
+2026-12-15T17:24:07+00:00 start A_nu-0.05_fa_s1p
+2026-12-15T17:24:18+00:00 end A_nu+0.05_fa_s4p rc=0
+2026-12-15T17:24:18+00:00 start A_nu-0.05_fa_s2p
+2026-12-15T17:24:47+00:00 end A_nu+0.05_s8_s1p rc=0
+2026-12-15T17:24:47+00:00 start A_nu-0.05_fa_s3p
+2026-12-15T17:25:01+00:00 end A_nu+0.05_s8_s2p rc=0
+2026-12-15T17:25:01+00:00 start A_nu-0.05_fa_s4p
+2026-12-15T17:25:18+00:00 end A_nu+0.05_s8_s3p rc=0
+2026-12-15T17:25:18+00:00 start twin_H1_fa_s1p
+2026-12-15T17:25:21+00:00 end A_nu+0.05_s8_s4p rc=0
+2026-12-15T17:25:21+00:00 start twin_H1_fa_s2p
+2026-12-15T17:25:43+00:00 end A_nu-0.02_fa_s1p rc=0
+2026-12-15T17:25:43+00:00 start twin_H1_fa_s3p
+2026-12-15T17:28:28+00:00 end A_nu-0.02_fa_s2p rc=0
+2026-12-15T17:28:28+00:00 start twin_H1_fa_s4p
+2026-12-15T17:29:56+00:00 end A_nu-0.02_fa_s4p rc=0
+2026-12-15T17:29:56+00:00 start twin_flipped_fa_s2p
+2026-12-15T17:29:56+00:00 end A_nu-0.02_fa_s3p rc=0
+2026-12-15T17:29:56+00:00 start twin_flipped_fa_s3p
+2026-12-15T17:30:02+00:00 end A_nu-0.05_fa_s1p rc=0
+2026-12-15T17:30:02+00:00 start twin_flipped_fa_s4p
+2026-12-15T17:30:15+00:00 end A_nu-0.05_fa_s2p rc=0
+2026-12-15T17:30:15+00:00 start twin_onset_fa_s2p
+2026-12-15T17:30:43+00:00 end A_nu-0.05_fa_s3p rc=0
+2026-12-15T17:30:43+00:00 start twin_onset_fa_s3p
+2026-12-15T17:30:55+00:00 end A_nu-0.05_fa_s4p rc=0
+2026-12-15T17:30:55+00:00 start twin_onset_fa_s4p
+2026-12-15T17:31:04+00:00 end twin_H1_fa_s1p rc=0
+2026-12-15T17:31:08+00:00 end twin_H1_fa_s2p rc=0
+2026-12-15T17:31:29+00:00 end twin_H1_fa_s3p rc=0
+2026-12-15T17:34:09+00:00 end twin_H1_fa_s4p rc=0
+2026-12-15T17:35:41+00:00 end twin_flipped_fa_s2p rc=0
+2026-12-15T17:35:41+00:00 end twin_flipped_fa_s3p rc=0
+2026-12-15T17:35:46+00:00 end twin_flipped_fa_s4p rc=0
+2026-12-15T17:35:59+00:00 end twin_onset_fa_s2p rc=0
+2026-12-15T17:36:26+00:00 end twin_onset_fa_s3p rc=0
+2026-12-15T17:36:37+00:00 end twin_onset_fa_s4p rc=0
+2026-12-15T17:36:37+00:00 pool ALL DONE
