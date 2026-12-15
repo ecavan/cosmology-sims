@@ -92,7 +92,7 @@ for c in ("flipped",) + pr.ONSET:
             v = paired_ratios(r, c, "fa", f"pk_{ZT[z]}", 0.05)
             if not v:
                 P(f"| {r} | {c} | {z} | not run | {exp:.4f} | | |"); p1.append(None); continue
-            m = mse(v); dev = m[0] / exp - 1; ok = abs(dev) < 0.01
+            m = mse(v); dev = m[0] / exp - 1; ok = bool(abs(dev) < 0.01)
             p1.append(ok)
             P(f"| {r} | {c} | {z} | {fmt(m)} | {exp:.4f} | {dev:+.4f} | {'PASS' if ok else 'FAIL'} |")
 P(f"\nP1: {sum(x is True for x in p1)} pass, {sum(x is False for x in p1)} fail, {sum(x is None for x in p1)} not run.\n")
@@ -244,7 +244,7 @@ for conv in ("phys", "count"):
         for M, pv in zip(MS, pred):
             num, den, per, mp = pooled(r, c, "fa", M, "twin", conv)
             if not den:
-                P(f"| {c} | {r} | {M:.0e} | not run | | {pv} | | |"); continue
+                P(f"| {c} | {r} | {M:.0e} | no twin halo >= 100 particles in the bin: not scored | | {pv} | | |"); continue
             if M * 10 ** -0.1 < 100 * mp:
                 P(f"| {c} | {r} | {M:.0e} | {num / den:.3f} | below 100 particles: not scored | {pv} | | |"); continue
             ratio = num / den
@@ -292,7 +292,7 @@ for r in ("B1", "B2"):
     v = [o[0]["stats"]["0.0000"]["misplaced"] / removed for o in runs(r, "flipped")]
     if v:
         m = mse(v)
-        P(f"| {r} | {fmt(m)} | {'PASS' if m[0] < 0.01 else 'FAIL'} |")
+        P(f"| {r} | {m[0]:.3e} ± {m[1]:.1e} (n {m[2]}); max {max(v):.3e} | {'PASS' if m[0] < 0.01 else 'FAIL'} |")
 P(f"\nRemoved mass = m(a_z2) - m(a_z1) = {removed:.5f} (rho_m0 V units, as S3a).\n")
 
 # ---------------------------------------------------------------- P6
