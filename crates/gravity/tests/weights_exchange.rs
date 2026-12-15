@@ -74,3 +74,35 @@ fn removal_cap_is_counted() {
     assert!((tot - goal).abs() < 1e-3 * goal);
     assert_eq!(mis, 0.0);
 }
+
+/// Ruling 6 (P2 check): created particles get the local mass-weighted momentum (B1, mode 1) or zero (B2, mode 2).
+/// In a box moving with one uniform momentum, every particle created by B1 must carry that momentum; B2's are at rest.
+#[test]
+fn created_particle_momenta() {
+    let (np, nm, boxl) = (8usize, 8usize, 32.0);
+    let n = np * np * np;
+    let dq = boxl / np as f64;
+    let lat: Vec<f32> = (0..n).flat_map(|f| [(f % np) as f64, ((f / np) % np) as f64, (f / (np * np)) as f64]).map(|q| ((q + 0.3) * dq) as f32).collect();
+    for mode in [1u8, 2] {
+        let mut pm = pm_at(np, nm, boxl, lat.clone());
+        for i in 0..n {
+            pm.p[3 * i] = 3.0;
+            pm.p[3 * i + 1] = -2.0;
+            pm.p[3 * i + 2] = 0.5;
+        }
+        pm.a = 0.5;
+        pm.set_exchange(Exchange::new(mode, Box::new(|a: f64| if a < 0.75 { 1.0 } else { 1.25 }), 0.5, n, false));
+        pm.a = 1.0;
+        pm.exchange_step();
+        let made = pm.particles() - n;
+        assert!(made > 0);
+        let want = if mode == 1 { [3.0f32, -2.0, 0.5] } else { [0.0; 3] };
+        for i in n..pm.particles() {
+            for j in 0..3 {
+                assert!((pm.p[3 * i + j] - want[j]).abs() < 1e-4, "mode {mode}: particle {i} p[{j}] = {}", pm.p[3 * i + j]);
+            }
+        }
+        let tot: f64 = pm.w.iter().map(|&v| v as f64).sum();
+        assert!((tot - 1.25 * n as f64).abs() < 1e-3 * n as f64);
+    }
+}
