@@ -8,3 +8,46 @@
 2026-12-15T15:36:34+00:00 end C_nu+0.05_fa_s1p rc=0
 2026-12-15T15:45:26+00:00 end B1_nu+0.05_fa_s1p rc=0
 2026-12-15T15:45:26+00:00 pool ALL DONE
+2026-12-15T15:46:42+00:00 pool start: 120 jobs, workers 10, threads 8, deadline 2026-12-16T02:44:00+00:00
+2026-12-15T15:46:42+00:00 start B1_flipped_fa_s1m
+2026-12-15T15:46:42+00:00 start B1_flipped_fa_s2m
+2026-12-15T15:46:42+00:00 start B1_flipped_s8_s4m
+2026-12-15T15:46:42+00:00 start B1_flipped_s8_s2m
+2026-12-15T15:46:42+00:00 start B1_flipped_s8_s3m
+2026-12-15T15:46:42+00:00 start B1_nu+0.02_fa_s2m
+2026-12-15T15:46:42+00:00 start B1_flipped_s8_s1m
+2026-12-15T15:46:42+00:00 start B1_nu+0.02_fa_s1m
+2026-12-15T15:46:42+00:00 start B1_flipped_fa_s4m
+2026-12-15T15:46:42+00:00 start B1_flipped_fa_s3m
+2026-12-15T16:01:00+00:00 end B1_nu+0.02_fa_s1m rc=0
+2026-12-15T16:01:00+00:00 end B1_nu+0.02_fa_s2m rc=0
+2026-12-15T16:01:00+00:00 start B1_nu+0.02_fa_s4m
+2026-12-15T16:01:00+00:00 start B1_nu+0.02_fa_s3m
+2026-12-15T16:01:14+00:00 end B1_flipped_fa_s3m rc=0
+2026-12-15T16:01:14+00:00 start B1_nu+0.02_s8_s1m
+2026-12-15T16:01:15+00:00 end B1_flipped_fa_s2m rc=0
+2026-12-15T16:01:15+00:00 start B1_nu+0.02_s8_s2m
+2026-12-15T16:01:17+00:00 end B1_flipped_fa_s4m rc=0
+2026-12-15T16:01:17+00:00 start B1_nu+0.02_s8_s3m
+2026-12-15T16:01:18+00:00 end B1_flipped_fa_s1m rc=0
+2026-12-15T16:01:18+00:00 start B1_nu+0.02_s8_s4m
+2026-12-15T16:01:18+00:00 end B1_flipped_s8_s4m rc=0
+2026-12-15T16:01:18+00:00 start B1_nu+0.05_fa_s1m
+2026-12-15T16:01:19+00:00 end B1_flipped_s8_s2m rc=0
+2026-12-15T16:01:19+00:00 start B1_nu+0.05_fa_s2m
+2026-12-15T16:01:20+00:00 end B1_flipped_s8_s1m rc=0
+2026-12-15T16:01:20+00:00 start B1_nu+0.05_fa_s3m
+2026-12-15T16:01:21+00:00 end B1_flipped_s8_s3m rc=0
+2026-12-15T16:01:21+00:00 start B1_nu+0.05_fa_s4m
+2026-12-15T16:15:11+00:00 end B1_nu+0.02_fa_s3m rc=0
+2026-12-15T16:15:11+00:00 start B1_nu+0.05_s8_s1m
+2026-12-15T16:15:12+00:00 end B1_nu+0.02_fa_s4m rc=0
+2026-12-15T16:15:12+00:00 start B1_nu+0.05_s8_s2m
+2026-12-15T16:15:27+00:00 end B1_nu+0.02_s8_s2m rc=0
+2026-12-15T16:15:27+00:00 start B1_nu+0.05_s8_s3m
+2026-12-15T16:15:27+00:00 end B1_nu+0.02_s8_s3m rc=0
+2026-12-15T16:15:28+00:00 start B1_nu+0.05_s8_s4m
+2026-12-15T16:15:28+00:00 end B1_nu+0.02_s8_s1m rc=0
+2026-12-15T16:15:28+00:00 start B2_flipped_fa_s1m
+2026-12-15T16:15:32+00:00 end B1_nu+0.02_s8_s4m rc=0
+2026-12-15T16:15:32+00:00 start B2_flipped_fa_s2m
