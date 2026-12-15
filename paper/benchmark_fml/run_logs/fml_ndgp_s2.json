@@ -1,0 +1,12 @@
+{
+ "code": "FML",
+ "model": "ndgp",
+ "n": 128,
+ "box": 256.0,
+ "seed": 2,
+ "steps": 200,
+ "threads": 4,
+ "returncode": 134,
+ "wall_total_s": 0.9965750890005438,
+ "maxrss_kB": 463564
+}

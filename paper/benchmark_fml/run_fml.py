@@ -15,9 +15,15 @@ from gadget import read_positions
 
 model, n, box, seed, steps, outdir, threads, nbody, template = sys.argv[1:10]
 FORCE_DECONV = "false" if "nodeconv" in sys.argv[10:] else "true"   # TSC, window divided out as cosmology-sims deconv=2
+# Fallback after the frozen runs failed (RESULTS.md): FML's exact f(R)/DGP solvers abort with TSC in this build, so
+# `cic` runs FML with CIC assignment (window still divided out), GR included, to form boosts within FML
+ASSIGN = "CIC" if "cic" in sys.argv[10:] else "TSC"
+# Diagnostic after the fallback (RESULTS.md): `rel` uses FML's relative multigrid stopping rule (residual < 1e-5 x
+# rms of the linear source) in place of its absolute default, which ran 0 V-cycles for about half the steps
+REL = "rel" in sys.argv[10:]
 n, box, seed, steps = int(n), float(box), int(seed), int(steps)
 out = Path(outdir).resolve()
-name = f"fml_{model}_s{seed}" + ("_nodeconv" if FORCE_DECONV == "false" else "")
+name = f"fml_{model}_s{seed}" + ("_nodeconv" if FORCE_DECONV == "false" else "") + ("_cic" if ASSIGN == "CIC" else "") + ("_rel" if REL else "")
 run = out / name
 run.mkdir(parents=True, exist_ok=True)
 
@@ -35,7 +41,7 @@ over = {
     "ic_reconstruct_exact": "true", "ic_type_of_input": '"powerspectrum"',
     "ic_input_filename": f'"{Path(__file__).resolve().parent / "pk_lin_z0_cs.txt"}"', "ic_input_redshift": "0.0",
     "ic_sigma8_normalization": "false", "ic_initial_redshift": "49.0", "ic_nmesh": f"{n}", "force_nmesh": f"{n}",
-    "force_density_assignment_method": '"TSC"', "force_deconvolve_window": FORCE_DECONV,
+    "force_density_assignment_method": f'"{ASSIGN}"', "force_deconvolve_window": FORCE_DECONV,
     "pofk": "false", "pofk_every_step": "false", "fof": "false", "lightcone": "false",
 }
 text = Path(template).read_text()
@@ -44,6 +50,8 @@ for key, val in over.items():
     if not pat.search(text):
         raise SystemExit(f"{key} not in template")
     text = pat.sub(lambda m: f"{m.group(1)}{key} = {val}", text, count=1)
+if REL:
+    text += '\nmultigrid_convergence_criterion = "relative"\nmultigrid_solver_residual_convergence = 1e-5\n'
 pfile = run / "params.lua"
 pfile.write_text(text)
 env = {"OMP_NUM_THREADS": threads, "PATH": "/usr/bin:/bin"}

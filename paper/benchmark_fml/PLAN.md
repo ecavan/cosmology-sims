@@ -71,9 +71,16 @@ difference of 3e-4 Mpc/h. The f(R) and nDGP smoke runs used FML's earlier CIC se
 ## Run
 
 ```
-python run_all.py runs/ /path/to/FML/FML/SimulationCode/nbody /path/to/FML/FML/SimulationCode/nbody/parameterfile.lua
+python run_all.py runs/ /path/to/FML/FML/SimulationCode/nbody /path/to/FML/FML/SimulationCode/parameterfile.lua
 python measure.py runs/
 ```
 
 Order per seed: cosmology-sims GR (writes the shared ICs), FML GR, then F5 and nDGP in each code. Raw particle
 files are not committed (about 50 MB each); the per-run JSON, `/usr/bin/time` output, RESULTS.md and results.csv are.
+
+## After the freeze (added once the runs were done)
+
+The run command above originally pointed at a wrong template path (`.../nbody/parameterfile.lua`); the template is
+`SimulationCode/parameterfile.lua` and the binary `SimulationCode/nbody`. Nothing else here was changed. The
+fallback (FML on CIC) and the diagnostic (FML's relative multigrid stopping rule) were decided after the frozen runs
+and are reported separately in RESULTS.md, with `run_fallback.sh` and `run_rel.sh`.

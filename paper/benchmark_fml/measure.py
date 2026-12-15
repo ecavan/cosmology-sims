@@ -86,7 +86,114 @@ for model in ("gr", "fr", "ndgp"):
     rows.append([model, "wall_cs_s", "", *ms(tc), *tc]); rows.append([model, "wall_fml_s", "", *ms(tf), *tf])
     rows.append([model, "rss_cs_MB", "", *ms(rc), *rc]); rows.append([model, "rss_fml_MB", "", *ms(rf), *rf])
 
+# ---- Fallback, decided after the frozen FML f(R)/nDGP runs aborted (not part of the frozen plan) ----
+# FML runs every model with CIC assignment (window divided out); boosts are formed within FML from its own CIC GR run.
+fb = {}
+for model in ("gr", "fr", "ndgp"):
+    for s in SEEDS:
+        f, j = out / f"fml_{model}_s{s}_cic.npy", out / f"fml_{model}_s{s}_cic.json"
+        if j.exists():
+            meta["fmlcic", model, s] = json.loads(j.read_text())
+        if f.exists():
+            k, p, _ = power(np.load(f), BOX, N)
+            fb[model, s] = {kt: at(k, p, kt) for kt in KS}
+lines += ["", "# Fallback (decided after the failure, not frozen): FML with CIC assignment", "",
+          "FML's exact f(R) and DGP solvers aborted at the first step with TSC assignment in this serial build",
+          "(assertion in Interpolation/ParticleGridInterpolation.h:1035, 'Too few extra slices'), so the frozen boost",
+          "marks have no FML data. Here FML runs GR, F5 and nDGP with CIC (window divided out) and its boost uses its",
+          "own CIC GR run, so the assignment choice mostly cancels. The same numeric marks are applied for information.", "",
+          "## FML CIC GR vs cosmology-sims GR (information only)", "", "| k (h/Mpc) | P_cs/P_FML,CIC |", "|---|---|"]
+for kt in KS:
+    v = [P["cs", "gr", s][kt] / fb["gr", s][kt] for s in SEEDS if ("cs", "gr", s) in P and ("gr", s) in fb]
+    lines.append(f"| {kt} | {fmt(*ms(v), 5) if v else 'missing'} |")
+    if v: rows.append(["gr", "P_cs/P_FMLcic", kt, *ms(v), *v])
+for model, label in (("fr", "F5"), ("ndgp", "nDGP")):
+    lines += ["", f"## {label} boost, FML CIC fallback", "", "| k (h/Mpc) | B cosmology-sims | B FML (CIC) | B_cs - B_FML (paired) | mark | within mark |",
+              "|---|---|---|---|---|---|"]
+    for kt in KS:
+        ss = [s for s in SEEDS if ("cs", model, s) in P and ("cs", "gr", s) in P and (model, s) in fb and ("gr", s) in fb]
+        if not ss:
+            lines.append(f"| {kt} | missing | missing | | ≤ {MG_TOL[kt]} | no data |"); continue
+        bc = [P["cs", model, s][kt] / P["cs", "gr", s][kt] for s in ss]
+        bf = [fb[model, s][kt] / fb["gr", s][kt] for s in ss]
+        d = [a - b for a, b in zip(bc, bf)]
+        md, sd, n = ms(d)
+        ok = abs(md) <= MG_TOL[kt] and n == 3
+        lines.append(f"| {kt} | {fmt(*ms(bc))} | {fmt(*ms(bf))} | {fmt(md, sd, n)} | ≤ {MG_TOL[kt]} | {'yes' if ok else 'NO'} |")
+        rows.append([model, "B_FMLcic", kt, *ms(bf), *bf]); rows.append([model, "B_cs-B_FMLcic", kt, md, sd, n, *d])
+lines += ["", "## Cost with FML CIC fallback (information only)", "",
+          "| model | cosmology-sims wall (s) | FML CIC wall (s) | ratio | cs peak RSS (MB) | FML CIC peak RSS (MB) | ratio |", "|---|---|---|---|---|---|---|"]
+for model in ("gr", "fr", "ndgp"):
+    tc = [meta["cs", model, s]["process_wall_s"] for s in SEEDS if ("cs", model, s) in meta]
+    rc = [meta["cs", model, s]["process_maxrss_kB"] / 1024 for s in SEEDS if ("cs", model, s) in meta]
+    good = [meta["fmlcic", model, s] for s in SEEDS if ("fmlcic", model, s) in meta and meta["fmlcic", model, s].get("returncode") == 0]
+    tf, rf = [g["wall_total_s"] for g in good], [g["maxrss_kB"] / 1024 for g in good]
+    if not (tc and tf):
+        lines.append(f"| {model} | missing | | | | | |"); continue
+    lines.append(f"| {model} | {fmt(*ms(tc), 1)} | {fmt(*ms(tf), 1)} | {np.mean(tc)/np.mean(tf):.2f} | {fmt(*ms(rc), 0)} | {fmt(*ms(rf), 0)} | {np.mean(rc)/np.mean(rf):.2f} |")
+    rows.append([model, "wall_fmlcic_s", "", *ms(tf), *tf]); rows.append([model, "rss_fmlcic_MB", "", *ms(rf), *rf])
+
+# ---- Diagnostic (decided after the fallback): FML's relative multigrid stopping rule ----
+# With its default absolute rule FML's DGP solver ran 0 V-cycles for the first ~100 steps (residual of the starting
+# guess already below 1e-4), so its fifth force lagged. `rel`: residual < 1e-5 x rms(linear source).
+rel = {}
+for model in ("fr", "ndgp"):
+    for s in SEEDS:
+        f, j = out / f"fml_{model}_s{s}_cic_rel.npy", out / f"fml_{model}_s{s}_cic_rel.json"
+        if j.exists():
+            meta["fmlrel", model, s] = json.loads(j.read_text())
+        if f.exists():
+            k, p, _ = power(np.load(f), BOX, N)
+            rel[model, s] = {kt: at(k, p, kt) for kt in KS}
+lines += ["", "# Diagnostic (decided after the fallback, not frozen): FML CIC with its relative multigrid stopping rule", "",
+          "With FML's default absolute stopping rule (rms residual < 1e-4 for DGP, 1e-7 for f(R)) the solver ran 0 V-cycles",
+          "for about the first half of the steps (98 of 201 solves for nDGP, 110 for f(R)), so FML's fifth force lagged.",
+          "FML's parameter file offers a relative rule (residual < eps x rms of the linear source); here eps = 1e-5. With it",
+          "the nDGP solver runs 5-7 V-cycles every step. For f(R) it changed nothing (seed 1 identical to 4 decimals),",
+          "so only nDGP was rerun for all seeds. Boosts use FML's CIC GR runs.", ""]
+for model, label in (("ndgp", "nDGP"), ("fr", "F5 (seed 1 only)")):
+    lines += [f"## {label} boost, FML CIC + relative stopping rule", "",
+              "| k (h/Mpc) | B cosmology-sims | B FML (CIC, rel) | B_cs - B_FML (paired) | mark | within mark |", "|---|---|---|---|---|---|"]
+    for kt in KS:
+        ss = [s for s in SEEDS if ("cs", model, s) in P and ("cs", "gr", s) in P and (model, s) in rel and ("gr", s) in fb]
+        if not ss:
+            lines.append(f"| {kt} | missing | missing | | ≤ {MG_TOL[kt]} | no data |"); continue
+        bc = [P["cs", model, s][kt] / P["cs", "gr", s][kt] for s in ss]
+        bf = [rel[model, s][kt] / fb["gr", s][kt] for s in ss]
+        d = [a - b for a, b in zip(bc, bf)]
+        md, sd, n = ms(d)
+        ok = abs(md) <= MG_TOL[kt]
+        lines.append(f"| {kt} | {fmt(*ms(bc))} | {fmt(*ms(bf))} | {fmt(md, sd, n)} | ≤ {MG_TOL[kt]} | {'yes' if ok else 'NO'}{'' if n == 3 else ' (n<3)'} |")
+        rows.append([model, "B_FMLcic_rel", kt, *ms(bf), *bf]); rows.append([model, "B_cs-B_FMLcic_rel", kt, md, sd, n, *d])
+    lines.append("")
+good = [meta["fmlrel", "ndgp", s] for s in SEEDS if ("fmlrel", "ndgp", s) in meta and meta["fmlrel", "ndgp", s].get("returncode") == 0]
+tc = [meta["cs", "ndgp", s]["process_wall_s"] for s in SEEDS if ("cs", "ndgp", s) in meta]
+rc = [meta["cs", "ndgp", s]["process_maxrss_kB"] / 1024 for s in SEEDS if ("cs", "ndgp", s) in meta]
+if good:
+    tf, rf = [g["wall_total_s"] for g in good], [g["maxrss_kB"] / 1024 for g in good]
+    lines += ["## nDGP cost with the relative rule (information only)", "",
+              "| cosmology-sims wall (s) | FML CIC rel wall (s) | ratio | cs peak RSS (MB) | FML peak RSS (MB) | ratio |", "|---|---|---|---|---|---|",
+              f"| {fmt(*ms(tc), 1)} | {fmt(*ms(tf), 1)} | {np.mean(tc)/np.mean(tf):.2f} | {fmt(*ms(rc), 0)} | {fmt(*ms(rf), 0)} | {np.mean(rc)/np.mean(rf):.2f} |"]
+    rows.append(["ndgp", "wall_fmlcic_rel_s", "", *ms(tf), *tf]); rows.append(["ndgp", "rss_fmlcic_rel_MB", "", *ms(rf), *rf])
+
 head = ["# Benchmark results: cosmology-sims vs FML (see PLAN.md for the frozen settings and marks)", "",
+        "Machine: cloud VM, 4-core Intel Xeon @ 2.10 GHz, 15 GB RAM, Ubuntu 24.04.5 LTS; 4 threads, one run at a time.",
+        "Codes: cosmology-sims 2.1.4 (PyPI); FML nbody at HAWinther/FML bb2bb02, serial OpenMP build.",
+        "128^3 particles, box 256 Mpc/h, mesh 128, PM with 200 log-spaced KDK steps from z = 49, shared ICs, seeds 1-3.", "",
+        "## Summary", "",
+        "- GR: the two codes agree to 5e-6 in P(k) at all three k (rms particle offset 5e-4 Mpc/h). Pass.",
+        "- Frozen MG comparison: FAIL (no data). FML's exact f(R) and DGP solvers abort at step 1 with TSC assignment.",
+        "- Fallback, FML on CIC: F5 boosts agree within 0.005 (pass marks met). nDGP is 0.015 lower in FML at k = 0.1",
+        "  and 0.3, outside the 0.01 mark.",
+        "- Diagnostic: FML's default absolute stopping rule skipped the nDGP solve for the first ~100 steps. With FML's",
+        "  relative rule the nDGP boosts agree within 0.004 at all k, and FML matches linear theory at k = 0.1 as",
+        "  cosmology-sims does (linear D^2 boost from a = 0.02: 1.1433 here, 1.1437 from FML's own growth table).",
+        "- Cost: cosmology-sims is 1.3x FML's GR wall time with the frozen settings (pass), 3.2x for F5 and 8.8x for nDGP",
+        "  (vs FML CIC, relative rule), and uses 0.6-0.8x FML's peak memory.", "",
+        "Incidents (not code results): the first pass of FML runs failed in 0.1 s because the driver was given a wrong",
+        "template path (run_all.py arguments); they were rerun with the right path after all cosmology-sims runs, still",
+        "one at a time. One diagnostic nDGP seed-1 run overlapped a duplicate copy for 10 minutes; it was discarded",
+        "(kept as fml_ndgp_s1_cic_rel_contended) and rerun alone.", "",
         f"Failures: {', '.join(fails) if fails else 'none'}.", f"Missing particle files: {', '.join(missing) if missing else 'none'}.", ""]
 (out / "RESULTS.md").write_text("\n".join(head + lines) + "\n")
 with open(out / "results.csv", "w", newline="") as fh:

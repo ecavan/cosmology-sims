@@ -1,0 +1,26 @@
+{"code": "cosmology-sims", "version": "2.1.4", "model": "ndgp", "n": 128, "box": 256.0, "seed": 1, "steps": 200, "threads": 4, "z": 0.0, "wall_setup_s": 3.8494000136779505e-05, "wall_run_s": 2693.520098354, "maxrss_self_kB": 445468, "solver_calls": 201, "solver_iters_total": 5237}
+
+----
+	Command being timed: "/home/user/venv/bin/python run_cs.py ndgp 128 256.0 1 200 /home/user/cosmology-sims/paper/benchmark_fml/runs 4"
+	User time (seconds): 4915.71
+	System time (seconds): 325.00
+	Percent of CPU this job got: 194%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 44:53.71
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 445468
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 156636893
+	Voluntary context switches: 115799
+	Involuntary context switches: 267189
+	Swaps: 0
+	File system inputs: 72
+	File system outputs: 98376
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

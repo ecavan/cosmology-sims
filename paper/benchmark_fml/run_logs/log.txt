@@ -1,0 +1,81 @@
+2026-12-15 15:54:02 start cs_gr_s1
+2026-12-15 15:55:54 end cs_gr_s1 rc=0 wall=112.0s maxrss=256540kB
+2026-12-15 15:55:54 start fml_gr_s1
+2026-12-15 15:55:54 end fml_gr_s1 rc=1 (FML rc in JSON) wall=0.1s
+2026-12-15 15:55:54 start cs_fr_s1
+2026-12-15 16:06:44 end cs_fr_s1 rc=0 wall=650.4s maxrss=347456kB
+2026-12-15 16:06:44 start fml_fr_s1
+2026-12-15 16:06:44 end fml_fr_s1 rc=1 (FML rc in JSON) wall=0.1s
+2026-12-15 16:06:44 start cs_ndgp_s1
+2026-12-15 16:51:38 end cs_ndgp_s1 rc=0 wall=2693.7s maxrss=445468kB
+2026-12-15 16:51:38 start fml_ndgp_s1
+2026-12-15 16:51:38 end fml_ndgp_s1 rc=1 (FML rc in JSON) wall=0.1s
+2026-12-15 16:51:38 start cs_gr_s2
+2026-12-15 16:53:37 end cs_gr_s2 rc=0 wall=118.4s maxrss=257064kB
+2026-12-15 16:53:37 start fml_gr_s2
+2026-12-15 16:53:37 end fml_gr_s2 rc=1 (FML rc in JSON) wall=0.2s
+2026-12-15 16:53:37 start cs_fr_s2
+2026-12-15 17:03:32 end cs_fr_s2 rc=0 wall=595.5s maxrss=347528kB
+2026-12-15 17:03:32 start fml_fr_s2
+2026-12-15 17:03:33 end fml_fr_s2 rc=1 (FML rc in JSON) wall=0.1s
+2026-12-15 17:03:33 start cs_ndgp_s2
+2026-12-15 17:54:55 end cs_ndgp_s2 rc=0 wall=3082.5s maxrss=445488kB
+2026-12-15 17:54:55 start fml_ndgp_s2
+2026-12-15 17:54:55 end fml_ndgp_s2 rc=1 (FML rc in JSON) wall=0.2s
+2026-12-15 17:54:55 start cs_gr_s3
+2026-12-15 17:56:40 end cs_gr_s3 rc=0 wall=104.7s maxrss=257104kB
+2026-12-15 17:56:40 start fml_gr_s3
+2026-12-15 17:56:40 end fml_gr_s3 rc=1 (FML rc in JSON) wall=0.1s
+2026-12-15 17:56:40 start cs_fr_s3
+2026-12-15 18:06:31 end cs_fr_s3 rc=0 wall=591.1s maxrss=347384kB
+2026-12-15 18:06:31 start fml_fr_s3
+2026-12-15 18:06:31 end fml_fr_s3 rc=1 (FML rc in JSON) wall=0.1s
+2026-12-15 18:06:31 start cs_ndgp_s3
+2026-12-15 18:48:07 end cs_ndgp_s3 rc=0 wall=2496.1s maxrss=445476kB
+2026-12-15 18:48:07 start fml_ndgp_s3
+2026-12-15 18:48:08 end fml_ndgp_s3 rc=1 (FML rc in JSON) wall=0.1s
+2026-12-15 18:48:08 ALL DONE
+2026-12-15 18:48:18 start fml_gr_s1
+2026-12-15 18:49:48 end fml_gr_s1 rc=0 (FML rc in JSON) wall=89.5s
+2026-12-15 18:49:48 start fml_fr_s1
+2026-12-15 18:49:49 end fml_fr_s1 rc=0 (FML rc in JSON) wall=1.6s
+2026-12-15 18:49:49 start fml_ndgp_s1
+2026-12-15 18:49:51 end fml_ndgp_s1 rc=0 (FML rc in JSON) wall=1.1s
+2026-12-15 18:49:51 start fml_gr_s2
+2026-12-15 18:51:18 end fml_gr_s2 rc=0 (FML rc in JSON) wall=87.5s
+2026-12-15 18:51:18 start fml_fr_s2
+2026-12-15 18:51:20 end fml_fr_s2 rc=0 (FML rc in JSON) wall=1.7s
+2026-12-15 18:51:20 start fml_ndgp_s2
+2026-12-15 18:51:21 end fml_ndgp_s2 rc=0 (FML rc in JSON) wall=1.2s
+2026-12-15 18:51:21 start fml_gr_s3
+2026-12-15 18:52:43 end fml_gr_s3 rc=0 (FML rc in JSON) wall=82.2s
+2026-12-15 18:52:43 start fml_fr_s3
+2026-12-15 18:52:45 end fml_fr_s3 rc=0 (FML rc in JSON) wall=1.6s
+2026-12-15 18:52:45 start fml_ndgp_s3
+2026-12-15 18:52:46 end fml_ndgp_s3 rc=0 (FML rc in JSON) wall=1.2s
+2026-12-15 18:52:46 ALL DONE
+2026-12-15 18:56:15 start fml_gr_s1_cic
+2026-12-15 18:57:10 end fml_gr_s1_cic
+2026-12-15 18:57:10 start fml_ndgp_s1_cic
+2026-12-15 18:59:49 end fml_ndgp_s1_cic
+2026-12-15 18:59:49 start fml_gr_s2_cic
+2026-12-15 19:00:41 end fml_gr_s2_cic
+2026-12-15 19:00:41 start fml_fr_s2_cic
+2026-12-15 19:03:56 end fml_fr_s2_cic
+2026-12-15 19:03:56 start fml_ndgp_s2_cic
+2026-12-15 19:06:37 end fml_ndgp_s2_cic
+2026-12-15 19:06:37 start fml_gr_s3_cic
+2026-12-15 19:07:34 end fml_gr_s3_cic
+2026-12-15 19:07:34 start fml_fr_s3_cic
+2026-12-15 19:10:43 end fml_fr_s3_cic
+2026-12-15 19:10:43 start fml_ndgp_s3_cic
+2026-12-15 19:13:15 end fml_ndgp_s3_cic
+2026-12-15 19:13:15 FALLBACK DONE
+REL DONE
+2026-12-15 19:36:04 start fml_ndgp_s1_cic_rel
+2026-12-15 19:40:50 end fml_ndgp_s1_cic_rel
+2026-12-15 19:40:50 start fml_ndgp_s2_cic_rel
+2026-12-15 19:46:07 end fml_ndgp_s2_cic_rel
+2026-12-15 19:46:07 start fml_ndgp_s3_cic_rel
+2026-12-15 19:51:47 end fml_ndgp_s3_cic_rel
+2026-12-15 19:51:47 REL3 DONE

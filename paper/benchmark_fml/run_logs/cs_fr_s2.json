@@ -1,0 +1,18 @@
+{
+ "code": "cosmology-sims",
+ "version": "2.1.4",
+ "model": "fr",
+ "n": 128,
+ "box": 256.0,
+ "seed": 2,
+ "steps": 200,
+ "threads": 4,
+ "z": 0.0,
+ "wall_setup_s": 3.74530000044615e-05,
+ "wall_run_s": 595.3296482679998,
+ "maxrss_self_kB": 347528,
+ "solver_calls": 201,
+ "solver_iters_total": 21825,
+ "process_wall_s": 595.5369270190004,
+ "process_maxrss_kB": 347528
+}

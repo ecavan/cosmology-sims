@@ -1,0 +1,23 @@
+	Command being timed: "/home/user/ext/FML/FML/SimulationCode/nbody /home/user/cosmology-sims/paper/benchmark_fml/runs/fml_ndgp_s3_cic_rel/params.lua"
+	User time (seconds): 1289.73
+	System time (seconds): 1.48
+	Percent of CPU this job got: 380%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:39.34
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 564612
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 8
+	Minor (reclaiming a frame) page faults: 162196
+	Voluntary context switches: 18818
+	Involuntary context switches: 13028
+	Swaps: 0
+	File system inputs: 115552
+	File system outputs: 117496
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
