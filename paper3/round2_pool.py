@@ -4,7 +4,9 @@ deadline and a free-disk floor. No rm, no mv.
     python round2_pool.py SPEC.jsonl LOG [--cores 80] [--mem-frac 0.85] [--last-start 2026-12-18T14:00:00+00:00]
                                          [--min-free-gb 200] [--disk PATH]
 
-SPEC: one JSON object per line, in priority order: {"job", "cmd": [argv], "done": path, "threads", "mem_gb"}.
+SPEC: one JSON object per line, in priority order: {"job", "cmd": [argv], "done": path, "threads", "mem_gb"} and
+optional "block" (when it does not fit, its cores and memory are held back from later jobs) and "latest" (ISO time
+after which it is not started).
 A job is skipped when `done` exists. A job starts only when its threads fit the free cores and its mem_gb fits the
 memory budget (mem_frac x MemTotal, minus the mem_gb of running jobs and of --external jobs still alive).
 --external PID:MEM_GB:THREADS (repeatable) counts a job started outside this pool (e.g. by an earlier pool) until
@@ -115,7 +117,15 @@ def main():
                 say(f"done already {j['job']}")
                 todo.remove(j)
                 continue
-            if j["threads"] <= cores and j["mem_gb"] <= mem and not running_elsewhere(j["job"]):
+            if j.get("latest") and now() >= dt.datetime.fromisoformat(j["latest"]):
+                say(f"LATEST {j['latest']} passed: not starting {j['job']}")
+                todo.remove(j)
+                continue
+            fits = j["threads"] <= cores and j["mem_gb"] <= mem
+            if not fits and j.get("block"):      # reserve for it: later (smaller) jobs may not take its place
+                cores, mem = cores - j["threads"], mem - j["mem_gb"]
+                continue
+            if fits and not running_elsewhere(j["job"]):
                 env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
                 f = open(f"{a.log}.{j['job']}", "a")
                 running[j["job"]] = (subprocess.Popen(j["cmd"], stdout=f, stderr=subprocess.STDOUT, env=env), j, time.time())
