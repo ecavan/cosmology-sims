@@ -302,3 +302,10 @@ f = f_theta (velocity growth rate; for B, f_theta = f_delta + psi), for B1 and A
 the measured f_theta_pi of the runs; ratio minus 1 compared with +2.62 ± 0.12 %. The measured sigma8(z) is reported
 with it; in linear Kaiser theory the amplitude cancels from P2/P0, so it enters only through any non-linear
 correction considered, which will be stated as such.
+
+#### (c) clarification (appended 2026-12-18 16:20 UTC, before any (c) run)
+
+B1's linear dD/dln a jumps at onset (z = 3): theta is continuous but D' = -theta - psi D. A growth source can give that
+only as an impulse, so the history-matched run scales its momenta by f_after/f_before = 0.8433 at a = 0.25, and g(a) is
+built from one-sided derivatives on each side (g = 0.913 just before onset, 0.773 just after, 0.729 today; 1.000 at
+a_init). linear.solve with this g and the impulse reproduces B1's D(a) to 1.5e-5 (the registered check, < 1e-4).
