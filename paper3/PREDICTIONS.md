@@ -303,7 +303,7 @@ the measured f_theta_pi of the runs; ratio minus 1 compared with +2.62 ± 0.12 %
 with it; in linear Kaiser theory the amplitude cancels from P2/P0, so it enters only through any non-linear
 correction considered, which will be stated as such.
 
-#### (c) clarification (appended 2026-12-18 16:20 UTC, before any (c) run)
+#### (c) clarification (appended 2026-12-18 15:40 UTC, before any (c) run)
 
 B1's linear dD/dln a jumps at onset (z = 3): theta is continuous but D' = -theta - psi D. A growth source can give that
 only as an impulse, so the history-matched run scales its momenta by f_after/f_before = 0.8433 at a = 0.25, and g(a) is
