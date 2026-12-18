@@ -630,23 +630,30 @@ impl Pm {
         out.iter().map(|o| if o[3] > 1e-12 { [o[0] / o[3], o[1] / o[3], o[2] / o[3]] } else { [0.0; 3] }).collect()
     }
 
-    /// Remove weight `dw` uniformly in space at the mesh resolution: each particle loses the fraction r / rho_s(x_i)
-    /// of its weight, with rho_s the TSC-deposited weight per cell interpolated (TSC) at the particle and r = dw / nm^3,
-    /// capped at 1; the cap's shortfall and the kernel's small mismatch are taken from all particles in proportion to
-    /// their weight, and the cap's part is summed in `misplaced`. (An NGP version, the first one, failed S2: at
-    /// linear amplitude cells hold 0, 1 or 2 particles and per-cell removal followed the particle discreteness.)
+    /// Remove weight `dw` uniformly per volume at the mesh resolution (paper 3 round 3): every mesh cell c loses
+    /// r = dw / nm^3 of the weight that TSC attributes to it, so particle i loses the fraction
+    /// r sum_c W_c(x_i) / rho_c of its weight (rho_c the TSC-deposited weight of cell c). Summed over particles this
+    /// is exactly r per non-empty cell. Capped at 1; the shortfall of capped particles and of empty cells is taken
+    /// from all particles in proportion to their weight, and both are summed in `misplaced`.
+    /// (Rounds 1-2 used r / rho_i, rho_i the TSC-interpolated rho at the particle: at production amplitude only
+    /// 69-82 % of a step was then uniform per volume, the rest proportional to weight. An NGP version, the first one,
+    /// failed S2: at linear amplitude cells hold 0, 1 or 2 particles and per-cell removal followed the discreteness.)
     fn remove(&mut self, ex: &mut Exchange, dw: f64) {
         let nm = self.nm;
         let mut rho = vec![0.0f64; nm * nm * nm];
         let w = &self.w;
         deposit_with(&self.x, self.boxl, nm, 3, |ip, c, wt| rho[c] += wt * w[ip] as f64);
-        let mut rho_i = vec![0.0f64; self.particles()];
-        deposit_with(&self.x, self.boxl, nm, 3, |ip, c, wt| rho_i[ip] += wt * rho[c]);
         let r = dw / (nm * nm * nm) as f64;
+        let empty = rho.iter().filter(|&&v| v <= 0.0).count() as f64;
+        let mut frac = vec![0.0f64; self.particles()];
+        deposit_with(&self.x, self.boxl, nm, 3, |ip, c, wt| {
+            if rho[c] > 0.0 {
+                frac[ip] += wt * r / rho[c];
+            }
+        });
         let (mut removed, mut capped) = (0.0, 0.0);
-        for (wi, &ri) in self.w.iter_mut().zip(&rho_i) {
+        for (wi, &frac) in self.w.iter_mut().zip(&frac) {
             let old = *wi as f64;
-            let frac = if ri > 0.0 { r / ri } else { f64::INFINITY };
             let cut = frac.min(1.0);
             if frac > 1.0 && old > 0.0 {
                 capped += old * (frac.min(1e30) - 1.0);
@@ -660,7 +667,7 @@ impl Pm {
         for wi in self.w.iter_mut() {
             *wi = (*wi as f64 * s) as f32;
         }
-        ex.misplaced += capped.min(dw) * ex.m_init / ex.n0 as f64;
+        ex.misplaced += (capped + empty * r).min(dw) * ex.m_init / ex.n0 as f64;
     }
 }
 

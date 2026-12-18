@@ -106,3 +106,48 @@ fn created_particle_momenta() {
         assert!((tot - 1.25 * n as f64).abs() < 1e-3 * n as f64);
     }
 }
+
+/// Paper 3 round 3: removal is uniform per volume. In a strongly clustered box (half the particles uniform, half in
+/// three Gaussian clumps; no empty cell) a 5 % removal leaves no misplaced mass and the removed mass field has no
+/// large-scale structure: its fundamental Fourier mode is below 2 % of its mean (the round 1-2 scheme gives about
+/// 8.5 %, since only ~77 % of each step was uniform there; the density's own fundamental mode is ~44 %).
+#[test]
+fn removal_uniform_per_volume_clustered() {
+    let (np, nm, boxl) = (16usize, 16usize, 32.0);
+    let n = np * np * np;
+    let mut s = 3u64;
+    let gauss = |s: &mut u64| (-2.0 * lcg(s).max(1e-300).ln()).sqrt() * (2.0 * std::f64::consts::PI * lcg(s)).cos();
+    let centres: Vec<[f64; 3]> = (0..3).map(|_| [lcg(&mut s) * boxl, lcg(&mut s) * boxl, lcg(&mut s) * boxl]).collect();
+    let mut x = Vec::with_capacity(3 * n);
+    for i in 0..n {
+        for j in 0..3 {
+            let v = if i < n / 2 { lcg(&mut s) * boxl } else { centres[i % 3][j] + 1.5 * gauss(&mut s) };
+            x.push(v.rem_euclid(boxl) as f32);
+        }
+    }
+    let mut pm = pm_at(np, nm, boxl, x);
+    let before = pm.deposit(nm, 3);
+    assert!(before.iter().all(|&v| v > 0.0), "test needs no empty cell");
+    pm.a = 0.5;
+    pm.set_exchange(Exchange::new(1, Box::new(|a: f64| if a < 0.75 { 1.0 } else { 0.95 }), 0.5, n, false));
+    pm.a = 1.0;
+    pm.exchange_step();
+    let tot: f64 = pm.w.iter().map(|&v| v as f64).sum();
+    assert!((tot - 0.95 * n as f64).abs() < 1e-9 * n as f64 * 10.0, "total weight {tot}");
+    assert_eq!(pm.exchange.as_ref().unwrap().misplaced, 0.0);
+    let after = pm.deposit(nm, 3);
+    let d: Vec<f64> = before.iter().zip(&after).map(|(b, a)| b - a).collect();
+    let mean: f64 = d.iter().sum::<f64>();
+    let mut worst = 0.0f64;
+    for axis in 0..3 {
+        let (mut re, mut im) = (0.0, 0.0);
+        for (c, v) in d.iter().enumerate() {
+            let idx = [c / (nm * nm), (c / nm) % nm, c % nm][axis];
+            let ph = 2.0 * std::f64::consts::PI * idx as f64 / nm as f64;
+            re += v * ph.cos();
+            im += v * ph.sin();
+        }
+        worst = worst.max((re * re + im * im).sqrt() / mean);
+    }
+    assert!(worst < 0.02, "removed field's fundamental mode / mean = {worst}");
+}
