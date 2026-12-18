@@ -361,7 +361,7 @@ B's s8 extra_scale, the design as registered), the runs are repeated as **(c)-v2
 histv2_*, histB2v2_*; same seeds, statistic, validity checks and reading). X5 (512^3) had not started and runs with the
 corrected code. No reading or mark is changed.
 
-### Round 3 extras (3) (appended 2026-12-18 21:07 UTC; no data exist for any of them)
+### Round 3 extras (3) (appended 2026-12-18 21:06 UTC; no data exist for any of them)
 
 Labelled "extra", queued after everything above, never pooled into a main reading without saying so. 512^3 B starts
 no later than 00:15 UTC, 512^3 A no later than 01:15, 256^3 jobs no later than 01:50. Whole items cut, never seeds.
