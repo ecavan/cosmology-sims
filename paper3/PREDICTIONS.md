@@ -330,3 +330,23 @@ starts no later than 00:15 UTC and 512^3 flipped B1 no later than 00:45 UTC so r
   deficit (P/P_twin over k <= 0.05 / ODE - 1), mean ± SE (n 4). Reading (Eli): "deficit within 2 SE of zero at
   512^3"; **(J)** at every z in {2, 1, 0.5, 0}, not only z = 0; the z = 0 value is reported beside it. Compared with
   round 2's -2.05 % (old removal) at the same realisations.
+
+### Round 3 extras (2) (appended 2026-12-18 17:35 UTC; no data exist yet for any of them, and no (c) result has been looked at)
+
+Labelled "extra", run after everything above (they wait for the previous items' last jobs to start), never pooled
+into a main reading without saying so. Last start 02:00 UTC; 512^3 B starts no later than 00:30 UTC. Whole items are
+cut if time runs out, never seeds. Priority: X5, X6, X8, X7.
+
+- **X5: (c) at 512^3.** The history-matched LCDM run (round3_hist.py, P3_N=512), seeds 1-2 x 2 phases (4 jobs),
+  against (b)'s 512^3 B1 s8 and A s8 of the same realisations. Same statistic, validity checks (linear D to 1e-4;
+  P_hist/P_B1 over k <= 0.05 within 0.5 % at z = 2, 1, 0.5, 0) and reading as (c): q = E_H/E_B1 at 0.5 < k <= 1,
+  z = 0; "history explains it" iff (J) mean(q) - 2 SE >= 0.70 (n 4); paired difference q_512 - q_256 reported.
+- **X6: X4 with seeds 3-4** (512^3 flipped B1 fa, fixed removal, both phases; plus the 512^3 flipped twins for seeds
+  3-4, which no round has; 8 jobs). Reported as X4 at n 8 beside n 4; same reading (deficit within 2 SE of zero at
+  every z).
+- **X8: growth-history test for B2** (nu = +0.05 onset, s8): as (c) but with B2's linear D(a) (B2: theta continuous,
+  D' = -theta - psi D as for B1; same impulse treatment, its own jump), seeds 1-4 x 2 phases (8 jobs, 256^3), against
+  round 1's B2 s8 and A s8. Same validity checks and reading (q = E_H/E_B2, J: mean(q) - 2 SE >= 0.70, n 8).
+- **X7: round-3 flipped B1 and B2 (fa and s8) at seeds 9-12**, both phases, fixed removal, with the twin, A fa and A
+  s8 for those seeds (56 jobs, 256^3). P1 for B rescored under the frozen 1 % mark and reported against the 0.3 %
+  gate; P2 (B1/A, B2/A) reported. Beside seeds 1-8, never pooled into the round-3 reading.
