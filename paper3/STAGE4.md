@@ -79,11 +79,41 @@ round 2 3c (seeds 5-8); full output out/round3/flipped_r3_score.md. Each cell me
 - With the start low by 4.4 % in power, the q values above mean nothing; they are listed only so the invalid runs are
   on record. Files: out/round3/c_main.txt, x2_s5-8.txt, x2_n16.txt, x8.txt.
 
-## (b) B1/A at 512^3 (s8): PARTIAL, not a reading yet
+## (b) B1/A at 512^3, nu = +0.05 onset, s8 (n 4; complete 18:4x UTC)
 
-3 of 4 realisations done (B1 s2m finishes ~18:45 on 9n2wq). Labelled partial, not scored: R = 1.0461 ± 0.0055 (n 3)
-at 512^3 against 1.0259 ± 0.0035 at 256^3 for the same realisations (paired 512/256 - 1 = +0.020 ± 0.006, n 3).
-out/round3/b_partial.txt.
+round3_score_b.py, out/round3/b_main.txt. R = P_B1/P_A, mode-weighted over 0.5 < k <= 1 h/Mpc, z = 0. No mark.
+
+| | R | n |
+|---|---|---|
+| 512^3 | **1.0449 ± 0.0041** | 4 |
+| 256^3, same realisations | 1.0256 ± 0.0025 | 4 |
+| 256^3, seeds 1-4 (STAGE3 reference) | 1.028 ± 0.002 | 8 |
+| 512^3 / 256^3 - 1, paired | +0.0188 ± 0.0041 | 4 |
+
+- **B1's excess over A grows at higher resolution**, from +2.6 % to +4.5 % (per realisation +1.4 to +3.0 %): the P2
+  "B1 above A" result is not a resolution artefact, and its size is not converged at 256^3.
+
+## (c)-v2, X2-v2, X8-v2: growth-history test, corrected runs (done ~19:30 UTC)
+
+round3_score_c.py; out/round3/c_v2.txt, x2_v2_s5-8.txt, x2_v2_n16.txt, x8_v2.txt.
+
+| run | validity: P_hist/P_B - 1 (k <= 0.05) at z = 2 / 1 / 0.5 / 0 | E_B | E_H | q = E_H/E_B | verdict |
+|---|---|---|---|---|---|
+| (c)-v2, seeds 1-4 | +0.15 / +0.43 / **+0.70** / **+1.17 %** (mark 0.5 %) | +0.0280 ± 0.0020 | +0.0073 ± 0.0002 | 0.269 ± 0.019 (n 8) | **INVALID** |
+| X2-v2 (extra), seeds 5-8 | +0.15 / +0.42 / +0.68 / +1.13 % | +0.0298 ± 0.0027 | +0.0072 ± 0.0002 | 0.256 ± 0.026 (n 8) | **INVALID** |
+| X2-v2, seeds 1-8 | +0.15 / +0.42 / +0.69 / +1.15 % | +0.0289 ± 0.0016 | +0.0072 ± 0.0001 | 0.262 ± 0.016 (n 16) | **INVALID** |
+| X8-v2 (extra, B2), seeds 1-4 | +0.12 / +0.37 / +0.63 / +1.10 % | +0.1141 ± 0.0027 | -0.0138 ± 0.0004 | -0.122 ± 0.005 (n 8) | **INVALID** |
+
+- **As registered, all four are INVALID:** the large-scale match to B fails at z <= 0.5 (0.6-1.2 % against 0.5 %).
+  No "history explains it" reading is made.
+- Post hoc (not a reading): the history runs match B's *linear theory*, and B's own run does not. At z = 0, s1p:
+  P_B1/P_twin = 0.9881 against the ODE's 1.000 (the round-1 normalisation offset of B at s8, STAGE2: 0.4-2.2 % low),
+  and P_hist/P_twin = 0.9881 x 1.0117 = 0.9997. So the check fails on B's known large-scale offset, which builds up
+  after onset (+0.15 % at z = 2 to +1.2 % at z = 0), not on the history run.
+- Post hoc, for orientation only: q is 0.26 ± 0.02 (n 16) for B1 and negative for B2, far from 0.70. Correcting the
+  history runs down by B's 1.2 % large-scale offset would lower E_H, not raise it. On these numbers growth history
+  would account for about a quarter of B1's small-scale excess and none of B2's; that is not a registered result.
+- The first (c)/X2/X8 runs (amplitude bug) stay INVALID as reported above.
 
 ## (d) Linear RSD quadrupole prediction (POST HOC: written after the +2.62 % measurement; no runs)
 
@@ -117,3 +147,5 @@ round3_kaiser.py, out/round3/kaiser_posthoc.txt. Kaiser, b = 1, z = 0.5, nu = +0
    (s2m, started 16:26) first, then X1.
 5. **A fifth pod lent from paper 2:** 2g8nw from 17:23 UTC (idle after paper 2's queue; paper 2's worker only pulls
    files there). Pod-wide pool on the shared claims with the round-3 rerun, X1 and X4 lists.
+6. 9n2wq: a second pool from 20:10 UTC (not pod-wide; 105 GB, 40 threads; paper 2's X6 there uses <= 40 threads and
+   ~54 GB) taking the X4/X5/X6 512^3 list on the shared claims.
