@@ -3,10 +3,11 @@
 Production used split = 4 (production.SPLIT; STAGE2 "B1 and B2 (split = 4)"). This reruns, at production settings
 (256^3, 512 Mpc/h, 200 steps from z = 49, fixed amplitude, nu = +0.05 onset at z_on = 3, s8 normalisation, seed 1,
 both phases, the same z outputs as production):
-    A_nu+0.05_s8_s1{p,m}                 reading A
-    B1_nu+0.05_s8_s1{p,m}_split{4,16,64}  reading B1 with 4, 16, 64 created particles per unit of created weight
-    twin_onset_fa_s1{p,m}                LCDM twin
-    null_s1{p,m}                         the twin with the nu = +0.05 creation schedule injected massless (weight 0),
+(round 2: seeds 1-4, PREDICTIONS.md "Round 2" step 1; job names <r>_s<seed><p|m>[_split<x>])
+    A_nu+0.05_s8_s<seed>{p,m}                 reading A
+    B1_nu+0.05_s8_s<seed>{p,m}_split{4,16,64}  reading B1 with 4, 16, 64 created particles per unit of created weight
+    twin_onset_fa_s<seed>{p,m}                LCDM twin
+    null_s<seed>{p,m}                         the twin with the nu = +0.05 creation schedule injected massless (weight 0),
                                          split 4, compared with the twin
 
 Reading, fixed before any of these runs (2026-12-17):
@@ -40,12 +41,21 @@ SPLITS = (4, 16, 64)
 RSS = 1 if sys.platform == "darwin" else 1024
 
 
-def jobs():
+SEEDS = (1, 2, 3, 4)               # round 2 (PREDICTIONS.md "Round 2", step 1): 4 seeds x 2 phases
+
+
+def jobs(seeds=SEEDS):
     out = []
-    for ph in ("p", "m"):          # cheap first, split 64 last
-        out += [f"twin_s1{ph}", f"A_s1{ph}", f"null_s1{ph}", f"B1_s1{ph}_split4"]
-    out += [f"B1_s1{ph}_split16" for ph in "pm"] + [f"B1_s1{ph}_split64" for ph in "pm"]
+    for s in seeds:
+        for ph in ("p", "m"):
+            out += [f"twin_s{s}{ph}", f"A_s{s}{ph}", f"null_s{s}{ph}"] + [f"B1_s{s}{ph}_split{x}" for x in SPLITS]
     return out
+
+
+def parse(job):
+    """'B1_s3m_split16' -> ('B1', 3, 'm', 16); split None for twin, A, null"""
+    r, sp = job.split("_")[:2]
+    return r, int(sp[1:-1]), sp[-1], int(job.split("split")[1]) if "split" in job else None
 
 
 def run_job(job, threads):
@@ -53,9 +63,8 @@ def run_job(job, threads):
     import sim
     import cosmology_sims as cs
     t0, start = time.time(), dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
-    r, ph = job.split("_")[0], job.split("_")[1][-1]
-    split = int(job.split("split")[1]) if "split" in job else None
-    pjob = {"twin": "twin_onset_fa", "null": "twin_onset_fa", "A": "A_nu+0.05_s8", "B1": "B1_nu+0.05_s8"}[r] + f"_s1{ph}"
+    r, seed, ph, split = parse(job)
+    pjob = {"twin": "twin_onset_fa", "null": "twin_onset_fa", "A": "A_nu+0.05_s8", "B1": "B1_nu+0.05_s8"}[r] + f"_s{seed}{ph}"
     bg, tw, kw, om0 = pr.setup(pjob)
     reading = kw.pop("reading", "A")
     if split is not None:
@@ -101,54 +110,69 @@ def run_all(threads):
 
 
 def report():
-    """The numbers for REPORT_ROUND2_PREP.md (mean ± SE over the two phases, n = 2)."""
+    """Step 1 numbers for STAGE3.md (PREDICTIONS.md "Round 2"): mean ± SE over realisations (seed x phase), with n."""
     load = lambda j: (json.loads((OUT / j / "result.json").read_text()), np.load(OUT / j / "result.npz"))
     have = lambda j: (OUT / j / "result.json").exists()
+    reals = [f"s{s}{ph}" for s in SEEDS for ph in "pm"]
 
     def band(pm, pt, lo=0.5, hi=1.0):
         k, Pm, modes = pm
         s = (k > lo) & (k <= hi)
         return float(np.sum(modes[s] * Pm[s] / pt[1][s]) / np.sum(modes[s]))
 
-    def mse(v):
+    def ms(v):
         v = np.asarray(v, float)
-        return f"{v.mean():.5f} ± {v.std(ddof=1) / np.sqrt(v.size) if v.size > 1 else float('nan'):.5f} (n {v.size})"
+        return v.mean(), (v.std(ddof=1) / np.sqrt(v.size) if v.size > 1 else float("nan")), v.size
+    fmt = lambda v: "{:.5f} ± {:.5f} (n {})".format(*ms(v))
     z0 = "pk_0.0000"
     R = {}
-    print("| split | R = B1/A, 0.5 < k <= 1, z = 0 | phase + | phase - | created particles z = 0 (+) | wall s (+, -) | peak RSS GB (+, -) |")
-    print("|---|---|---|---|---|---|---|")
+    print("| split | R = P_B1/P_A, 0.5 < k <= 1, z = 0 | created particles z = 0, s1p | wall s median | peak RSS GB max |")
+    print("|---|---|---|---|---|")
     for s in SPLITS:
-        v, meta = [], []
-        for ph in "pm":
-            b, a = f"B1_s1{ph}_split{s}", f"A_s1{ph}"
+        R[s], meta = {}, []
+        for r in reals:
+            b, a = f"B1_{r}_split{s}", f"A_{r}"
             if have(b) and have(a):
                 mb = load(b)
-                v.append(band(mb[1][z0], load(a)[1][z0]))
+                R[s][r] = band(mb[1][z0], load(a)[1][z0])
                 meta.append(mb[0])
-        if not v:
+        if not R[s]:
             continue
-        R[s] = v
-        inj = int(meta[0]["stats"]["0.0000"]["injected"])
-        print(f"| {s} | {mse(v)} | {v[0]:.5f} | {v[1] if len(v) > 1 else float('nan'):.5f} | {inj} | "
-              f"{', '.join(str(m['wall_s']) for m in meta)} | {', '.join(str(m['peak_rss_gb']) for m in meta)} |")
+        inj = meta[0]["stats"]["0.0000"]["injected"] if meta[0]["stats"] else float("nan")
+        print(f"| {s} | {fmt(list(R[s].values()))} | {inj:.0f} | {np.median([m['wall_s'] for m in meta]):.0f} | "
+              f"{max(m['peak_rss_gb'] for m in meta):.2f} |")
+    conv = {}
     for s1, s2 in ((4, 16), (16, 64)):
-        if s1 in R and s2 in R and len(R[s1]) == len(R[s2]):
-            d = [b / a - 1 for a, b in zip(R[s1], R[s2])]
-            print(f"\nR_{s2}/R_{s1} - 1: {mse(d)}; per phase {', '.join(f'{x:+.5f}' for x in d)}"
-                  + (f"; converged (|mean| < 0.003): {abs(np.mean(d)) < 0.003}" if s2 == 64 else ""))
-    for ph in "pm":
-        if have(f"null_s1{ph}") and have(f"twin_s1{ph}"):
-            n, t = load(f"null_s1{ph}"), load(f"twin_s1{ph}")
-            dev = max(float(np.max(np.abs(n[1][kk][1] / t[1][kk][1] - 1))) for kk in t[1].files)
-            same = all(np.array_equal(n[1][kk], t[1][kk]) for kk in t[1].files)
-            print(f"\nnull {ph}: band 0.5-1 = {band(n[1][z0], t[1][z0]):.6f}; max |P_null/P_twin - 1| over all k, all z = {dev:.2e};"
-                  f" bitwise equal: {same}; massless injected = {int(n[0]['stats']['0.0000']['injected'])}")
+        common = [r for r in reals if r in R.get(s1, {}) and r in R.get(s2, {})]
+        if len(common) < 2:
+            continue
+        d = [R[s2][r] / R[s1][r] - 1 for r in common]
+        m, se, n = ms(d)
+        conv[(s1, s2)] = abs(m) + 2 * se < 0.003 if n == len(reals) else None
+        print(f"\nR_{s2}/R_{s1} - 1 = {fmt(d)}; |mean| + 2 SE = {abs(m) + 2 * se:.5f}; "
+              f"converged (J: |mean| + 2 SE < 0.003): {conv[(s1, s2)]}; literal |mean| < 0.003: {abs(m) < 0.003}"
+              + ("" if n == len(reals) else f" (INCOMPLETE: {n} of {len(reals)})"))
+    if conv.get((16, 64)) is not None:
+        star = (4 if conv.get((4, 16)) else 16) if conv[(16, 64)] else "not established (>= 64)"
+        print(f"\nS* = {star}")
+    nv, eq = [], []
+    for r in reals:
+        if have(f"null_{r}") and have(f"twin_{r}"):
+            n, t = load(f"null_{r}"), load(f"twin_{r}")
+            nv.append(band(n[1][z0], t[1][z0]))
+            eq.append(all(np.array_equal(n[1][kk], t[1][kk]) for kk in t[1].files))
+    if nv:
+        m, se, k = ms(nv)
+        print(f"\nnull: P_null/P_twin, 0.5 < k <= 1, z = 0: {fmt(nv)}; excess {m - 1:+.2e}; noise (> +0.003): "
+              f"{m - 1 > 0.003}; bitwise equal to the twin in {sum(eq)}/{len(eq)}")
     prod = HERE / "out" / "production"
-    for ph in "pm":
-        if have(f"B1_s1{ph}_split4") and have(f"A_s1{ph}"):
-            pb, pa = (np.load(prod / f"{r}_nu+0.05_s8_s1{ph}" / "result.npz") for r in ("B1", "A"))
-            here, there = band(load(f"B1_s1{ph}_split4")[1][z0], load(f"A_s1{ph}")[1][z0]), band(pb[z0], pa[z0])
-            print(f"\nsplit 4 here vs production (pods, aarch64), phase {ph}: {here:.6f} vs {there:.6f} ({here / there - 1:+.1e})")
+    dd = []
+    for r in reals:
+        if have(f"B1_{r}_split4") and have(f"A_{r}") and (prod / f"B1_nu+0.05_s8_{r}" / "result.npz").exists():
+            pb, pa = (np.load(prod / f"{x}_nu+0.05_s8_{r}" / "result.npz") for x in ("B1", "A"))
+            dd.append(band(load(f"B1_{r}_split4")[1][z0], load(f"A_{r}")[1][z0]) / band(pb[z0], pa[z0]) - 1)
+    if dd:
+        print(f"\nsplit 4 here vs round-1 production, R ratio - 1: max |.| {max(map(abs, dd)):.1e} (n {len(dd)})")
 
 
 if __name__ == "__main__":
