@@ -228,3 +228,12 @@ Reported beside seeds 1-4, never pooled into round 1's verdicts; no new mark.
 From the Stage 2 benchmark (8 threads: A/twin 336-359 s, 5.8 GB; B1 split 4 756-1199 s, 9.8 GB; about 0.26 GB and
 34 s per million created particles; nu+0.05 creates 15.5 M at split 4). Priority: step 1 > step 2 > 3a > 3b > 3c.
 Whole settings are cut, never seeds; every cut is listed in STAGE3.md.
+
+#### Step 3b prediction value (appended 2026-12-18 03:55 UTC, before any 3b run)
+
+p3diag.py on round 1's B1_flipped_fa_s1p z = 0 snapshot (log ~/p3/r2/logs/diag512.log): R(256) = 0.8227 (as in
+STAGE2), R(512) = 0.5107. **Predicted deficit at the 2x finer mesh: -0.078 x (1 - 0.5107) = -3.82 %** (z = 0,
+k <= 0.05; the same formula gives -1.38 % at 256). The diagnostic therefore predicts the deficit **grows** on the finer
+mesh. Caveat, stated before the run: this proxy deposits a 256^3 run's particles on a 512^3 mesh (21.9 % of them
+then sit where rho_i < 0.1), so it likely overstates the non-uniformity of a run that has 512^3 particles. The
+registered formula and value stand as written; the measured deficit is reported against them either way.
