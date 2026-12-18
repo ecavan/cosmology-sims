@@ -6,7 +6,9 @@ deadline and a free-disk floor. No rm, no mv.
 
 SPEC: one JSON object per line, in priority order: {"job", "cmd": [argv], "done": path, "threads", "mem_gb"}.
 A job is skipped when `done` exists. A job starts only when its threads fit the free cores and its mem_gb fits the
-memory budget (mem_frac x MemAvailable at pool start, minus the mem_gb of running jobs). Larger jobs never block
+memory budget (mem_frac x MemTotal, minus the mem_gb of running jobs and of --external jobs still alive).
+--external PID:MEM_GB:THREADS (repeatable) counts a job started outside this pool (e.g. by an earlier pool) until
+its PID exits. `done` is checked again just before each start. Larger jobs never block
 smaller ones behind them (first fit in list order). Each job's stdout/stderr goes to LOG.<job>.
 """
 import argparse
@@ -31,10 +33,12 @@ def main():
     ap.add_argument("--last-start", default="2026-12-18T14:00:00+00:00")
     ap.add_argument("--min-free-gb", type=float, default=200.0)
     ap.add_argument("--disk", default=os.path.expanduser("~"))
+    ap.add_argument("--external", action="append", default=[])
     a = ap.parse_args()
     last = dt.datetime.fromisoformat(a.last_start)
     todo = [json.loads(x) for x in open(a.spec) if x.strip()]
-    mem_total = a.mem_frac * int(next(l for l in open("/proc/meminfo") if l.startswith("MemAvailable")).split()[1]) / 2**20
+    mem_total = a.mem_frac * int(next(l for l in open("/proc/meminfo") if l.startswith("MemTotal")).split()[1]) / 2**20
+    ext = [(int(p), float(m), int(t)) for p, m, t in (e.split(":") for e in a.external)]
 
     def say(m):
         with open(a.log, "a") as f:
@@ -43,7 +47,7 @@ def main():
     todo = [j for j in todo if not os.path.exists(j["done"]) or say(f"done already {j['job']}")]
     running = {}
     stopped = False
-    while todo or running:
+    while todo or running or ext:
         for name, (p, j, t0) in list(running.items()):
             if p.poll() is not None:
                 say(f"end {name} rc={p.returncode} wall {time.time() - t0:.0f} s")
@@ -55,9 +59,14 @@ def main():
             elif shutil.disk_usage(a.disk).free / 2**30 < a.min_free_gb:
                 say(f"DISK: free < {a.min_free_gb} GB on {a.disk}; not starting {len(todo)} job(s)")
                 stopped, todo = True, []
-        cores = a.cores - sum(j["threads"] for _, j, _ in running.values())
-        mem = mem_total - sum(j["mem_gb"] for _, j, _ in running.values())
+        ext = [e for e in ext if os.path.exists(f"/proc/{e[0]}") or say(f"external {e[0]} ended")]
+        cores = a.cores - sum(j["threads"] for _, j, _ in running.values()) - sum(e[2] for e in ext)
+        mem = mem_total - sum(j["mem_gb"] for _, j, _ in running.values()) - sum(e[1] for e in ext)
         for j in list(todo):
+            if os.path.exists(j["done"]):
+                say(f"done already {j['job']}")
+                todo.remove(j)
+                continue
             if j["threads"] <= cores and j["mem_gb"] <= mem:
                 env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
                 f = open(f"{a.log}.{j['job']}", "a")
@@ -66,7 +75,7 @@ def main():
                 cores -= j["threads"]
                 mem -= j["mem_gb"]
                 todo.remove(j)
-        if not running and todo and all(j["threads"] > a.cores or j["mem_gb"] > mem_total for j in todo):
+        if not running and not ext and todo and all(j["threads"] > a.cores or j["mem_gb"] > mem_total for j in todo):
             say(f"CANNOT FIT: {' '.join(j['job'] for j in todo)}")
             break
         time.sleep(15)
