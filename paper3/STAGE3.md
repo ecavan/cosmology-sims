@@ -52,6 +52,57 @@ and mark as frozen: (P2/P0)_B1 / (P2/P0)_A - 1 at z = 0.5, mode-weighted over k 
 - k in (0.3, 0.5] (no mark): the ratio is below -1 because P2/P0 changes sign there; it is reported only for
   completeness and should not be read as a size.
 
+## Step 3b: the flipped-B deficit on a 2x finer mesh (512^3, split 4; done 11:06 UTC)
+
+flipped B1 fa and the flipped twin at 512^3 (mesh 512^3, 1 Mpc/h), seeds 1-2 x 2 phases, against round 1's 256^3 runs of
+the same realisations. Script round2_score_3b.py (ODE as score_production.py); results out/round2_n512/. Walls
+5682-6349 s, peak 74.7 GB (n 4).
+
+| z | ODE [D_B1/D_twin]^2 | deficit 256^3 (round 1, seeds 1-2) | deficit 512^3 | 512 - 256, paired |
+|---|---|---|---|---|
+| 2.0 | 1.0085 | -0.133 ± 0.003 % (n 4) | -0.275 ± 0.005 % (n 4) | -0.142 ± 0.002 % (n 4) |
+| 1.0 | 1.0872 | -1.276 ± 0.002 % (n 4) | -2.228 ± 0.004 % (n 4) | -0.952 ± 0.004 % (n 4) |
+| 0.5 | 0.9253 | -1.218 ± 0.004 % (n 4) | -2.066 ± 0.006 % (n 4) | -0.848 ± 0.004 % (n 4) |
+| 0.0 | 0.7695 | -1.254 ± 0.014 % (n 4) | -2.052 ± 0.022 % (n 4) | -0.797 ± 0.009 % (n 4) |
+
+z = 0: deficit 512 = -2.052 ± 0.022 % (n 4); prediction -3.82 %; |mean - pred| = 1.768 % vs 2 SE = 0.044 %: False; grows (512 - 256 < 0): True (-0.797 ± 0.009 % (n 4)); verdict: NOT explained
+per realisation z = 0 (256, 512): s1p -1.218/-1.996, s1m -1.272/-2.095, s2p -1.280/-2.076, s2m -1.247/-2.040
+
+| reading | rule | value | verdict |
+|---|---|---|---|
+| 3b "explained" | deficit at 512 within 2 SE of the registered -3.82 % **and** (J) it grows from 256 | -2.052 ± 0.022 % (n 4); 2.3 % from the prediction (> 2 SE = 0.04 %); grows by -0.797 ± 0.009 % | **NOT explained** |
+
+- The direction is as the diagnostic predicted: on the finer mesh the deficit grows, from -1.25 % to -2.05 % at z = 0,
+  and it again builds up only in the removal window (z = 2 -> 1) and stays flat after.
+- The size is not: the registered proxy (a 256^3 run's particles on a 512^3 mesh, R = 0.51) predicted -3.82 %. The
+  caveat registered with it (the proxy overstates the non-uniformity of a 512^3 run) is the likely reason, but that
+  is an interpretation after the fact, not a test.
+- So the mesh dependence supports "a property of the removal scheme, not physics", but the diagnostic's number does
+  not predict the size at 512. Fixing `Pm::remove` (STAGE2 question) remains the real test.
+
+## Step 3c: flipped coupling, seeds 5-8 (64 jobs, done 09:06 UTC)
+
+All variants at split 4 (S*), round 1's settings. score_production.py unchanged on the new seeds
+(round2_score_3c.py; full output out/round2_c3/score_seeds5-8.md). Beside round 1's seeds 1-4 (STAGE2), not pooled,
+no new mark; each cell mean ± SE (n 8).
+
+| statistic (flipped) | seeds 1-4 (round 1; RSD from step 2) | seeds 5-8 (round 2) |
+|---|---|---|
+| P1 A / ODE - 1, z = 0 | +0.0009 | +0.0009 |
+| P1 B1 / ODE - 1, z = 1 / z = 0 | -0.0127 / -0.0125 | -0.0127 / -0.0126 |
+| P1 B2 / ODE - 1, z = 1 / z = 0 | -0.0121 / -0.0086 | -0.0120 / -0.0086 |
+| P1 C / ODE - 1, z = 0 | +0.0003 | +0.0002 |
+| P2 B1/A (s8, 0.5 < k <= 1) | 1.0225 ± 0.0019 | 1.0234 ± 0.0026 |
+| P2 B2/A | 1.0981 ± 0.0027 | 1.1005 ± 0.0035 |
+| P3 RSD (P2/P0)_B1/(P2/P0)_A - 1, k <= 0.1 (weighted) | +0.0115 ± 0.0014 | +0.0129 ± 0.0022 |
+| P3 f_theta_pi - f_delta (max dev., z = 0.5), B1 | 0.0022 | 0.0025 |
+| P4 'phys' n/n_twin at 1e14, A / B1 / B2 / C | 1.210 / 0.996 / 0.952 / 1.038 | 1.205 / 0.995 / 0.958 / 1.039 |
+| P4 'phys' at 3e14, A / B1 / B2 / C | 1.218 / 0.990 / 0.949 / 1.023 | 1.234 / 1.003 / 0.946 / 1.031 |
+| P5 misplaced / removed, B1 and B2 | 0 | 0 (n 8) |
+
+- The new seeds reproduce round 1's flipped results to within their SEs: every pass and fail of the flipped rows is
+  the same (P1 B fails at z <= 1, P2 FAIL with B1 above A, P3 f_theta passes, P4 fails, P5 passes).
+
 ## Deviations (so far)
 
 1. **First sizing was wrong by about 6x on memory.** The step-1 plan used production's B1 peak (9.8 GB at split 4)
