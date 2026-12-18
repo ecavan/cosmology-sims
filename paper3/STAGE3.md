@@ -83,3 +83,13 @@ and mark as frozen: (P2/P0)_B1 / (P2/P0)_A - 1 at z = 0.5, mode-weighted over k 
 9. **A fourth pod lent from paper 2:** qbrd2, from 08:29 UTC, after paper 2's X3 L finished (paper 2's P2b
    floods still running there). Pool capped at 120 GB and 56 threads, taking only the 3a 512^3 B jobs through the
    shared claims. No paper 2 file or process touched.
+10. At ~09:45 UTC, with Eli's approval, the coordinator stopped the 05:44 pool controllers (964f8 PID 660015, kgb9p
+    PID 645418). Their last jobs, B1_flipped_fa_s1m (PID 2588871, from 09:27) and B1_flipped_fa_s2m (PID 2552406,
+    from 09:30), kept running; their pool logs have no "end" line, so rc and wall come from each result.json.
+11. qbrd2 became wholly paper 3's at ~09:45 (paper 2 finished); its pool was restarted counting every job on the pod
+    (163 GB budget). The running B1_nu+0.05_fa_s2m was not touched.
+12. Measured 512^3 B1 flipped (split 4): wall 6214 and 6349 s, peak 74.7 GB (n 2), as estimated (1.3 x = 99 GB,
+    one per pod). To fit four B2 starts, B2 at 512^3 may start up to 12:45 UTC (est. 1.8 h, done by ~14:35) instead
+    of the 12:30 used for the other 512^3 jobs. Planned starts: dprqw B1 s1m ~09:55 and B1 s2p ~12:10; qbrd2 B2 s1p
+    ~10:45 and B2 s2m ~12:35; 964f8 B2 s1m ~11:10; kgb9p B2 s2p ~11:15. If a slot slips past its latest start,
+    that 512^3 variant is reported as cut whole (incomplete realisations are not used for a reading).
