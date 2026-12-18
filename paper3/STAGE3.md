@@ -33,6 +33,25 @@ out/split_conv/ (report: out/split_conv/report.md).
 - Consequence for step 2 (pre-registered): S* = 4, so only the cases whose RSD number was invalidated are rerun:
   B1 s8 on flipped, nu+0.02, nu+0.05, seeds 1-4 x 2 phases (24 jobs), with velocity snapshots and the weighted RSD.
 
+## Step 2 (S* = 4): RSD rerun of the 24 B1 s8 jobs (done 08:30 UTC)
+
+Production settings at split 4, weighted cs.rsd_multipoles (f4d9cdd), positions/momenta/weights saved at z = 0.5
+(~/p3/r2/snapshots_step2_split4, not in git). Results: out/round2_step2/ (script round2_score_step2.py). Statistic
+and mark as frozen: (P2/P0)_B1 / (P2/P0)_A - 1 at z = 0.5, mode-weighted over k <= 0.1, against round 1's A s8.
+
+| coupling | round 2: k <= 0.1 | mark | verdict | round 2: k in (0.3, 0.5] (no mark) | round 1 (invalid), k <= 0.1 | P(k) rerun = round 1 |
+|---|---|---|---|---|---|---|
+| flipped | +0.0115 ± 0.0014 (n 8) | none | - | -1.2909 ± 0.0469 (n 8) | +0.2389 ± 0.0016 (n 8) | 8/8 |
+| nu+0.02 | +0.0110 ± 0.0005 (n 8) | none | - | -0.4436 ± 0.0168 (n 8) | +0.1035 ± 0.0007 (n 8) | 8/8 |
+| nu+0.05 | +0.0262 ± 0.0012 (n 8) | [0.04, 0.06] | FAIL | -1.1044 ± 0.0421 (n 8) | +0.2276 ± 0.0015 (n 8) | 8/8 |
+
+- **P3 RSD (nu = +0.05, mark +4 % to +6 %): +2.62 ± 0.12 % (n 8): FAIL** (below the mark). The frozen P3 RSD
+  reading fails, now on a valid measurement.
+- Round 1's +22.8 % was the unweighted-deposit artefact: the same jobs give +2.6 % with weights.
+- The rerun P(k) equals round 1's bitwise in 24/24, so only the RSD changed.
+- k in (0.3, 0.5] (no mark): the ratio is below -1 because P2/P0 changes sign there; it is reported only for
+  completeness and should not be read as a size.
+
 ## Deviations (so far)
 
 1. **First sizing was wrong by about 6x on memory.** The step-1 plan used production's B1 peak (9.8 GB at split 4)
@@ -61,3 +80,6 @@ out/split_conv/ (report: out/split_conv/report.md).
 8. Measured 512^3 peaks: A and twin 45.4 GB (n 3), exactly 8 x the 256^3 value; wall 2580-2615 s at 16 threads.
    512^3 B is budgeted at 1.3 x 8 x production's 9.8 GB = 102 GB, so one runs per pod at a time, about 2 h each;
    none starts after 12:30 UTC so that results can be pulled by 15:00.
+9. **A fourth pod lent from paper 2:** qbrd2, from 08:29 UTC, after paper 2's X3 L finished (paper 2's P2b
+   floods still running there). Pool capped at 120 GB and 56 threads, taking only the 3a 512^3 B jobs through the
+   shared claims. No paper 2 file or process touched.
