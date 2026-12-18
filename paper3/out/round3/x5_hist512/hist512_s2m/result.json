@@ -1,0 +1,1 @@
+{"job": "hist512_s2m", "reading": "B1", "n": 512, "seed": 2, "flipped": true, "extra_scale": 1.1941921865764258, "ic_f": 0.9999768809485721, "momentum_jump": 0.8433419366500972, "max_rel_D_mismatch": 1.5130161392651331e-05, "git": "02c8caa4647f", "threads": 16, "start": "2026-12-18T20:13:50+00:00", "wall_s": 2924.1, "peak_rss_gb": 15.061, "status": "done"}

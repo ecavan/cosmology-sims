@@ -115,6 +115,41 @@ round3_score_c.py; out/round3/c_v2.txt, x2_v2_s5-8.txt, x2_v2_n16.txt, x8_v2.txt
   would account for about a quarter of B1's small-scale excess and none of B2's; that is not a registered result.
 - The first (c)/X2/X8 runs (amplitude bug) stay INVALID as reported above.
 
+## Extras X1, X4-X6, X11 (scored 23:50 UTC)
+
+**X1: (b) with seeds 3-4 (n 8, seeds 1-4; out/round3/x1_n8.txt).** R = P_B1/P_A (0.5 < k <= 1, z = 0, s8) at 512^3 =
+**1.0417 ± 0.0028 (n 8)**, against 1.0280 ± 0.0020 at 256^3 for the same realisations; paired 512/256 - 1 =
+**+1.33 ± 0.37 %** (n 8). Seeds 3-4 alone shift less than seeds 1-2 (s4p and s4m: -0.3 % and +0.2 %), so the main
+n 4 value (+1.9 %) was on the high side; the growth with resolution holds at n 8 (3.6 SE).
+
+**X4 / X6: 512^3 flipped B1 with the fixed removal (out/round3/x4.txt (n 4), x6_n8.txt (n 8)).**
+
+| z | ODE | deficit (mean ± SE, n) | \|mean\| <= 2 SE |
+|---|---|---|---|
+| 2.0 | 1.0085 | +0.031 ± 0.003 % (n 8) | False |
+| 1.0 | 1.0872 | +0.124 ± 0.002 % (n 8) | False |
+| 0.5 | 0.9253 | +0.008 ± 0.004 % (n 8) | False |
+| 0.0 | 0.7695 | -0.152 ± 0.012 % (n 8) | False |
+
+reading (J, every z): NOT within 2 SE of zero
+
+- **As registered (J: within 2 SE of zero at every z): FAIL** at n 4 and n 8. The residual is tiny but resolved,
+  because the paired phases make the SE ~0.01 %: -0.15 % at z = 0, +0.12 % at z = 1.
+- Against round 2's old-removal deficit at the same mesh (-2.05 % at z = 0, n 4) it is 14x smaller, and it equals the
+  256^3 round-3 residual (B1 -0.15 % at z = 0, +0.11 % at z = 1, (a) above): it no longer depends on the mesh. So the
+  mesh-dependent removal deficit is gone; what is left is a ~0.1 % mesh-independent offset from the linear ODE, below
+  the 0.3 % gate but not zero.
+
+**X5: (c) at 512^3 (n 4; out/round3/x5.txt): INVALID** by the registered check (P_hist/P_B over k <= 0.05: +0.58 % at
+z = 0.5, +0.95 % at z = 0, mark 0.5 %), as at 256^3. Post hoc only: q = 0.053 ± 0.007, i.e. at 512^3 the matched
+growth history gives about 5 % of B1's (larger) excess.
+
+**X11: round-3 flipped B, seeds 13-24 (n 24; out/round3/x11_score.md).** P1 B1 +0.0003/+0.0011/-0.0000/-0.0015 and B2
++0.0003/+0.0018/+0.0023/+0.0027 at z = 2/1/0.5/0: all PASS and within 0.3 %, identical to seeds 1-12. P2 flipped B1/A
+1.0460 ± 0.0018, B2/A 1.1283 ± 0.0024 (n 24).
+
+**X9 ((b) seeds 5-6 at 512^3): running.** A done (4/4); B1 s5p ends ~00:12, s5m/s6p/s6m ~01:45-01:52 UTC.
+
 ## (d) Linear RSD quadrupole prediction (POST HOC: written after the +2.62 % measurement; no runs)
 
 round3_kaiser.py, out/round3/kaiser_posthoc.txt. Kaiser, b = 1, z = 0.5, nu = +0.05 onset, s8:
