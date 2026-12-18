@@ -360,3 +360,18 @@ displacement already contains ic_growth(bg). Those runs are reported as INVALID,
 B's s8 extra_scale, the design as registered), the runs are repeated as **(c)-v2, X2-v2 and X8-v2** (job names
 histv2_*, histB2v2_*; same seeds, statistic, validity checks and reading). X5 (512^3) had not started and runs with the
 corrected code. No reading or mark is changed.
+
+### Round 3 extras (3) (appended 2026-12-18 21:07 UTC; no data exist for any of them)
+
+Labelled "extra", queued after everything above, never pooled into a main reading without saying so. 512^3 B starts
+no later than 00:15 UTC, 512^3 A no later than 01:15, 256^3 jobs no later than 01:50. Whole items cut, never seeds.
+
+- **X9: (b) at 512^3 with seeds 5-6** (B1 and A, nu = +0.05 onset, s8, both phases; 8 jobs). Reported as (b) at n 8
+  (seeds 1-2 + 5-6; seeds 3-4 are X1) and n 12 with X1, beside the main n 4; paired against 256^3 (X2's seeds 5-6
+  runs). Reading as (b): R (0.5 < k <= 1, z = 0) against 1.028, and the paired 512/256 change; no mark.
+- **Not registered, with reasons:** B2/A at 512^3 seeds 1-2 needs four ~1.5 h starts that do not fit beside X6 and X9
+  before the limits (only three would start), so it is cut whole; a 256^3 run on a 2x finer PM mesh is not possible
+  without a code change (the Python binding fixes the mesh to the particle grid, nm = np).
+- **X11: round-3 fixed-removal flipped runs at seeds 13-24** (256^3; B1 and B2 fa and s8, twin, A fa, A s8; both
+  phases; 168 jobs). As X7: P1 for B against the frozen 1 % mark and the 0.3 % gate, P2 reported; beside seeds 1-12,
+  never pooled into the round-3 reading.
