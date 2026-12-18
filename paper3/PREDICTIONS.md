@@ -375,3 +375,18 @@ no later than 00:15 UTC, 512^3 A no later than 01:15, 256^3 jobs no later than 0
 - **X11: round-3 fixed-removal flipped runs at seeds 13-24** (256^3; B1 and B2 fa and s8, twin, A fa, A s8; both
   phases; 168 jobs). As X7: P1 for B against the frozen 1 % mark and the 0.3 % gate, P2 reported; beside seeds 1-12,
   never pooled into the round-3 reading.
+
+### Round 3 extras (4) (appended 2026-12-18 23:52 UTC; no data exist for any of them)
+
+Labelled "extra", 256^3 only (512^3 B can no longer start and finish by the limits: X9 holds every 512^3 lane until
+~01:50), production settings, split 4, both phases; last start 01:50 UTC. Never pooled into a main reading without
+saying so. Priority X13, X14, X15; whole items cut, never seeds.
+
+- **X13: B1 and A, nu = +0.05 onset, s8, seeds 9-24** (64 jobs; round-2 build, no removal involved). Readings reported,
+  no new mark: (i) the 256^3 reference R = P_B1/P_A (0.5 < k <= 1, z = 0) at n 48 (seeds 1-24: round 1, X2, X13);
+  (ii) the frozen P3 RSD statistic ((P2/P0)_B1/(P2/P0)_A - 1, k <= 0.1, z = 0.5, weighted) at n 48 (seeds 1-4 from
+  step 2, 5-8 from X2, 9-24 from X13) against the frozen +4 to +6 % mark, beside step 2's n 8 FAIL.
+- **X14: B2, nu = +0.05 onset, s8, seeds 5-24** (40 jobs). P2's B2 rows (B2/A and "B2 below B1") at n 48 with X13's A
+  and B1, beside round 1's n 8.
+- **X15: round-3 fixed-removal flipped runs at seeds 25-40** (as X11; 112 jobs). P1 for B against 1 % and 0.3 %, P2
+  reported; beside seeds 1-24.
