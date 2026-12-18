@@ -1,0 +1,26 @@
+{"code": "cosmology-sims", "version": "2.1.4", "model": "fr", "n": 128, "box": 256.0, "seed": 2, "steps": 200, "threads": 4, "z": 0.0, "wall_setup_s": 3.74530000044615e-05, "wall_run_s": 595.3296482679998, "maxrss_self_kB": 347528, "solver_calls": 201, "solver_iters_total": 21825}
+
+----
+	Command being timed: "/home/user/venv/bin/python run_cs.py fr 128 256.0 2 200 /home/user/cosmology-sims/paper/benchmark_fml/runs 4"
+	User time (seconds): 1380.82
+	System time (seconds): 58.50
+	Percent of CPU this job got: 241%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 9:55.53
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 347528
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 6689131
+	Voluntary context switches: 211758
+	Involuntary context switches: 134388
+	Swaps: 0
+	File system inputs: 32
+	File system outputs: 98384
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

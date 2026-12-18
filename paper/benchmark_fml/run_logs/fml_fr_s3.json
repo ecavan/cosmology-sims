@@ -1,0 +1,12 @@
+{
+ "code": "FML",
+ "model": "fr",
+ "n": 128,
+ "box": 256.0,
+ "seed": 3,
+ "steps": 200,
+ "threads": 4,
+ "returncode": 134,
+ "wall_total_s": 1.4670165839997935,
+ "maxrss_kB": 496800
+}

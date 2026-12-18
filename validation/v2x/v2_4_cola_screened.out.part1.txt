@@ -1,0 +1,5 @@
+F5 cola seed 1: 268 s
+F5 pm seed 1: 852 s
+F5 cola seed 2: 246 s
+F5 pm seed 2: 834 s
+F5 cola seed 3: 283 s

@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 n, box, th = 256, 512.0, int(os.environ.get("THREADS", "4"))
 AS = 2.018377287135815e-09
 c = cs.Cosmology()
-CASES = (("N1", 1.0, (1.0,)), ("N2", 2.0, (1.0, 0.0)), ("N0.5", 0.5, (1.0, 0.0)))
+CASES = (("N2", 2.0, (1.0, 0.0)), ("N0.5", 0.5, (1.0, 0.0)), ("N1", 1.0, (1.0,)))
 
 
 def spectra(name, rc, zs):
