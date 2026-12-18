@@ -147,3 +147,84 @@ separate dated section there.
   f_delta finite-difference floor. The difference against A removes that common floor.
 - Computed by paper3/post_freeze_p3.py; reported in STAGE2.md's re-scored section.
 
+
+## Round 2 (2026-12-18)
+
+Registered 2026-12-18 ~04:00 UTC, before any round-2 run (Eli's overnight task: steps 1, 2, 3a-c). Nothing above
+is changed; round 1's results and verdicts stay as they are in STAGE2.md. Round-2 results go to new directories
+(paper3/out/round2_*) and to STAGE3.md; round 1 is never overwritten. Every number: mean ± SE (sd/√n) and n.
+Pods 964f8 and kgb9p; no job starts after 14:00 UTC; everything pushed by 15:00 UTC. Code: paper3-stage0 at the
+commit that adds this section (core unchanged since round 1's fixes f4d9cdd/acdfcf6; `Pm::remove` NOT fixed).
+Where Eli's wording is ambiguous the stricter reading is applied; each such choice is marked **(J)**.
+
+### Step 1: is P2 (B1 above A at 0.5 < k <= 1 h/Mpc) physical or injection noise?
+
+- **Production's injection split was 4** (STAGE2 "B1 and B2 (split = 4)"; production.SPLIT default 4).
+- Runs (production settings: 256^3, 512 Mpc/h, 200 steps from z = 49, fixed amplitude, paired phases, nu = +0.05
+  onset at z_on = 3, s8 normalisation; seeds 1-4 x phases +/-, n = 8 realisations): B1 at split 4, 16, 64; A;
+  LCDM twin; null = the twin with the nu = +0.05 creation schedule injected as massless (weight-0) particles,
+  split 4. Script: paper3/split_conv.py (extended from seed 1 to seeds 1-4; reading as fixed there on 2026-12-17).
+- Statistic: R_s = mode-weighted P_B1(split s)/P_A over 0.5 < k <= 1 h/Mpc at z = 0, per realisation (B1 and A of
+  the same seed and phase). Change d = R_64/R_16 - 1, paired per realisation, mean ± SE over n = 8.
+- **"converged"** (Eli): B1/A changes by less than 0.3 % between split 16 and 64. **(J)** applied as
+  |mean d| + 2 SE < 0.003 (the whole 2-SE interval of the change inside ±0.3 %); the literal |mean d| < 0.003 is
+  reported beside it.
+- **S\***: the smallest split s in {4, 16} such that every step from s upward passes the same rule (4->16 and
+  16->64 for s = 4; 16->64 for s = 16). "Production's split already converged" means S* = 4. If 16->64 fails,
+  no tested split is converged: S* is "not established" (>= 64).
+- **Null, "noise"** (Eli): the null shows excess power above 0.3 % in that band, i.e. mean over n = 8 of
+  (P_null/P_twin, mode-weighted, 0.5 < k <= 1, z = 0) - 1 > +0.003. **Expected in advance: exactly 1, bitwise
+  equal to the twin.** Weight-0 particles do not deposit and do not source gravity (S3b), so by construction this
+  null cannot see the shot noise of *massive* injected particles; the split sequence is the real test of that.
+  A null departing from 1 at all would point to a code problem, not to noise.
+- Reported without a mark: R at each split (does B1 > A survive at S*?).
+
+### Step 2 (depends on step 1)
+
+- If S* = 4: rerun only the cases whose RSD number was invalidated: B1 s8 on flipped, nu+0.02, nu+0.05, seeds 1-4
+  x 2 phases (24 jobs; A's stored RSD stands, its weights are all 1), with positions, momenta and weights saved at
+  z = 0.5 (outside git) and the weight-aware cs.rsd_multipoles (f4d9cdd). Score the frozen RSD mark (nu = +0.05:
+  (P2/P0)_B1/(P2/P0)_A - 1 in [+4 %, +6 %] over k <= 0.1 at z = 0.5) against round 1's A.
+- If S* = 16: rerun every B1 and B2 production case (3 couplings x fa/s8 x 8 realisations = 96 jobs) at split 16,
+  same saving, and rescore P1-P4 for B under the frozen marks (P4 with ruling (a)'s mass), using round 1's A and
+  twins. Both rounds are labelled; round 1 stays.
+- If S* is not established: rerun at split 64 in the order B1 s8, B1 fa, B2 s8, B2 fa and, within each, nu+0.05,
+  flipped, nu+0.02, whole settings only, as far as the 14:00 UTC last start allows (from step 1's measured
+  split-64 wall); every setting not run is listed as cut.
+
+### Step 3a: resolution
+
+nu = +0.05 onset (fa), A, B1, B2 and twin at 512^3 in the same 512 Mpc/h box, seeds 1-2 x 2 phases (n = 4). Report
+P_variant/P_twin (mode-weighted, k <= 0.05 and 0.5 < k <= 1, z = 0, 0.5, 1, 2) at 512^3 against the same seeds'
+256^3 round-1 value (and, for B, the step-2 value at S* if it exists), paired per realisation. No pass mark (Eli
+gave none). B uses split S*. **(J)** If a B job at 512^3 and S* does not fit the pod memory (estimate
+1.15 x (46 + 0.26 x (S*/4) x 8 x 15.5) GB), that variant is cut at 512^3; the split is not lowered to make it fit.
+
+### Step 3b: the 1.2 % flipped-B deficit
+
+- Run: flipped B1, fa, on a 2x finer mesh, seeds 1-2 x 2 phases (n = 4), with the flipped twin at the same
+  resolution. **(J)** The force mesh is tied to the particle grid (nm = np, hard-wired in the Python binding; pm.rs
+  warns against nm = 2 np), and no physics code is changed tonight, so the 2x finer mesh is realised as 512^3
+  particles on a 512^3 mesh in the same box. Split 4, as in the round-1 run whose deficit is being explained (only
+  the mesh changes).
+- Deficit: P_B1/P_twin over k <= 0.05 at z = 0 divided by the ODE's [D_B1/D_twin]^2, minus 1 (the P1 statistic),
+  mean ± SE over n = 4; also at z = 1.
+- **Prediction (the diagnostic's, formula fixed now):** deficit(nm) = -0.078 x (1 - R(nm)), where 0.078 is the ODE's
+  rise of P/P_twin across the removal window (1.0085 -> 1.0872, STAGE2 section 3) and R(nm) = S/nm^3 is
+  paper3/diag_remove_kernel.py (p3diag.py on the pods) on round 1's B1_flipped_fa_s1p z = 0 snapshot at nm = 512.
+  For nm = 256 this formula gives -0.078 x (1 - 0.8227) = -1.38 % (measured -1.2 %). R(512) is computed after this
+  section is pushed and appended below, dated, before any 3b run.
+- **"explained"** (Eli): the deficit at 512 lies within 2 SE of the prediction for that mesh. **(J)** Also required:
+  the change from 256 to 512 has the sign the diagnostic predicts. (Eli's wording says "shrinks"; the diagnostic
+  predicts R falls on a finer mesh, i.e. the deficit grows. Recorded as a question.)
+
+### Step 3c (if time remains)
+
+Flipped coupling, seeds 5-8 x 2 phases, all variants (twin, A, C fa; B1, B2 fa and s8 at S*; A s8), as round 1.
+Reported beside seeds 1-4, never pooled into round 1's verdicts; no new mark.
+
+### Sizing and cuts
+
+From the Stage 2 benchmark (8 threads: A/twin 336-359 s, 5.8 GB; B1 split 4 756-1199 s, 9.8 GB; about 0.26 GB and
+34 s per million created particles; nu+0.05 creates 15.5 M at split 4). Priority: step 1 > step 2 > 3a > 3b > 3c.
+Whole settings are cut, never seeds; every cut is listed in STAGE3.md.
