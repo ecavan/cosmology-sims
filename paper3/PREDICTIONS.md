@@ -331,7 +331,7 @@ starts no later than 00:15 UTC and 512^3 flipped B1 no later than 00:45 UTC so r
   512^3"; **(J)** at every z in {2, 1, 0.5, 0}, not only z = 0; the z = 0 value is reported beside it. Compared with
   round 2's -2.05 % (old removal) at the same realisations.
 
-### Round 3 extras (2) (appended 2026-12-18 17:35 UTC; no data exist yet for any of them, and no (c) result has been looked at)
+### Round 3 extras (2) (appended 2026-12-18 17:25 UTC; no data exist yet for any of them, and no (c) result has been looked at)
 
 Labelled "extra", run after everything above (they wait for the previous items' last jobs to start), never pooled
 into a main reading without saying so. Last start 02:00 UTC; 512^3 B starts no later than 00:30 UTC. Whole items are

@@ -5,7 +5,9 @@ D' = -theta - psi D), which a growth source can only give as an impulse: the mom
 a_on, and g(a) uses one-sided derivatives on each side. Velocities are LCDM's; only the growth history is matched.
 
     python round3_hist.py check                  # g(a) table and the 1e-4 check of linear.solve against B1's D(a)
-    python round3_hist.py job hist_s<seed><p|m> [--threads 8]
+    python round3_hist.py check [B2]
+    python round3_hist.py job hist_s<seed><p|m> [--threads 8]     (histB2_s<seed><p|m>: B2's history, extra X8;
+                                                                   P3_N=512 for extra X5)
 Output: OUT/<job>/result.{npz,json} with P(k) at production's Z_OUT (OUT = $P3_OUT or ~/p3/r3/out/hist).
 No package code is changed (reading C's mechanism: sim.run(..., "C", ...) with bg.g)."""
 from __future__ import annotations
@@ -26,18 +28,18 @@ sys.path.insert(0, str(HERE))
 OUT = Path(os.environ.get("P3_OUT", Path.home() / "p3" / "r3" / "out" / "hist"))
 
 
-def background():
+def background(reading="B1"):
     """(bgh, extra_scale, ic_f, worst relative D mismatch) for the history-matched LCDM run."""
     import linear as L
     import production as pr
     import sim
-    bg, tw, kw, _ = pr.setup("B1_nu+0.05_s8_s1p")
+    bg, tw, kw, _ = pr.setup(f"{reading}_nu+0.05_s8_s1p")
     x_on = np.log(0.25)                                  # onset at z_on = 3: B1's D' jumps there (theta continuous,
     xs = (np.linspace(np.log(sim.A_INIT), x_on - 1e-9, 4001), np.linspace(x_on + 1e-9, 0.0, 4001))   # D' = -theta - psi D)
-    f0 = float(L.solve(bg, "B1", [1 / sim.A_INIT - 1]).f_delta[0])
+    f0 = float(L.solve(bg, reading, [1 / sim.A_INIT - 1]).f_delta[0])
     parts = []
     for xx in xs:                                        # one-sided derivatives on each side of the jump
-        gb = L.solve(bg, "B1", 1 / np.exp(xx) - 1, start=(sim.A_INIT, f0))
+        gb = L.solve(bg, reading, 1 / np.exp(xx) - 1, start=(sim.A_INIT, f0))
         dD = gb.f_delta * gb.D
         a = np.exp(xx)
         parts.append((xx, gb.D, gb.f_delta, (np.gradient(dD, xx) + (2 + tw.dlne(a)) * dD) / (1.5 * tw.om_a(a) * gb.D)))
@@ -61,7 +63,7 @@ def background():
 
 
 def check():
-    bgh, tw, kw, extra, ic_f, worst, (x, g, jump) = background()
+    bgh, tw, kw, extra, ic_f, worst, (x, g, jump) = background(sys.argv[2] if len(sys.argv) > 2 else "B1")
     print(json.dumps(dict(extra_scale=extra, ic_f=ic_f, momentum_jump_at_onset=jump, max_rel_D_mismatch=worst, g_min=float(g.min()), g_max=float(g.max()),
                           g_at_z0=float(g[-1]), g_at_zon=float(np.interp(np.log(0.25), x, g)))))
     assert worst < 1e-4, f"linear D mismatch {worst}"
@@ -73,7 +75,8 @@ def run_job(job, threads):
     import sim
     t0, start = time.time(), dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     seed, flip = int(job.split("_s")[1][:-1]), job.endswith("m")
-    bgh, tw, kw, extra, ic_f, worst, (_, _, jump) = background()
+    reading = "B2" if job.startswith("histB2") else "B1"   # extra X8: history of B2
+    bgh, tw, kw, extra, ic_f, worst, (_, _, jump) = background(reading)
     assert worst < 1e-4
     o = sim.run(bgh, "C", tw, n=kw["n"], box=kw["box"], steps=kw["steps"], seed=seed, paired=flip, base=kw["base"],
                 threads=threads, extra_scale=extra, ic_f=ic_f, z_out=())
@@ -88,7 +91,7 @@ def run_job(job, threads):
     d = OUT / job
     d.mkdir(parents=True, exist_ok=True)
     np.savez(d / "result.npz", **res)
-    meta = dict(job=job, seed=seed, flipped=flip, extra_scale=extra, ic_f=ic_f, momentum_jump=jump, max_rel_D_mismatch=worst, git=cs.__git_hash__,
+    meta = dict(job=job, reading=reading, n=kw["n"], seed=seed, flipped=flip, extra_scale=extra, ic_f=ic_f, momentum_jump=jump, max_rel_D_mismatch=worst, git=cs.__git_hash__,
                 threads=threads, start=start, wall_s=round(time.time() - t0, 1),
                 peak_rss_gb=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20, 3), status="done")
     (d / "result.json").write_text(json.dumps(meta))      # last: the job is done when it parses

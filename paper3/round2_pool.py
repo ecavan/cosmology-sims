@@ -6,7 +6,8 @@ deadline and a free-disk floor. No rm, no mv.
 
 SPEC: one JSON object per line, in priority order: {"job", "cmd": [argv], "done": path, "threads", "mem_gb"} and
 optional "block" (when it does not fit, its cores and memory are held back from later jobs) and "latest" (ISO time
-after which it is not started) and "after" (a job name whose claim must exist first: priority across pools).
+after which it is not started) and "after" (a claim name that must exist first: priority across pools), "claim" (claim name, default the job
+name: needed when the same job name runs at another resolution or in another directory).
 A job is skipped when `done` exists. A job starts only when its threads fit the free cores and its mem_gb fits the
 memory budget (mem_frac x MemTotal, minus the mem_gb of running jobs and of --external jobs still alive).
 --external PID:MEM_GB:THREADS (repeatable) counts a job started outside this pool (e.g. by an earlier pool) until
@@ -144,7 +145,7 @@ def main():
                     cores, mem = cores - j["threads"], mem - j["mem_gb"]
                 continue
             if fits and not running_elsewhere(j["job"]):
-                if a.claims and not claim(a.claims, j["job"]):
+                if a.claims and not claim(a.claims, j.get("claim", j["job"])):
                     say(f"claimed by another pod: {j['job']}")
                     todo.remove(j)
                     continue
