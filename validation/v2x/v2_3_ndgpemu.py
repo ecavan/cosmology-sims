@@ -42,7 +42,10 @@ GRCOL = {1.0: 1, 0.0: 2}
 emu = BoostPredictor()
 print(f"nDGPemu {md.version('nDGPemu')}, cosmology-sims {cs.__version__}", flush=True)
 ok = True
+ONLY = os.environ.get("ONLY")  # run one case only (for a second process on spare cores)
 for name, rc, zs in CASES:
+    if ONLY and name != ONLY:
+        continue
     arr = spectra(name, rc, zs)
     k = arr[:, 0]
     assert np.allclose(k, gr[:, 0])

@@ -1,0 +1,17 @@
+F5 pm seed 3: 745 s
+F5: worst |<P_COLA/P_PM> - 1| = 0.0042 +- 0.0005 at k = 0.467 (k <= 0.5): PASS
+GR cola seed 1: 18 s
+GR pm seed 1: 130 s
+GR cola seed 2: 17 s
+GR pm seed 2: 132 s
+GR cola seed 3: 19 s
+GR pm seed 3: 134 s
+GR: worst |<P_COLA/P_PM> - 1| = 0.0044 +- 0.0004 at k = 0.467 (k <= 0.5): control, not marked
+N1 cola seed 1: 659 s
+N1 pm seed 1: 3152 s
+N1 cola seed 2: 754 s
+N1 pm seed 2: 3192 s
+N1 cola seed 3: 760 s
+N1 pm seed 3: 2996 s
+N1: worst |<P_COLA/P_PM> - 1| = 0.0057 +- 0.0006 at k = 0.467 (k <= 0.5): PASS
+V2.4 PASS
