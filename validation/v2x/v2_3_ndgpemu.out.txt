@@ -4,3 +4,9 @@ N2: z = 1.0 at 14122 s
 N2: z = 0.0 at 18665 s
 N2 z = 1.0: worst |sim / nDGPemu - 1| = 0.0047 at k = 0.454 (sim 1.0481, emu 1.0530); at k = 0.5: sim 1.0502, emu 1.0539: PASS
 N2 z = 0.0: worst |sim / nDGPemu - 1| = 0.0041 at k = 0.124 (sim 1.0726, emu 1.0770); at k = 0.5: sim 1.1013, emu 1.0995: PASS
+N0.5: z = 1.0 at 14678 s
+N0.5: z = 0.0 at 18226 s
+N0.5 z = 1.0: worst |sim / nDGPemu - 1| = 0.0060 at k = 0.454 (sim 1.1709, emu 1.1780); at k = 0.5: sim 1.1785, emu 1.1814: PASS
+N0.5 z = 0.0: worst |sim / nDGPemu - 1| = 0.0186 at k = 0.454 (sim 1.3468, emu 1.3222); at k = 0.5: sim 1.3453, emu 1.3269: PASS
+N1 z = 1.0: worst |sim / nDGPemu - 1| = 0.0050 at k = 0.454 (sim 1.0922, emu 1.0977); at k = 0.5: sim 1.0963, emu 1.0994: PASS
+V2.3 all PASS
