@@ -49,3 +49,15 @@ out/split_conv/ (report: out/split_conv/report.md).
    floating-point summation order, not the physics.
 4. `Pm::remove` is not fixed (STAGE2 section 3), so every flipped-coupling B run of round 2 carries the round-1
    removal non-uniformity.
+5. **A third pod lent from paper 2 after its queue finished:** dprqw (paper 2's pod 1), from 07:39 UTC to the 14:00
+   last start. Only ~/p3/r2 was used on it; no paper 2 file or process was touched.
+6. Step 1 took 3 h 45 min (03:50-07:35), not the hour in the task: split 64 at 4 seeds x 2 phases is about 1.6-1.8 h
+   per job, and deviation 1 cost about 2 h.
+7. From 07:41 the pools share claim files on the Lustre home (~/p3/r2/claims; O_EXCL), so a job can start on only
+   one pod; all pods take step 2, then 3c, in priority order. The 512^3 3b jobs and 512^3 twins stay with the
+   05:44 pools on 964f8 and kgb9p (seeds 1 and 2), which keep their own 163 GB budget; the new pools beside them
+   on those pods are capped at 40 GB and 48 threads, so the sum stays within 80 threads and, on measured peaks,
+   within the node's memory.
+8. Measured 512^3 peaks: A and twin 45.4 GB (n 3), exactly 8 x the 256^3 value; wall 2580-2615 s at 16 threads.
+   512^3 B is budgeted at 1.3 x 8 x production's 9.8 GB = 102 GB, so one runs per pod at a time, about 2 h each;
+   none starts after 12:30 UTC so that results can be pulled by 15:00.
