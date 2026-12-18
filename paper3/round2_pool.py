@@ -54,6 +54,16 @@ def pod_load(known):
     return th, gb
 
 
+def claim(d, job):
+    """Atomically claim `job` on the shared home (O_EXCL), so pods with overlapping lists never run the same job"""
+    os.makedirs(d, exist_ok=True)
+    try:
+        os.close(os.open(os.path.join(d, job), os.O_CREAT | os.O_EXCL | os.O_WRONLY))
+        return True
+    except FileExistsError:
+        return False
+
+
 def running_elsewhere(job):
     """True if a live process on this pod already runs `job` (e.g. one started by an earlier pool)"""
     for d in os.listdir("/proc"):
@@ -76,6 +86,7 @@ def main():
     ap.add_argument("--min-free-gb", type=float, default=200.0)
     ap.add_argument("--disk", default=os.path.expanduser("~"))
     ap.add_argument("--external", action="append", default=[])
+    ap.add_argument("--claims", help="shared directory of claim files (one per started job, all pods)")
     ap.add_argument("--pod-wide", action="store_true", help="count every job process on the pod (other pools too); "
                     "memory from the specs in --known files or 1.3 x RSS")
     ap.add_argument("--known", action="append", default=[], help="spec files whose mem_gb estimates apply to running jobs")
@@ -91,6 +102,7 @@ def main():
             f.write(f"{now().isoformat(timespec='seconds')} {m}\n")
     say(f"pool start: {len(todo)} jobs, cores {a.cores}, memory budget {mem_total:.0f} GB, last start {a.last_start}")
     todo = [j for j in todo if not os.path.exists(j["done"]) or say(f"done already {j['job']}")]
+    todo = [j for j in todo if j["mem_gb"] <= mem_total or say(f"never fits here ({j['mem_gb']} GB): {j['job']}")]
     running = {}
     stopped = False
     while todo or running or ext:
@@ -126,6 +138,10 @@ def main():
                 cores, mem = cores - j["threads"], mem - j["mem_gb"]
                 continue
             if fits and not running_elsewhere(j["job"]):
+                if a.claims and not claim(a.claims, j["job"]):
+                    say(f"claimed by another pod: {j['job']}")
+                    todo.remove(j)
+                    continue
                 env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
                 f = open(f"{a.log}.{j['job']}", "a")
                 running[j["job"]] = (subprocess.Popen(j["cmd"], stdout=f, stderr=subprocess.STDOUT, env=env), j, time.time())
