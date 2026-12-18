@@ -1,0 +1,17 @@
+2026-12-18T03:50:17+00:00 pool start: 24 jobs, cores 80, memory budget 154 GB, last start 2026-12-18T14:00:00+00:00
+2026-12-18T03:50:17+00:00 start B1_s1p_split64 threads 36 mem_est 73.8 GB
+2026-12-18T03:50:17+00:00 start B1_s1m_split64 threads 36 mem_est 73.8 GB
+2026-12-18T04:01:04+00:00 pool start: 22 jobs, cores 80, memory budget 163 GB, last start 2026-12-18T14:00:00+00:00
+2026-12-18T04:01:04+00:00 start null_s1p threads 8 mem_est 11.3 GB
+2026-12-18T04:17:05+00:00 end null_s1p rc=0 wall 960 s
+2026-12-18T04:17:05+00:00 start B1_s1p_split4 threads 8 mem_est 11.3 GB
+2026-12-18T04:33:20+00:00 end B1_s1p_split4 rc=0 wall 975 s
+2026-12-18T04:33:20+00:00 start null_s1m threads 8 mem_est 11.3 GB
+2026-12-18T04:49:20+00:00 end null_s1m rc=0 wall 960 s
+2026-12-18T04:49:20+00:00 start B1_s1m_split4 threads 8 mem_est 11.3 GB
+2026-12-18T05:05:20+00:00 end B1_s1m_split4 rc=0 wall 960 s
+2026-12-18T05:05:20+00:00 start null_s2p threads 8 mem_est 11.3 GB
+2026-12-18T05:21:20+00:00 end null_s2p rc=0 wall 960 s
+2026-12-18T05:21:20+00:00 start B1_s2p_split4 threads 8 mem_est 11.3 GB
+2026-12-18T05:36:35+00:00 end B1_s2p_split4 rc=0 wall 915 s
+2026-12-18T05:36:35+00:00 start null_s2m threads 8 mem_est 11.3 GB

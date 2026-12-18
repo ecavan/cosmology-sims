@@ -1,0 +1,4 @@
+B1_flipped_fa_s1p: N 30985223, sum w 18866980.1, R = S/nm^3 = 0.8227, share of particles with rho_i < 0.1: 0.0000, median rho_i 1.420
+B1_flipped_fa_s1p: N 30985223, sum w 18866980.1, R = S/nm^3 = 0.5107, share of particles with rho_i < 0.1: 0.2190, median rho_i 0.256
+twin_flipped_fa_s1p: N 16777216, sum w 16777216.0, R = S/nm^3 = 0.2675, share of particles with rho_i < 0.1: 0.0000, median rho_i 0.725
+DONE

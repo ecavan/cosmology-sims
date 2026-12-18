@@ -1,0 +1,2 @@
+cosmology-sims memory estimate: gravity n=512 np=512: about 11.2 GB (Linux; macOS may show up to 1.45x)
+{"job": "B1_flipped_fa_s1m", "wall_s": 5781.2, "peak_rss_gb": 74.679, "status": "done"}

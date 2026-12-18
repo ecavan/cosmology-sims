@@ -1,0 +1,110 @@
+2026-12-18T07:41:56+00:00 pool start: 88 jobs, cores 48, memory budget 40 GB, last start 2026-12-18T14:00:00+00:00
+2026-12-18T07:41:56+00:00 claimed by another pod: B1_flipped_s8_s1p
+2026-12-18T07:41:57+00:00 claimed by another pod: B1_flipped_s8_s1m
+2026-12-18T07:41:57+00:00 claimed by another pod: B1_flipped_s8_s2p
+2026-12-18T07:41:57+00:00 claimed by another pod: B1_flipped_s8_s2m
+2026-12-18T07:41:57+00:00 start B1_flipped_s8_s3p threads 8 mem_est 12.3 GB
+2026-12-18T07:41:57+00:00 start B1_flipped_s8_s3m threads 8 mem_est 12.3 GB
+2026-12-18T07:41:57+00:00 start B1_flipped_s8_s4p threads 8 mem_est 12.3 GB
+2026-12-18T07:47:57+00:00 done already twin_flipped_fa_s5p
+2026-12-18T07:53:57+00:00 done already A_flipped_fa_s5p
+2026-12-18T07:55:12+00:00 end B1_flipped_s8_s3m rc=0 wall 795 s
+2026-12-18T07:55:12+00:00 claimed by another pod: B1_flipped_s8_s4m
+2026-12-18T07:55:12+00:00 done already B1_nu+0.02_s8_s1p
+2026-12-18T07:55:12+00:00 claimed by another pod: B1_nu+0.02_s8_s1m
+2026-12-18T07:55:12+00:00 claimed by another pod: B1_nu+0.02_s8_s2p
+2026-12-18T07:55:12+00:00 claimed by another pod: B1_nu+0.02_s8_s2m
+2026-12-18T07:55:12+00:00 start B1_nu+0.02_s8_s3p threads 8 mem_est 9.5 GB
+2026-12-18T07:55:27+00:00 end B1_flipped_s8_s3p rc=0 wall 810 s
+2026-12-18T07:55:27+00:00 end B1_flipped_s8_s4p rc=0 wall 810 s
+2026-12-18T07:55:27+00:00 claimed by another pod: B1_nu+0.02_s8_s3m
+2026-12-18T07:55:27+00:00 claimed by another pod: B1_nu+0.02_s8_s4p
+2026-12-18T07:55:27+00:00 claimed by another pod: B1_nu+0.02_s8_s4m
+2026-12-18T07:55:27+00:00 claimed by another pod: B1_nu+0.05_s8_s1p
+2026-12-18T07:55:27+00:00 start B1_nu+0.05_s8_s1m threads 8 mem_est 12.8 GB
+2026-12-18T07:55:27+00:00 start B1_nu+0.05_s8_s2p threads 8 mem_est 12.8 GB
+2026-12-18T08:01:27+00:00 done already A_flipped_s8_s5p
+2026-12-18T08:01:42+00:00 done already C_flipped_fa_s5p
+2026-12-18T08:07:27+00:00 done already twin_flipped_fa_s5m
+2026-12-18T08:08:28+00:00 end B1_nu+0.02_s8_s3p rc=0 wall 796 s
+2026-12-18T08:08:28+00:00 claimed by another pod: B1_nu+0.05_s8_s2m
+2026-12-18T08:08:28+00:00 claimed by another pod: B1_nu+0.05_s8_s3p
+2026-12-18T08:08:28+00:00 claimed by another pod: B1_nu+0.05_s8_s3m
+2026-12-18T08:08:28+00:00 start B1_nu+0.05_s8_s4p threads 8 mem_est 12.8 GB
+2026-12-18T08:13:13+00:00 end B1_nu+0.05_s8_s1m rc=0 wall 1066 s
+2026-12-18T08:13:13+00:00 end B1_nu+0.05_s8_s2p rc=0 wall 1066 s
+2026-12-18T08:13:13+00:00 claimed by another pod: B1_nu+0.05_s8_s4m
+2026-12-18T08:13:13+00:00 claimed by another pod: B1_flipped_fa_s5p
+2026-12-18T08:13:13+00:00 start B2_flipped_fa_s5p threads 8 mem_est 12.3 GB
+2026-12-18T08:13:13+00:00 start B1_flipped_s8_s5p threads 8 mem_est 12.3 GB
+2026-12-18T08:13:28+00:00 done already A_flipped_fa_s5m
+2026-12-18T08:14:58+00:00 done already A_flipped_s8_s5m
+2026-12-18T08:16:28+00:00 done already C_flipped_fa_s5m
+2026-12-18T08:19:28+00:00 done already twin_flipped_fa_s6p
+2026-12-18T08:20:58+00:00 done already A_flipped_fa_s6p
+2026-12-18T08:23:58+00:00 end B2_flipped_fa_s5p rc=0 wall 646 s
+2026-12-18T08:23:58+00:00 claimed by another pod: B2_flipped_s8_s5p
+2026-12-18T08:23:58+00:00 claimed by another pod: B1_flipped_fa_s5m
+2026-12-18T08:23:58+00:00 claimed by another pod: B2_flipped_fa_s5m
+2026-12-18T08:23:58+00:00 claimed by another pod: B1_flipped_s8_s5m
+2026-12-18T08:23:58+00:00 claimed by another pod: B2_flipped_s8_s5m
+2026-12-18T08:23:58+00:00 start B1_flipped_fa_s6p threads 8 mem_est 12.3 GB
+2026-12-18T08:24:13+00:00 done already C_flipped_fa_s6p
+2026-12-18T08:25:28+00:00 done already A_flipped_s8_s6p
+2026-12-18T08:26:13+00:00 end B1_nu+0.05_s8_s4p rc=0 wall 1066 s
+2026-12-18T08:26:13+00:00 claimed by another pod: B2_flipped_fa_s6p
+2026-12-18T08:26:13+00:00 claimed by another pod: B1_flipped_s8_s6p
+2026-12-18T08:26:13+00:00 start B2_flipped_s8_s6p threads 8 mem_est 12.3 GB
+2026-12-18T08:26:43+00:00 end B1_flipped_s8_s5p rc=0 wall 811 s
+2026-12-18T08:26:43+00:00 start B1_flipped_fa_s6m threads 8 mem_est 12.3 GB
+2026-12-18T08:26:58+00:00 done already twin_flipped_fa_s6m
+2026-12-18T08:30:14+00:00 done already A_flipped_fa_s6m
+2026-12-18T08:32:59+00:00 done already A_flipped_s8_s6m
+2026-12-18T08:33:14+00:00 done already C_flipped_fa_s6m
+2026-12-18T08:36:14+00:00 done already twin_flipped_fa_s7p
+2026-12-18T08:36:59+00:00 end B2_flipped_s8_s6p rc=0 wall 645 s
+2026-12-18T08:36:59+00:00 claimed by another pod: B2_flipped_fa_s6m
+2026-12-18T08:36:59+00:00 claimed by another pod: B1_flipped_s8_s6m
+2026-12-18T08:36:59+00:00 claimed by another pod: B2_flipped_s8_s6m
+2026-12-18T08:36:59+00:00 claimed by another pod: B1_flipped_fa_s7p
+2026-12-18T08:36:59+00:00 claimed by another pod: B2_flipped_fa_s7p
+2026-12-18T08:36:59+00:00 start B1_flipped_s8_s7p threads 8 mem_est 12.3 GB
+2026-12-18T08:37:14+00:00 end B1_flipped_fa_s6p rc=0 wall 796 s
+2026-12-18T08:37:14+00:00 start B2_flipped_s8_s7p threads 8 mem_est 12.3 GB
+2026-12-18T08:38:59+00:00 done already A_flipped_fa_s7p
+2026-12-18T08:39:59+00:00 end B1_flipped_fa_s6m rc=0 wall 796 s
+2026-12-18T08:39:59+00:00 claimed by another pod: C_flipped_fa_s7p
+2026-12-18T08:39:59+00:00 claimed by another pod: A_flipped_s8_s7p
+2026-12-18T08:39:59+00:00 claimed by another pod: B1_flipped_fa_s7m
+2026-12-18T08:39:59+00:00 claimed by another pod: B2_flipped_fa_s7m
+2026-12-18T08:39:59+00:00 start B1_flipped_s8_s7m threads 8 mem_est 12.3 GB
+2026-12-18T08:44:59+00:00 done already twin_flipped_fa_s7m
+2026-12-18T08:46:59+00:00 done already A_flipped_fa_s7m
+2026-12-18T08:47:59+00:00 end B2_flipped_s8_s7p rc=0 wall 645 s
+2026-12-18T08:47:59+00:00 claimed by another pod: B2_flipped_s8_s7m
+2026-12-18T08:47:59+00:00 claimed by another pod: C_flipped_fa_s7m
+2026-12-18T08:47:59+00:00 claimed by another pod: A_flipped_s8_s7m
+2026-12-18T08:47:59+00:00 claimed by another pod: B1_flipped_fa_s8p
+2026-12-18T08:47:59+00:00 claimed by another pod: B2_flipped_fa_s8p
+2026-12-18T08:47:59+00:00 start B1_flipped_s8_s8p threads 8 mem_est 12.3 GB
+2026-12-18T08:50:14+00:00 end B1_flipped_s8_s7p rc=0 wall 795 s
+2026-12-18T08:50:14+00:00 claimed by another pod: B2_flipped_s8_s8p
+2026-12-18T08:50:14+00:00 claimed by another pod: twin_flipped_fa_s8p
+2026-12-18T08:50:14+00:00 claimed by another pod: A_flipped_fa_s8p
+2026-12-18T08:50:14+00:00 start C_flipped_fa_s8p threads 8 mem_est 7.5 GB
+2026-12-18T08:50:14+00:00 start A_flipped_s8_s8p threads 8 mem_est 7.5 GB
+2026-12-18T08:53:29+00:00 end B1_flipped_s8_s7m rc=0 wall 810 s
+2026-12-18T08:53:29+00:00 claimed by another pod: B1_flipped_fa_s8m
+2026-12-18T08:53:29+00:00 claimed by another pod: B2_flipped_fa_s8m
+2026-12-18T08:53:29+00:00 claimed by another pod: B1_flipped_s8_s8m
+2026-12-18T08:53:29+00:00 start B2_flipped_s8_s8m threads 8 mem_est 12.3 GB
+2026-12-18T08:56:14+00:00 end A_flipped_s8_s8p rc=0 wall 360 s
+2026-12-18T08:56:14+00:00 claimed by another pod: twin_flipped_fa_s8m
+2026-12-18T08:56:14+00:00 claimed by another pod: A_flipped_fa_s8m
+2026-12-18T08:56:14+00:00 claimed by another pod: C_flipped_fa_s8m
+2026-12-18T08:56:14+00:00 start A_flipped_s8_s8m threads 8 mem_est 7.5 GB
+2026-12-18T08:57:44+00:00 end C_flipped_fa_s8p rc=0 wall 450 s
+2026-12-18T09:01:29+00:00 end B1_flipped_s8_s8p rc=0 wall 810 s
+2026-12-18T09:02:14+00:00 end A_flipped_s8_s8m rc=0 wall 360 s
+2026-12-18T09:04:14+00:00 end B2_flipped_s8_s8m rc=0 wall 645 s
+2026-12-18T09:04:29+00:00 pool ALL DONE

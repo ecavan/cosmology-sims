@@ -1,0 +1,4 @@
+2026-12-18T09:47:25+00:00 pool start: 1 jobs, cores 80, memory budget 163 GB, last start 2026-12-18T14:00:00+00:00
+2026-12-18T11:05:40+00:00 start B2_nu+0.05_fa_s2p threads 16 mem_est 102.2 GB
+2026-12-18T12:36:40+00:00 end B2_nu+0.05_fa_s2p rc=0 wall 5460 s
+2026-12-18T12:36:55+00:00 pool ALL DONE
