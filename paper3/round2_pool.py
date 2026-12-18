@@ -32,6 +32,26 @@ def alive(pid):
         return False
 
 
+def pod_load(known):
+    """(threads, GB) held by every live split_conv.py/production.py job on this pod, whichever pool started it:
+    threads from its --threads, memory = the spec estimate for that job name (known) or 1.3 x its current RSS."""
+    th = gb = 0.0
+    for d in os.listdir("/proc"):
+        if not d.isdigit() or not alive(d):
+            continue
+        try:
+            a = open(f"/proc/{d}/cmdline").read().split("\0")
+            if "job" not in a or not any(x.endswith(("split_conv.py", "production.py")) for x in a):
+                continue
+            job = a[a.index("job") + 1]
+            th += int(a[a.index("--threads") + 1]) if "--threads" in a else 8
+            rss = int(next(l for l in open(f"/proc/{d}/status") if l.startswith("VmRSS")).split()[1]) / 2**20
+            gb += known.get(job, 1.3 * rss)
+        except (OSError, ValueError, StopIteration, IndexError):
+            pass
+    return th, gb
+
+
 def running_elsewhere(job):
     """True if a live process on this pod already runs `job` (e.g. one started by an earlier pool)"""
     for d in os.listdir("/proc"):
@@ -54,11 +74,15 @@ def main():
     ap.add_argument("--min-free-gb", type=float, default=200.0)
     ap.add_argument("--disk", default=os.path.expanduser("~"))
     ap.add_argument("--external", action="append", default=[])
+    ap.add_argument("--pod-wide", action="store_true", help="count every job process on the pod (other pools too); "
+                    "memory from the specs in --known files or 1.3 x RSS")
+    ap.add_argument("--known", action="append", default=[], help="spec files whose mem_gb estimates apply to running jobs")
     a = ap.parse_args()
     last = dt.datetime.fromisoformat(a.last_start)
     todo = [json.loads(x) for x in open(a.spec) if x.strip()]
     mem_total = a.mem_frac * int(next(l for l in open("/proc/meminfo") if l.startswith("MemTotal")).split()[1]) / 2**20
     ext = [(int(p), float(m), int(t)) for p, m, t in (e.split(":") for e in a.external)]
+    known = {d["job"]: d["mem_gb"] for f in a.known + [a.spec] for d in map(json.loads, filter(str.strip, open(f)))}
 
     def say(m):
         with open(a.log, "a") as f:
@@ -80,8 +104,12 @@ def main():
                 say(f"DISK: free < {a.min_free_gb} GB on {a.disk}; not starting {len(todo)} job(s)")
                 stopped, todo = True, []
         ext = [e for e in ext if alive(e[0]) or say(f"external {e[0]} ended")]
-        cores = a.cores - sum(j["threads"] for _, j, _ in running.values()) - sum(e[2] for e in ext)
-        mem = mem_total - sum(j["mem_gb"] for _, j, _ in running.values()) - sum(e[1] for e in ext)
+        if a.pod_wide:
+            th, gb = pod_load(known)
+            cores, mem = a.cores - th, mem_total - gb
+        else:
+            cores = a.cores - sum(j["threads"] for _, j, _ in running.values()) - sum(e[2] for e in ext)
+            mem = mem_total - sum(j["mem_gb"] for _, j, _ in running.values()) - sum(e[1] for e in ext)
         for j in list(todo):
             if os.path.exists(j["done"]):
                 say(f"done already {j['job']}")
