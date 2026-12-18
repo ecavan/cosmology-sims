@@ -1,0 +1,5 @@
+linear: f_theta(z = 0.5) A 0.7616, B1 0.8091; Kaiser P2/P0 A 0.8295, B1 0.8699; ratio - 1 = +0.0486
+measured f_theta_pi (k <= 0.1, z = 0.5): B1 +0.7953 ± 0.0010 (n 8), A +0.7528 ± 0.0010 (n 8)
+Kaiser with measured f: ratio - 1 = +0.0442 ± 0.0002 (n 8)
+sigma8(z = 0.5) B1/A from P(k <= 0.05): +1.0395 ± 0.0002 (n 8)
+measured (STAGE3 step 2): +0.0262 ± 0.0012 (n 8)
