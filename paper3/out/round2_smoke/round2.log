@@ -1,0 +1,16 @@
+2026-12-18T02:35:54Z round 2: split 16, 7 cores, 48 GB available, 1 workers x 7 threads (est. 0.4 GB/job)
+2026-12-18T02:35:54Z deadline 2026-12-18T14:05:54+00:00 (no B job starts that would cross it at an estimated 38 s)
+2026-12-18T02:35:54Z disk: need 5.2 GB for snapshots at /var/folders/xq/d2qt0lqn0zl77yj5mr2x0qph0000gn/T/tmp.SWf7W5zn1z/snapshots, free 109 GB
+
+[notice] A new release of pip is available: 26.2.1 -> 26.3.1
+[notice] To update, run: /Users/elijahcavan/code/personal/cosmology-sims-paper3/.venv/bin/python -m pip install --upgrade pip
+......                                                                   [100%]
+6 passed in 3.18s
+2026-12-18T02:35:59Z build 7b422ffc0825, tests pass
+2026-12-18T02:35:59Z stage nu+0.05: B1_nu+0.05_s8_s1p
+2026-12-18T02:36:39Z stage nu+0.05 done: 1 result(s)
+2026-12-18T02:36:39Z stage flipped: B1_flipped_s8_s1p
+2026-12-18T02:37:18Z stage flipped done: 1 result(s)
+2026-12-18T02:37:18Z stage nu+0.02: B1_nu+0.02_s8_s1p
+2026-12-18T02:37:54Z stage nu+0.02 done: 1 result(s)
+2026-12-18T02:37:54Z round 2 ALL DONE

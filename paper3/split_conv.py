@@ -100,10 +100,61 @@ def run_all(threads):
         print(f"{dt.datetime.now().isoformat(timespec='seconds')} {job} rc={rc}", flush=True)
 
 
+def report():
+    """The numbers for REPORT_ROUND2_PREP.md (mean ± SE over the two phases, n = 2)."""
+    load = lambda j: (json.loads((OUT / j / "result.json").read_text()), np.load(OUT / j / "result.npz"))
+    have = lambda j: (OUT / j / "result.json").exists()
+
+    def band(pm, pt, lo=0.5, hi=1.0):
+        k, Pm, modes = pm
+        s = (k > lo) & (k <= hi)
+        return float(np.sum(modes[s] * Pm[s] / pt[1][s]) / np.sum(modes[s]))
+
+    def mse(v):
+        v = np.asarray(v, float)
+        return f"{v.mean():.5f} ± {v.std(ddof=1) / np.sqrt(v.size) if v.size > 1 else float('nan'):.5f} (n {v.size})"
+    z0 = "pk_0.0000"
+    R = {}
+    print("| split | R = B1/A, 0.5 < k <= 1, z = 0 | phase + | phase - | created particles z = 0 (+) | wall s (+, -) | peak RSS GB (+, -) |")
+    print("|---|---|---|---|---|---|---|")
+    for s in SPLITS:
+        v, meta = [], []
+        for ph in "pm":
+            b, a = f"B1_s1{ph}_split{s}", f"A_s1{ph}"
+            if have(b) and have(a):
+                mb = load(b)
+                v.append(band(mb[1][z0], load(a)[1][z0]))
+                meta.append(mb[0])
+        if not v:
+            continue
+        R[s] = v
+        inj = int(meta[0]["stats"]["0.0000"]["injected"])
+        print(f"| {s} | {mse(v)} | {v[0]:.5f} | {v[1] if len(v) > 1 else float('nan'):.5f} | {inj} | "
+              f"{', '.join(str(m['wall_s']) for m in meta)} | {', '.join(str(m['peak_rss_gb']) for m in meta)} |")
+    for s1, s2 in ((4, 16), (16, 64)):
+        if s1 in R and s2 in R and len(R[s1]) == len(R[s2]):
+            d = [b / a - 1 for a, b in zip(R[s1], R[s2])]
+            print(f"\nR_{s2}/R_{s1} - 1: {mse(d)}; per phase {', '.join(f'{x:+.5f}' for x in d)}"
+                  + (f"; converged (|mean| < 0.003): {abs(np.mean(d)) < 0.003}" if s2 == 64 else ""))
+    for ph in "pm":
+        if have(f"null_s1{ph}") and have(f"twin_s1{ph}"):
+            n, t = load(f"null_s1{ph}"), load(f"twin_s1{ph}")
+            dev = max(float(np.max(np.abs(n[1][kk][1] / t[1][kk][1] - 1))) for kk in t[1].files)
+            same = all(np.array_equal(n[1][kk], t[1][kk]) for kk in t[1].files)
+            print(f"\nnull {ph}: band 0.5-1 = {band(n[1][z0], t[1][z0]):.6f}; max |P_null/P_twin - 1| over all k, all z = {dev:.2e};"
+                  f" bitwise equal: {same}; massless injected = {int(n[0]['stats']['0.0000']['injected'])}")
+    prod = HERE / "out" / "production"
+    for ph in "pm":
+        if have(f"B1_s1{ph}_split4") and have(f"A_s1{ph}"):
+            pb, pa = (np.load(prod / f"{r}_nu+0.05_s8_s1{ph}" / "result.npz") for r in ("B1", "A"))
+            here, there = band(load(f"B1_s1{ph}_split4")[1][z0], load(f"A_s1{ph}")[1][z0]), band(pb[z0], pa[z0])
+            print(f"\nsplit 4 here vs production (pods, aarch64), phase {ph}: {here:.6f} vs {there:.6f} ({here / there - 1:+.1e})")
+
+
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["list", "job", "run"])
+    ap.add_argument("cmd", choices=["list", "job", "run", "report"])
     ap.add_argument("job", nargs="?")
     ap.add_argument("--threads", type=int, default=7)
     a = ap.parse_args()
@@ -111,5 +162,7 @@ if __name__ == "__main__":
         print("\n".join(jobs()))
     elif a.cmd == "job":
         run_job(a.job, a.threads)
-    else:
+    elif a.cmd == "run":
         run_all(a.threads)
+    else:
+        report()

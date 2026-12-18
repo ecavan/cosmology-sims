@@ -6,9 +6,11 @@
     python production.py manifest                               # concatenate every job's manifest line
 
 One job = one run, in its own process, writing OUT/<job_id>/: result.npz (spectra, stats), result.json (metadata
-and the manifest line; written last, atomically: the job is done when it exists). `run` skips done jobs, so a new
+and the manifest line; written last: the job is done when it parses with status "done"). `run` skips done jobs, so a new
 pod resumes where the last stopped; it starts no job whose estimated wall time would cross --deadline.
-OUT = $P3_OUT or ~/p3/out/production. Snapshots (seed 1, phase +, z = 0) go to OUT/../snapshots, never to git.
+OUT = $P3_OUT or ~/p3/out/production. Snapshots (seed 1, phase +, z = 0) go to $P3_SNAP or OUT/../snapshots, never to
+git. Round 2 (run_round2.sh): P3_SPLIT sets split, P3_VEL_SNAP=1 also saves positions, momenta and weights at z = 0.5
+for every job and momenta at z = 0; P3_N only for smoke tests.
 
 Job id: <reading>_<coupling>_<norm>_s<seed><p|m>
   reading  twin, A, B1, B2, C (uniform-G C, running_g_own), CBC (Bibiano & Croton's delta G, H1 only)
@@ -39,7 +41,10 @@ P1 = dict(h=0.6798066036374708, omega_b=0.022215832739135306, omega_bc_star=0.14
 SEEDS, PHASES = (1, 2, 3, 4), ("p", "m")
 ONSET = ("nu+0.02", "nu+0.05", "nu-0.02", "nu-0.05")
 BCOUP = ("flipped", "nu+0.02", "nu+0.05")
-N, BOX, STEPS, SPLIT = 256, 512.0, 200, 4
+N, BOX, STEPS = int(os.environ.get("P3_N", 256)), 512.0, 200      # P3_N: smaller only for smoke tests
+SPLIT = int(os.environ.get("P3_SPLIT", 4))                          # created particles per unit weight (round 2: P3_SPLIT)
+SNAP = Path(os.environ.get("P3_SNAP", OUT.parent / "snapshots"))    # particle snapshots: never in git
+VEL_SNAP = os.environ.get("P3_VEL_SNAP") == "1"                      # round 2: positions, momenta, weights at z = 0.5 (all jobs)
 H1 = dict(nu=-0.004, om=0.3175, h=0.6711, omega_b=0.049, ns=0.9624, sigma8=0.8344, box=1024.0)
 # outputs: z = 2, 1, 0.5, 0 and neighbours at d ln a = 0.02 around 0.5 (central) and below 0 (one-sided)
 A05 = 1 / 1.5
@@ -158,34 +163,40 @@ def run_job(job, threads):
             dk, tk = stats.fields_k(pm, n, box, 1 / (1 + z), e_of)
             res[f"tpi_{tag}"] = np.array(stats.spectra(dk, tk, n, box))   # k, P_dd, P_dt, P_tt, modes
             del dk, tk
+        if tag == "0.5000" and VEL_SNAP:
+            snap_save(job, "z0.5", pm)
         if tag == "0.5000":
             mp = cs.rsd_multipoles(g)
             res["rsd_0.5000"] = np.array([np.asarray(getattr(mp, f), float) for f in ("k", "P0", "P2", "P_real", "modes")])
         if tag == "0.0000":
             res["halo_mass"], res["halo_members"] = halo_masses(pm, box, n, om0)
             if seed == 1 and not flip:
-                snap = OUT.parent / "snapshots"
-                snap.mkdir(parents=True, exist_ok=True)
-                np.save(snap / f"{job}_z0_pos.npy", np.asarray(pm.positions(), np.float32))
-                if r in ("B1", "B2"):
-                    np.save(snap / f"{job}_z0_w.npy", np.asarray(pm.weights(), np.float32))
+                snap_save(job, "z0", pm, mom=VEL_SNAP, w=r in ("B1", "B2"))
     d = OUT / job
     d.mkdir(parents=True, exist_ok=True)
-    tmp = d / "result.tmp.npz"
-    np.savez(tmp, **res)
-    os.replace(tmp, d / "result.npz")
+    np.savez(d / "result.npz", **res)
     head = subprocess.run(["git", "-C", str(HERE), "rev-parse", "--short=12", "HEAD"], capture_output=True, text=True).stdout.strip()
     meta.update(git=cs.__git_hash__, paper3_head=head, host=socket.gethostname(), threads=threads, start=start,
                 end=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), wall_s=round(time.time() - t0, 1),
                 peak_rss_gb=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20, 3), status="done")
-    tmp = d / "result.tmp.json"
-    tmp.write_text(json.dumps(meta, default=float))
-    os.replace(tmp, d / "result.json")
+    (d / "result.json").write_text(json.dumps(meta, default=float))    # last: the job is done when it parses
     print(json.dumps({k: meta[k] for k in ("job", "wall_s", "peak_rss_gb", "status")}), flush=True)
 
 
+def snap_save(job, tag, pm, mom=True, w=True):
+    SNAP.mkdir(parents=True, exist_ok=True)
+    np.save(SNAP / f"{job}_{tag}_pos.npy", np.asarray(pm.positions(), np.float32))
+    if mom:
+        np.save(SNAP / f"{job}_{tag}_mom.npy", np.asarray(pm.momenta(), np.float32))
+    if w:
+        np.save(SNAP / f"{job}_{tag}_w.npy", np.asarray(pm.weights(), np.float32))
+
+
 def done(job):
-    return (OUT / job / "result.json").exists()
+    try:
+        return json.loads((OUT / job / "result.json").read_text()).get("status") == "done"
+    except (OSError, ValueError):
+        return False
 
 
 def run_pool(a):
