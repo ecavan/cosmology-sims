@@ -1,0 +1,5 @@
+Loading model and related data
+nDGPemu 1.0.1, cosmology-sims 2.1.4
+N1: z = 1.0 at 14869 s
+N1 z = 1.0: worst |sim / nDGPemu - 1| = 0.0050 at k = 0.454 (sim 1.0922, emu 1.0977); at k = 0.5: sim 1.0963, emu 1.0994: PASS
+V2.3 all PASS
