@@ -80,7 +80,7 @@ A Rust workspace holds the numerical kernels: FFT-based Poisson solves, particle
 
 \subsection{Solvers for screened gravity}
 \label{sec:solvers}
-The screened models are solved on the force mesh at every force evaluation. For Hu--Sawicki $f(R)$ the quasi-static scalaron equation \cite{Oyaizu2008} is solved by Newton iteration, each linear step by Jacobi-preconditioned conjugate gradients, warm-started from the previous time step. For nDGP the brane-bending mode with Vainshtein screening \cite{Winther2015} is solved by Newton iteration with BiCGSTAB, preconditioned by the exact FFT inverse of the discrete Laplacian. Neither solver is multigrid. Both are available with particle-mesh stepping; COLA stepping with the screened solvers runs but is not validated (Sec.~\ref{sec:notvalidated}).
+The screened models are solved on the force mesh at every force evaluation. For Hu--Sawicki $f(R)$ the quasi-static scalaron equation \cite{Oyaizu2008} is solved by Newton iteration, each linear step by Jacobi-preconditioned conjugate gradients, warm-started from the previous time step. For nDGP the brane-bending mode with Vainshtein screening \cite{Winther2015} is solved by Newton iteration with BiCGSTAB, preconditioned by the exact FFT inverse of the discrete Laplacian. Neither solver is multigrid. Both run with particle-mesh or COLA stepping, and with 20 COLA steps the error against a 200-step particle-mesh run is the same as in GR (Sec.~\ref{sec:accuracy}).
 
 \subsection{Functionality}
 \begin{table}[h]
@@ -202,18 +202,9 @@ Quintessence & constant $V$ against $\Lambda$CDM; thawing $w(a)$ against Ref.~\c
 Input spectra & initial $P(k)$ against a CAMB table & 1\% per shell & 0.58\% \\
 Fixed amplitudes & initial $P(k)$ against input & $10^{-6}$ & $6\times10^{-14}$ \\
 Paired and fixed & variance reduction per shell, $k < 0.1\hMpc$, $z = 0$ & $\ge 3\times$ & \textbf{fail}: 772$\times$ to 2.8$\times$ \\
-\multicolumn{4}{l}{\emph{Gravity}}\\
-Time stepping & COLA-20 against PM-200, same start, $k \le 0.5\hMpc$ & 1\% & 0.52\% \\
-Linear MG in simulations & paired $P_{\rm MG}/P_{\rm GR}$ at $\sigma_8/10$ against linear theory: Yukawa, $f(R)$, linearised Hu--Sawicki & 0.5\% & $\le 0.21\%$ \\
-User $E(a)$, $G_{\rm eff}$ & $w_0w_a$ at $\sigma_8/10$ against the growth ODE; user $G_{\rm eff}$ against built-in & 0.5\%; $10^{-6}$ & 0.003\%; $3\times10^{-8}$ \\
-Screened $f(R)$ & linear limit at $k < 0.05$; $|f_{R0}| = 10^{-5}$ boost against e-MANTIS \cite{eMANTIS}, $k \le 0.5$, $z = 0$ & 2\%; 2\% & 0.29\%; 1.32\% \\
- & boosts against e-MANTIS, $k \le 0.5$: $|f_{R0}| = 10^{-4}, 10^{-5}, 10^{-6}$ at $z = 1$; $10^{-4}, 10^{-6}$ at $z = 0$ & 2\% & 0.26, 0.49, 0.05\%; 1.43, 0.29\% \\
-nDGP & Vainshtein top hat against the spherical solution; linear limit; $r_cH_0 = 1$ boost against nDGPemu \cite{nDGPemu} & 5\%; 2\%; 2\% & 1.4\%; 0.22\%; 0.83\% \\
-Restart & stop at $z = 1$, resume to $z = 0$, five gravity models & bitwise & bitwise \\
-Gadget export & snapshot read back with an independent reader and \code{pynbody} & bitwise & bitwise \\
 \bottomrule
 \end{tabular}
-\caption{Each claimed feature and the test behind it (continued in Table~\ref{tab:validation2}). Pass marks were fixed before each test ran. ``Bitwise'' means identical floating-point output. Failures are in bold and are discussed in the text.}
+\caption{Each claimed feature and the test behind it (continued in Tables~\ref{tab:validationb} and~\ref{tab:validation2}). Pass marks were fixed before each test ran. ``Bitwise'' means identical floating-point output. Failures are in bold and are discussed in the text.}
 \label{tab:validation}
 \end{table}
 
@@ -223,11 +214,33 @@ Gadget export & snapshot read back with an independent reader and \code{pynbody}
 \toprule
 Feature & Test and reference & Pass mark & Result \\
 \midrule
+\multicolumn{4}{l}{\emph{Gravity}}\\
+Time stepping & COLA-20 against PM-200, same start, $k \le 0.5\hMpc$ & 1\% & 0.52\% \\
+ & the same with the screened solvers, 3 seeds: $|f_{R0}| = 10^{-5}$; $r_cH_0 = 1$ & 1\% & 0.42\%; 0.57\% \\
+Linear MG in simulations & paired $P_{\rm MG}/P_{\rm GR}$ at $\sigma_8/10$ against linear theory: Yukawa, $f(R)$, linearised Hu--Sawicki & 0.5\% & $\le 0.21\%$ \\
+User $E(a)$, $G_{\rm eff}$ & $w_0w_a$ at $\sigma_8/10$ against the growth ODE; user $G_{\rm eff}$ against built-in & 0.5\%; $10^{-6}$ & 0.003\%; $3\times10^{-8}$ \\
+Screened $f(R)$ & linear limit at $k < 0.05$; $|f_{R0}| = 10^{-5}$ boost against e-MANTIS \cite{eMANTIS}, $k \le 0.5$, $z = 0$ & 2\%; 2\% & 0.29\%; 1.32\% \\
+ & boosts against e-MANTIS, $k \le 0.5$: $|f_{R0}| = 10^{-4}, 10^{-5}, 10^{-6}$ at $z = 1$; $10^{-4}, 10^{-6}$ at $z = 0$ & 2\% & 0.26, 0.49, 0.05\%; 1.43, 0.29\% \\
+nDGP & Vainshtein top hat against the spherical solution; linear limit; $r_cH_0 = 1$ boost against nDGPemu \cite{nDGPemu} & 5\%; 2\%; 2\% & 1.4\%; 0.22\%; 0.83\% \\
+Restart & stop at $z = 1$, resume to $z = 0$, five gravity models & bitwise & bitwise \\
+Gadget export & snapshot read back with an independent reader and \code{pynbody} & bitwise & bitwise \\
 \multicolumn{4}{l}{\emph{Observables}}\\
 Haloes & FoF membership against brute force; $512^3$ mass function against Ref.~\cite{Watson2013} & exact; 20\%/bin & exact; 0.92--1.14 \\
  & $256^3$ mass function against Sheth--Tormen \cite{ShethTormen1999} & 20\%/bin & \textbf{fail}: 16--65\% excess $>10^{14}M_\odot/h$ \\
 Voids & four planted spherical voids & centre 1 cell; radius 5\% & 0.5 cell; 2.5\% \\
 Redshift space & $P_0$, $P_2$ against Kaiser \cite{Kaiser1987} at $\sigma_8/10$ & 2\% & 0.09\%, 0.68\% \\
+\bottomrule
+\end{tabular}
+\caption{Table~\ref{tab:validation}, continued: gravity and observables.}
+\label{tab:validationb}
+\end{table}
+
+\begin{table}
+\centering\footnotesize
+\begin{tabular}{p{0.2\textwidth}p{0.36\textwidth}p{0.13\textwidth}p{0.23\textwidth}}
+\toprule
+Feature & Test and reference & Pass mark & Result \\
+\midrule
 \multicolumn{4}{l}{\emph{Fields}}\\
 Chameleon & uniform density; small bump against Yukawa; sphere against the radial ODE & $10^{-4}$; 1\%; 2\% & $2.4\times10^{-15}$; 0.36\%; 0.18\% \\
  & thin shell against Ref.~\cite{KhouryWeltman2004} & 15\% & \textbf{fail}: outside that solution's validity \\
@@ -250,8 +263,8 @@ BBN prior & DESI + BBN $\Lambda$CDM & $H_0$ within 0.005 & \textbf{fail}: 68.545
 \label{tab:validation2}
 \end{table}
 
-\subsection{Nonlinear accuracy}
-Figure~\ref{fig:steps} shows the time-stepping error against step count: against a 400-step particle-mesh reference ($128^3$, $256\Mpch$, 3 seeds), the largest error in $P(k)$ for $k \le 0.5\hMpc$ is $0.48 \pm 0.04$ per cent for COLA with 20 steps and $7.7 \pm 0.7$ per cent for particle-mesh with 20 steps. Figure~\ref{fig:emulators} compares the screened boosts with two public emulators built from independent codes, using $256^3$ particles in a $512\Mpch$ box and one realisation, each modified-gravity run paired with a GR run from the same initial conditions. For $|f_{R0}| = 10^{-5}$ the largest difference from e-MANTIS \cite{eMANTIS}, calibrated on ECOSMOG \cite{ECOSMOG}, is 1.32 per cent for $k \le 0.5\hMpc$, growing steadily with $k$. For $r_cH_0 = 1$ the largest difference from nDGPemu \cite{nDGPemu} is 0.83 per cent, scattered about zero; that emulator was itself trained on COLA runs and checked against a full $N$-body code \cite{nDGPemu}. Both marks were set at 2 per cent before the runs. \slot{V2: the same comparison at further parameter values and at $z = 1$, Sec.~\ref{sec:notvalidated}.}
+\subsection{Nonlinear accuracy}\label{sec:accuracy}
+Figure~\ref{fig:steps} shows the time-stepping error against step count: against a 400-step particle-mesh reference ($128^3$, $256\Mpch$, 3 seeds), the largest error in $P(k)$ for $k \le 0.5\hMpc$ is $0.48 \pm 0.04$ per cent for COLA with 20 steps and $7.7 \pm 0.7$ per cent for particle-mesh with 20 steps. The same holds with the screened solvers: against particle-mesh with 200 steps from the same start, COLA with 20 steps differs by at most $0.42 \pm 0.05$ per cent for $|f_{R0}| = 10^{-5}$ and $0.57 \pm 0.06$ per cent for $r_cH_0 = 1$ (mean over 3 seeds), against $0.44 \pm 0.04$ per cent in GR; the mark was 1 per cent. Figure~\ref{fig:emulators} compares the screened boosts with two public emulators built from independent codes, using $256^3$ particles in a $512\Mpch$ box and one realisation, each modified-gravity run paired with a GR run from the same initial conditions. For $|f_{R0}| = 10^{-5}$ the largest difference from e-MANTIS \cite{eMANTIS}, calibrated on ECOSMOG \cite{ECOSMOG}, is 1.32 per cent for $k \le 0.5\hMpc$, growing steadily with $k$. For $r_cH_0 = 1$ the largest difference from nDGPemu \cite{nDGPemu} is 0.83 per cent, scattered about zero; that emulator was itself trained on COLA runs and checked against a full $N$-body code \cite{nDGPemu}. Both marks were set at 2 per cent before the runs. \slot{V2: the same comparison at further parameter values and at $z = 1$, Sec.~\ref{sec:notvalidated}.}
 
 \begin{figure}
 \centering
@@ -272,7 +285,6 @@ Figure~\ref{fig:steps} shows the time-stepping error against step count: against
 We narrow the claims to what the tests support, and list tests that would widen them.
 \begin{itemize}
 \item \emph{Screened gravity at other parameters and redshifts.} Nonlinear boosts are validated only for $|f_{R0}| = 10^{-5}$ and $r_cH_0 = 1$, at $z = 0$, for $k \le 0.5\hMpc$. At $|f_{R0}| = 10^{-6}$ a $64^3$ run gives about three times the e-MANTIS boost at $k \sim 1\hMpc$; that value should not be used. Proposed: $|f_{R0}| = 10^{-4}, 10^{-6}$ and $r_cH_0 = 0.5, 2$ against the same emulators at $z = 0$ and 1, at the resolution of Fig.~\ref{fig:emulators}, same 2 per cent mark. \slot{V2}
-\item \emph{COLA with the screened solvers.} The code allows it, and it is untested. Proposed: COLA-20 against PM-200 for $f(R)$ and nDGP, as for GR. Until then, use particle-mesh stepping for screened gravity. \slot{V2}
 \item \emph{Symmetron dynamics at the default time step.} The wall profile and the oscillation frequency about the minimum pass (Table~\ref{tab:validation2}). A homogeneous field taken through symmetry breaking does not: at the default step ($\Delta\eta = 0.4\,\Delta x$) it settles in the opposite vacuum to the ODE ($\chi = -0.94$ against $+0.94$ at $a = 1$), and its oscillation about the minimum is out of phase ($|\chi| = 0.84$ against 0.92 at $a = 0.8$). Before breaking, the field oscillates with tiny amplitude at a high frequency, and the leapfrog's phase error over many periods decides its sign when the symmetry breaks. The solver converges to the ODE as the step shrinks: within 6.5 per cent at $0.1\,\Delta x$ and within 0.85 per cent at $0.04\,\Delta x$. In a cosmological run the initial field is noise, so the sign of each domain is random in any case, but quantities that depend on the phase of the field's oscillation after breaking are not validated at the default step. The field does not act back on the matter.
 \item \emph{Supernova compilations.} Four are shipped; three are reproduced (Table~\ref{tab:validation}). DES-Dovekie is not yet checked against a published result.
 \item \emph{Global strings.} The network does not reach the scaling regime at $512^3$; scaling is not claimed.
