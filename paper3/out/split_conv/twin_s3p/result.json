@@ -1,0 +1,1 @@
+{"job": "twin_s3p", "production_job": "twin_onset_fa_s3p", "split": null, "extra_scale": 1.0, "threads": 8, "git": "02c8caa4647f", "paper3_head": "25f90ed2e57b", "host": "elijahcavan-jupyter311-k8s-ssh-6659897b76-kgb9p", "platform": "linux", "start": "2026-12-18T05:44:34+00:00", "wall_s": 311.0, "peak_rss_gb": 1.75, "stats": {}, "status": "done"}

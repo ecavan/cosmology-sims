@@ -1,0 +1,1 @@
+{"job": "A_s1p", "production_job": "A_nu+0.05_s8_s1p", "split": null, "extra_scale": 1.022398429068914, "threads": 8, "git": "02c8caa4647f", "paper3_head": "25f90ed2e57b", "host": "elijahcavan-jupyter311-k8s-ssh-6659897b76-964f8", "platform": "linux", "start": "2026-12-18T05:44:33+00:00", "wall_s": 313.3, "peak_rss_gb": 1.75, "stats": {}, "status": "done"}
