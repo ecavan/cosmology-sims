@@ -16,6 +16,30 @@ through claim files (~/p3/r3/claims).
   B1 -1.27 % and B2 -1.20 % at z = 1, as expected. The gate and the no-change check are scored automatically on each
   pod when their 7 jobs finish (r3watch.sh); the 64-job rerun starts only on "GATE PASS".
 
+## (a) Gate and no-change check (scored ~16:45 UTC by round3_gate.py on each pod; out/round3/gate.txt)
+
+bitwise A_flipped_fa_s1p: True
+bitwise twin_flipped_fa_s1p: True
+bitwise B1_nu+0.05_fa_s1p: True
+| reading | z | dev per realisation (s1p, s1m) | mean dev | |mean| < 0.003 |
+|---|---|---|---|---|
+| B1 | 2.0 | +0.00036, +0.00025 | +0.00031 | True |
+| B1 | 1.0 | +0.00107, +0.00116 | +0.00112 | True |
+| B1 | 0.5 | +0.00002, +0.00000 | +0.00001 | True |
+| B1 | 0.0 | -0.00119, -0.00165 | -0.00142 | True |
+| B2 | 2.0 | +0.00036, +0.00025 | +0.00031 | True |
+| B2 | 1.0 | +0.00177, +0.00186 | +0.00182 | True |
+| B2 | 0.5 | +0.00231, +0.00244 | +0.00237 | True |
+| B2 | 0.0 | +0.00278, +0.00282 | +0.00280 | True |
+GATE PASS
+
+- **No change outside removal: confirmed.** With the fixed build, A_flipped_fa_s1p (no exchange),
+  twin_flipped_fa_s1p and B1_nu+0.05_fa_s1p (creation only) reproduce round 1's P(k) bitwise (3/3).
+- **Gate: PASS** (both B1 and B2, every z, |mean dev| < 0.3 %, n 2 each). The round-1 deficit of -1.2 % at z <= 1 is
+  gone: B1 +0.11 % at z = 1, -0.14 % at z = 0; B2 +0.18 % at z = 1. B2 at z = 0 is the closest to the mark
+  (+0.280 %, both phases +0.278/+0.282 %), so B2's residual is not zero but inside 0.3 %.
+- The 64-job round-3 rerun started automatically on "GATE PASS" (r3watch.sh).
+
 ## (d) Linear RSD quadrupole prediction (POST HOC: written after the +2.62 % measurement; no runs)
 
 round3_kaiser.py, out/round3/kaiser_posthoc.txt. Kaiser, b = 1, z = 0.5, nu = +0.05 onset, s8:
@@ -46,3 +70,5 @@ round3_kaiser.py, out/round3/kaiser_posthoc.txt. Kaiser, b = 1, z = 0.5, nu = +0
    (8 lanes, <= 40 threads, ~50 GB) keeps running there and was not touched. My pool there is not pod-wide (it cannot
    see paper 2's processes): own budget 110 GB and 40 threads, shared claims, taking 512^3 jobs only: (b)'s last B1
    (s2m, started 16:26) first, then X1.
+5. **A fifth pod lent from paper 2:** 2g8nw from 17:23 UTC (idle after paper 2's queue; paper 2's worker only pulls
+   files there). Pod-wide pool on the shared claims with the round-3 rerun, X1 and X4 lists.
