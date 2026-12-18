@@ -1,10 +1,28 @@
 # Paper 3, Stage 3: round 2 (2026-12-18 overnight), scored against PREDICTIONS.md "Round 2"
 
-In progress; filled in stages as results land. Round 1 (STAGE2.md, out/production/) is not changed.
+Final, 2026-12-18 ~14:30 UTC. Round 1 (STAGE2.md, out/production/) is not changed.
 
-- Pods 964f8 (A) and kgb9p (B); last new start 14:00 UTC, everything pushed by 15:00 UTC.
+- Pods 964f8 and kgb9p (Eli's two), plus dprqw from 07:39 and qbrd2 from 08:29, both lent by paper 2 (deviations 5, 9,
+  11); last new start 14:00 UTC (512^3: 12:30 / 12:45), everything pushed by 15:00 UTC.
 - Code: paper3-stage0 from 02c8caa on (clone ~/p3/r2/cosmology-sims, venv ~/venv-p3r2, package 2.1.4, 6 tests pass).
 - Predictions: 645c903 (Round 2 readings), 457dd80 (3b predicted value), both pushed before any round-2 run.
+
+## Readings (all pre-registered in PREDICTIONS.md "Round 2")
+
+| item | reading | rule | value | n | verdict |
+|---|---|---|---|---|---|
+| 1 | split convergence, 16 -> 64 | (J) \|mean\| + 2 SE of R_64/R_16 - 1 < 0.003 | +0.00003 ± 0.00001 | 8 | **converged** |
+| 1 | split convergence, 4 -> 16 | same | +0.00002 ± 0.00002 | 8 | **converged**; **S\* = 4** (production's split) |
+| 1 | null "noise" | mean P_null/P_twin - 1 > 0.003 (0.5 < k <= 1, z = 0) | 1.00000 ± 0.00000, bitwise 8/8 | 8 | **not noise** (as predicted) |
+| 1 | (no mark) P2 B1/A at S* | | 1.0280 ± 0.0020 at splits 4, 16, 64 | 8 | B1 > A is not injection noise |
+| 2 | P3 RSD, nu = +0.05 (frozen mark +4 % to +6 %) | weighted rsd_multipoles | +2.62 ± 0.12 % | 8 | **FAIL** (round 1's +22.8 % was the weight artefact) |
+| 2 | RSD flipped, nu+0.02 (no mark) | | +1.15 ± 0.14 %, +1.10 ± 0.05 % | 8 each | - |
+| 3a | resolution 512^3 vs 256^3, nu = +0.05 fa (no mark) | ratio to own twin, paired | k <= 0.05: all within 0.1 %; 0.5 < k <= 1: A -0.28 ± 0.05 %, B1 -0.01 ± 0.21 %, B2 -0.53 ± 0.23 % at z = 0 | 4 per variant | reported (section 3a) |
+| 3b | flipped-B deficit "explained" | within 2 SE of -3.82 % and (J) grows from 256 | -2.052 ± 0.022 % (256: -1.254 ± 0.014 %) | 4 | **NOT explained** (grows, but to about half the predicted size) |
+| 3c | flipped seeds 5-8 (no mark) | score_production.py unchanged | every flipped pass/fail as seeds 1-4; values within SEs | 8 | reproduces round 1 |
+
+**Cuts:** none. Every pre-registered item ran with all its realisations (3a B2 needed the 12:45 latest start,
+deviation 12).
 
 ## Step 1: is P2 physical or injection noise? (n = 8: seeds 1-4 x 2 phases; complete 07:35 UTC)
 
@@ -51,6 +69,45 @@ and mark as frozen: (P2/P0)_B1 / (P2/P0)_A - 1 at z = 0.5, mode-weighted over k 
 - The rerun P(k) equals round 1's bitwise in 24/24, so only the RSD changed.
 - k in (0.3, 0.5] (no mark): the ratio is below -1 because P2/P0 changes sign there; it is reported only for
   completeness and should not be read as a size.
+
+## Step 3a: resolution (512^3 vs 256^3, nu = +0.05 onset, fa; seeds 1-2 x 2 phases)
+
+A, B1, B2 (split 4 = S*) and the twin at 512^3 in the same 512 Mpc/h box; each variant's P/P_twin at its own
+resolution, paired with round 1's 256^3 run of the same realisation. Script round2_score_3a.py; results
+out/round2_n512/ (score_3a.md). No mark. Walls at 16 threads: A and twin 2535-2625 s (45.4 GB); B1 7679-8245 s; B2 5318-5454 s (77.6 GB peak, n 4 each).
+
+| variant | band (h/Mpc) | z | P/P_twin at 256^3 | P/P_twin at 512^3 | 512/256 - 1, paired |
+|---|---|---|---|---|---|
+| A | 0.0-0.05 | 2.0 | 0.9665 ± 0.0001 (n 4) | 0.9664 ± 0.0001 (n 4) | -0.0001 ± 0.0000 (n 4) |
+| A | 0.0-0.05 | 1.0 | 0.9434 ± 0.0001 (n 4) | 0.9432 ± 0.0002 (n 4) | -0.0002 ± 0.0001 (n 4) |
+| A | 0.0-0.05 | 0.5 | 0.9387 ± 0.0001 (n 4) | 0.9384 ± 0.0002 (n 4) | -0.0003 ± 0.0001 (n 4) |
+| A | 0.0-0.05 | 0.0 | 0.9581 ± 0.0001 (n 4) | 0.9578 ± 0.0002 (n 4) | -0.0003 ± 0.0001 (n 4) |
+| A | 0.5-1.0 | 2.0 | 0.9546 ± 0.0000 (n 4) | 0.9552 ± 0.0000 (n 4) | 0.0007 ± 0.0000 (n 4) |
+| A | 0.5-1.0 | 1.0 | 0.9288 ± 0.0003 (n 4) | 0.9259 ± 0.0003 (n 4) | -0.0031 ± 0.0005 (n 4) |
+| A | 0.5-1.0 | 0.5 | 0.9317 ± 0.0003 (n 4) | 0.9277 ± 0.0002 (n 4) | -0.0043 ± 0.0001 (n 4) |
+| A | 0.5-1.0 | 0.0 | 0.9749 ± 0.0003 (n 4) | 0.9722 ± 0.0003 (n 4) | -0.0028 ± 0.0005 (n 4) |
+| B1 | 0.0-0.05 | 2.0 | 0.8943 ± 0.0001 (n 4) | 0.8943 ± 0.0001 (n 4) | -0.0000 ± 0.0000 (n 4) |
+| B1 | 0.0-0.05 | 1.0 | 0.7970 ± 0.0002 (n 4) | 0.7968 ± 0.0002 (n 4) | -0.0002 ± 0.0001 (n 4) |
+| B1 | 0.0-0.05 | 0.5 | 0.7469 ± 0.0002 (n 4) | 0.7465 ± 0.0004 (n 4) | -0.0005 ± 0.0002 (n 4) |
+| B1 | 0.0-0.05 | 0.0 | 0.6998 ± 0.0003 (n 4) | 0.6993 ± 0.0005 (n 4) | -0.0008 ± 0.0003 (n 4) |
+| B1 | 0.5-1.0 | 2.0 | 0.8775 ± 0.0000 (n 4) | 0.8799 ± 0.0000 (n 4) | 0.0027 ± 0.0000 (n 4) |
+| B1 | 0.5-1.0 | 1.0 | 0.7568 ± 0.0002 (n 4) | 0.7596 ± 0.0003 (n 4) | 0.0037 ± 0.0005 (n 4) |
+| B1 | 0.5-1.0 | 0.5 | 0.6956 ± 0.0003 (n 4) | 0.6966 ± 0.0002 (n 4) | 0.0015 ± 0.0004 (n 4) |
+| B1 | 0.5-1.0 | 0.0 | 0.6394 ± 0.0005 (n 4) | 0.6393 ± 0.0010 (n 4) | -0.0001 ± 0.0021 (n 4) |
+| B2 | 0.0-0.05 | 2.0 | 0.8865 ± 0.0001 (n 4) | 0.8864 ± 0.0001 (n 4) | -0.0001 ± 0.0000 (n 4) |
+| B2 | 0.0-0.05 | 1.0 | 0.7659 ± 0.0001 (n 4) | 0.7657 ± 0.0002 (n 4) | -0.0002 ± 0.0001 (n 4) |
+| B2 | 0.0-0.05 | 0.5 | 0.6989 ± 0.0002 (n 4) | 0.6986 ± 0.0003 (n 4) | -0.0005 ± 0.0002 (n 4) |
+| B2 | 0.0-0.05 | 0.0 | 0.6318 ± 0.0002 (n 4) | 0.6311 ± 0.0004 (n 4) | -0.0010 ± 0.0003 (n 4) |
+| B2 | 0.5-1.0 | 2.0 | 0.8747 ± 0.0001 (n 4) | 0.8748 ± 0.0000 (n 4) | 0.0001 ± 0.0000 (n 4) |
+| B2 | 0.5-1.0 | 1.0 | 0.7420 ± 0.0002 (n 4) | 0.7387 ± 0.0003 (n 4) | -0.0044 ± 0.0006 (n 4) |
+| B2 | 0.5-1.0 | 0.5 | 0.6682 ± 0.0004 (n 4) | 0.6640 ± 0.0002 (n 4) | -0.0063 ± 0.0004 (n 4) |
+| B2 | 0.5-1.0 | 0.0 | 0.5963 ± 0.0006 (n 4) | 0.5932 ± 0.0010 (n 4) | -0.0053 ± 0.0023 (n 4) |
+
+- Linear scales (k <= 0.05): every ratio moves by at most 0.1 % (B1 -0.08 %, B2 -0.10 %, A -0.03 % at z = 0),
+  so the P1 numbers of round 1 are resolution-converged at this level.
+- 0.5 < k <= 1: A and B2 fall by 0.3-0.6 % relative to their twins at z <= 1, B1 by 0.0 to +0.4 % depending on z.
+  These shifts (<= 0.6 %) are small next to P2's 2.8 % B1-A difference, but P2 itself (s8 runs) was not repeated at
+  512^3.
 
 ## Step 3b: the flipped-B deficit on a 2x finer mesh (512^3, split 4; done 11:06 UTC)
 
@@ -103,7 +160,7 @@ no new mark; each cell mean ± SE (n 8).
 - The new seeds reproduce round 1's flipped results to within their SEs: every pass and fail of the flipped rows is
   the same (P1 B fails at z <= 1, P2 FAIL with B1 above A, P3 f_theta passes, P4 fails, P5 passes).
 
-## Deviations (so far)
+## Deviations
 
 1. **First sizing was wrong by about 6x on memory.** The step-1 plan used production's B1 peak (9.8 GB at split 4)
    and 0.26 GB per million created particles, so a split-64 job was budgeted at 74 GB and only two ran per pod,
@@ -144,3 +201,36 @@ no new mark; each cell mean ± SE (n 8).
     of the 12:30 used for the other 512^3 jobs. Planned starts: dprqw B1 s1m ~09:55 and B1 s2p ~12:10; qbrd2 B2 s1p
     ~10:45 and B2 s2m ~12:35; 964f8 B2 s1m ~11:10; kgb9p B2 s2p ~11:15. If a slot slips past its latest start,
     that 512^3 variant is reported as cut whole (incomplete realisations are not used for a reading).
+13. The 3b and 3a scorers (round2_score_3a.py, round2_score_3b.py, round2_score_3c.py) were written after the
+    readings were registered and before the 3a/3b data were complete; they implement the registered statistics
+    and were not changed after seeing the results.
+
+## Open questions for Eli
+
+1. **`Pm::remove`:** 3b shows the flipped-B deficit grows on a finer mesh (-1.25 % -> -2.05 %), as the kernel
+   diagnosis predicts in sign but not in size. Fix removal to be exactly uniform per volume (with an S2-type test at
+   production amplitude) and rerun flipped B, or state the deficit as a known limitation?
+2. **P2 is physics of the B1 definition:** B1 > A at fixed sigma8 survives splits 4-64 unchanged, a 2x finer mesh and
+   4 new seeds. Keep uniform-position creation as B1, or define B1 differently before the paper?
+3. **P3 RSD:** the valid number is +2.6 % (nu = +0.05) against the frozen +4 to +6 %. Is the frozen mark's
+   reasoning (halo-model/linear) worth revisiting in the text, or stated as a fail?
+4. **3b wording:** the task expected the deficit to shrink on a finer mesh; the diagnostic predicts growth and the
+   data grow. Was a coarser removal mesh meant?
+5. **Emulator round** (~3000 runs) still waits on your go-ahead; round 2 measured the costs: 256^3 A 315-360 s,
+   B (split 4) ~900-1200 s, 512^3 A 2600 s and B 5700-8250 s, memory 45 / 75-78 GB at 512^3.
+
+## Where things are
+
+| what | where |
+|---|---|
+| readings | PREDICTIONS.md "Round 2" (645c903, 457dd80) |
+| step 1 | out/split_conv/ (report.md), split_conv.py |
+| step 2 | out/round2_step2/ (rsd_table.md), round2_score_step2.py; velocity snapshots on the pods' home (below) |
+| 3a, 3b | out/round2_n512/ (score_3a.md, score_3b.md), round2_score_3a.py, round2_score_3b.py |
+| 3c | out/round2_c3/ (score_seeds5-8.md), round2_score_3c.py |
+| tooling | round2_pool.py, round2_specs.py, round2_launch*.sh; logs on the pods' home ~/p3/r2/logs |
+
+Large outputs left on the shared Lustre home (not in git): ~/p3/r2/snapshots_step2_split4 (16 GB: positions,
+momenta, weights at z = 0.5 for the 24 step-2 jobs), ~/p3/r2/snapshots_n512 (14 GB: z = 0 snapshots of the 512^3
+seed-1 + runs), ~/p3/r2/cosmology-sims (0.4 GB clone), ~/venv-p3r2 (0.3 GB), ~/p3/r2/*.bundle (9 git bundles,
+~0.3 GB). Nothing was deleted.
