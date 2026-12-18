@@ -32,6 +32,18 @@ def alive(pid):
         return False
 
 
+def running_elsewhere(job):
+    """True if a live process on this pod already runs `job` (e.g. one started by an earlier pool)"""
+    for d in os.listdir("/proc"):
+        if d.isdigit() and int(d) != os.getpid() and alive(d):
+            try:
+                if f"\0{job}\0" in open(f"/proc/{d}/cmdline").read():
+                    return True
+            except OSError:
+                pass
+    return False
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("spec")
@@ -75,7 +87,7 @@ def main():
                 say(f"done already {j['job']}")
                 todo.remove(j)
                 continue
-            if j["threads"] <= cores and j["mem_gb"] <= mem:
+            if j["threads"] <= cores and j["mem_gb"] <= mem and not running_elsewhere(j["job"]):
                 env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
                 f = open(f"{a.log}.{j['job']}", "a")
                 running[j["job"]] = (subprocess.Popen(j["cmd"], stdout=f, stderr=subprocess.STDOUT, env=env), j, time.time())
