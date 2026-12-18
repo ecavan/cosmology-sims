@@ -237,3 +237,68 @@ k <= 0.05; the same formula gives -1.38 % at 256). The diagnostic therefore pred
 mesh. Caveat, stated before the run: this proxy deposits a 256^3 run's particles on a 512^3 mesh (21.9 % of them
 then sit where rho_i < 0.1), so it likely overstates the non-uniformity of a run that has 512^3 particles. The
 registered formula and value stand as written; the measured deficit is reported against them either way.
+
+## Round 3 (2026-12-18, evening queue)
+
+Registered 2026-12-18 ~15:50 UTC, before any round-3 run. Nothing above is changed. Pods lch8n, 6qj8w, 7p2k6; no
+job starts after 02:00 UTC; everything pushed by 02:45 UTC. Results go to new directories (out/round3_*) and to
+STAGE4.md; rounds 1 and 2 are not overwritten. Every number: mean ± SE (sd/√n) and n. Memory budgets: 1.3 x the
+peaks measured in STAGE3 (256^3: A/twin 5.8 GB, B 9.8 GB; 512^3: A/twin 45.4 GB, B 77.6 GB). Stricter readings
+where Eli's wording is ambiguous are marked **(J)**.
+
+### (a) Pm::remove made uniform per volume; round-3 rerun of flipped B
+
+- **Change (Rust, pm.rs `remove`):** each mesh cell c loses exactly r = dW / nm^3 of the weight that TSC attributes to
+  it. Particle i loses the fraction r x sum_c W_c(x_i) / rho_c (the interpolated *inverse* density, instead of the
+  inverse of the interpolated density). Summed over particles this removes exactly r per non-empty cell, so the share
+  of a step removed uniformly is R = N_nonempty / nm^3 (round 1: R = 0.69-0.82 at production amplitude). Cap at the
+  particle's weight as before; the shortfall of capped particles and of empty cells is taken in proportion to weight
+  and both are counted in `misplaced` (so P5's counter now also includes empty cells).
+- **Unit test (written before the change is used):** a clustered 16^3-mesh box (half uniform, half in three Gaussian
+  clumps; density fundamental mode 0.44 of the mean; no empty cell), 5 % removal: misplaced = 0, total weight on goal
+  to 1e-9, and the removed mass field's fundamental Fourier mode below 0.02 of its mean (the old scheme gives 0.085,
+  a numpy prototype of the new one 0.005). The two existing removal tests must still pass.
+- **No change elsewhere (checked before any science run):** with the fixed build, A_flipped_fa_s1p (no exchange),
+  B1_nu+0.05_fa_s1p (creation only) and twin_flipped_fa_s1p must reproduce round 1's result.npz P(k) bitwise. If any
+  differs, (a) stops and the cause is reported.
+- **Gate (Eli: "an S2-type run at production amplitude matches the ODE to 0.3 %"):** flipped B1 and B2, fa, seed 1,
+  both phases, production settings (256^3, 512 Mpc/h, sigma8 = 0.811, split 4). Statistic: P1's (P/P_twin over
+  k <= 0.05, paired, divided by the ODE's [D/D_twin]^2, minus 1). **(J)** "fixed" only if |mean dev| < 0.003 at every
+  z in {2, 1, 0.5, 0} for both B1 and B2 (n 2 each). If the gate fails: no rerun, report.
+- **Round 3 (if the gate passes):** flipped B1 and B2, fa and s8, seeds 1-8 x 2 phases (64 jobs; the gate's 4 jobs
+  are part of it), split 4. Twins and A reused from round 1 (seeds 1-4) and round 2 3c (seeds 5-8), justified by
+  the bitwise check. Rescore P1 for B under the frozen 1 % mark (and report against the 0.3 % gate); report P2, P4
+  and P5 (with the new counter) beside rounds 1/2 without new marks.
+
+### (b) B1 and A at 512^3, nu = +0.05 onset, s8
+
+B1_nu+0.05_s8 and A_nu+0.05_s8, seeds 1-2 x 2 phases, 512^3 in the 512 Mpc/h box, split 4. Report R = P_B1/P_A
+(mode-weighted, 0.5 < k <= 1 h/Mpc, z = 0) mean ± SE (n 4) against 1.028 (256^3, n 8, STAGE3 step 1), and paired
+against the same 4 realisations at 256^3. No mark (Eli gave none).
+
+### (c) Growth-history test
+
+- **Design:** an LCDM run (the onset twin's background, Omega_m and expansion; no exchange, matter conserved) whose
+  linear growth D(a) is made equal to B1's (nu = +0.05 onset, s8) by a time-dependent, scale-independent growth
+  source: G_eff/G = g(a) = [D'' + (2 + dlnE/dlna) D'] / (1.5 Omega_m,twin(a) D), with D = B1's linear D(a) from
+  linear.solve(B1) (' = d/dln a), applied through the package's scale-independent modified-gravity callable (reading
+  C's mechanism). Initial amplitude: B1 s8's initial delta (same phases), initial growth rate B1's f_delta(a_init).
+  Then its linear power equals B1's at every a, so its sigma8 today equals B1 s8's (= the twin's). Velocities are
+  LCDM's (theta = -f_delta delta), not B1's (theta = -(f_delta + psi) delta): only the growth history is matched.
+  Script paper3/round3_hist.py; no package code is changed.
+- **Validity checks, fixed now:** linear.solve on the constructed background reproduces B1's D(a) to 1e-4 (before
+  running); in the runs, P_hist/P_B1 (B1 s8 round 1, same realisation) over k <= 0.05 within 0.5 % at z = 2, 1, 0.5,
+  0 (n 8). If either fails the test is reported invalid.
+- **Runs:** seeds 1-4 x 2 phases, 256^3, production settings.
+- **Reading:** per realisation, E_B1 = P_B1/P_A - 1 and E_H = P_hist/P_A - 1 (0.5 < k <= 1, z = 0, round 1's B1 s8
+  and A s8); ratio q = E_H / E_B1. **"History explains it"** if q reproduces 70 % or more of the excess. **(J)** applied
+  as mean(q) - 2 SE >= 0.70 (n 8); the literal mean(q) >= 0.70 is reported beside it. Otherwise "history does not
+  explain it" (and if mean(q) + 2 SE < 0.70, "history explains less than 70 %").
+
+### (d) Linear RSD quadrupole prediction (no runs; post hoc)
+
+Labelled post hoc: written after the +2.62 % measurement. Kaiser: P2/P0 = (4f/3 + 4f^2/7) / (1 + 2f/3 + f^2/5) with
+f = f_theta (velocity growth rate; for B, f_theta = f_delta + psi), for B1 and A at z = 0.5 from linear.solve, and from
+the measured f_theta_pi of the runs; ratio minus 1 compared with +2.62 ± 0.12 %. The measured sigma8(z) is reported
+with it; in linear Kaiser theory the amplitude cancels from P2/P0, so it enters only through any non-linear
+correction considered, which will be stated as such.
