@@ -50,5 +50,5 @@ elif kind == "prod":
         m = 1.3 * (5.8 + (0.26 * split / 4 * inj[c] if r in ("B1", "B2") else 0)) * (n / 256) ** 3
         spec.append(prod(j, 16 if n > 256 else 8, m, out, env))
         if n > 256:     # 512^3 B takes ~2 h: hold its place, and start none after 12:30 (results pulled by 15:00)
-            spec[-1].update(block=True, latest="2026-12-18T12:30:00+00:00")
+            spec[-1].update(block=True, latest=os.environ.get("P3_LATEST", "2026-12-18T12:30:00+00:00"))
 print("\n".join(json.dumps(d) for d in spec))
