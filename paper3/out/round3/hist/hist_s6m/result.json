@@ -1,0 +1,1 @@
+{"job": "hist_s6m", "seed": 6, "flipped": true, "extra_scale": 1.1680301461962923, "ic_f": 0.9999768809485721, "momentum_jump": 0.8433419366500972, "max_rel_D_mismatch": 1.5130161392651331e-05, "git": "02c8caa4647f", "threads": 8, "start": "2026-12-18T16:23:20+00:00", "wall_s": 415.0, "peak_rss_gb": 1.941, "status": "done"}

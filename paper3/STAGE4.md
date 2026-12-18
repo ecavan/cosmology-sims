@@ -40,6 +40,51 @@ GATE PASS
   (+0.280 %, both phases +0.278/+0.282 %), so B2's residual is not zero but inside 0.3 %.
 - The 64-job round-3 rerun started automatically on "GATE PASS" (r3watch.sh).
 
+## (a) Round 3: flipped B1 and B2 with the fixed removal, seeds 1-8 (64 jobs, done ~18:00 UTC)
+
+score_production.py unchanged (round3_score_P.py), B from out/round3/flipped, twins/A/C from round 1 (seeds 1-4) and
+round 2 3c (seeds 5-8); full output out/round3/flipped_r3_score.md. Each cell mean ± SE (n 16).
+
+| P1 (fa): P/P_twin (k <= 0.05) / ODE - 1 | z = 2 | z = 1 | z = 0.5 | z = 0 | frozen 1 % | 0.3 % gate |
+|---|---|---|---|---|---|---|
+| B1, round 3 | +0.0003 | +0.0011 | -0.0000 | -0.0015 | **PASS 4/4** | within at every z |
+| B2, round 3 | +0.0003 | +0.0018 | +0.0023 | +0.0027 | **PASS 4/4** | within at every z |
+| B1, round 1 (old removal; STAGE2) | -0.0013 | -0.0127 | -0.0121 | -0.0125 | FAIL 3/4 | |
+| B2, round 1 | -0.0013 | -0.0121 | -0.0099 | -0.0086 | FAIL 1/4 | |
+
+- **P1 for flipped B now passes** (8/8 rows), so round 1's 4 P1 fails were the removal scheme. P1 overall for B
+  (round 1's onset rows unchanged, flipped rows from round 3) has no fail left.
+- Not changed by the fix, as before: P3 f_theta passes (max 0.0023 vs 0.0053 at z = 0.5); P5 misplaced/removed is
+  1.5e-9 ± 0.9e-9 (n 16; the new counter includes empty cells), PASS.
+- **Changed by the fix (reported, no new mark):** P2 flipped B1/A at fixed sigma8 rises from 1.0225 ± 0.0019 (round 1,
+  n 8) to **1.0428 ± 0.0016 (n 16)**; B2/A from 1.098 to 1.1226 ± 0.0022. P2 still FAILs (B1 above A). Flipped RSD
+  (no mark) +0.80 ± 0.13 %.
+
+**X7 (extra): seeds 9-12, same code (n 8; out/round3/x7_score.md).** P1 B1 +0.0003/+0.0011/-0.0000/-0.0016, B2
++0.0003/+0.0018/+0.0023/+0.0027 at z = 2/1/0.5/0: all PASS, all within 0.3 %. P2 B1/A 1.0473 ± 0.0027, B2/A
+1.1278 ± 0.0034. Same as seeds 1-8 within SEs.
+
+## (c) Growth-history test: first runs INVALID (amplitude bug); corrected v2 runs under way
+
+| run | validity: P_hist/P_B - 1 (k <= 0.05) at z = 2 / 1 / 0.5 / 0 | E_B | E_H | q | verdict |
+|---|---|---|---|---|---|
+| (c), seeds 1-4, n 8 | -4.17 / -3.89 / -3.61 / -3.14 % (mark 0.5 %) | +0.0280 ± 0.0020 | -0.0576 ± 0.0005 | -2.13 ± 0.16 | **INVALID** |
+| X2 (extra), seeds 5-8, n 8 | -4.17 / -3.90 / -3.64 / -3.18 % | +0.0298 ± 0.0027 | -0.0567 ± 0.0006 | -2.03 ± 0.22 | **INVALID** |
+| X8 (extra, B2), seeds 1-4, n 8 | -4.20 / -3.94 / -3.68 / -3.20 % | +0.1141 ± 0.0027 | -0.0768 ± 0.0006 | -0.68 ± 0.02 | **INVALID** |
+
+- The registered validity check failed in every run. Cause (found 18:20 UTC, before any rerun): the runs started
+  2.2 % low in delta (round3_hist.py multiplied B's s8 factor by ic_growth(tw)/ic_growth(bg) = 0.978, which the
+  core's own displacement already applies). PREDICTIONS.md records the bug and registers corrected reruns
+  ((c)-v2, X2-v2, X8-v2: same seeds, checks and reading) before they ran; the invalid numbers above are not a reading.
+- With the start low by 4.4 % in power, the q values above mean nothing; they are listed only so the invalid runs are
+  on record. Files: out/round3/c_main.txt, x2_s5-8.txt, x2_n16.txt, x8.txt.
+
+## (b) B1/A at 512^3 (s8): PARTIAL, not a reading yet
+
+3 of 4 realisations done (B1 s2m finishes ~18:45 on 9n2wq). Labelled partial, not scored: R = 1.0461 ± 0.0055 (n 3)
+at 512^3 against 1.0259 ± 0.0035 at 256^3 for the same realisations (paired 512/256 - 1 = +0.020 ± 0.006, n 3).
+out/round3/b_partial.txt.
+
 ## (d) Linear RSD quadrupole prediction (POST HOC: written after the +2.62 % measurement; no runs)
 
 round3_kaiser.py, out/round3/kaiser_posthoc.txt. Kaiser, b = 1, z = 0.5, nu = +0.05 onset, s8:
