@@ -309,3 +309,24 @@ B1's linear dD/dln a jumps at onset (z = 3): theta is continuous but D' = -theta
 only as an impulse, so the history-matched run scales its momenta by f_after/f_before = 0.8433 at a = 0.25, and g(a) is
 built from one-sided derivatives on each side (g = 0.913 just before onset, 0.773 just after, 0.729 today; 1.000 at
 a_init). linear.solve with this g and the impulse reproduces B1's D(a) to 1.5e-5 (the registered check, < 1e-4).
+
+### Round 3 extras (appended 2026-12-18 ~15:55 UTC, before any (a), (b) or (c) result was seen)
+
+Labelled "extra" wherever reported. They run only after the main items (each waits until the main item it follows
+has started, then uses the memory the main items free), are never pooled into the main readings without saying so,
+and each has its reading here. Sized from STAGE3's measured costs (512^3 B1 ~2.2 h and 78 GB, A 0.75 h and 45 GB;
+512^3 flipped B1 ~1.7 h and 75 GB; 256^3 jobs 6-20 min). Whole items are cut if time runs out, never seeds; 512^3 B1
+starts no later than 00:15 UTC and 512^3 flipped B1 no later than 00:45 UTC so results are pushed by 02:45.
+
+- **X1: (b) with seeds 3-4** (B1 and A, nu = +0.05 onset, s8, 512^3, both phases; 8 jobs; after (b)'s last job).
+  Reported as (b) with n 8 (seeds 1-4) beside the main n 4. Reading as (b): R = P_B1/P_A (0.5 < k <= 1, z = 0)
+  against 1.028, no mark.
+- **X2: (c) with seeds 5-8** (hist runs, both phases; plus A and B1 nu = +0.05 s8 at 256^3 for seeds 5-8, which no
+  earlier round ran; 24 jobs; after (c)'s last job). Reported as (c) at n 16 beside the main n 8, with the same
+  validity checks and the same reading (J: mean(q) - 2 SE >= 0.70).
+- **X3: nothing.** (a)'s round-3 rerun already covers flipped seeds 1-8.
+- **X4: 512^3 flipped B1 (fa, split 4) with the fixed removal**, seeds 1-2 x 2 phases (4 jobs; runs only if (a)'s gate
+  passes; after X1). Twins: round 2's 512^3 flipped twins (no exchange, unchanged by the fix). Statistic: the P1
+  deficit (P/P_twin over k <= 0.05 / ODE - 1), mean ± SE (n 4). Reading (Eli): "deficit within 2 SE of zero at
+  512^3"; **(J)** at every z in {2, 1, 0.5, 0}, not only z = 0; the z = 0 value is reported beside it. Compared with
+  round 2's -2.05 % (old removal) at the same realisations.

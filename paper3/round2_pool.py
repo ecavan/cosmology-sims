@@ -6,7 +6,7 @@ deadline and a free-disk floor. No rm, no mv.
 
 SPEC: one JSON object per line, in priority order: {"job", "cmd": [argv], "done": path, "threads", "mem_gb"} and
 optional "block" (when it does not fit, its cores and memory are held back from later jobs) and "latest" (ISO time
-after which it is not started).
+after which it is not started) and "after" (a job name whose claim must exist first: priority across pools).
 A job is skipped when `done` exists. A job starts only when its threads fit the free cores and its mem_gb fits the
 memory budget (mem_frac x MemTotal, minus the mem_gb of running jobs and of --external jobs still alive).
 --external PID:MEM_GB:THREADS (repeatable) counts a job started outside this pool (e.g. by an earlier pool) until
@@ -136,6 +136,8 @@ def main():
                 say(f"LATEST {j['latest']} passed: not starting {j['job']}")
                 todo.remove(j)
                 continue
+            if j.get("after") and not (a.claims and os.path.exists(os.path.join(a.claims, j["after"]))):
+                continue                         # waits until that (higher-priority) job has been started somewhere
             fits = j["threads"] <= cores and j["mem_gb"] <= mem
             if not fits and j.get("block"):
                 if mem_total - big >= j["mem_gb"]:     # it fits once the small jobs end: hold its place
