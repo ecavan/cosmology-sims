@@ -1,0 +1,1 @@
+{"job": "twin_s1m", "production_job": "twin_onset_fa_s1m", "split": null, "extra_scale": 1.0, "threads": 7, "git": "db7b88faa9a7", "paper3_head": "8debdce4d883", "host": "Elijahs-MacBook-Pro-2.local", "platform": "darwin", "start": "2026-12-18T03:22:33+00:00", "wall_s": 357.5, "peak_rss_gb": 2.01, "stats": {}, "status": "done"}

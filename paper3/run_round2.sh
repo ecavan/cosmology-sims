@@ -16,7 +16,7 @@
 # No rm, no mv. Snapshots never enter git (results are small json/npz/log files only).
 set -euo pipefail
 
-SPLIT=${SPLIT:-16}
+SPLIT=${SPLIT:-4}                                        # S* = 4: converged 4->16->64 (STAGE3 step 1, n 8; REPORT_ROUND2_PREP.md)
 THREADS=${THREADS:-8}
 REPO=$(cd "$(dirname "$0")/.." && pwd)
 PY=${PY:-$HOME/venv-p3/bin/python}
