@@ -310,7 +310,7 @@ only as an impulse, so the history-matched run scales its momenta by f_after/f_b
 built from one-sided derivatives on each side (g = 0.913 just before onset, 0.773 just after, 0.729 today; 1.000 at
 a_init). linear.solve with this g and the impulse reproduces B1's D(a) to 1.5e-5 (the registered check, < 1e-4).
 
-### Round 3 extras (appended 2026-12-18 ~15:55 UTC, before any (a), (b) or (c) result was seen)
+### Round 3 extras (appended 2026-12-18 15:46 UTC, before any (a), (b) or (c) result was seen)
 
 Labelled "extra" wherever reported. They run only after the main items (each waits until the main item it follows
 has started, then uses the memory the main items free), are never pooled into the main readings without saying so,
