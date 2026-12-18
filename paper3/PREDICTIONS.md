@@ -350,3 +350,13 @@ cut if time runs out, never seeds. Priority: X5, X6, X8, X7.
 - **X7: round-3 flipped B1 and B2 (fa and s8) at seeds 9-12**, both phases, fixed removal, with the twin, A fa and A
   s8 for those seeds (56 jobs, 256^3). P1 for B rescored under the frozen 1 % mark and reported against the 0.3 %
   gate; P2 (B1/A, B2/A) reported. Beside seeds 1-8, never pooled into the round-3 reading.
+
+#### (c) amplitude bug and corrected rerun (appended 2026-12-18 18:22 UTC, after the first (c), X2 and X8 runs failed the registered validity check)
+
+The first history-matched runs (c, X2, X8) fail the registered validity check: P_hist/P_B over k <= 0.05 is 4.2 %
+low at z = 2 (-3.1 % at z = 0), against the 0.5 % mark. Cause, found before any rerun: round3_hist.py started the runs
+at B's initial delta x ic_growth(tw)/ic_growth(bg) = 0.978 (2.2 % low in delta), because the core's own initial
+displacement already contains ic_growth(bg). Those runs are reported as INVALID, with their numbers. Corrected (extra =
+B's s8 extra_scale, the design as registered), the runs are repeated as **(c)-v2, X2-v2 and X8-v2** (job names
+histv2_*, histB2v2_*; same seeds, statistic, validity checks and reading). X5 (512^3) had not started and runs with the
+corrected code. No reading or mark is changed.

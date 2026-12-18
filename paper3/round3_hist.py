@@ -49,9 +49,12 @@ def background(reading="B1"):
     zs = 1 / np.exp(x) - 1
     gfun = lambda aa: np.interp(np.log(np.clip(aa, np.exp(x[0]), 1.0)), x, g)
     bgh = dataclasses.replace(tw, g=gfun)
-    # B1 s8's initial delta: twin delta0 x ic_growth(tw)/ic_growth(bg) x extra_B1; sim.run gives the hist run
-    # twin delta0 x ic_growth(tw)/ic_growth(bgh) x extra, and ic_growth(bgh) = ic_growth(tw) (g set to 1 there).
-    extra = float(sim.ic_growth(tw) / sim.ic_growth(bg) * kw["extra_scale"])
+    # B's s8 initial delta. sim.run sets _delta0 = delta0 x ic_growth(tw)/ic_growth(bg) x extra and the core displaces
+    # with its own D(a_init)/D(1) = ic_growth(bg), so B's start is delta0 x ic_growth(tw) x extra_B; the hist run's is
+    # delta0 x ic_growth(tw) x extra (ic_growth(bgh) = ic_growth(tw)). Hence extra = extra_B. (Before 18:20 UTC on
+    # 2026-12-18 this was extra_B x ic_growth(tw)/ic_growth(bg), 2.2 % too low in delta: the registered validity
+    # check caught it; those runs are reported as invalid.)
+    extra = float(kw["extra_scale"])
     ic_f = float(fd[0])
     # linear check with the jump: solve to a_on, scale theta by `jump`, continue (C has no psi term)
     lo = L.solve(bgh, "C", [3.0], start=(sim.A_INIT, ic_f))
