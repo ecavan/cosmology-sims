@@ -24,6 +24,14 @@ def now():
     return dt.datetime.now(dt.timezone.utc)
 
 
+def alive(pid):
+    """True while pid runs; a zombie (its parent pool was stopped, nobody reaps it) counts as ended"""
+    try:
+        return open(f"/proc/{pid}/stat").read().rsplit(")", 1)[1].split()[0] != "Z"
+    except OSError:
+        return False
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("spec")
@@ -59,7 +67,7 @@ def main():
             elif shutil.disk_usage(a.disk).free / 2**30 < a.min_free_gb:
                 say(f"DISK: free < {a.min_free_gb} GB on {a.disk}; not starting {len(todo)} job(s)")
                 stopped, todo = True, []
-        ext = [e for e in ext if os.path.exists(f"/proc/{e[0]}") or say(f"external {e[0]} ended")]
+        ext = [e for e in ext if alive(e[0]) or say(f"external {e[0]} ended")]
         cores = a.cores - sum(j["threads"] for _, j, _ in running.values()) - sum(e[2] for e in ext)
         mem = mem_total - sum(j["mem_gb"] for _, j, _ in running.values()) - sum(e[1] for e in ext)
         for j in list(todo):
