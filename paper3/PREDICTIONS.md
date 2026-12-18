@@ -376,7 +376,7 @@ no later than 00:15 UTC, 512^3 A no later than 01:15, 256^3 jobs no later than 0
   phases; 168 jobs). As X7: P1 for B against the frozen 1 % mark and the 0.3 % gate, P2 reported; beside seeds 1-12,
   never pooled into the round-3 reading.
 
-### Round 3 extras (4) (appended 2026-12-18 23:52 UTC; no data exist for any of them)
+### Round 3 extras (4) (appended 2026-12-18 23:50 UTC; no data exist for any of them)
 
 Labelled "extra", 256^3 only (512^3 B can no longer start and finish by the limits: X9 holds every 512^3 lane until
 ~01:50), production settings, split 4, both phases; last start 01:50 UTC. Never pooled into a main reading without
