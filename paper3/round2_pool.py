@@ -37,7 +37,7 @@ def alive(pid):
 def pod_load(known):
     """(threads, GB) held by every live split_conv.py/production.py job on this pod, whichever pool started it:
     threads from its --threads, memory = the spec estimate for that job name (known) or 1.3 x its current RSS."""
-    th = gb = 0.0
+    th = gb = big = 0.0
     for d in os.listdir("/proc"):
         if not d.isdigit() or not alive(d):
             continue
@@ -48,10 +48,12 @@ def pod_load(known):
             job = a[a.index("job") + 1]
             th += int(a[a.index("--threads") + 1]) if "--threads" in a else 8
             rss = int(next(l for l in open(f"/proc/{d}/status") if l.startswith("VmRSS")).split()[1]) / 2**20
-            gb += known.get(job, 1.3 * rss)
+            m = known[job]["mem_gb"] if job in known else 1.3 * rss
+            gb += m
+            big += m if known.get(job, {}).get("block") else 0
         except (OSError, ValueError, StopIteration, IndexError):
             pass
-    return th, gb
+    return th, gb, big
 
 
 def claim(d, job):
@@ -95,7 +97,7 @@ def main():
     todo = [json.loads(x) for x in open(a.spec) if x.strip()]
     mem_total = a.mem_frac * int(next(l for l in open("/proc/meminfo") if l.startswith("MemTotal")).split()[1]) / 2**20
     ext = [(int(p), float(m), int(t)) for p, m, t in (e.split(":") for e in a.external)]
-    known = {d["job"]: d["mem_gb"] for f in a.known + [a.spec] for d in map(json.loads, filter(str.strip, open(f)))}
+    known = {d["job"]: d for f in a.known + [a.spec] for d in map(json.loads, filter(str.strip, open(f)))}
 
     def say(m):
         with open(a.log, "a") as f:
@@ -119,9 +121,10 @@ def main():
                 stopped, todo = True, []
         ext = [e for e in ext if alive(e[0]) or say(f"external {e[0]} ended")]
         if a.pod_wide:
-            th, gb = pod_load(known)
+            th, gb, big = pod_load(known)
             cores, mem = a.cores - th, mem_total - gb
         else:
+            big = sum(r["mem_gb"] for _, r, _ in running.values() if r.get("block"))
             cores = a.cores - sum(j["threads"] for _, j, _ in running.values()) - sum(e[2] for e in ext)
             mem = mem_total - sum(j["mem_gb"] for _, j, _ in running.values()) - sum(e[1] for e in ext)
         for j in list(todo):
@@ -134,8 +137,9 @@ def main():
                 todo.remove(j)
                 continue
             fits = j["threads"] <= cores and j["mem_gb"] <= mem
-            if not fits and j.get("block"):      # reserve for it: later (smaller) jobs may not take its place
-                cores, mem = cores - j["threads"], mem - j["mem_gb"]
+            if not fits and j.get("block"):
+                if mem_total - big >= j["mem_gb"]:     # it fits once the small jobs end: hold its place
+                    cores, mem = cores - j["threads"], mem - j["mem_gb"]
                 continue
             if fits and not running_elsewhere(j["job"]):
                 if a.claims and not claim(a.claims, j["job"]):
