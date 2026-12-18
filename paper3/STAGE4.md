@@ -42,3 +42,7 @@ round3_kaiser.py, out/round3/kaiser_posthoc.txt. Kaiser, b = 1, z = 0.5, nu = +0
 3. Several pools share each pod (b, c, a-gate, a-rerun), each counting every job process on the pod against the
    163 GB budget; two pools can start jobs in the same 15 s poll, so the budget can be exceeded by one small job
    (<= 12.7 GB estimate) for a while.
+4. **A fourth pod lent from paper 2:** 9n2wq from 16:26 UTC, after paper 2's AsGRD item ended; paper 2's setting-A X3
+   (8 lanes, <= 40 threads, ~50 GB) keeps running there and was not touched. My pool there is not pod-wide (it cannot
+   see paper 2's processes): own budget 110 GB and 40 threads, shared claims, taking 512^3 jobs only: (b)'s last B1
+   (s2m, started 16:26) first, then X1.
