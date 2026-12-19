@@ -60,3 +60,7 @@ reading is at spacing 0.5 only.
    the merge adds mode 3 only and its existing exchange tests pass.
 4. Item 3 is queued on all five pods (22:15 UTC) and starts only after the last job of each item-2 list (B1, B2, A,
    B1p at seeds 400m) has started (pool "after" with several claims; round2_pool.py change), so item 2 keeps priority.
+5. From 22:18 UTC item 2's and B1p's remaining jobs run at 4 threads instead of 8 (their pool controllers were stopped
+   and restarted on 4-thread copies of the same job lists and claims; running jobs were not touched). Jobs are mostly
+   serial (load ~2.7 per 8-thread job) and memory, not threads, then limits the lanes (~14-16 per pod instead of 10).
+   Thread count changes floating-point summation order, not the physics; done jobs are not rerun.
