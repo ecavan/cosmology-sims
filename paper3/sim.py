@@ -62,8 +62,8 @@ def run(bg, reading, twin, *, n=128, box=1000.0, seed=1, steps=200, z_out=(0.0,)
     pm = g.pm
     if ic_f is not None and not mode_twin:   # initial growth rate the core's g = 1 table does not give (C runs)
         pm.scale_momenta(ic_f / pm.growth(A_INIT)[1])
-    if reading in ("B1", "B2") and not mode_twin:
-        pm.set_exchange(1 if reading == "B1" else 2, _sc(bg.m), **(exchange_kw or {}))
+    if reading in ("B1", "B2", "B1p") and not mode_twin:   # B1p: PREDICTIONS_B1PRIME.md
+        pm.set_exchange({"B1": 1, "B2": 2, "B1p": 3}[reading], _sc(bg.m), **(exchange_kw or {}))
     if massless_target is not None:
         pm.set_exchange(1, _sc(massless_target), massless=True)
     out = {"spectra": {}, "stats": {}}

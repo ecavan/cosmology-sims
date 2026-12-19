@@ -282,13 +282,13 @@ impl PyPm {
         Ok(PyPm { inner, fofr: None, ndgp: None, hook_state: None })
     }
     /// Paper 3, reading B: uniform exchange (gravity::pm::Exchange). mode 1 = B1 (created with the local flow),
-    /// 2 = B2 (created at rest); target(a) = a^3 rho_m(a) / rho_m0 (usually the background's m(a)); massless: injected
+    /// 2 = B2 (created at rest), 3 = B1p (created mass given to existing particles, uniform per volume); target(a) = a^3 rho_m(a) / rho_m0 (usually the background's m(a)); massless: injected
     /// particles weigh nothing (test). Call before the first step.
     /// flow_mesh (B1 flow-momentum mesh, 0 = force mesh) and split (created particles per unit weight) are diagnostics.
     #[pyo3(signature = (mode, target, massless=false, flow_mesh=0, split=1))]
     fn set_exchange(&mut self, py: Python<'_>, mode: u8, target: Py<PyAny>, massless: bool, flow_mesh: usize, split: usize) -> PyResult<()> {
-        if !(mode == 1 || mode == 2) {
-            return Err(PyValueError::new_err("mode is 1 (B1) or 2 (B2)"));
+        if !(1..=3).contains(&mode) {
+            return Err(PyValueError::new_err("mode is 1 (B1), 2 (B2) or 3 (B1p)"));
         }
         if self.inner.cola.is_some() {
             return Err(PyValueError::new_err("exchange is for plain PM"));
