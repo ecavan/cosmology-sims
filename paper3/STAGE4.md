@@ -1,9 +1,35 @@
 # Paper 3, Stage 4: round 3 (2026-12-18 evening queue), scored against PREDICTIONS.md "Round 3"
 
-In progress; filled in stages. Rounds 1-2 (STAGE2.md, STAGE3.md) are not changed. Pods lch8n, 6qj8w, 7p2k6 (from
+Final, 2026-12-19 ~02:35 UTC. Rounds 1-2 (STAGE2.md, STAGE3.md) are not changed. Pods lch8n, 6qj8w, 7p2k6 (from
 15:28 UTC); no job starts after 02:00 UTC; everything pushed by 02:45 UTC. Predictions: a27fd0c (+ (c) clarification
 f378900/6fef6cc), pushed before any round-3 run. Budgets: 1.3 x STAGE3's measured peaks; jobs shared across pods
 through claim files (~/p3/r3/claims).
+
+## Readings (PREDICTIONS.md "Round 3" and extras (1)-(4); all registered before their data)
+
+| item | reading / rule | value | n | verdict |
+|---|---|---|---|---|
+| (a) unit test | removed field's fundamental mode < 2 % of its mean, misplaced 0 | 4/4 Rust tests pass | - | PASS |
+| (a) no-change check | A, twin, creation-only B1 bitwise equal to round 1 | 3/3 bitwise | - | PASS |
+| (a) gate | flipped B1 and B2 within 0.3 % of the ODE at every z (k <= 0.05) | max \|dev\| 0.28 % (B2, z = 0) | 2 each | **PASS** |
+| (a) round 3: P1, flipped B (frozen 1 %) | | B1 max \|dev\| 0.15 %, B2 0.27 % | 16 | **PASS 8/8** (round 1: 4 fails) |
+| (a) P2 flipped B1/A (frozen 0.93-0.99) | | 1.0428 ± 0.0016 | 16 | FAIL (round 1: 1.0225) |
+| (b) B1/A at 512^3, nu = +0.05, s8 (no mark) | against 1.028 (256^3) | 1.0449 ± 0.0041; paired 512/256 +1.88 ± 0.41 % | 4 | B1's excess grows with resolution |
+| (c) growth history | validity: P_hist/P_B within 0.5 % (k <= 0.05) at every z | first runs: -4.2 to -3.1 % (amplitude bug); v2: +0.70 % (z = 0.5), +1.17 % (z = 0) | 8 | **INVALID** (no reading) |
+| (d) Kaiser (post hoc, no runs) | | linear +4.86 %, with measured f +4.42 ± 0.02 % vs measured +2.62 ± 0.12 % | 8 | - |
+| X1 | (b) at n 8 | 1.0417 ± 0.0028; paired +1.33 ± 0.37 % | 8 | grows with resolution |
+| X2 / X2-v2 | (c) at n 16 | INVALID / INVALID (+1.15 % at z = 0) | 16 | **INVALID** |
+| X4 / X6 | 512^3 flipped B1 deficit within 2 SE of zero at every z (J) | -0.15 ± 0.01 % (z = 0), +0.12 % (z = 1) | 4 / 8 | **FAIL** (residual tiny but resolved; old removal -2.05 %) |
+| X5 | (c) at 512^3 | validity +0.95 % at z = 0 | 4 | **INVALID** |
+| X7, X11, X15 | P1 flipped B, seeds 9-40 | identical to seeds 1-8 (max 0.27 %) | 8, 24, 32 | PASS (all z) |
+| X8 / X8-v2 | (c) for B2 | INVALID / INVALID | 8 | **INVALID** |
+| X9 | (b) seeds 5-6 at 512^3 | 1.0368 ± 0.0043; paired +0.23 ± 0.36 % | 4 | no change at 512^3 for these seeds |
+| (b) + X1 + X9 | all 512^3 B1/A, seeds 1-6 | **1.0400 ± 0.0023** vs 1.0301 ± 0.0018 at 256^3; paired **+0.96 ± 0.31 %** | 12 | grows with resolution (3.1 SE), by less than n 4 suggested |
+| X13 | 256^3 R; P3 RSD (frozen +4 to +6 %) | 1.0312 ± 0.0011; +2.66 ± 0.06 % | 48 | RSD **FAIL** |
+| X14 | P2 B2 below B1 | B2/A 1.1189 ± 0.0016 > B1/A 1.0312 | 48 | **FAIL** |
+
+**Cuts:** none of the registered items. Not registered (with reasons in PREDICTIONS): B2/A at 512^3 (capacity), a
+2x finer PM mesh at 256^3 (needs a code change).
 
 ## (a) Pm::remove fix: code and unit test (done 15:42 UTC)
 
@@ -90,8 +116,9 @@ round3_score_b.py, out/round3/b_main.txt. R = P_B1/P_A, mode-weighted over 0.5 <
 | 256^3, seeds 1-4 (STAGE3 reference) | 1.028 ± 0.002 | 8 |
 | 512^3 / 256^3 - 1, paired | +0.0188 ± 0.0041 | 4 |
 
-- **B1's excess over A grows at higher resolution**, from +2.6 % to +4.5 % (per realisation +1.4 to +3.0 %): the P2
-  "B1 above A" result is not a resolution artefact, and its size is not converged at 256^3.
+- At n 4, B1's excess over A grows at higher resolution, from +2.6 % to +4.5 % (per realisation +1.4 to +3.0 %).
+  With X1 and X9 (n 12, below) the growth is +0.96 ± 0.31 %: still there, smaller. "B1 above A" is not a resolution
+  artefact; its size is not converged at 256^3.
 
 ## (c)-v2, X2-v2, X8-v2: growth-history test, corrected runs (done ~19:30 UTC)
 
@@ -148,7 +175,12 @@ growth history gives about 5 % of B1's (larger) excess.
 +0.0003/+0.0018/+0.0023/+0.0027 at z = 2/1/0.5/0: all PASS and within 0.3 %, identical to seeds 1-12. P2 flipped B1/A
 1.0460 ± 0.0018, B2/A 1.1283 ± 0.0024 (n 24).
 
-**X9 ((b) seeds 5-6 at 512^3): running.** A done (4/4); B1 s5p ends ~00:12, s5m/s6p/s6m ~01:45-01:52 UTC.
+**X9: (b) with seeds 5-6 (n 4; out/round3/x9_s5-6.txt, x9_n8.txt, x9_n12.txt).** B1 walls 8403-8793 s (77.6 GB
+estimate held). R at 512^3 = 1.0368 ± 0.0043 against 1.0344 ± 0.0029 at 256^3 for the same realisations; paired
++0.23 ± 0.36 % (n 4): no resolution change for these seeds. Seeds 1-2 + 5-6 (n 8): 1.0408 ± 0.0032, paired
++1.06 ± 0.40 %. **All 512^3 realisations (seeds 1-6, n 12): R = 1.0400 ± 0.0023 against 1.0301 ± 0.0018 at 256^3;
+paired +0.96 ± 0.31 %.** The excess still grows with resolution (3.1 SE), but by about 1 %, not the +1.9 % of the
+main n 4: seed-to-seed scatter of the change is large (per seed pair +1.9, +0.8, +0.2 %).
 
 ## Extras X13-X15 (256^3; done ~01:40 UTC)
 
@@ -202,3 +234,20 @@ round3_kaiser.py, out/round3/kaiser_posthoc.txt. Kaiser, b = 1, z = 0.5, nu = +0
 7. 9n2wq at 00:23 UTC (paper 2's X6 had ended at 00:06): my capped pool controller there (105 GB / 40 threads) was
    stopped and replaced by a pod-wide one (163 GB / 80 threads) on the same X13-X15 list and claims; its five running
    children kept running (rc 0).
+
+## Open questions for Eli
+
+1. **Pm::remove is fixed (commit 3a56623 on paper3-stage0; main untouched).** P1 for flipped B now passes everywhere; a ~0.1-0.15 %
+   mesh-independent residual from the linear ODE remains (X4/X6 "within 2 SE of zero" fails because the SE is
+   ~0.01 %). Accept 0.3 % as the accuracy statement, or chase the residual?
+2. **P2 is resolution-dependent:** B1/A is 1.031 ± 0.001 at 256^3 (n 48) and 1.040 ± 0.002 at 512^3 (n 12; paired
+   +0.96 ± 0.31 %). The paper
+   needs a converged value (1024^3, or a 512^3 box study) or a stated resolution caveat. And should B1's definition
+   (uniform-position creation) stay?
+3. **Growth-history test is invalid as designed:** B's own run sits ~1.2 % below its linear ODE at z = 0 at fixed
+   sigma8, so the registered 0.5 % match to B cannot be met by a history-matched run that follows linear theory.
+   Post hoc only, the matched history gives ~26 % (256^3) and ~5 % (512^3) of B1's excess. Re-register against B's
+   linear theory instead?
+4. **P3 RSD:** +2.66 ± 0.06 % (n 48) against the frozen linear-theory mark of +4 to +6 %; post hoc Kaiser gives +4.4
+   to +4.9 %, so the shortfall is non-linear. Present as a fail with that explanation?
+5. **B2 lies above B1** (B2/A 1.12 at s8, n 48), against the frozen expectation that B2 lies below B1.
