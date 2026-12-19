@@ -523,7 +523,7 @@ pub struct Exchange {
 
 impl Exchange {
     pub fn new(mode: u8, target: Box<dyn Fn(f64) -> f64 + Send + Sync>, a_init: f64, n0: usize, massless: bool) -> Self {
-        assert!(mode == 1 || mode == 2, "mode 1 (B1) or 2 (B2)");
+        assert!((1..=3).contains(&mode), "mode 1 (B1), 2 (B2) or 3 (B1p)");
         let m_init = target(a_init);
         Exchange { mode, target, m_init, n0, massless, seq: 0, intended: n0 as f64, injected: 0, misplaced: 0.0, flow_nm: 0, split: 1 }
     }
@@ -570,7 +570,9 @@ impl Pm {
             }
             let cur: f64 = self.w.iter().map(|&v| v as f64).sum();
             let dw = goal - cur;
-            if dw > tol {
+            if dw > tol && ex.mode == 3 {
+                self.grow(&mut ex, dw);
+            } else if dw > tol {
                 let k = (dw * ex.split as f64).ceil();
                 self.inject(&mut ex, dw, dw / k);
             } else if dw < -tol {
@@ -639,18 +641,7 @@ impl Pm {
     /// 69-82 % of a step was then uniform per volume, the rest proportional to weight. An NGP version, the first one,
     /// failed S2: at linear amplitude cells hold 0, 1 or 2 particles and per-cell removal followed the discreteness.)
     fn remove(&mut self, ex: &mut Exchange, dw: f64) {
-        let nm = self.nm;
-        let mut rho = vec![0.0f64; nm * nm * nm];
-        let w = &self.w;
-        deposit_with(&self.x, self.boxl, nm, 3, |ip, c, wt| rho[c] += wt * w[ip] as f64);
-        let r = dw / (nm * nm * nm) as f64;
-        let empty = rho.iter().filter(|&&v| v <= 0.0).count() as f64;
-        let mut frac = vec![0.0f64; self.particles()];
-        deposit_with(&self.x, self.boxl, nm, 3, |ip, c, wt| {
-            if rho[c] > 0.0 {
-                frac[ip] += wt * r / rho[c];
-            }
-        });
+        let (frac, empty, r) = self.per_volume_fraction(dw);
         let (mut removed, mut capped) = (0.0, 0.0);
         for (wi, &frac) in self.w.iter_mut().zip(&frac) {
             let old = *wi as f64;
@@ -668,6 +659,45 @@ impl Pm {
             *wi = (*wi as f64 * s) as f32;
         }
         ex.misplaced += (capped + empty * r).min(dw) * ex.m_init / ex.n0 as f64;
+    }
+
+    /// Fraction of its weight particle i must gain (or lose) so that every non-empty mesh cell c changes by
+    /// r = dw / nm^3 of the weight TSC attributes to it: r sum_c W_c(x_i) / rho_c. Returns (fractions, empty cells, r).
+    fn per_volume_fraction(&self, dw: f64) -> (Vec<f64>, f64, f64) {
+        let nm = self.nm;
+        let mut rho = vec![0.0f64; nm * nm * nm];
+        let w = &self.w;
+        deposit_with(&self.x, self.boxl, nm, 3, |ip, c, wt| rho[c] += wt * w[ip] as f64);
+        let r = dw / (nm * nm * nm) as f64;
+        let empty = rho.iter().filter(|&&v| v <= 0.0).count() as f64;
+        let mut frac = vec![0.0f64; self.particles()];
+        deposit_with(&self.x, self.boxl, nm, 3, |ip, c, wt| {
+            if rho[c] > 0.0 {
+                frac[ip] += wt * r / rho[c];
+            }
+        });
+        (frac, empty, r)
+    }
+
+    /// B1p (mode 3, paper 3 PREDICTIONS_B1PRIME.md): add weight `dw` to the existing particles, uniformly per volume
+    /// (the removal kernel with the sign reversed); particle number and momenta are unchanged. The share of empty cells
+    /// cannot be placed locally: it goes to all particles in proportion to weight and is summed in `misplaced`.
+    fn grow(&mut self, ex: &mut Exchange, dw: f64) {
+        let (frac, _, _) = self.per_volume_fraction(dw);
+        let mut placed = 0.0;
+        for (wi, &frac) in self.w.iter_mut().zip(&frac) {
+            let old = *wi as f64;
+            placed += old * frac;
+            *wi = (old * (1.0 + frac)) as f32;
+        }
+        let residual = dw - placed;
+        let tot: f64 = self.w.iter().map(|&v| v as f64).sum();
+        let goal = ex.n0 as f64 * (ex.target)(self.a) / ex.m_init;
+        let s = goal / tot;
+        for wi in self.w.iter_mut() {
+            *wi = (*wi as f64 * s) as f32;
+        }
+        ex.misplaced += residual.max(0.0) * ex.m_init / ex.n0 as f64;
     }
 }
 

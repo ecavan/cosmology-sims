@@ -151,3 +151,89 @@ fn removal_uniform_per_volume_clustered() {
     }
     assert!(worst < 0.02, "removed field's fundamental mode / mean = {worst}");
 }
+
+/// Paper 3 B1p (PREDICTIONS_B1PRIME.md U1): mode 3 gives the created mass to existing particles, uniformly per volume.
+/// Clustered box with no empty cell, target +5 %: particle count and momenta unchanged, total weight on the schedule,
+/// nothing misplaced, and the added mass field has no large-scale structure (fundamental mode < 2 % of its mean).
+#[test]
+fn growth_uniform_per_volume_clustered() {
+    let (np, nm, boxl) = (16usize, 16usize, 32.0);
+    let n = np * np * np;
+    let mut s = 3u64;
+    let gauss = |s: &mut u64| (-2.0 * lcg(s).max(1e-300).ln()).sqrt() * (2.0 * std::f64::consts::PI * lcg(s)).cos();
+    let centres: Vec<[f64; 3]> = (0..3).map(|_| [lcg(&mut s) * boxl, lcg(&mut s) * boxl, lcg(&mut s) * boxl]).collect();
+    let mut x = Vec::with_capacity(3 * n);
+    for i in 0..n {
+        for j in 0..3 {
+            let v = if i < n / 2 { lcg(&mut s) * boxl } else { centres[i % 3][j] + 1.5 * gauss(&mut s) };
+            x.push(v.rem_euclid(boxl) as f32);
+        }
+    }
+    let mut pm = pm_at(np, nm, boxl, x);
+    for (i, v) in pm.p.iter_mut().enumerate() {
+        *v = (i % 7) as f32 - 3.0;
+    }
+    let p0 = pm.p.clone();
+    let before = pm.deposit(nm, 3);
+    assert!(before.iter().all(|&v| v > 0.0), "test needs no empty cell");
+    pm.a = 0.5;
+    pm.set_exchange(Exchange::new(3, Box::new(|a: f64| if a < 0.75 { 1.0 } else { 1.05 }), 0.5, n, false));
+    pm.a = 1.0;
+    pm.exchange_step();
+    assert_eq!(pm.particles(), n, "B1p must not create particles");
+    assert_eq!(pm.p, p0, "B1p must not change momenta");
+    let tot: f64 = pm.w.iter().map(|&v| v as f64).sum();
+    assert!((tot - 1.05 * n as f64).abs() < 1e-8 * n as f64, "total weight {tot}");
+    assert_eq!(pm.exchange.as_ref().unwrap().misplaced, 0.0);
+    // deposit() divides by the mean weight; undo that so the difference is the added mass (before: all weights 1)
+    let after: Vec<f64> = pm.deposit(nm, 3).iter().map(|v| v * tot / n as f64).collect();
+    let d: Vec<f64> = before.iter().zip(&after).map(|(b, a)| a - b).collect();
+    let mean: f64 = d.iter().sum::<f64>();
+    assert!(mean > 0.0, "added mass {mean}");
+    let mut worst = 0.0f64;
+    for axis in 0..3 {
+        let (mut re, mut im) = (0.0, 0.0);
+        for (c, v) in d.iter().enumerate() {
+            let idx = [c / (nm * nm), (c / nm) % nm, c % nm][axis];
+            let ph = 2.0 * std::f64::consts::PI * idx as f64 / nm as f64;
+            re += v * ph.cos();
+            im += v * ph.sin();
+        }
+        worst = worst.max((re * re + im * im).sqrt() / mean);
+    }
+    assert!(worst < 0.02, "added field's fundamental mode / mean = {worst}");
+}
+
+/// PREDICTIONS_B1PRIME.md U2: with empty cells, their share r cannot be placed locally; it goes to all particles in
+/// proportion to weight (total still on the schedule) and is counted: misplaced = empty x r x m_init / N0.
+#[test]
+fn growth_empty_cells_counted() {
+    let (np, nm, boxl) = (4usize, 8usize, 16.0);
+    let n = np * np * np;
+    let mut s = 11u64;
+    let mut x = Vec::new();
+    for i in 0..n {
+        if i < n - 4 {
+            for _ in 0..3 {
+                x.push((0.5 + 2.0 * lcg(&mut s)) as f32);
+            }
+        } else {
+            let c = [[10.0, 10.0, 10.0], [10.0, 2.0, 10.0], [2.0, 10.0, 10.0], [10.0, 10.0, 2.0]][i - (n - 4)];
+            x.extend(c.iter().map(|&v| v as f32));
+        }
+    }
+    let mut pm = pm_at(np, nm, boxl, x);
+    let empty = pm.deposit(nm, 3).iter().filter(|&&v| v <= 0.0).count() as f64;
+    assert!(empty > 0.0, "test needs empty cells");
+    pm.a = 0.5;
+    pm.set_exchange(Exchange::new(3, Box::new(|a: f64| if a < 0.75 { 1.0 } else { 1.5 }), 0.5, n, false));
+    pm.a = 1.0;
+    pm.exchange_step();
+    assert_eq!(pm.particles(), n);
+    let tot: f64 = pm.w.iter().map(|&v| v as f64).sum();
+    let goal = 1.5 * n as f64;
+    assert!((tot - goal).abs() < 1e-6 * goal, "total weight {tot} vs goal {goal}");
+    let want = empty * (0.5 * n as f64 / (nm * nm * nm) as f64) / n as f64;   // m_init = 1
+    let mis = pm.exchange.as_ref().unwrap().misplaced;
+    assert!((mis - want).abs() < 1e-9 * want, "misplaced {mis} vs empty x r / N0 = {want}");
+}

@@ -110,7 +110,7 @@ def setup(job):
     if r in ("B1", "B2"):
         kw["exchange_kw"] = dict(split=SPLIT)
     if norm == "s8":
-        kw["extra_scale"] = s8_scale(bg, r, tw, kw["base"])
+        kw["extra_scale"] = s8_scale(bg, "B1" if r == "B1p" else r, tw, kw["base"])   # B1p: B1's linear theory
     return bg, tw, dict(kw, reading=r), bg.om0
 
 
@@ -172,7 +172,7 @@ def run_job(job, threads):
         if tag == "0.0000":
             res["halo_mass"], res["halo_members"] = halo_masses(pm, box, n, om0)
             if seed == 1 and not flip:
-                snap_save(job, "z0", pm, mom=VEL_SNAP, w=r in ("B1", "B2"))
+                snap_save(job, "z0", pm, mom=VEL_SNAP, w=r in ("B1", "B2", "B1p"))
     d = OUT / job
     d.mkdir(parents=True, exist_ok=True)
     np.savez(d / "result.npz", **res)
