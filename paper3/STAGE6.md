@@ -33,3 +33,23 @@ round5_score_m.py; out/round5/item2.txt. 256^3, nu = +0.05 onset, seeds 5-8 x 2 
 ```
 - The offset grows from ~-0.2 % at the fundamental to ~-1 % at k = 0.05-0.09, i.e. it is scale-dependent and largest
   in the upper part of the P1 band.
+
+## Item 3: box at fixed mesh spacing (256^3 in a 256 Mpc/h box, s8, seeds 101-148 x 2 phases; done 16:54 UTC)
+
+round5_score_box.py; out/round5/item3.txt. 192 runs, all rc 0. R = P_B1/P_A over 0.5 < k <= 1 at z = 0.
+
+| configuration | mesh spacing | R = B1/A | n |
+|---|---|---|---|
+| 256^3 in 512 Mpc/h (STAGE4 X13) | 2 Mpc/h | 1.0312 ± 0.0011 | 48 |
+| 512^3 in 256 Mpc/h (STAGE5 item 2) | 0.5 Mpc/h | 1.0375 ± 0.0071 | 8 |
+| **256^3 in 256 Mpc/h (item 3)** | 1 Mpc/h | **1.0401 ± 0.0020** | 96 |
+| 512^3 in 512 Mpc/h, seeds 1-6 (R_ref) | 1 Mpc/h | 1.0400 ± 0.0023 | 12 |
+
+- R/R_ref - 1 = **+0.01 ± 0.30 %**; |.| + 2 SE = 0.60 % <= 1.0 %: **"box-converged at 1 %"**. At the same mesh spacing
+  (1 Mpc/h) the 256 and 512 Mpc/h boxes give the same B1/A; what moved B1/A from 1.031 to 1.040 between 256^3 and
+  512^3 in the 512 box is the mesh spacing, not the box. Round 4's "not converged" at 0.5 % stands, not rescored.
+
+## Item 1 (partial, no reading): B2/A at 512^3, wave 1 (s1p, s1m)
+
+out/round5/item1_partial.txt. Walls 6351 and 6311 s, peak 77.6 GB. B2/A 1.1451 and 1.1452; B1/A (round 3, same
+realisations) 1.0515 and 1.0518; d = +0.0936 and +0.0933. Waves 2-4 end ~17:50, ~19:35, ~21:20 UTC.
