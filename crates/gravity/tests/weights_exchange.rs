@@ -107,7 +107,7 @@ fn created_particle_momenta() {
     }
 }
 
-/// Paper 3 round 3: removal is uniform per volume. In a strongly clustered box (half the particles uniform, half in
+/// Paper 3 round 3 (rewritten in round 6 on the unnormalised deposit): removal is uniform per volume. In a strongly clustered box (half the particles uniform, half in
 /// three Gaussian clumps; no empty cell) a 5 % removal leaves no misplaced mass and the removed mass field has no
 /// large-scale structure: its fundamental Fourier mode is below 2 % of its mean (the round 1-2 scheme gives about
 /// 8.5 %, since only ~77 % of each step was uniform there; the density's own fundamental mode is ~44 %).
@@ -135,8 +135,11 @@ fn removal_uniform_per_volume_clustered() {
     let tot: f64 = pm.w.iter().map(|&v| v as f64).sum();
     assert!((tot - 0.95 * n as f64).abs() < 1e-9 * n as f64 * 10.0, "total weight {tot}");
     assert_eq!(pm.exchange.as_ref().unwrap().misplaced, 0.0);
-    let after = pm.deposit(nm, 3);
+    // deposit() divides by the mean weight (1 + delta); undo that so `d` is the removed mass per cell (round 6
+    // item 0: the round-3 version compared two normalised fields and could not fail). Before: all weights 1.
+    let after: Vec<f64> = pm.deposit(nm, 3).iter().map(|v| v * tot / n as f64).collect();
     let d: Vec<f64> = before.iter().zip(&after).map(|(b, a)| b - a).collect();
+    assert!((d.iter().sum::<f64>() - 0.05 * n as f64).abs() < 1e-6 * n as f64, "removed mass {}", d.iter().sum::<f64>());
     let mean: f64 = d.iter().sum::<f64>();
     let mut worst = 0.0f64;
     for axis in 0..3 {
