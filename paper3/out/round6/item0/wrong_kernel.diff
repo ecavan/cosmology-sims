@@ -1,0 +1,18 @@
+diff --git a/crates/gravity/src/pm.rs b/crates/gravity/src/pm.rs
+index 65802c7..29d289d 100644
+--- a/crates/gravity/src/pm.rs
++++ b/crates/gravity/src/pm.rs
+@@ -648,9 +648,12 @@ impl Pm {
+         let mut frac = vec![0.0f64; self.particles()];
+         deposit_with(&self.x, self.boxl, nm, 3, |ip, c, wt| {
+             if rho[c] > 0.0 {
+-                frac[ip] += wt * r / rho[c];
++                frac[ip] += wt * rho[c];
+             }
+         });
++        for f in frac.iter_mut() {   // DELIBERATELY WRONG (round 6 item 0): rounds 1-2's r / rho_i kernel
++            *f = if *f > 0.0 { r / *f } else { f64::INFINITY };
++        }
+         let (mut removed, mut capped) = (0.0, 0.0);
+         for (wi, &frac) in self.w.iter_mut().zip(&frac) {
+             let old = *wi as f64;

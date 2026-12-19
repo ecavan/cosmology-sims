@@ -1,0 +1,31 @@
+warning: unused field `authors` in `workspace.package`
+  --> Cargo.toml:10:1
+   |
+10 | authors = ["Elijah Cavan"]
+   | ^^^^^^^
+   |
+   = note: `cargo::unused_workspace_package_fields` is set to `warn` by default
+help: consider removing the field `workspace.package.authors`
+warning: workspace (manifest) generated 1 warning
+   Compiling cosmology-sims-gravity v2.1.4 (/home/elijahcavan/p3/r6/item0/wrong/crates/gravity)
+    Finished `release` profile [optimized] target(s) in 3.41s
+     Running tests/weights_exchange.rs (/home/elijahcavan/p3/r6/item0/target_wrong/release/build/cosmology-sims-gravity/42393eb6e77e1dc7/out/weights_exchange-42393eb6e77e1dc7)
+
+running 1 test
+test removal_uniform_per_volume_clustered ... FAILED
+
+failures:
+
+---- removal_uniform_per_volume_clustered stdout ----
+
+thread 'removal_uniform_per_volume_clustered' (2805222) panicked at crates/gravity/tests/weights_exchange.rs:155:5:
+removed field's fundamental mode / mean = 0.054953078029615146
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    removal_uniform_per_volume_clustered
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test weights_exchange`

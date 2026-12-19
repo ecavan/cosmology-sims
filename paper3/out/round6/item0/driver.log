@@ -1,0 +1,70 @@
++ pgrep -u elijahcavan -f 'production.py job'
++ sleep 30
++ pgrep -u elijahcavan -f 'production.py job'
++ sleep 30
++ pgrep -u elijahcavan -f 'production.py job'
++ sleep 30
++ pgrep -u elijahcavan -f 'production.py job'
++ sleep 30
++ pgrep -u elijahcavan -f 'production.py job'
++ sleep 30
++ pgrep -u elijahcavan -f 'production.py job'
++ sleep 30
++ pgrep -u elijahcavan -f 'production.py job'
++ sleep 30
++ pgrep -u elijahcavan -f 'production.py job'
++ sleep 30
++ pgrep -u elijahcavan -f 'production.py job'
++ sleep 30
++ pgrep -u elijahcavan -f 'production.py job'
++ sleep 30
++ pgrep -u elijahcavan -f 'production.py job'
++ sleep 30
++ pgrep -u elijahcavan -f 'production.py job'
++ sleep 30
++ pgrep -u elijahcavan -f 'production.py job'
++ sleep 30
++ pgrep -u elijahcavan -f 'production.py job'
++ sleep 30
++ pgrep -u elijahcavan -f 'production.py job'
++ sleep 30
++ pgrep -u elijahcavan -f 'production.py job'
++ sleep 30
++ pgrep -u elijahcavan -f 'production.py job'
++ export RUSTUP_HOME=/home/elijahcavan/p3/rustup CARGO_HOME=/home/elijahcavan/p3/cargo CARGO_BUILD_JOBS=8
++ RUSTUP_HOME=/home/elijahcavan/p3/rustup
++ CARGO_HOME=/home/elijahcavan/p3/cargo
++ CARGO_BUILD_JOBS=8
++ export PATH=/home/elijahcavan/p3/rustup/toolchains/stable-aarch64-unknown-linux-gnu/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ PATH=/home/elijahcavan/p3/rustup/toolchains/stable-aarch64-unknown-linux-gnu/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ B=/home/elijahcavan/p3/r6/p3r6.bundle
++ W=/home/elijahcavan/p3/r6/item0
++ '[' -d /home/elijahcavan/p3/r6/item0/good ']'
++ git clone -q -b paper3-stage0 /home/elijahcavan/p3/r6/p3r6.bundle /home/elijahcavan/p3/r6/item0/good
++ '[' -d /home/elijahcavan/p3/r6/item0/wrong ']'
++ git clone -q -b paper3-stage0 /home/elijahcavan/p3/r6/p3r6.bundle /home/elijahcavan/p3/r6/item0/wrong
++ git -C /home/elijahcavan/p3/r6/item0/good log --oneline -1
+baeaec8 gravity test (round 6 item 0): removal_uniform_per_volume_clustered on the unnormalised deposit (removed mass per cell; round-3 marks unchanged); the round-3 version compared normalised fields
++ cd /home/elijahcavan/p3/r6/item0/wrong
++ git show 3a56623:crates/gravity/tests/weights_exchange.rs
++ python3 -
+wrong kernel patched
++ git diff --stat
+ crates/gravity/src/pm.rs | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
++ cd /home/elijahcavan/p3/r6/item0/good/crates/gravity
++ CARGO_TARGET_DIR=/home/elijahcavan/p3/r6/item0/target_good
++ cargo test --release --test weights_exchange
++ echo 'good_all exit 0'
+good_all exit 0
++ cd /home/elijahcavan/p3/r6/item0/wrong/crates/gravity
++ CARGO_TARGET_DIR=/home/elijahcavan/p3/r6/item0/target_wrong
++ cargo test --release --test weights_exchange removal_uniform_per_volume_clustered
++ echo 'wrong_rewritten exit 101'
+wrong_rewritten exit 101
++ CARGO_TARGET_DIR=/home/elijahcavan/p3/r6/item0/target_wrong
++ cargo test --release --test round3_weights removal_uniform_per_volume_clustered
++ echo 'wrong_round3test exit 0'
+wrong_round3test exit 0
++ echo ITEM0_DONE
+ITEM0_DONE
