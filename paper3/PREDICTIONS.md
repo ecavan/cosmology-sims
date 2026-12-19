@@ -515,3 +515,9 @@ readings, which stay as registered. A run starts only if its estimated end is <=
 - **E2 (small lanes): item 3's 256^3 / 256 Mpc/h B1/A at further seeds 149-248 x 2 phases**, in seed order. Reported:
   pooled R over every complete seed (both phases, B1 and A) beside item 3's n 96, no reading; seeds not complete by
   01:30 are listed as not done.
+
+#### Extension stopped (appended 2026-12-19 21:22 UTC)
+
+Stopped at 21:21 UTC by Eli's decision, to free the pods for Round 6: every extension pool controller and job (E1, E2)
+was stopped by PID; nothing else was touched. Finished runs stay on disk (E1: none; E2: B1 seeds 149-156, A seeds
+149-161, both phases, in ~/p3/r5/out/ext_box); unfinished runs are "not done"; nothing from the extension is scored.
