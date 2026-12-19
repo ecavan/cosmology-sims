@@ -63,6 +63,10 @@ a). The per-setting flags (L_C, R_s, box, outputs, pmsteps, scored z) are in the
 
 ## Known items
 
+- `crates/cli` also has binaries named `symm` and `pm` (cargo warns "output filename collision"), so
+  `target/release/symm` is whichever package cargo built last. Run `cargo build --release -p kz3d` just before
+  using it; kz3d's `symm` is the one that accepts `--dumpdens` and `--beta`.
+
 - `run11.py` and `run12.py` default their run roots to `~/pm256X/runs` (the layout the runs were made in). Point
   them elsewhere by setting `run11.SET[setting]` / `run12.BEP[setting]` before calling (as `GATES.md` does).
 - `run12.py` reads chance CSVs from `RES = <repo>/paper2/results/pm_recipe`; in this repository the tables are in
