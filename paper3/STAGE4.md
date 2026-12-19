@@ -1,6 +1,6 @@
 # Paper 3, Stage 4: round 3 (2026-12-18 evening queue), scored against PREDICTIONS.md "Round 3"
 
-Final, 2026-12-19 ~02:35 UTC. Rounds 1-2 (STAGE2.md, STAGE3.md) are not changed. Pods lch8n, 6qj8w, 7p2k6 (from
+Final, 2026-12-19 02:06 UTC. Rounds 1-2 (STAGE2.md, STAGE3.md) are not changed. Pods lch8n, 6qj8w, 7p2k6 (from
 15:28 UTC); no job starts after 02:00 UTC; everything pushed by 02:45 UTC. Predictions: a27fd0c (+ (c) clarification
 f378900/6fef6cc), pushed before any round-3 run. Budgets: 1.3 x STAGE3's measured peaks; jobs shared across pods
 through claim files (~/p3/r3/claims).
@@ -214,7 +214,7 @@ round3_kaiser.py, out/round3/kaiser_posthoc.txt. Kaiser, b = 1, z = 0.5, nu = +0
   non-linear velocity dispersion (Fingers of God), which scales with f sigma8, suppresses the quadrupole more in B1,
   which goes in the direction of the shortfall. This is a qualitative, post hoc reading; no dispersion model was fitted.
 
-## Deviations (so far)
+## Deviations
 
 1. Item (b) and (c) runs use the round-2 build (~/venv-p3r2, package from 02c8caa), not the fixed removal: neither
    removes mass (onset creation only, or no exchange); the bitwise check in (a) tests that the fix does not change
