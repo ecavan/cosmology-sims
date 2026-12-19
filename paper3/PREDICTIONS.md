@@ -582,3 +582,51 @@ seeds; cut order item 3, then item 2. Results are pushed as each item is scored,
 (J) Order: item 2 has priority over item 3 (item 3 is cut first). A 512^3 B (101 GB) would take the memory of eight
 item-2 lanes, so item 3 starts only once item 2's last job has started; if item 1 reads "not usable", item 2 is not run
 and item 3 starts at once.
+
+### Round 6 addendum (Eli; registered 2026-12-19 21:33 UTC, before any run it covers)
+
+Eli's text, verbatim:
+"""
+ADDENDUM TO ROUND 6. Register in PREDICTIONS.md "Round 6" before any run.
+
+Item 0 (first): the Rust test removal_uniform_per_volume_clustered cannot fail (deposit() divides by the mean
+weight). Rewrite it on the unnormalised deposit, and show it FAILS on a deliberately wrong kernel before
+restoring the right one. Then rerun the round-3 removal checks that relied on it and report.
+
+Item 0b: merge paper3-b1prime into paper3-stage0 after its 6 Rust tests and gate pass on the pod.
+
+Add variant B1p to items 1 and 2 (same seeds, s8), and run B1p at 256^3 in the 512 box, s8,
+seeds 1-4 x 2 phases (n 8).
+Statistic: g = P_B1p / P_B1 - 1 over 0.5 < k <= 1 at z = 0, paired, at mesh spacing 2, 1 and 0.5 Mpc/h.
+Reading at spacing 0.5: "numerical" if |g| + 2 SE <= 1.0 %; "persists" if g - 2 SE >= 1.5 %;
+otherwise "unclear". Report g at all three spacings and B1p/A beside B1/A. No reading from the trend.
+"""
+
+State when registered: item 1's B1, B2 and A at 128^3 (576 jobs) have been running on all five pods since 21:26 UTC;
+they do not depend on the removal test and are not stopped (deviation). No other round-6 job has started.
+
+**Item 0.** (i) Rewrite `removal_uniform_per_volume_clustered` (crates/gravity/tests/weights_exchange.rs) so the removed
+mass field is computed from the *unnormalised* TSC deposit (deposit() x the mean weight at the time it is called), with
+the marks of round 3 unchanged (misplaced 0; total weight on goal; removed field's fundamental mode < 2 % of its mean).
+(ii) In a scratch clone on a pod (never on the branch, never used for production), replace the round-3 kernel by the
+round-1/2 kernel (fraction r / rho_i): the rewritten test must FAIL there; the old test is also run on that wrong kernel
+to show whether it could fail. Logs go to paper3/out/round6/. (iii) The correct kernel with the rewritten test must
+PASS. If it fails on the correct kernel: recorded as a FAIL, item 0b is not merged and no B1p runs. (iv) "The round-3
+removal checks that relied on it" (J): the round-3 (a) unit-test reading (STAGE4: "4/4 pass" for weights_exchange.rs)
+is re-reported with the rewritten test, marks unchanged; the round-3 gate and rerun are production runs scored from
+P(k) and did not rely on the test, so they are not rerun. Rust builds run only on a pod whose job threads leave room
+under 80 (after item 1 ends).
+**Item 0b.** On a pod: the six Rust tests of paper3-b1prime (U1, U2 and the four existing exchange tests, with item
+0's rewritten test in place of the round-3 one) and its registered gate G1-G3 (PREDICTIONS_B1PRIME.md: G1 64^3 null
+bitwise, G2 mass schedule 1e-6, G3 B1p fa seed 1 both phases within 0.3 % of the ODE at every z), rerun on the pod
+build. Only if all pass: `git merge --no-ff origin/paper3-b1prime` into paper3-stage0 (no force-push; main, tags and
+v2.2-dev untouched). Any fail: no merge, no B1p runs, recorded as a FAIL.
+**B1p runs (only after 0b merges).** B1p (s8) is added to item 1 (128^3/128, seeds 201-296 x 2) and item 2
+(256^3/128, seeds 201-400 x 2, with item 2's condition), and run at 256^3/512 Mpc/h, seeds 1-4 x 2 (n 8). B1 at
+256^3/512 for seeds 1-4 exists (round 1's B1 s8; its P(k) is bitwise the step-2 rerun's), so no extra B1 runs.
+g = P_B1p/P_B1 - 1 over 0.5 < k <= 1 at z = 0, paired per realisation, at spacing 2 (256^3/512), 1 (128^3/128) and
+0.5 (256^3/128). Reading at spacing 0.5 only: "numerical" if |g| + 2 SE <= 1.0 %; "persists" if g - 2 SE >= 1.5 %;
+otherwise "unclear". (J) If item 2 is not run, the reading is "not done". g at all three spacings and B1p/A beside B1/A
+are reported; no reading from the trend.
+**Time and cuts.** No fixed end. Items 0 and 0b are never cut. If the pods die: item 3, then item 2 (B1p inside an item
+goes with it); an unfinished item is recorded as cut ("not done: pods ended"), never partly scored.
