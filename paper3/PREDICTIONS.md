@@ -521,3 +521,64 @@ readings, which stay as registered. A run starts only if its estimated end is <=
 Stopped at 21:21 UTC by Eli's decision, to free the pods for Round 6: every extension pool controller and job (E1, E2)
 was stopped by PID; nothing else was touched. Finished runs stay on disk (E1: none; E2: B1 seeds 149-156, A seeds
 149-161, both phases, in ~/p3/r5/out/ext_box); unfinished runs are "not done"; nothing from the extension is scored.
+
+## Round 6 (2026-12-19, pods d96sf, qz8rm, qzgzf, rvllw, t2zzg)
+
+Registered 2026-12-19 21:25 UTC, before any round-6 run. Nothing above is changed.
+
+Eli's text, verbatim:
+"""
+PAPER 3, ROUND 6 (4 pods). Register in PREDICTIONS.md "Round 6", pushed before any run. No extras.
+Question: is B/A over 0.5 < k <= 1 at z = 0 converged in mesh spacing at 512^3/512 (spacing 1 Mpc/h)?
+All runs nu = +0.05 onset, s8, paired phases. Cut order if short: item 3, then item 2. Never seeds.
+
+Item 1 (gate, cheap): is a 128 Mpc/h box usable? 128^3 in a 128 box (spacing 1), B1, B2 and A,
+seeds 201-296 x 2 phases (n 192). R = B1/A and B2/A.
+Reading for B1: "128 box usable" if |R/R_ref - 1| + 2 SE <= 1.0 %, R_ref = 256^3/256 box (1.0401, n 96),
+SEs in quadrature. B2 is reported with no mark (no 256-box reference exists). Item 2 runs only if usable.
+
+Item 2: spacing 0.5 in the small box. 256^3 in a 128 box, B1, B2 and A, seeds 201-400 x 2 phases (n 400).
+Statistic per variant: c = R(spacing 0.5, this item) / R(spacing 1, item 1, same seeds 201-296 where
+both exist, paired; otherwise unpaired with SEs in quadrature) - 1.
+Reading per variant: "mesh-converged at 1 %" if |c| + 2 SE <= 1.0 %; otherwise "not converged",
+and report c as the measured correction.
+
+Item 3: spacing 0.5 in the 256 box, independent of item 1. 512^3 in a 256 box, B1 and A, seeds 5-9 x 2 phases
+(10 new, pooled with round 4's seeds 1-4, n 18). One 512^3 B per pod at a time.
+Statistic: R / R(512^3/512, n 16) - 1, SEs in quadrature. Same reading and mark as item 2, reported
+beside it. If items 2 and 3 disagree by more than 2 SE, say so; no combined verdict.
+
+End with STAGE7.md: readings table, deviations, cuts.
+"""
+
+Eli's instruction at ~21:25 UTC, before any round-6 run, replacing the earlier 01:30 limit and up-front cuts: "Use all
+5 pods for however long as they can stay up." So: five pods (t2zzg added; paper 2's extension there was stopped by the
+coordinator, none of its processes were running at 21:24), no fixed end, nothing cut up front. **Rule:** if the pods
+die mid-item, the unfinished item is recorded as cut ("not done: pods ended"), never partly scored and never with fewer
+seeds; cut order item 3, then item 2. Results are pushed as each item is scored, STAGE7.md at least hourly from 01:00.
+
+### Interpretation (stricter reading where ambiguous, marked (J))
+
+- R = P_B/P_A, mode-weighted over 0.5 < k <= 1 h/Mpc at z = 0, paired per realisation (same seed and phase).
+- Item 1: R_ref = round 5 item 3, 1.0401 ± 0.0020 (n 96; the stopped extension's seeds are not used). (J) The SE term is
+  the quadrature sum of item 1's SE of R/R_ref and R_ref's own SE. B2: reported, no mark.
+- Item 2 runs only if item 1 reads "128 box usable" for B1. (J) c is computed paired over the realisations that exist in
+  both items (seeds 201-296 x 2 phases, n 192) and that paired c is the reading; the unpaired c (all n 400 against item
+  1's n 192, SEs in quadrature) is reported beside it. Per variant (B1, B2): "mesh-converged at 1 %" iff |c| + 2 SE <=
+  1.0 %; otherwise "not converged", with c reported as the measured correction.
+- Item 3: round 4's 512^3 / 256 Mpc/h B1 and A for seeds 1-4 (both phases) exist on the shared home (checked: 16 result
+  files); 10 new B1 and 10 new A (seeds 5-9) give n 18. Reference: 512^3/512 Mpc/h, seeds 1-8 (n 16: rounds 3 and 5),
+  1.0411 ± 0.0019. c3 = R/R_ref - 1, SEs in quadrature; same reading. If |c2(B1) - c3| > 2 x the quadrature SE, it is
+  stated; no combined verdict.
+
+### Estimates (measured walls and peaks; budgets 1.3 x peak; <= 80 threads per pod; one 512^3 B per pod)
+
+| item | jobs | wall each | peak | lane-hours | estimate |
+|---|---|---|---|---|---|
+| 1: 128^3 / 128 Mpc/h | 576 | B 110 s, A 52 s (timing run, 4 threads) | 1.3 GB | ~14.5 | 5 pods x 20 lanes: ~21:30 to ~21:50 |
+| 2: 256^3 / 128 Mpc/h | 1200 | B ~1214 s, A ~362 s (256^3/256 box) | 9.8 / 5.8 GB | ~310 | 5 pods x 10 lanes: ~22:00 to ~04:15 |
+| 3: 512^3 / 256 Mpc/h | 10 + 10 | B1 8100-8900 s, A ~2770 s | 77.6 / 45.4 GB | ~32 | after item 2 (5 pods, one B each): ~04:15 to ~09:15 |
+
+(J) Order: item 2 has priority over item 3 (item 3 is cut first). A 512^3 B (101 GB) would take the memory of eight
+item-2 lanes, so item 3 starts only once item 2's last job has started; if item 1 reads "not usable", item 2 is not run
+and item 3 starts at once.
