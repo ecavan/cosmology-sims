@@ -583,7 +583,7 @@ seeds; cut order item 3, then item 2. Results are pushed as each item is scored,
 item-2 lanes, so item 3 starts only once item 2's last job has started; if item 1 reads "not usable", item 2 is not run
 and item 3 starts at once.
 
-### Round 6 addendum (Eli; registered 2026-12-19 21:33 UTC, before any run it covers)
+### Round 6 addendum (Eli; registered 2026-12-19 21:26 UTC, before any run it covers)
 
 Eli's text, verbatim:
 """
