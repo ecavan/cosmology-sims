@@ -56,6 +56,11 @@ pod (venv ~/venv-p3b1p) and tested there:
 Spacing 2 = 256^3/512 Mpc/h (B1p seeds 1-4 new, 8 runs rc 0; B1 and A from round 1), n 8; spacing 1 = item 1, n 192.
 The reading is at spacing 0.5 only (item 2, running).
 
+## Progress
+
+- 23:30 UTC: item 2 419 of 1600 runs done (B1p 168 of 400), 0 runs with rc != 0 in any round-6 pool log; rate ~5.2
+  runs/min since the 4-thread switch, so item 2 is projected to end ~03:20 UTC; item 3 (queued) then ~03:20 to ~08:20.
+
 ## Deviations
 
 1. Item 1 started (21:26 UTC) before item 0: its B1, B2 and A runs do not depend on the removal test, so they were not
