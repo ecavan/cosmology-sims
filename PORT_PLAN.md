@@ -55,6 +55,26 @@ They need numpy and scipy only, as the CI venv already has.
 - Before pushing, the branch is grepped for the pod names found in the source run logs, for `k8s`, `jupyter`,
   `/home/` and the research repo's pod roots; the result is reported in the PR.
 
+**Files left out under this section (found before the copy).** Search: in the source folder, `grep -lE
+'/home/|k8s|jupyter|cr7|venv-kz|pm256'` and `grep -lwFf PODS` over every file the section 1 rules would copy, where
+PODS is the 81 pod names and pod-name fragments collected from the third field of every `results/**/run_log*.txt`
+(`awk '{print $3}'`, pod ids such as the 5-character suffixes) and from every full pod hostname string in
+the source folder. The `pm256` hits were read one by one.
+
+- `python/walls/` pod-specific drivers (wrappers whose only job is to point run11/run12 at pod run folders
+  `~/pm256X/...`): `run13.py`, `run14.py`, `run15.py`, `run16.py`, `run22.py`, `run22c.py`, `run23.py`;
+  `run19.py` (imports run14, so it cannot run without it).
+- `python/walls/` with paths into a pod's repo checkout: `gate_fu23b.py` (`~/pm256z/repo`, `~/pm256s/x3`),
+  `step1_fields_256e.py` (`~/pm256e/repo/...`, `~/pm256d/runs`, `~/pm256e/step1_fields.csv`).
+- `results/pm_recipe/PREDICTIONS_{10,11,12,13,14,18,19,20,21,22,23,23b}.md`: name pods (pod ids, pod hostnames)
+  and/or `/home/` or `k8s` paths. Kept: PREDICTIONS 2-9, 15, 16, 17 (7, 15, 16, 17 name `~/pm256X` run folders
+  only, the same home-relative pod layout as the run11/run12 defaults below).
+- `results/pm_recipe/r256o/m_P1a_*.csv`, `m_P3a_*.csv` (42 files): the `runs` column holds a `/home/<user>/pm256n/...`
+  pod path.
+- `results/pm_recipe/r256r/ITEM5_asevolution.md`: names pods.
+- Not left out, listed with the known item below: `python/walls/chance_baseline.py`, whose docstring usage example
+  is `~/pm256d/runs` (it is an entry point; no code path depends on it).
+
 **Known item, not edited (vendor rule):** `run11.py` and `run12.py` set default run roots as `~/pm256X/runs`
 (home-relative, the pod layout). They are defaults that a caller overrides (as gate a and b do); they are listed in the
 PR, not changed.
