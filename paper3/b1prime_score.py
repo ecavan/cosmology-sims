@@ -52,7 +52,8 @@ def g2(jobs):
     ok = True
     for j in jobs:
         st = meta(NEW, j)["stats"]
-        devs = [abs(s["m_init"] * s["total_weight"] / (s["n0"] * float(bg.m(1 / (1 + float(t))))) - 1) for t, s in st.items()]
+        zof = {f"{z:.4f}": z for z in pr.Z_OUT}   # exact z of each tag (v1 used the 4-decimal tag: bug, reported)
+        devs = [abs(s["m_init"] * s["total_weight"] / (s["n0"] * float(bg.m(1 / (1 + zof[t])))) - 1) for t, s in st.items()]
         s0 = st["0.0000"]
         created = float(bg.m(1.0)) - s0["m_init"]
         good = max(devs) <= 1e-6 and s0["particles"] == s0["n0"]
