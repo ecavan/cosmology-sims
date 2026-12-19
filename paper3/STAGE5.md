@@ -28,4 +28,36 @@ dev = (P/P_twin over k <= 0.05 at z = 0) / ODE [D/D_twin]^2 - 1.
 ## Item 3 decision
 
 Registered condition (J): item 3 is not run if item 1 reads "amplitude-independent" for B1 or for B2. Both read
-"unclear", so **item 3 runs** (launched ~04:20 UTC).
+"unclear", so **item 3 runs** (launched 04:17 UTC; done ~06:10).
+
+## Item 3: growth history, re-registered (seeds 25-32 x 2 phases, n 16; round4_score_hist.py, out/round4/item3.txt)
+
+| z | linear expectation | P_hist/P_twin / expectation - 1 | within 0.5 % |
+|---|---|---|---|
+| 2.0 | 1.27616 | -0.051 ± 0.022 % (n 16) | True |
+| 1.0 | 1.13801 | -0.009 ± 0.017 % (n 16) | True |
+| 0.5 | 1.06673 | +0.050 ± 0.012 % (n 16) | True |
+| 0.0 | 1.00000 | +0.168 ± 0.004 % (n 16) | True |
+
+E_B1 = +0.0288 ± 0.0021; E_H = +0.0072 ± 0.0002 (n 16)
+q = 0.269 ± 0.017 (n 16); mean + 2 SE = 0.302
+verdict: history does not explain it (q + 2 SE < 0.5): prediction holds
+
+- **Valid**: the history-matched run follows B1's linear ODE to within 0.17 % at every z (mark 0.5 %).
+- **q = 0.269 ± 0.017 (n 16); q + 2 SE = 0.302 < 0.5: "history does not explain it", the prediction holds.** The
+  matched linear growth history reproduces about a quarter of B1's small-scale excess over A (E_H = +0.72 % against
+  E_B1 = +2.88 %).
+
+## Item 2 (partial, not a reading): B1/A at 512^3 in a 256 Mpc/h box
+
+2 of 8 realisations done (s1p 1.0068, s1m 1.0528; out/round4/item2_partial.txt); walls 8346 and 8884 s, peak 77.6 GB,
+as sized. The remaining six end by ~10:15 UTC.
+
+## Deviations
+
+1. Item 2's B2 cut whole before any run (budget: one 512^3 B per pod at a time; the task's own rule).
+2. Item 2's A runs ran on pods 2 and 3 beside their B1 runs, not "on pod 1 after item 1".
+3. Item 3 ran on all three pods (not only pod 1), in pools that cap the pod's non-B1 jobs at 62 GB so that a 512^3 B1
+   can always start (round2_pool.py --small-cap); item 2's B1 kept priority.
+4. The registration quoted B2's s8 extra_scale as 1.231; the scorer uses production.setup's value, 1.2587.
+
