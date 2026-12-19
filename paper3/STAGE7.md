@@ -45,10 +45,16 @@ pod (venv ~/venv-p3b1p) and tested there:
 - **Merged** into paper3-stage0 with --no-ff (no force-push; main, tags, v2.2-dev untouched). B1p walls on the pod
   556-559 s at 8 threads, peak 5.82 GB.
 
-## B1p: g = P_B1p/P_B1 - 1 (partial: spacing 1 only; out/round6/g_partial.txt)
+## B1p: g = P_B1p/P_B1 - 1 (partial: spacings 2 and 1; out/round6/g_partial.txt)
 
-At spacing 1 Mpc/h (128^3/128, n 192): g = +0.274 ± 0.003 %. Spacing 2 (256^3/512, seeds 1-4) and spacing 0.5 (item 2) are running; the
-reading is at spacing 0.5 only.
+| spacing (Mpc/h) | g = P_B1p/P_B1 - 1 | B1p/A | B1/A | n |
+|---|---|---|---|---|
+| 2 (256^3/512 Mpc/h) | +2.137 ± 0.012 % | 1.0500 ± 0.0020 | 1.0280 ± 0.0020 | 8 |
+| 1 (128^3/128 Mpc/h) | +0.274 ± 0.003 % | 1.0424 ± 0.0037 | 1.0396 ± 0.0037 | 192 |
+| 0.5 (256^3/128 Mpc/h) | not done | | | |
+
+Spacing 2 = 256^3/512 Mpc/h (B1p seeds 1-4 new, 8 runs rc 0; B1 and A from round 1), n 8; spacing 1 = item 1, n 192.
+The reading is at spacing 0.5 only (item 2, running).
 
 ## Deviations
 
