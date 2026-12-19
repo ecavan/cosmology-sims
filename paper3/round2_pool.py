@@ -140,7 +140,9 @@ def main():
                 say(f"LATEST {j['latest']} passed: not starting {j['job']}")
                 todo.remove(j)
                 continue
-            if j.get("after") and not (a.claims and os.path.exists(os.path.join(a.claims, j["after"]))):
+            aft = j.get("after") or []
+            aft = [aft] if isinstance(aft, str) else aft
+            if aft and not (a.claims and all(os.path.exists(os.path.join(a.claims, x)) for x in aft)):
                 continue                         # waits until that (higher-priority) job has been started somewhere
             fits = j["threads"] <= cores and j["mem_gb"] <= mem
             if fits and a.pod_wide and a.small_cap and not j.get("block"):

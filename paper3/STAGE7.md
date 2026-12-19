@@ -55,3 +55,8 @@ reading is at spacing 0.5 only.
 1. Item 1 started (21:26 UTC) before item 0: its B1, B2 and A runs do not depend on the removal test, so they were not
    stopped.
 2. Item 1's runs used 4 threads per job (20 lanes per pod, 80 threads); 128^3 jobs are short and mostly serial.
+3. B1p's 128^3 and 256^3 runs use the merged build (~/venv-p3b1p, merge tree 9c21bd7 = 1fd3c94's code); item 2's B1, B2
+   and A and item 3's B1 and A use the round-4 build (~/venv-p3r3, 3a56623 + paper3 950543b), as items 1 and round 4 did;
+   the merge adds mode 3 only and its existing exchange tests pass.
+4. Item 3 is queued on all five pods (22:15 UTC) and starts only after the last job of each item-2 list (B1, B2, A,
+   B1p at seeds 400m) has started (pool "after" with several claims; round2_pool.py change), so item 2 keeps priority.
