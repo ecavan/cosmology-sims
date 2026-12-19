@@ -1,0 +1,2 @@
+setting,lseed,z,purity,purity_chance,sd_chance,skill,z_score,scored,counts,cond_pos,cond_neg,broken_frac,condensed_frac,dominant_sign_share,domains_cond,nshift,min_shift_cells
+G5,7,0.5385,0.9907304685893087,0.9907337809061607,0.00013581950099575527,-0.0003574615297219093,-0.02438763820907924,True,False,99741,1794274,0.9219250679016113,0.9031367301940918,0.9473388542329391,6,200,16
