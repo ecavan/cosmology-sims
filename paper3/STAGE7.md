@@ -14,6 +14,8 @@ peak 1.3 GB. round6_score_item1.py; out/round6/item1.txt.
 | B1 | **1.0396 ± 0.0037** | R/R_ref - 1 = -0.05 ± 0.41 %; \|.\| + 2 SE = 0.86 % <= 1.0 % | **"128 box usable"** |
 | B2 | 1.1268 ± 0.0050 | (no reference, no mark) | - |
 
+B1p (added by the addendum, after item 0b; 192 runs, rc 0): B1p/A = 1.0424 ± 0.0037 (n 192), no mark.
+
 So item 2 runs (launched 21:46 UTC on qz8rm, qzgzf, rvllw and t2zzg; d96sf joins after item 0b).
 
 ## Item 0: the round-3 removal test rewritten (done 21:45 UTC on qzgzf; logs out/round6/item0/)
@@ -42,6 +44,11 @@ pod (venv ~/venv-p3b1p) and tested there:
   "discretisation-dependent"), 1.00035 on k <= 0.05; 1d s8 offset -1.04 % at z = 0 (B1 -1.08 %, n 2).
 - **Merged** into paper3-stage0 with --no-ff (no force-push; main, tags, v2.2-dev untouched). B1p walls on the pod
   556-559 s at 8 threads, peak 5.82 GB.
+
+## B1p: g = P_B1p/P_B1 - 1 (partial: spacing 1 only; out/round6/g_partial.txt)
+
+At spacing 1 Mpc/h (128^3/128, n 192): g = +0.274 ± 0.003 %. Spacing 2 (256^3/512, seeds 1-4) and spacing 0.5 (item 2) are running; the
+reading is at spacing 0.5 only.
 
 ## Deviations
 
