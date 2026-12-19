@@ -1,0 +1,2 @@
+{"positions_bitwise": true, "pk_bitwise": true, "max_dx": 0.0, "stats": {"injected": 0.0, "total_weight": 262144.0, "misplaced": 0.0, "particles": 262144.0, "intended_weight": 262144.0, "m_init": 1.0, "n0": 262144.0}, "m_of_a": [1.0, 1.0, 1.0], "git": "9c21bd713cf2", "pass": true}
+G1 PASS

@@ -1,0 +1,90 @@
++ W=/home/elijahcavan/p3/r6/item0b
++ grep -q ITEM0_DONE /home/elijahcavan/p3/r6/item0/driver.log
++ sleep 30
++ grep -q ITEM0_DONE /home/elijahcavan/p3/r6/item0/driver.log
++ sleep 30
++ grep -q ITEM0_DONE /home/elijahcavan/p3/r6/item0/driver.log
++ sleep 30
++ grep -q ITEM0_DONE /home/elijahcavan/p3/r6/item0/driver.log
++ sleep 30
++ grep -q ITEM0_DONE /home/elijahcavan/p3/r6/item0/driver.log
++ sleep 30
++ grep -q ITEM0_DONE /home/elijahcavan/p3/r6/item0/driver.log
++ sleep 30
++ grep -q ITEM0_DONE /home/elijahcavan/p3/r6/item0/driver.log
++ sleep 30
++ grep -q ITEM0_DONE /home/elijahcavan/p3/r6/item0/driver.log
++ sleep 30
++ grep -q ITEM0_DONE /home/elijahcavan/p3/r6/item0/driver.log
++ sleep 30
++ grep -q ITEM0_DONE /home/elijahcavan/p3/r6/item0/driver.log
++ grep -q 'good_all exit 0' /home/elijahcavan/p3/r6/item0/driver.log
++ pgrep -u elijahcavan -f 'production.py job'
++ export RUSTUP_HOME=/home/elijahcavan/p3/rustup CARGO_HOME=/home/elijahcavan/p3/cargo CARGO_BUILD_JOBS=16
++ RUSTUP_HOME=/home/elijahcavan/p3/rustup
++ CARGO_HOME=/home/elijahcavan/p3/cargo
++ CARGO_BUILD_JOBS=16
++ export PATH=/home/elijahcavan/p3/rustup/toolchains/stable-aarch64-unknown-linux-gnu/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ PATH=/home/elijahcavan/p3/rustup/toolchains/stable-aarch64-unknown-linux-gnu/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ '[' -d /home/elijahcavan/p3/r6/item0b/cs ']'
++ git clone -q -b r6-merge-test /home/elijahcavan/p3/r6/p3r6m.bundle /home/elijahcavan/p3/r6/item0b/cs
++ git -C /home/elijahcavan/p3/r6/item0b/cs log --oneline -1
+9c21bd7 paper3: merge paper3-b1prime (B1p, Exchange mode 3) into paper3-stage0 (round 6 item 0b; tests and gate rerun on the pod)
++ cd /home/elijahcavan/p3/r6/item0b/cs/crates/gravity
++ CARGO_TARGET_DIR=/home/elijahcavan/p3/r6/item0b/target
++ cargo test --release --test weights_exchange
++ echo 'rust_tests exit 0'
+rust_tests exit 0
++ grep -q 'test result: ok. 6 passed' /home/elijahcavan/p3/r6/item0b/rust_tests.log
++ '[' -d /home/elijahcavan/venv-p3b1p ']'
++ python3 -m venv /home/elijahcavan/venv-p3b1p
++ /home/elijahcavan/venv-p3b1p/bin/pip install -q --upgrade pip maturin pytest numpy scipy
++ cd /home/elijahcavan/p3/r6/item0b/cs
++ CARGO_BUILD_JOBS=16
++ /home/elijahcavan/venv-p3b1p/bin/pip install -q -e .
++ echo 'build exit 0'
+build exit 0
++ cd /home/elijahcavan/p3/r6/item0b/cs/paper3
++ sed 's#HERE / "out" / "b1prime"#HERE / "out" / "b1prime_pod"#' b1prime_null.py
++ sed 's#HERE / "out" / "b1prime", HERE / "out" / "production"#HERE / "out" / "b1prime_pod", HERE / "out" / "production"#' b1prime_score.py
++ OMP_NUM_THREADS=1
++ /home/elijahcavan/venv-p3b1p/bin/python -m pytest -q test_production.py test_weights.py
++ echo 'pytest exit 0'
+pytest exit 0
++ OMP_NUM_THREADS=1
++ /home/elijahcavan/venv-p3b1p/bin/python b1prime_null_pod.py
++ echo 'g1 exit 0'
+g1 exit 0
++ export P3_OUT=/home/elijahcavan/p3/r6/item0b/cs/paper3/out/b1prime_pod P3_SNAP=/home/elijahcavan/p3/r6/item0b/snap OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
++ P3_OUT=/home/elijahcavan/p3/r6/item0b/cs/paper3/out/b1prime_pod
++ P3_SNAP=/home/elijahcavan/p3/r6/item0b/snap
++ OMP_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ MKL_NUM_THREADS=1
++ for j in B1p_nu+0.05_fa_s1p B1p_nu+0.05_fa_s1m B1p_nu+0.05_fa_s2p B1p_nu+0.05_fa_s2m B1p_nu+0.05_s8_s1p B1p_nu+0.05_s8_s1m
++ mkdir -p /home/elijahcavan/p3/r6/item0b/cs/paper3/out/b1prime_pod/B1p_nu+0.05_fa_s1p
++ for j in B1p_nu+0.05_fa_s1p B1p_nu+0.05_fa_s1m B1p_nu+0.05_fa_s2p B1p_nu+0.05_fa_s2m B1p_nu+0.05_s8_s1p B1p_nu+0.05_s8_s1m
++ mkdir -p /home/elijahcavan/p3/r6/item0b/cs/paper3/out/b1prime_pod/B1p_nu+0.05_fa_s1m
++ /home/elijahcavan/venv-p3b1p/bin/python production.py job B1p_nu+0.05_fa_s1p --threads 8
++ for j in B1p_nu+0.05_fa_s1p B1p_nu+0.05_fa_s1m B1p_nu+0.05_fa_s2p B1p_nu+0.05_fa_s2m B1p_nu+0.05_s8_s1p B1p_nu+0.05_s8_s1m
++ mkdir -p /home/elijahcavan/p3/r6/item0b/cs/paper3/out/b1prime_pod/B1p_nu+0.05_fa_s2p
++ /home/elijahcavan/venv-p3b1p/bin/python production.py job B1p_nu+0.05_fa_s1m --threads 8
++ for j in B1p_nu+0.05_fa_s1p B1p_nu+0.05_fa_s1m B1p_nu+0.05_fa_s2p B1p_nu+0.05_fa_s2m B1p_nu+0.05_s8_s1p B1p_nu+0.05_s8_s1m
++ mkdir -p /home/elijahcavan/p3/r6/item0b/cs/paper3/out/b1prime_pod/B1p_nu+0.05_fa_s2m
++ /home/elijahcavan/venv-p3b1p/bin/python production.py job B1p_nu+0.05_fa_s2p --threads 8
++ for j in B1p_nu+0.05_fa_s1p B1p_nu+0.05_fa_s1m B1p_nu+0.05_fa_s2p B1p_nu+0.05_fa_s2m B1p_nu+0.05_s8_s1p B1p_nu+0.05_s8_s1m
++ mkdir -p /home/elijahcavan/p3/r6/item0b/cs/paper3/out/b1prime_pod/B1p_nu+0.05_s8_s1p
++ /home/elijahcavan/venv-p3b1p/bin/python production.py job B1p_nu+0.05_fa_s2m --threads 8
++ for j in B1p_nu+0.05_fa_s1p B1p_nu+0.05_fa_s1m B1p_nu+0.05_fa_s2p B1p_nu+0.05_fa_s2m B1p_nu+0.05_s8_s1p B1p_nu+0.05_s8_s1m
++ mkdir -p /home/elijahcavan/p3/r6/item0b/cs/paper3/out/b1prime_pod/B1p_nu+0.05_s8_s1m
++ /home/elijahcavan/venv-p3b1p/bin/python production.py job B1p_nu+0.05_s8_s1p --threads 8
++ wait
++ /home/elijahcavan/venv-p3b1p/bin/python production.py job B1p_nu+0.05_s8_s1m --threads 8
++ /home/elijahcavan/venv-p3b1p/bin/python b1prime_score_pod.py gate
++ echo 'gate exit 0'
+gate exit 0
++ tail -1 /home/elijahcavan/p3/r6/item0b/gate.log
+GATE PASS
++ /home/elijahcavan/venv-p3b1p/bin/python b1prime_score_pod.py all
++ echo ITEM0B_DONE
+ITEM0B_DONE

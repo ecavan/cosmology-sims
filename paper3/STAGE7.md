@@ -29,6 +29,20 @@ So item 2 runs (launched 21:46 UTC on qz8rm, qzgzf, rvllw and t2zzg; d96sf joins
   now **passes with the rewritten test (4/4)**: misplaced 0, total weight on goal, removed field's fundamental mode
   < 2 % of its mean. The round-3 gate and rerun were scored from P(k), not from this test, and stand.
 
+## Item 0b: merge of paper3-b1prime (done 21:53 UTC on d96sf; logs out/round6/item0b/)
+
+The merged tree (local no-ff merge 9c21bd7; pushed as 1fd3c94 on the then-current tip, code identical) was built on the
+pod (venv ~/venv-p3b1p) and tested there:
+- **Rust exchange tests 6/6 pass** (U1 growth_uniform_per_volume_clustered, U2 growth_empty_cells_counted, and the four
+  existing tests with item 0's rewritten removal test); paper3 Python tests 7/7.
+- **Gate (PREDICTIONS_B1PRIME.md, marks unchanged), rerun on the pod build: PASS.** G1 nu = 0 null bitwise; G2 mass
+  schedule max |M/M_target - 1| = 2.05e-8 over all six B1p runs (mark 1e-6); G3 B1p fa seed 1 within the ODE at every z
+  (mean dev -0.05/-0.09/-0.11/-0.14 % at z = 2/1/0.5/0, mark 0.3 %, n 2).
+- The pod rerun reproduces the branch's Mac numbers: 1c P_B1p/P_B1 = 1.03096 ± 0.00028 over 0.5 < k <= 1 (n 4,
+  "discretisation-dependent"), 1.00035 on k <= 0.05; 1d s8 offset -1.04 % at z = 0 (B1 -1.08 %, n 2).
+- **Merged** into paper3-stage0 with --no-ff (no force-push; main, tags, v2.2-dev untouched). B1p walls on the pod
+  556-559 s at 8 threads, peak 5.82 GB.
+
 ## Deviations
 
 1. Item 1 started (21:26 UTC) before item 0: its B1, B2 and A runs do not depend on the removal test, so they were not

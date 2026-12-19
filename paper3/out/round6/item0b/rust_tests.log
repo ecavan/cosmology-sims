@@ -1,0 +1,23 @@
+warning: unused field `authors` in `workspace.package`
+  --> Cargo.toml:10:1
+   |
+10 | authors = ["Elijah Cavan"]
+   | ^^^^^^^
+   |
+   = note: `cargo::unused_workspace_package_fields` is set to `warn` by default
+help: consider removing the field `workspace.package.authors`
+warning: workspace (manifest) generated 1 warning
+   Compiling cosmology-sims-gravity v2.1.4 (/home/elijahcavan/p3/r6/item0b/cs/crates/gravity)
+    Finished `release` profile [optimized] target(s) in 10.97s
+     Running tests/weights_exchange.rs (/home/elijahcavan/p3/r6/item0b/target/release/build/cosmology-sims-gravity/42393eb6e77e1dc7/out/weights_exchange-42393eb6e77e1dc7)
+
+running 6 tests
+test deposit_split_half_weight_equals_unweighted ... ok
+test growth_empty_cells_counted ... ok
+test removal_cap_is_counted ... ok
+test created_particle_momenta ... ok
+test growth_uniform_per_volume_clustered ... ok
+test removal_uniform_per_volume_clustered ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
