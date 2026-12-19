@@ -150,6 +150,21 @@ growth history gives about 5 % of B1's (larger) excess.
 
 **X9 ((b) seeds 5-6 at 512^3): running.** A done (4/4); B1 s5p ends ~00:12, s5m/s6p/s6m ~01:45-01:52 UTC.
 
+## Extras X13-X15 (256^3; done ~01:40 UTC)
+
+**X13 + X14 (nu = +0.05 onset, s8, seeds 1-24, n 48; round3_score_x13.py, out/round3/x13_x14.txt).** Seeds 1-4:
+round 1 (B1's RSD from step 2's weighted rerun), 5-8: X2, 9-24: X13 (A, B1) and X14 (B2, seeds 5-24).
+
+| reading (extra, beside the main ones) | value (n 48) | frozen mark | verdict |
+|---|---|---|---|
+| 256^3 reference R = P_B1/P_A, 0.5 < k <= 1, z = 0 | **1.0312 ± 0.0011** | (P2: 0.95-0.99) | P2 FAIL, as in round 1 (1.028 ± 0.002, n 8) |
+| P3 RSD (P2/P0)_B1/(P2/P0)_A - 1, k <= 0.1, z = 0.5 | **+2.66 ± 0.06 %** | +4 to +6 % | **FAIL**, as step 2 (+2.62 ± 0.12 %, n 8) |
+| P2 B2/A | **1.1189 ± 0.0016** | B2 below B1 | **FAIL** (B2 above B1), as round 1 |
+
+**X15 (round-3 flipped B, seeds 25-40, n 32; out/round3/x15_score.md).** P1 B1 +0.0003/+0.0011/-0.0000/-0.0015 and
+B2 +0.0003/+0.0018/+0.0023/+0.0027 at z = 2/1/0.5/0: all PASS and within 0.3 %, identical to seeds 1-24. P2 flipped
+B1/A 1.0422 ± 0.0013, B2/A 1.1241 ± 0.0016; P3 f_theta PASS.
+
 ## (d) Linear RSD quadrupole prediction (POST HOC: written after the +2.62 % measurement; no runs)
 
 round3_kaiser.py, out/round3/kaiser_posthoc.txt. Kaiser, b = 1, z = 0.5, nu = +0.05 onset, s8:
@@ -184,3 +199,6 @@ round3_kaiser.py, out/round3/kaiser_posthoc.txt. Kaiser, b = 1, z = 0.5, nu = +0
    files there). Pod-wide pool on the shared claims with the round-3 rerun, X1 and X4 lists.
 6. 9n2wq: a second pool from 20:10 UTC (not pod-wide; 105 GB, 40 threads; paper 2's X6 there uses <= 40 threads and
    ~54 GB) taking the X4/X5/X6 512^3 list on the shared claims.
+7. 9n2wq at 00:23 UTC (paper 2's X6 had ended at 00:06): my capped pool controller there (105 GB / 40 threads) was
+   stopped and replaced by a pod-wide one (163 GB / 80 threads) on the same X13-X15 list and claims; its five running
+   children kept running (rc 0).
