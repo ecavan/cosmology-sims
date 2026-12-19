@@ -453,7 +453,7 @@ reverse-priority rule applies (item 3 before item 2's B1 would be cut; item 1 is
 
 ## Round 5 (2026-12-19, pods d96sf, qz8rm, qzgzf, rvllw from 14:15 UTC)
 
-Registered 2026-12-19 14:19 UTC, before any round-5 run. Nothing above is changed. Last new start 00:45 UTC,
+Registered 2026-12-19 14:18 UTC, before any round-5 run. Nothing above is changed. Last new start 00:45 UTC,
 everything pushed by 01:45 UTC (the usual limits, stricter reading). Results in out/round5_* and STAGE6.md. Mean ± SE
 (sd/√n) and n on every number. No extras. Cut order if short: item 4, then 3, then 2; never item 1; never seeds.
 Stricter readings where the wording is ambiguous are marked **(J)**. Checked before registering: round 3's 512^3
