@@ -1,8 +1,20 @@
 # Paper 3, Stage 5: round 4 (2026-12-19), scored against PREDICTIONS.md "Round 4"
 
-In progress; filled in stages. Rounds 1-3 (STAGE2-4) are not changed. Pods 4cs6v (pod 1), 7qm4q (pod 2), lb465
+Final, 2026-12-19 10:20 UTC. Rounds 1-3 (STAGE2-4) are not changed. Pods 4cs6v (pod 1), 7qm4q (pod 2), lb465
 (pod 3) from 02:48 UTC; last new start 13:18, everything pushed by 14:18. Predictions 4ac1705 (02:52 UTC), code
 950543b (P3_AMP, P3_BOX; tests 7/7 on the pod), before any round-4 run.
+
+## Readings (PREDICTIONS.md "Round 4", registered 02:52 UTC before any run)
+
+| item | reading / rule | value | n | verdict |
+|---|---|---|---|---|
+| 1 | B1: r = dev(1.5x)/dev(0.5x); "second order" [6, 12], "amplitude-independent" [0.7, 1.4] (J: whole 2-SE interval) | r = 0.51 ± 0.13 (dev -0.257 / -0.201 / -0.131 %) | 8 per amplitude | **unclear** |
+| 1 | B2: same | r = -3.87 ± 0.66 (dev -0.080 / +0.087 / +0.308 %) | 8 per amplitude | **unclear** |
+| 1 | s8 runs on the fa curve (within 2 SE) | B1 -0.99 ± 0.04 % vs curve -0.17 ± 0.02 %; B2 -0.91 ± 0.07 % vs +0.18 ± 0.02 % | 8 | **does not fit** (both) |
+| 2 | B1/A, 512^3 in 256 Mpc/h vs 512 Mpc/h box: "converged" iff \|change\| + 2 SE <= 0.5 % | 1.0375 ± 0.0071 vs 1.0417 ± 0.0028; change -0.40 ± 0.73 % | 8 vs 8 | **not converged** (change consistent with zero, but its 2-SE interval is +-1.5 %) |
+| 2 | B2/A | - | - | **cut** (budget, before any run) |
+| 3 | validity: P_hist vs B1's linear ODE within 0.5 % at every z | max offset +0.17 % (z = 0) | 16 | **valid** |
+| 3 | prediction: q + 2 SE < 0.5 ("history does not explain it") | q = 0.269 ± 0.017; q + 2 SE = 0.302 | 16 | **prediction holds** |
 
 ## Item 1: amplitude scaling of B's large-scale offset (done 04:10 UTC)
 
@@ -48,10 +60,26 @@ verdict: history does not explain it (q + 2 SE < 0.5): prediction holds
   matched linear growth history reproduces about a quarter of B1's small-scale excess over A (E_H = +0.72 % against
   E_B1 = +2.88 %).
 
-## Item 2 (partial, not a reading): B1/A at 512^3 in a 256 Mpc/h box
+## Item 2: box study (512^3 particles in a 256 Mpc/h box, nu = +0.05 onset, s8; B1 and A, n 8)
 
-2 of 8 realisations done (s1p 1.0068, s1m 1.0528; out/round4/item2_partial.txt); walls 8346 and 8884 s, peak 77.6 GB,
-as sized. The remaining six end by ~10:15 UTC.
+round4_score_box.py; out/round4/item2.txt. All 8 B1 (walls 8103-8884 s, peak 77.6 GB) and 8 A (2760-2863 s, 45.4 GB)
+exited 0. R = P_B1/P_A over 0.5 < k <= 1 at z = 0; the boxes are not paired, so SEs are combined in quadrature.
+
+R, 512^3 in 256 Mpc/h: 1.0375 ± 0.0071 (n 8); per realisation s1p 1.0068, s1m 1.0528, s2p 1.0555, s2m 1.0413, s3p 1.0383, s3m 1.0639, s4p 1.0221, s4m 1.0190
+vs 512^3 in 512 Mpc/h, seeds 1-4 (registered comparison): R = 1.0417 ± 0.0028 (n 8); change = -0.40 ± 0.73 %; |change| + 2 SE = 1.86 % -> not converged
+vs 512^3 in 512 Mpc/h, seeds 1-6 (beside it): R = 1.0400 ± 0.0023 (n 12); change = -0.25 ± 0.71 %; |change| + 2 SE = 1.68 % -> not converged
+
+| configuration | R = B1/A | n |
+|---|---|---|
+| 256^3, 512 Mpc/h (STAGE4 X13) | 1.0312 ± 0.0011 | 48 |
+| 512^3, 512 Mpc/h, seeds 1-4 (registered comparison) | 1.0417 ± 0.0028 | 8 |
+| 512^3, 512 Mpc/h, seeds 1-6 | 1.0400 ± 0.0023 | 12 |
+| **512^3, 256 Mpc/h** | **1.0375 ± 0.0071** | 8 |
+
+- **Not converged, as registered:** the change from the 512 to the 256 Mpc/h box is -0.40 ± 0.73 % (n 8 vs 8), so
+  |change| + 2 SE = 1.86 % > 0.5 %. The change is consistent with zero, but the 256 Mpc/h box has 8x fewer modes in
+  the band and its realisations scatter widely (1.007-1.064), so n 8 cannot show convergence at 0.5 %.
+- Post hoc: B1 > A holds in all 8 realisations of the smaller box (R - 1 = +3.8 ± 0.7 %).
 
 ## Deviations
 
@@ -61,3 +89,22 @@ as sized. The remaining six end by ~10:15 UTC.
    can always start (round2_pool.py --small-cap); item 2's B1 kept priority.
 4. The registration quoted B2's s8 extra_scale as 1.231; the scorer uses production.setup's value, 1.2587.
 
+5. Item 2 was scored against seeds 1-4 of the 512 Mpc/h 512^3 runs (the registered comparison, n 8); the n 12 value
+   is reported beside it and gives the same verdict.
+
+## Cuts
+
+- Item 2's B2/A (16 jobs at 512^3), cut whole before any run: one 512^3 B fits per pod at a time and B1 + B2 needed
+  ~32 lane-hours against ~25 available (the task's rule: "cut B2 whole and keep B1 and A"). Nothing else was cut.
+
+## Open questions for Eli
+
+1. **The s8 offset (~-1 %) is not an amplitude effect** (item 1: it does not fit the fa curve, whose offsets are
+   <= 0.3 % and not second order). The likely cause is the s8 normalisation (extra_scale from the linear ODE with the
+   core's initial growth rate). Check s8_scale against a run-measured sigma8, before quoting any s8 large-scale number?
+2. **Box convergence of B1/A is undecided at n 8** (+-1.5 % at 2 SE). Run more 256 Mpc/h seeds (each ~2.4 h at
+   512^3), or a 256^3/256 Mpc/h set (cheap, same mesh spacing as 512^3/512) to separate box size from resolution?
+3. **Growth history explains about a quarter of B1's excess** (q = 0.27 ± 0.02, n 16, valid). The rest comes from
+   B1's velocity structure (created matter moving with the flow) or from the uniform-position creation itself. Is a
+   velocity-matched variant worth registering?
+4. B2/A at 512^3 (cut twice now for capacity) is still unmeasured.
