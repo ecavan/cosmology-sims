@@ -502,7 +502,7 @@ next B start (non-B jobs <= 62 GB per pod); no other 512^3 B ever runs on pods 1
 
 Pooled B1/A over 0.5 < k <= 1 at z = 0 for seeds 1-8 (n 16) beside the n 12 value. No reading.
 
-### Round 5 extension (precision only, no reading) (appended 2026-12-19 20:56 UTC; no extension data exist)
+### Round 5 extension (precision only, no reading) (appended 2026-12-19 20:54 UTC; no extension data exist)
 
 Eli, 20:05 UTC: "Keep running stuff until the pods die or I tell you to stop." Only adds seeds to measurements
 registered tonight, same settings and phases; no new reading, no rule change; reported separately from the registered
