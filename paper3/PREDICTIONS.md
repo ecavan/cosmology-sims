@@ -390,3 +390,63 @@ saying so. Priority X13, X14, X15; whole items cut, never seeds.
   and B1, beside round 1's n 8.
 - **X15: round-3 fixed-removal flipped runs at seeds 25-40** (as X11; 112 jobs). P1 for B against 1 % and 0.3 %, P2
   reported; beside seeds 1-24.
+
+## Round 4 (2026-12-19, pods 4cs6v, 7qm4q, lb465 from 02:48 UTC)
+
+Registered 2026-12-19 ~03:00 UTC, before any round-4 run. Nothing above is changed. Last new start 13:18 UTC
+(10.5 h), everything pushed by 14:18 UTC (11.5 h). Results in out/round4_* and STAGE5.md. Mean ± SE (sd/√n) and n
+on every number. Stricter readings where the wording is ambiguous are marked **(J)**. No extras beyond items 1-3.
+
+### Sizing (from STAGE3/STAGE4 measured walls and peaks; budgets 1.3 x peak, <= 80 threads per pod)
+
+| job | wall (measured, under load) | peak | budget | jobs | lane-hours |
+|---|---|---|---|---|---|
+| 256^3 B fa (item 1) | 950-1200 s | 9.8 GB | 12.7 GB | 32 | ~10 |
+| 256^3 twin (item 1) | 315-360 s | 5.8 GB | 7.5 GB | 16 | ~1.5 |
+| 512^3 B1 s8 (item 2) | 7680-8790 s | 77.6 GB | 101 GB | 8 | ~20 |
+| 512^3 B2 s8 (item 2) | 5320-5450 s | 77.6 GB | 101 GB | 8 | ~12 |
+| 512^3 A s8 (item 2) | 2550-2625 s | 45.4 GB | 59 GB | 8 | ~6 |
+| 256^3 hist, B1 s8, A s8, twin (item 3) | 340-1200 s | 5.8-9.8 GB | 7.5-12.7 GB | 64 | ~11 |
+
+One 512^3 B fits per pod at a time (2 x 101 GB > 163 GB). Item 2's 16 B runs need ~32 single-lane hours; the three
+pods give ~25 before the last start once item 1 has used pod 1 for ~2 h. **Item 2's B2 is therefore cut whole now**
+(the task's own rule: "if the budget is short, cut B2 whole and keep B1 and A"). The 256 Mpc/h box may be slower than
+the 512 one (more halos); if B1 still cannot start all 8 before ~11:30 UTC (2.6 h wall before the 14:18 push), the
+reverse-priority rule applies (item 3 before item 2's B1 would be cut; item 1 is first).
+
+### Item 1: amplitude scaling of B's large-scale offset
+
+- Runs: B1, B2 and the onset twin, nu = +0.05 onset, fixed amplitude (fa), 256^3, production settings, seeds 1-4 x 2
+  phases, at 0.5x and 1.5x the fa amplitude (sigma8 of the shared base cosmology 0.4055 and 1.2165 instead of 0.811,
+  twins and models alike; production.py's new P3_AMP, default 1, tested). 1x: round 1's fa runs (onset B has no
+  removal, so the fix does not change them; checked bitwise on B1 s1p at P3_AMP = 1).
+- Statistic: dev = (P/P_twin over k <= 0.05 at z = 0, mode-weighted, paired) / ODE [D/D_twin]^2 - 1 (P1's), mean ± SE
+  (n 8) for B1 and B2 at each amplitude.
+- Reading per variant, on r = dev(1.5x)/dev(0.5x) with its SE by the delta method: "second order" if r is in [6, 12],
+  "amplitude-independent" if in [0.7, 1.4], otherwise "unclear". **(J)** a reading needs r's whole 2-SE interval inside
+  the range; if the interval crosses a range edge, "unclear".
+- s8 runs on the same curve: the s8 runs start at extra_scale x the fa amplitude (B1 1.194, B2 1.231). Their dev
+  (round 1 s8 runs, seeds 1-4, P/P_twin at k <= 0.05, z = 0, against the s8 ODE expectation) is compared with the fa
+  curve interpolated at that amplitude (power law through the two bracketing amplitudes, 1x and 1.5x). "Fits" if the
+  difference is within 2 SE (SEs in quadrature); otherwise "does not fit".
+
+### Item 2: box study (512^3 particles in a 256 Mpc/h box, nu = +0.05 onset, s8)
+
+- B1 and A, seeds 1-4 x 2 phases (n 8; B2 cut, above). production.py's new P3_BOX (default 512, tested).
+- Statistic: R = B1/A, mode-weighted over 0.5 < k <= 1 h/Mpc at z = 0, beside the existing 256^3 (n 48) and 512^3
+  (n 12) values in the 512 Mpc/h box.
+- Reading: "converged" if the change from 512^3/512 box to 512^3/256 box, R_256box/R_512box - 1, with its 2 SE, lies
+  within ±0.5 %. Different boxes have different modes, so the two are not paired: SE = quadrature sum. **(J)** the
+  512-box value is the same seeds' (1-4, n 8); the n 12 value is reported beside it. Otherwise "not converged".
+- A runs may start on pods 2 and 3 beside B1 (placement recorded as a deviation from "A on pod 1").
+
+### Item 3: growth history, re-registered (only after item 1 is scored)
+
+- **(J)** Not run if item 1 reads "amplitude-independent" for B1 or for B2 (reason reported).
+- Runs: the history-matched LCDM run (round3_hist.py as corrected, B1's linear D(a), impulse at onset), B1 s8, A s8 and
+  the onset twin, seeds 25-32 x 2 phases (n 16), 256^3.
+- Validity (new): P_hist/P_twin over k <= 0.05 divided by the linear expectation [(D_B1(z)/D_B1(0)) / (D_twin(z)/
+  D_twin(0))]^2 (B1's linear ODE at s8), minus 1, within 0.5 % at every z in {2, 1, 0.5, 0} (mean over n 16).
+- Statistic: q = E_H/E_B1, E = P/P_A - 1 over 0.5 < k <= 1 at z = 0, per realisation.
+- Prediction: "history does not explain it" if mean(q) + 2 SE < 0.5; otherwise the prediction fails. Invalid if the
+  validity check fails.
