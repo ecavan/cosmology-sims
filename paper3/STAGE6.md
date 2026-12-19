@@ -1,8 +1,21 @@
 # Paper 3, Stage 6: round 5 (2026-12-19), scored against PREDICTIONS.md "Round 5"
 
-In progress; filled in stages. Rounds 1-4 (STAGE2-5) are not changed. Pods d96sf (1), qz8rm (2), qzgzf (3), rvllw
+Readings complete 21:00 UTC; the precision-only extension is added below as it finishes. Rounds 1-4 (STAGE2-5) are not changed. Pods d96sf (1), qz8rm (2), qzgzf (3), rvllw
 (4) from 14:15 UTC; last new start 00:45, everything pushed by 01:45. Predictions b3e7179 (14:18 UTC, timestamp fix
 88ec6b8), before any round-5 run; no code change (round 4's 950543b). Launched 14:20 UTC.
+
+## Readings (PREDICTIONS.md "Round 5", registered 14:18 UTC before any run)
+
+| item | reading / rule | value | n | verdict |
+|---|---|---|---|---|
+| 1 | B2/A - B1/A > 2 SE (paired), 512^3/512 Mpc/h | d = +0.0917 ± 0.0009 (B2/A 1.1334 ± 0.0032, B1/A 1.0417 ± 0.0028) | 8 | **ordering holds** |
+| 1 | B2/A 512^3 vs 256^3, paired (no mark) | +1.74 ± 0.43 % (256^3: 1.1141 ± 0.0027) | 8 | - |
+| 2 | B1: \|measured/predicted - 1\| + 2 SE <= 0.3 % | -0.026 ± 0.004 % (0.034 %) | 8 | **second order in the model's amplitude** |
+| 2 | B2: same | -0.022 ± 0.004 % (0.030 %) | 8 | **second order in the model's amplitude** |
+| 3 | \|R/R_ref - 1\| + 2 SE <= 1 %, 256^3/256 Mpc/h vs 512^3/512 Mpc/h | +0.01 ± 0.30 % (0.60 %) | 96 vs 12 | **box-converged at 1 %** |
+| 4 | pooled B1/A, 512^3/512 Mpc/h (no reading) | 1.0411 ± 0.0019 (seeds 1-6: 1.0400 ± 0.0023, n 12) | 16 | - |
+
+**Cuts:** none.
 
 ## Item 2: is the s8 large-scale offset the model's own second-order term? (done ~15:00 UTC)
 
@@ -49,7 +62,30 @@ round5_score_box.py; out/round5/item3.txt. 192 runs, all rc 0. R = P_B1/P_A over
   (1 Mpc/h) the 256 and 512 Mpc/h boxes give the same B1/A; what moved B1/A from 1.031 to 1.040 between 256^3 and
   512^3 in the 512 box is the mesh spacing, not the box. Round 4's "not converged" at 0.5 % stands, not rescored.
 
-## Item 1 (partial, no reading): B2/A at 512^3, wave 1 (s1p, s1m)
 
-out/round5/item1_partial.txt. Walls 6351 and 6311 s, peak 77.6 GB. B2/A 1.1451 and 1.1452; B1/A (round 3, same
-realisations) 1.0515 and 1.0518; d = +0.0936 and +0.0933. Waves 2-4 end ~17:50, ~19:35, ~21:20 UTC.
+## Item 1: B2/A at 512^3 (512 Mpc/h, nu = +0.05 onset, s8, seeds 1-4 x 2 phases; done 20:55 UTC)
+
+round5_score_14.py; out/round5/item1_4.txt. 8 B2 runs, rc 0, walls 5551-6351 s, peak 77.6 GB; A and B1 from round 3.
+
+```
+Item 1: B2/A = +1.1334 ± 0.0032 (n 8); B1/A (same realisations) = +1.0417 ± 0.0028 (n 8)
+  d = B2/A - B1/A = +0.0917 ± 0.0009 (n 8); mean > 2 SE: True -> ordering holds
+  B2/A at 256^3 (same realisations) = +1.1141 ± 0.0027 (n 8); 512^3/256^3 - 1 paired = +0.0174 ± 0.0043 (n 8)
+Item 4: B1/A pooled seeds 1-8 = +1.0411 ± 0.0019 (n 16); seeds 1-6 = +1.0400 ± 0.0023 (n 12)
+```
+- **"ordering holds":** B2 is above B1 at 512^3 by +0.0917 ± 0.0009 (n 8), as at 256^3. The frozen P2 expectation
+  (B2 below B1) fails at both resolutions.
+- B2/A rises with resolution like B1/A: +1.74 ± 0.43 % from 256^3 to 512^3 (B1/A: +1.33 ± 0.37 %, STAGE4 X1).
+
+## Item 4: B1/A precision (512^3, seeds 7-8; done 20:55 UTC)
+
+4 B1 (walls 7873-8400 s) and 4 A runs, rc 0. Pooled B1/A seeds 1-8: **1.0411 ± 0.0019 (n 16)**, beside seeds 1-6:
+1.0400 ± 0.0023 (n 12). No reading.
+
+## Deviations
+
+1. Items 2 and 3's 256^3 jobs also ran on pods 1, 2 and 4 in the memory beside their single 512^3 B lane, capped at
+   62 GB of non-B jobs per pod so that the lane's next 512^3 start was never blocked; no 512^3 run other than item 1's
+   B2 ran on pods 1-2.
+2. Pod 3 (idle after items 2-3) took item 4's B1 s8p from 16:56 UTC (shared claims), bringing item 4 forward.
+3. Item 1's B2 at s8 took 5551-6351 s, longer than the 5320-5450 s (B2 fa) it was sized from; it still fitted.
