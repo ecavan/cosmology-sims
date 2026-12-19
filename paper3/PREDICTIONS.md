@@ -450,3 +450,54 @@ reverse-priority rule applies (item 3 before item 2's B1 would be cut; item 1 is
 - Statistic: q = E_H/E_B1, E = P/P_A - 1 over 0.5 < k <= 1 at z = 0, per realisation.
 - Prediction: "history does not explain it" if mean(q) + 2 SE < 0.5; otherwise the prediction fails. Invalid if the
   validity check fails.
+
+## Round 5 (2026-12-19, pods d96sf, qz8rm, qzgzf, rvllw from 14:15 UTC)
+
+Registered 2026-12-19 14:19 UTC, before any round-5 run. Nothing above is changed. Last new start 00:45 UTC,
+everything pushed by 01:45 UTC (the usual limits, stricter reading). Results in out/round5_* and STAGE6.md. Mean ± SE
+(sd/√n) and n on every number. No extras. Cut order if short: item 4, then 3, then 2; never item 1; never seeds.
+Stricter readings where the wording is ambiguous are marked **(J)**. Checked before registering: round 3's 512^3
+b_512 A and B1 s8 outputs for seeds 1-4 (both phases) exist on the shared home; the s8 256^3 B1 (X2) and B2 (X14)
+outputs for seeds 5-8 exist.
+
+### Sizing (measured in STAGE3-5; budgets 1.3 x peak; <= 80 threads per pod)
+
+| item | jobs | wall each (measured) | peak | budget | lane-hours | placement |
+|---|---|---|---|---|---|---|
+| 1: 512^3 B2 s8, seeds 1-4 | 8 | 5320-5450 s (B2 fa) | 77.6 GB | 101 GB | ~12 | pods 1-2, one B lane each: 4 + 4 in sequence, ~6 h |
+| 2: 256^3 B1, B2 fa at 1x and 1.5x, seeds 5-8 | 32 | 950-1200 s | 9.8 GB | 12.7 GB | ~10 | pod 3 first |
+| 3: 256^3 in 256 Mpc/h, B1 and A s8, seeds 101-148 | 192 | B1 ~1000 s, A ~340 s | 9.8 / 5.8 GB | 12.7 / 7.5 GB | ~37 | pod 3 after item 2; small lanes elsewhere |
+| 4: 512^3 B1 and A s8, seeds 7-8 | 4 + 4 | B1 7680-8884 s, A 2550-2863 s | 77.6 / 45.4 GB | 101 / 59 GB | ~10 + 3 | pod 4 (B1 in sequence, ~9.6 h; last start ~21:30) |
+
+Disk: ~10 MB per result directory, z = 0 snapshots only for seed 1 phase + (~2 GB per 512^3 variant): well inside 635 GB;
+pools stop starting jobs below 150 GB free. **Everything fits: no cut.** Items 2 and 3's 256^3 jobs may also use the
+memory left on pods 1, 2 and 4 beside their single 512^3 B lane, through a cap that keeps 101 GB free for that lane's
+next B start (non-B jobs <= 62 GB per pod); no other 512^3 B ever runs on pods 1-2 (recorded as a deviation).
+
+### Item 1: B2/A at 512^3 (512 Mpc/h, nu = +0.05 onset, s8, seeds 1-4 x 2 phases, n 8)
+
+- R = P_B2/P_A, mode-weighted over 0.5 < k <= 1 h/Mpc at z = 0; A = round 3's b_512 runs (same seeds and phases).
+- d = R(B2/A) - R(B1/A, 512^3, same realisations: round 3 b_512), paired per realisation, mean ± SE (n 8).
+- **"ordering holds"** if mean(d) > 2 SE; otherwise "ordering does not hold at 2 SE". (This is the measured 256^3
+  ordering, B2 above B1; the frozen P2 expected B2 below B1, and that FAIL stands.)
+- Reported, no mark: R(B2/A, 512^3)/R(B2/A, 256^3) - 1 paired over the same realisations (256^3: round 1).
+
+### Item 2: is the s8 large-scale offset the model's own second-order term? (256^3, seeds 5-8 x 2 phases, n 8)
+
+- Runs: B1 and B2, nu = +0.05 onset, fa at 1x and 1.5x (P3_AMP = 1, 1.5); s8 from X2 (B1) and X14 (B2), seeds 5-8.
+- Per realisation, over k <= 0.05 at z = 0 (mode-weighted mean of the per-bin ratio): m = [P(1.5x)/(2.25 P(1x)) - 1]
+  / 1.25; predicted P_s8/P_fa(1x) = A^2 (1 + m A^2)/(1 + m), A = production.setup's extra_scale at full precision
+  (B1 1.1941921865764258, B2 1.2587...); measured = P_s8/P_fa(1x) over the same band; x = measured/predicted - 1.
+- **"second order in the model's amplitude"** if |mean(x)| + 2 SE <= 0.3 % (n 8), per variant; otherwise "not explained".
+- Reported, no mark: the s8 offset per k bin, P_s8/(A^2 P_fa(1x)) - 1, for every bin up to k = 0.1.
+
+### Item 3: box at fixed mesh spacing (256^3 in a 256 Mpc/h box, s8, B1 and A, seeds 101-148 x 2 phases, n 96)
+
+- R = P_B1/P_A over 0.5 < k <= 1 at z = 0, paired per realisation, mean ± SE (n 96).
+- **"box-converged at 1 %"** if |R/R_ref - 1| + 2 SE <= 1.0 %, R_ref = 512^3 in the 512 Mpc/h box, seeds 1-6
+  (n 12, 1.0400 ± 0.0023), SEs in quadrature; otherwise "not converged at 1 %". Round 4's "not converged" at 0.5 %
+  stands and is not rescored.
+
+### Item 4: precision only (512^3, 512 Mpc/h, s8, B1 and A, seeds 7-8 x 2 phases)
+
+Pooled B1/A over 0.5 < k <= 1 at z = 0 for seeds 1-8 (n 16) beside the n 12 value. No reading.
