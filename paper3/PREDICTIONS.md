@@ -524,7 +524,7 @@ was stopped by PID; nothing else was touched. Finished runs stay on disk (E1: no
 
 ## Round 6 (2026-12-19, pods d96sf, qz8rm, qzgzf, rvllw, t2zzg)
 
-Registered 2026-12-19 21:25 UTC, before any round-6 run. Nothing above is changed.
+Registered 2026-12-19 21:24 UTC, before any round-6 run. Nothing above is changed.
 
 Eli's text, verbatim:
 """
