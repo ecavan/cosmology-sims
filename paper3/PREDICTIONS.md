@@ -501,3 +501,17 @@ next B start (non-B jobs <= 62 GB per pod); no other 512^3 B ever runs on pods 1
 ### Item 4: precision only (512^3, 512 Mpc/h, s8, B1 and A, seeds 7-8 x 2 phases)
 
 Pooled B1/A over 0.5 < k <= 1 at z = 0 for seeds 1-8 (n 16) beside the n 12 value. No reading.
+
+### Round 5 extension (precision only, no reading) (appended 2026-12-19 20:56 UTC; no extension data exist)
+
+Eli, 20:05 UTC: "Keep running stuff until the pods die or I tell you to stop." Only adds seeds to measurements
+registered tonight, same settings and phases; no new reading, no rule change; reported separately from the registered
+readings, which stay as registered. A run starts only if its estimated end is <= 01:30 UTC (512^3 B2 1.76 h: last start
+23:40; 256^3 B1 ~0.3 h: last start 01:10); anything unfinished at 01:30 is reported as not done. One 512^3 B per pod.
+
+- **E1 (first): item 1's B2/A at 512^3, 512 Mpc/h, nu = +0.05 onset, s8, seeds 5-8 x 2 phases** (8 B2 runs; A and B1
+  for these realisations exist: round 3's X9 for seeds 5-6, item 4 for seeds 7-8). Reported: B2/A and d = B2/A - B1/A
+  pooled over seeds 1-8 (n up to 16) beside item 1's registered n 8, no reading.
+- **E2 (small lanes): item 3's 256^3 / 256 Mpc/h B1/A at further seeds 149-248 x 2 phases**, in seed order. Reported:
+  pooled R over every complete seed (both phases, B1 and A) beside item 3's n 96, no reading; seeds not complete by
+  01:30 are listed as not done.
