@@ -1,0 +1,12 @@
+## B1  (ODE [D/D_twin]^2 at z = 0: 0.70122)
+  dev(0.5x) = -0.2573 ± 0.0124 % (n 8)
+  dev(1.0x) = -0.2009 ± 0.0233 % (n 8)
+  dev(1.5x) = -0.1314 ± 0.0335 % (n 8)
+  r = dev(1.5x)/dev(0.5x) = 0.511 ± 0.133; 2-SE interval [0.246, 0.776] -> unclear
+  s8 runs (amplitude 1.1942 x fa): dev = -0.9890 ± 0.0426 % (n 8); fa curve at that amplitude -0.1668 ± 0.0216 % -> does not fit
+## B2  (ODE [D/D_twin]^2 at z = 0: 0.63116)
+  dev(0.5x) = -0.0795 ± 0.0108 % (n 8)
+  dev(1.0x) = +0.0870 ± 0.0207 % (n 8)
+  dev(1.5x) = +0.3075 ± 0.0312 % (n 8)
+  r = dev(1.5x)/dev(0.5x) = -3.867 ± 0.657; 2-SE interval [-5.181, -2.553] -> unclear
+  s8 runs (amplitude 1.2587 x fa): dev = -0.9125 ± 0.0655 % (n 8); fa curve at that amplitude +0.1782 ± 0.0210 % -> does not fit

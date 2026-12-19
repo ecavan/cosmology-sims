@@ -89,6 +89,8 @@ def main():
     ap.add_argument("--min-free-gb", type=float, default=200.0)
     ap.add_argument("--disk", default=os.path.expanduser("~"))
     ap.add_argument("--external", action="append", default=[])
+    ap.add_argument("--small-cap", type=float, default=0.0, help="pod-wide only: memory of all non-block jobs on the pod "
+                    "(other pools too) plus a new job may not exceed this (keeps room for a block job's next start)")
     ap.add_argument("--claims", help="shared directory of claim files (one per started job, all pods)")
     ap.add_argument("--pod-wide", action="store_true", help="count every job process on the pod (other pools too); "
                     "memory from the specs in --known files or 1.3 x RSS")
@@ -124,6 +126,7 @@ def main():
         if a.pod_wide:
             th, gb, big = pod_load(known)
             cores, mem = a.cores - th, mem_total - gb
+            small = gb - big
         else:
             big = sum(r["mem_gb"] for _, r, _ in running.values() if r.get("block"))
             cores = a.cores - sum(j["threads"] for _, j, _ in running.values()) - sum(e[2] for e in ext)
@@ -140,6 +143,8 @@ def main():
             if j.get("after") and not (a.claims and os.path.exists(os.path.join(a.claims, j["after"]))):
                 continue                         # waits until that (higher-priority) job has been started somewhere
             fits = j["threads"] <= cores and j["mem_gb"] <= mem
+            if fits and a.pod_wide and a.small_cap and not j.get("block"):
+                fits = small + j["mem_gb"] <= a.small_cap
             if not fits and j.get("block"):
                 if mem_total - big >= j["mem_gb"]:     # it fits once the small jobs end: hold its place
                     cores, mem = cores - j["threads"], mem - j["mem_gb"]
@@ -155,6 +160,8 @@ def main():
                 say(f"start {j['job']} threads {j['threads']} mem_est {j['mem_gb']} GB")
                 cores -= j["threads"]
                 mem -= j["mem_gb"]
+                if a.pod_wide and not j.get("block"):
+                    small += j["mem_gb"]
                 todo.remove(j)
         if not running and not ext and todo and all(j["threads"] > a.cores or j["mem_gb"] > mem_total for j in todo):
             say(f"CANNOT FIT: {' '.join(j['job'] for j in todo)}")
