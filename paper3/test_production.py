@@ -26,3 +26,22 @@ def test_paired_flip_inherited_by_model():
 
 def test_job_list():
     production._check()
+
+
+def test_round4_knobs_default_and_set(monkeypatch):
+    """Round 4: P3_AMP scales the base sigma8 (twin and model), P3_BOX the box; unset they reproduce production."""
+    import importlib
+    import production as pr
+    monkeypatch.delenv("P3_AMP", raising=False)
+    monkeypatch.delenv("P3_BOX", raising=False)
+    pr = importlib.reload(pr)
+    assert pr.BOX == 512.0 and pr.AMP == 1.0
+    assert abs(pr.setup("twin_onset_fa_s1p")[2]["base"].sigma8 - 0.811) < 1e-12
+    monkeypatch.setenv("P3_AMP", "1.5")
+    monkeypatch.setenv("P3_BOX", "256")
+    pr = importlib.reload(pr)
+    _, _, kw, _ = pr.setup("B1_nu+0.05_fa_s1p")
+    assert pr.BOX == 256.0 and kw["box"] == 256.0 and abs(kw["base"].sigma8 - 1.2165) < 1e-12
+    monkeypatch.delenv("P3_AMP")
+    monkeypatch.delenv("P3_BOX")
+    importlib.reload(pr)

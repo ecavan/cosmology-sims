@@ -393,7 +393,7 @@ saying so. Priority X13, X14, X15; whole items cut, never seeds.
 
 ## Round 4 (2026-12-19, pods 4cs6v, 7qm4q, lb465 from 02:48 UTC)
 
-Registered 2026-12-19 ~03:00 UTC, before any round-4 run. Nothing above is changed. Last new start 13:18 UTC
+Registered 2026-12-19 02:52 UTC, before any round-4 run. Nothing above is changed. Last new start 13:18 UTC
 (10.5 h), everything pushed by 14:18 UTC (11.5 h). Results in out/round4_* and STAGE5.md. Mean ± SE (sd/√n) and n
 on every number. Stricter readings where the wording is ambiguous are marked **(J)**. No extras beyond items 1-3.
 

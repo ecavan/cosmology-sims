@@ -41,7 +41,8 @@ P1 = dict(h=0.6798066036374708, omega_b=0.022215832739135306, omega_bc_star=0.14
 SEEDS, PHASES = (1, 2, 3, 4), ("p", "m")
 ONSET = ("nu+0.02", "nu+0.05", "nu-0.02", "nu-0.05")
 BCOUP = ("flipped", "nu+0.02", "nu+0.05")
-N, BOX, STEPS = int(os.environ.get("P3_N", 256)), 512.0, 200      # P3_N: smaller only for smoke tests
+N, BOX, STEPS = int(os.environ.get("P3_N", 256)), float(os.environ.get("P3_BOX", 512.0)), 200   # P3_N, P3_BOX: round 4
+AMP = float(os.environ.get("P3_AMP", 1.0))   # round 4 item 1: initial amplitude x AMP (sigma8 of the base, twin and model)
 SPLIT = int(os.environ.get("P3_SPLIT", 4))                          # created particles per unit weight (round 2: P3_SPLIT)
 SNAP = Path(os.environ.get("P3_SNAP", OUT.parent / "snapshots"))    # particle snapshots: never in git
 VEL_SNAP = os.environ.get("P3_VEL_SNAP") == "1"                      # round 2: positions, momenta, weights at z = 0.5 (all jobs)
@@ -100,7 +101,7 @@ def setup(job):
         return bgc, tw, dict(kw, reading="C", extra_scale=float(gb.D[0] / gt.D[0]), ic_f=float(gb.f_delta[0])), bgc.om0
     bg = L.flipped(**P1) if c in ("flipped",) else _onset_bg(L, float(c[2:])) if c != "onset" else _onset_bg(L, 0.02)
     tw = L.twin(bg)
-    kw["base"] = cs.Cosmology(omega_m=float(tw.om0), sigma8=0.811)
+    kw["base"] = cs.Cosmology(omega_m=float(tw.om0), sigma8=0.811 * AMP)
     if r == "twin":
         return None, tw, dict(kw, mode_twin=True), tw.om0
     if r == "C":                                                   # uniform-G C with ic_f (S7)
