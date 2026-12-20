@@ -45,16 +45,39 @@ pod (venv ~/venv-p3b1p) and tested there:
 - **Merged** into paper3-stage0 with --no-ff (no force-push; main, tags, v2.2-dev untouched). B1p walls on the pod
   556-559 s at 8 threads, peak 5.82 GB.
 
-## B1p: g = P_B1p/P_B1 - 1 (partial: spacings 2 and 1; out/round6/g_partial.txt)
+## Item 2: spacing 0.5 Mpc/h in the small box (256^3 / 128 Mpc/h, seeds 201-400 x 2 phases; done 09:49 UTC)
+
+1600 runs (B1, B2, B1p, A), all rc 0 (1222 before the 02:17 crash, 378 on the new pods). round6_score_23.py;
+out/round6/item2_3.txt. c = R(item 2)/R(item 1) - 1, R = P/P_A over 0.5 < k <= 1 at z = 0; (J) the reading is the
+paired c over the realisations in both items (seeds 201-296, n 192); the unpaired c (n 400 vs 192) is beside it.
+
+| variant | R item 2 (n 400) | R item 1 (n 192) | c paired (n 192) | \|c\| + 2 SE | reading | c unpaired |
+|---|---|---|---|---|---|---|
+| B1 | 1.0339 ± 0.0025 | 1.0396 ± 0.0037 | -0.054 ± 0.459 % | 0.97 % | **mesh-converged at 1 %** | -0.546 ± 0.431 % |
+| B2 | 1.1247 ± 0.0034 | 1.1268 ± 0.0050 | +0.569 ± 0.619 % | 1.81 % | **not converged** | -0.191 ± 0.532 % |
+| B1p | 1.0365 ± 0.0025 | 1.0424 ± 0.0037 | -0.077 ± 0.458 % | 0.99 % | **mesh-converged at 1 %** | -0.567 ± 0.430 % |
+
+
+- **B1: "mesh-converged at 1 %"** (c = -0.05 ± 0.46 %, |c| + 2 SE = 0.97 %, just inside the mark).
+- **B2: "not converged"** (c = +0.57 ± 0.62 %, |c| + 2 SE = 1.81 %); the measured correction is +0.57 ± 0.62 %
+  (unpaired: -0.19 ± 0.53 %), i.e. consistent with zero but not shown to be within 1 %.
+- **B1p: "mesh-converged at 1 %"** (c = -0.08 ± 0.46 %, 0.99 %).
+- Pairing across spacings barely reduces the SE (the 128 Mpc/h box's realisations scatter widely), so the 1 % marks
+  are met only narrowly or not at n 192.
+
+## B1p: g = P_B1p/P_B1 - 1 at three mesh spacings (out/round6/g.txt)
 
 | spacing (Mpc/h) | g = P_B1p/P_B1 - 1 | B1p/A | B1/A | n |
 |---|---|---|---|---|
 | 2 (256^3/512 Mpc/h) | +2.137 ± 0.012 % | 1.0500 ± 0.0020 | 1.0280 ± 0.0020 | 8 |
 | 1 (128^3/128 Mpc/h) | +0.274 ± 0.003 % | 1.0424 ± 0.0037 | 1.0396 ± 0.0037 | 192 |
-| 0.5 (256^3/128 Mpc/h) | not done | | | |
+| 0.5 (256^3/128 Mpc/h) | +0.252 ± 0.001 % | 1.0365 ± 0.0025 | 1.0339 ± 0.0025 | 400 |
 
-Spacing 2 = 256^3/512 Mpc/h (B1p seeds 1-4 new, 8 runs rc 0; B1 and A from round 1), n 8; spacing 1 = item 1, n 192.
-The reading is at spacing 0.5 only (item 2, running).
+reading at spacing 0.5: |g| + 2 SE = 0.25 %, g - 2 SE = 0.25 % -> numerical
+
+- **Reading at spacing 0.5: "numerical"** (g = +0.252 ± 0.001 %, |g| + 2 SE = 0.25 % <= 1.0 %). B1p and B1 agree to
+  0.25 % at 0.5 and 1 Mpc/h, against +2.14 % at 2 Mpc/h: the B1/B1p difference seen at production resolution (and in
+  PREDICTIONS_B1PRIME 1c) is a coarse-mesh effect. No reading from the trend, as registered.
 
 ## Progress
 
