@@ -42,13 +42,13 @@ and gates e, f added), outputs in `~/p2port4/runs`. Binary `target/release/kz-sy
 
 | gate | mark | result |
 |---|---|---|
-| a. C seed 4 | CSV byte-identical; skill exact C and control | (pending: full landscape) |
-| b. A seed 31, part B | 19/19 deterministic columns | (pending: full landscape) |
-| c. fifth force | fifth.rs 3/3; `beta=0` CSV and fields byte-identical | (i) **PASS** 3/3; (ii) pending |
+| a. C seed 4 | CSV byte-identical; skill exact C and control | **PASS**: CSV byte-identical (sha256 `b7b711c9…`); skill C 0.3540751066609672 and control 0.3383451196198697 equal the committed values exactly (15/15 columns each); flood CSV differs only in `flood_s` (symm 2805 s, flood 395 s) |
+| b. A seed 31, part B | 19/19 deterministic columns | **PASS**: 19/19; symm CSV byte-identical, flood CSV differs only in `flood_s`; the four mode-chance columns again equal round 1's (full_mode_skill 0.5357695190384, committed pod value 0.5351219014441576) (symm 2016 s, flood 855 s, part B 85 s) |
+| c. fifth force | fifth.rs 3/3; `beta=0` CSV and fields byte-identical | **PASS**: (i) 3/3; (ii) CSV identical, 8/8 chi/eps files and 12/12 dumps identical (2121 s) |
 | d. test suites (local) | cargo all pass, kz3d 31/31; pytest 76 passed, 1 skipped, 1 xfailed; examples run | **PASS**: cargo 87 passed, 0 failed, 1 ignored (kz3d 31/31; no collision line); pytest **76 passed, 1 skipped, 1 xfailed** (188 s), the 6 new tests among them; examples 01 (11 s), 02 (68 s), 03 (206 s), 04 (65 s), 16 (62 s) rc 0, 04 and 16 print round 2's numbers (skill 0.9213) |
-| d. test suites (CI) | four runners pass | (pending) |
-| e. `--saveat` | CSV, 2/2 scored fields, only those written, dumps | (pending: full landscape) |
-| f. saved mode map | row equal but `t_s`; re-scored map = `full_mode_skill` | (pending: full landscape) |
+| d. test suites (CI) | four runners pass | **PASS**: 386d4a7, all four runners (macos-15, macos-15-intel, ubuntu-latest, ubuntu-24.04-arm) pass on the push run 50654554991 and the pull_request run 50654559059 |
+| e. `--saveat` | CSV, 2/2 scored fields, only those written, dumps | **PASS**: CSV identical to gate a's; only `chi_/eps_…_z-0.013` written, 2/2 identical; dumps 12/12 identical, none extra (2394 s) |
+| f. saved mode map | row equal but `t_s`; re-scored map = `full_mode_skill` | **PASS**: 23/23 columns equal but `t_s`; saved map int32 256^3, 105 labels; re-scored 0.5357695190384 == row's 0.5357695190384 (87 s) |
 
 New pytests (all passed, also in a first `pytest tests/test_kz.py` run, 11 passed): `test_b1`, `test_b2`, `test_ari`,
 `test_mode_partition_save_mode`, `test_symm_saveat`, `test_vendored_test_score24`.
