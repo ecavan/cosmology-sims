@@ -1,0 +1,1065 @@
+% Paper 3, first draft skeleton (methods and registered results only). 2026-12-20.
+% Generated from committed files on branch paper3-stage0 at 5c30b51; every table row below is copied from the file
+% named under it. No introduction, discussion or conclusions by design.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{longtable,booktabs,array}
+\usepackage{url}
+\usepackage{etoolbox}
+\AtBeginEnvironment{longtable}{\footnotesize}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\src}[1]{\par\noindent{\footnotesize\textit{Source:} \path{#1}}\par\medskip}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\LTcapwidth}{\textwidth}
+\setlength{\tabcolsep}{3pt}
+\emergencystretch=2em
+
+\title{Energy-exchange running vacuum in N-body simulations:\\ methods and registered results (draft skeleton)}
+\author{Elijah Cavan}
+\date{Draft of 2026-12-20}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Scope of this draft.} Methods and the results of every item registered in
+\path{paper3/PREDICTIONS.md} (rounds 1--7) and \path{paper3/PREDICTIONS_B1PRIME.md}, scored in
+\path{paper3/STAGE2.md}--\path{paper3/STAGE7.md} and \path{paper3/REPORT_B1PRIME.md}. No interpretation is added.
+Every simulation number is copied from the committed file named under its table, with the rounding of that file.
+Uncertainties are the standard error SE = sd/$\sqrt{n}$ over $n$ realisations, as in the sources; "(n N)" gives
+$n$. Linear-theory (ODE) values and pass marks are deterministic and carry no SE. Where a source gives no SE, the
+table says so. "Paired" means per realisation, model and reference from the same seed and phase.
+
+\tableofcontents
+
+%======================================================================
+\section{Methods}
+
+\subsection{Readings}
+
+The readings are those of \path{paper3/PREDICTIONS.md} (``Readings covered: A, B1, B2, uniform-G C \ldots\ and
+C\_BC''), with B1p added by \path{paper3/PREDICTIONS_B1PRIME.md}. Each definition below quotes or closely paraphrases
+the file named.
+
+\begin{description}
+\item[A (local creation).] \path{paper3/linear.py} docstring: ``reading A (local creation): sB = 0, sD = 0, g = 1''.
+  \path{paper3/STAGE0.md} (``Check of the growth equations''): ``A (dQ = Q delta, u = v): delta' = -theta and the
+  Euler equation is unchanged''. Code (\path{paper3/STAGE1.md}, ``Code''): ``the package as is
+  (\texttt{Cosmology(E=, matter=)}: equal-mass particles, Poisson source $\times$ m(a))''.
+\item[B1 (uniform, created with the flow).] \path{paper3/linear.py}: ``B1 (uniform, created with the flow): sB = 1,
+  sD = 0, g = 1''. \path{paper3/STAGE0.md}: ``B1 (dQ = 0, u = v): delta' = -theta - psi delta, Euler unchanged''.
+  Discretisation (\path{paper3/PREDICTIONS_B1PRIME.md}, ``Definition''): ``every step, the created mass (uniform per
+  volume) is put on \emph{new} particles at R3 low-discrepancy points, split = 4 per unit weight, with the local
+  mass-weighted momentum''. \path{paper3/STAGE1.md}: ``after each step, ceil(dW) particles of weight dW / ceil(dW)
+  are placed at R3 low-discrepancy points''. Production split = 4 (\path{paper3/PREDICTIONS.md}, production setup;
+  STAGE1 ruling 4). Removed matter (psi $<$ 0, flipped coupling) leaves with its own velocity (STAGE0 ruling 1).
+  Removal kernel: rounds 1--2, each particle loses the fraction r / rho\_s(x\_i), rho\_s the TSC-smoothed weight
+  density, capped at 1, shortfall taken in proportion to weight (\path{paper3/STAGE1.md}, ``Code''); from round 3
+  on, ``each mesh cell c loses exactly r = dW / nm$^3$ of the weight that TSC attributes to it''
+  (\path{paper3/PREDICTIONS.md}, Round 3 (a); commit 3a56623).
+\item[B1p (B1, second discretisation).] \path{paper3/PREDICTIONS_B1PRIME.md}, ``Definition'': ``the particle number
+  is conserved. Every step, the created mass is given to \emph{existing} particles, uniformly per volume at the
+  force-mesh resolution: the round-3 \texttt{Pm::remove} kernel with the sign reversed. Mesh cell c gains
+  r = dW / nm$^3$ of the weight that TSC attributes to it, so particle i's weight is multiplied by
+  1 + r sum\_c W\_c(x\_i) / rho\_c \ldots\ Momenta (velocities) are not changed''. Mass of empty cells is given to
+  all particles in proportion to weight and counted as \texttt{misplaced}. ``Its linear theory is B1's ODE
+  (\texttt{linear.solve(bg, "B1")}); the s8 normalisation uses B1's extra\_scale computation.''
+\item[B2 (uniform, created at rest).] \path{paper3/linear.py}: ``B2 (uniform, created at rest): sB = 1, sD = 1, g = 1;
+  the drag acts only where psi $>$ 0: removed matter (psi $<$ 0) leaves with the local velocity, i.e.\ B1 there
+  (ruling 2026-12-14)''. \path{paper3/STAGE0.md}: ``B2 (dQ = 0, u = 0): the Euler equation gains the momentum term
+  -(Q/rho)(v - u) = -psi H v, i.e.\ -psi theta in theta'\,''. Created particles carry zero momentum
+  (\path{paper3/STAGE1.md}, ``Code'').
+\item[C (uniform-G C, ``C\_own'').] \path{paper3/linear.py}: ``C (running G, matter conserved): sB = 0, sD = 0,
+  g = 1 / (1 + int nu dlnE$^2$)''. \path{paper3/PREDICTIONS.md} P6: ``Uniform-G C is this paper's own model, not a
+  published one''. Its background is \texttt{linear.running\_g\_own} (``matter conserved, w = -1 vacuum, G = G0 g'').
+  N-body: \texttt{mg = g(a)}, scale-independent, with initial momenta rescaled to C's growing mode (\texttt{ic\_f},
+  \path{paper3/STAGE1.md} S7).
+\item[C\_BC.] \path{paper3/PREDICTIONS.md} P6: ``Bibiano \& Croton's running-G model with their delta G/G (Eq.~33),
+  with their unpublished f(a) table rebuilt from their Eqs.~23--25 and 33. C\_BC is defined only for constant nu
+  from early times''. In the run, mg = g (1 + f) (\path{paper3/STAGE1.md}, ``C\_BC (ruling 1)'').
+\item[Twin.] Flat $\Lambda$CDM ``with the same early matter density (the same initial conditions)''
+  (\path{paper3/STAGE0.md}, decision 3; \texttt{linear.twin}). One twin for the flipped coupling and one shared by
+  the onset couplings (\path{paper3/STAGE2.md}, ``Setup'').
+\end{description}
+
+Couplings (\path{paper3/PREDICTIONS.md}, production setup; \path{paper3/production.py}): ``flipped'' = paper one's
+flipped RVM best fit (\mbox{}h = 0.6798066036374708, omega\_b = 0.022215832739135306, omega\_bc\_star = 0.14152664139680046,
+nu = 0.08804406390111266, z1 = 1.22, z2 = 2.16); ``onset'' = constant nu for $z \le z_{\rm on} = 3$, $\Lambda$CDM
+before, nu $\in \{\pm 0.02, \pm 0.05\}$; H1 = Bibiano \& Croton's nu = -0.004 with Om 0.3175, Ob 0.049, h 0.6711,
+ns 0.9624, sigma8\_LCDM 0.8344. Rulings that restrict the readings (\path{paper3/STAGE0.md}, ``Decisions''): B2
+falls back to B1 where psi $<$ 0; ``Constant nu $<$ 0 to today: A and C only''.
+
+\subsection{Linear equations}
+
+From \path{paper3/linear.py} (module docstring and \texttt{solve}), with $' = d/d\ln a$,
+$\theta = \nabla\!\cdot\! v/(aH)$, $\psi = d\ln m/d\ln a$ and $\Omega_m(a) = \Omega_{m0}\, m(a) / (a^3 E^2)$:
+\begin{align}
+  \delta' &= -\theta - s_B\, \psi\, \delta, \\
+  \theta' &= -\Big(2 + \frac{d\ln E}{d\ln a} + s_D \max(\psi, 0)\Big)\theta - \tfrac32\, \Omega_m(a)\, g(a)\, \delta ,
+\end{align}
+with $(s_B, s_D, g) = (0, 0, 1)$ for A, $(1, 0, 1)$ for B1 (and B1p), $(1, 1, 1)$ for B2, and $(0, 0, g)$ for C,
+$1/g = 1 + \int_1^a \nu\, d\ln E^2$; for C\_BC, $g \to g\,(1 + f)$. $f_\delta = \delta'/\delta$,
+$f_\theta = -\theta/\delta = f_\delta + s_B \psi$. $\theta$ and $\delta$ are continuous across a switch of $\psi$, so
+$D'$ jumps by $-\Delta\psi\, D$ there (\path{paper3/STAGE0.md}, point 1). Start: the growing mode with frozen
+coefficients at $a = 10^{-3}$, $q\,(q + 2 + L + (s_D - s_B)\psi) = \frac32 \Omega_m g$, $\theta = -q\delta$, or a
+given $(a_0, f_{\delta 0})$ (an N-body run's start). For A and B1 (with $s_D = 0$, $g = 1$) these reduce to
+$\theta' = -(2 + d\ln E/d\ln a)\,\theta - \frac32 \Omega_m(a)\,\delta$.
+
+Onset background (\texttt{linear.onset}): for $a \ge a_{\rm on}$,
+$E^2 = 1 + \Omega_m (a^{-3(1-\nu)} - 1)/(1-\nu)$, $m = a^{3\nu}$, $\psi = 3\nu$; before, $E^2 = E^2_{\rm on} +
+\Omega_m m_{\rm on} (a^{-3} - a_{\rm on}^{-3})$, $m = m_{\rm on}$, $\psi = 0$. Production uses $\Omega_m$ today
+$= 0.31\,(1 + z_{\rm on})^{3\nu}$, so the early matter density equals the twin's $\Omega_m = 0.31$
+(\path{paper3/production.py}, \texttt{\_onset\_bg}). C's own background (\texttt{linear.running\_g\_own}):
+$dE^2/d\ln a = -3\,\Omega_m a^{-3} g$, integrated back from $a = 1$ ($E = g = 1$).
+
+Growth-history test (\path{paper3/PREDICTIONS.md}, Round 3 (c)): an LCDM run on the twin's background with
+$G_{\rm eff}/G = g(a) = [D'' + (2 + d\ln E/d\ln a) D'] / (1.5\, \Omega_{m,\rm twin}(a)\, D)$, $D$ = B1's (or B2's)
+linear $D(a)$; momenta scaled by $f_{\rm after}/f_{\rm before} = 0.8433$ at $a = 0.25$ (clarification of
+2026-12-18 15:40 UTC).
+
+\subsection{Statistics}
+
+As defined in the registrations (\path{paper3/PREDICTIONS.md}; \path{paper3/sim.py} \texttt{large\_scale\_ratio}):
+\begin{itemize}
+\item Band ratio: the mode-weighted mean of the per-bin ratio $P_X/P_Y$ over a $k$ band, per realisation, then mean
+  $\pm$ SE over realisations.
+\item P1 deviation: dev $= [P/P_{\rm twin}$ over $k \le 0.05\,h/$Mpc$] / [D/D_{\rm twin}]^2_{\rm ODE} - 1$, the
+  ODE from \texttt{linear.solve} from the run's own start (``deficit'' in rounds 2--3 is the same statistic).
+\item $R = P_B/P_A$ over $0.5 < k \le 1\,h/$Mpc at $z = 0$, paired; $E = R - 1$; $q = E_H/E_B$ (growth-history
+  test); $c = R/R_{\rm ref} - 1$; $g = P_{\rm B1p}/P_{\rm B1} - 1$ (round 6).
+\item P3: $f_{\theta\pi} = -P_{\delta\theta_\pi}/P_{\delta\delta}$ with $\theta_\pi = \nabla\cdot[(1+\delta)v]/(aH)$
+  (\path{paper3/stats.py}); $f_\delta = \frac12\, d\ln P/d\ln a$ from outputs at $\Delta\ln a = 0.02$. RSD:
+  $(P_2/P_0)_{B1}/(P_2/P_0)_A - 1$, mode-weighted over $k \le 0.1$ at $z = 0.5$; weight-aware from round 2 on
+  (commit f4d9cdd).
+\item P4: FoF $b = 0.2$ of the initial-lattice spacing, $\ge 100$ members; mass = (summed member weight / total
+  weight) $\times\, \Omega_m(\text{today}) \rho_c V$ (``Changes after the freeze'' (a)); $n(M)$ in a 0.2-dex bin,
+  counts pooled over realisations.
+\end{itemize}
+
+\subsection{Run settings}
+
+All runs: PM, force mesh equal to the particle grid ($n_m = n_p$, so the mesh spacing is box$/N$;
+\path{paper3/PREDICTIONS.md} Round 2, 3b), 200 steps from $z = 49$, fixed amplitude, paired phases (each seed with
+its phase-flipped partner, labels p/m), P(k) from the weighted CIC deposit with deconvolution
+(\path{paper3/sim.py}), outputs at $z = 2, 1, 0.5, 0$ plus neighbours at $\Delta\ln a = 0.02$ around $z = 0.5$ and
+below $z = 0$ (\path{paper3/production.py}). Base cosmology of twin and model: $\Omega_m$ = the twin's,
+$\sigma_8 = 0.811 \times$ P3\_AMP (other parameters: the package's \texttt{Cosmology} defaults; not restated in
+the STAGE files). Normalisation ``fa'': the model's $\delta(a_{\rm init})$ equals the twin's (same primordial
+amplitude); ``s8'': the model's initial amplitude is multiplied by extra\_scale so that its linear $\sigma_8$
+today equals the twin's (\texttt{production.s8\_scale}); for nu = +0.05 onset, extra\_scale = 1.1941921865764258
+(B1) and 1.258720114161278 (B2) (\path{paper3/STAGE6.md}, item 2).
+
+\begin{longtable}{P{2.2cm}P{1.4cm}P{1.3cm}P{1.1cm}P{3.2cm}P{2.0cm}P{4.2cm}}
+\caption{Run settings per registered round, as recorded in the STAGE files.}\label{tab:settings}\\
+\toprule
+round / item & $N^3$ & box (Mpc/$h$) & spacing (Mpc/$h$) & seeds $\times$ 2 phases (n) & norm., split & code / build \\
+\midrule\endhead
+R1 production (STAGE2) & 256$^3$ & 512 & 2 & 1--4 (n 8) & fa, s8; split 4 & package 2.1.4 built from a0ccefe; production.py 21024bf; scorer dfa7520; frozen predictions 8fc83d4 \\
+R1 H1 (STAGE2) & 256$^3$ & 1024 & 4 & 1--4 (n 8) & z $\sim$ 1000, ic\_f & as above \\
+R2 step 1 (STAGE3) & 256$^3$ & 512 & 2 & 1--4 (n 8) & s8; split 4, 16, 64 & paper3-stage0 from 02c8caa; registration 645c903, 457dd80 \\
+R2 step 2 & 256$^3$ & 512 & 2 & 1--4 (n 8), 24 B1 s8 jobs & s8; split 4 & as above; weighted RSD f4d9cdd \\
+R2 3a & 512$^3$ & 512 & 1 & 1--2 (n 4) & fa; split 4 & as above \\
+R2 3b & 512$^3$ & 512 & 1 & 1--2 (n 4), flipped B1 & fa; split 4 & as above \\
+R2 3c & 256$^3$ & 512 & 2 & 5--8 (n 8), flipped & fa, s8; split 4 & as above \\
+R3 (a) (STAGE4) & 256$^3$ & 512 & 2 & 1--8 (n 16), flipped B & fa, s8; split 4 & removal fix 3a56623; registration a27fd0c (+ f378900, 6fef6cc) \\
+R3 (b), X1, X9 & 512$^3$ & 512 & 1 & 1--2 (n 4); X1 3--4; X9 5--6 & s8; split 4 & round-2 build (02c8caa) \\
+R3 (c), X2, X8 & 256$^3$ & 512 & 2 & (c) 1--4 (n 8); X2 5--8; X8 (B2) 1--4 & s8 & round-2 build \\
+R3 X4, X6, X5 & 512$^3$ & 512 & 1 & X4, X5 1--2 (n 4); X6 3--4 & fa (X4, X6), s8 (X5) & 3a56623 (X4, X6) \\
+R3 X7, X11, X15 & 256$^3$ & 512 & 2 & 9--12, 13--24, 25--40 & fa, s8; split 4 & 3a56623 \\
+R3 X13, X14 & 256$^3$ & 512 & 2 & X13 9--24; X14 (B2) 5--24 & s8; split 4 & round-2 build \\
+R4 item 1 (STAGE5) & 256$^3$ & 512 & 2 & 1--4 (n 8) & fa, P3\_AMP 0.5, 1.5 ($\sigma_8$ 0.4055, 1.2165) & 950543b (P3\_AMP, P3\_BOX); registration 4ac1705 \\
+R4 item 2 & 512$^3$ & 256 & 0.5 & 1--4 (n 8) & s8 & as above \\
+R4 item 3 & 256$^3$ & 512 & 2 & 25--32 (n 16) & s8 & as above \\
+R5 item 1 (STAGE6) & 512$^3$ & 512 & 1 & 1--4 (n 8), B2 & s8 & 950543b; registration b3e7179 (88ec6b8) \\
+R5 item 2 & 256$^3$ & 512 & 2 & 5--8 (n 8) & fa 1x, 1.5x & as above \\
+R5 item 3 & 256$^3$ & 256 & 1 & 101--148 (n 96) & s8 & as above \\
+R5 item 4 & 512$^3$ & 512 & 1 & 7--8 & s8 & as above \\
+R6 item 1 (STAGE7) & 128$^3$ & 128 & 1 & 201--296 (n 192) & s8 & 3a56623 + 950543b; B1p: merged build (1fd3c94); registration 34e72e3, addendum 531e35b \\
+R6 item 2 & 256$^3$ & 128 & 0.5 & 201--400 (n 400) & s8 & as above \\
+R6 item 3 & 512$^3$ & 256 & 0.5 & 5--9 new + 1--4 (n 18) & s8 & as above \\
+R6 B1p, 512 box & 256$^3$ & 512 & 2 & 1--4 (n 8) & s8 & merged build \\
+B1p 1b--1d (REPORT\_B1PRIME) & 256$^3$ & 512 & 2 & 1--2 fa (n 4); 1 s8 (n 2); G1 64$^3$/256, 50 steps & fa, s8 & d56e1f2 (branch paper3-b1prime); registration 57e9c9d \\
+R7 (registered, not run) & 256$^3$ & 256 & 1 & 101--148 (n 96) & s8 (gate: fa, seed 101) & registration bd11532, 5c30b51; round-4 build \\
+\bottomrule
+\end{longtable}
+\src{paper3/STAGE2.md, STAGE3.md, STAGE4.md, STAGE5.md, STAGE6.md, STAGE7.md, REPORT_B1PRIME.md, PREDICTIONS.md (each round's header and setup)}
+
+%======================================================================
+\section{Results}
+
+Rounds are numbered as in \path{paper3/PREDICTIONS.md}: round 1 = the frozen predictions P1--P6 (scored in
+STAGE2), rounds 2--6 = STAGE3--STAGE7, round 7 = registered, with no committed result.
+
+\subsection{Round 1: frozen predictions P1--P6 (STAGE2)}
+
+\begin{longtable}{P{2.4cm}P{1.6cm}P{12cm}}
+\caption{Round-1 verdicts as first scored (stricter reading where the frozen text was open: an item passes only if
+it passes under both halo-mass conventions).}\label{tab:r1verdicts}\\
+\toprule prediction & verdict & numbers (as in the source) \\ \midrule\endhead
+P1 linear scales (1 \%) & \textbf{FAIL} & 60/64 pass. All 4 fails are flipped B, about -1.2 \%: B1 at z = 1, 0.5, 0 (-1.27 \%, -1.22 \%, -1.25 \%) and B2 at z = 1 (-1.21 \%). Onset B is within 0.2 \%, A and C within 0.4 \%. \\
+P2 B vs A at fixed sigma8 & \textbf{FAIL} (all 3) & B1/A at 0.5 $<$ k $\le$ 1: flipped 1.023 $\pm$ 0.002, nu+0.02 1.015 $\pm$ 0.001, nu+0.05 1.028 $\pm$ 0.002 (n 8). The prediction was below 1. B2 is above B1, not below. \\
+P3 f\_theta\_pi - f\_delta = psi (2 \%) & \textbf{FAIL} & 25/36 pass. The fails are every nu = $\pm$0.02 case at z = 0.5, C nu-0.02 at z = 0, and H1 C and C\_BC. The residual is about 0.001-0.002 in every reading, A and C included (target 0). This looks like the f\_delta finite-difference noise floor, not a B effect. \\
+P3 RSD P2/P0, B1 vs A, nu+0.05 (+4 to +6 \%) & \textbf{FAIL} & +22.8 $\pm$ 0.2 \% (n 8). See code note 4 (weights in cs.rsd\_multipoles). \\
+P4 sign (deficit for nu $>$ 0) & \textbf{FAIL} & 'phys' 10/21, 'count' 18/24. \\
+P4 size (within $\times$1.5) & \textbf{FAIL} & 0/25 'phys', 0/28 'count'. Every measured deficit is much smaller than the halo-model guess. \\
+P4 B deeper than A & \textbf{FAIL} (strict) & 'count' 6/6, 'phys' 5/6 (nu+0.05 at 1e14: B1 1.147 vs A 1.127). \\
+P4 fixed sigma8, within 10 \% & \textbf{FAIL} & 7/12 in both conventions. nu+0.05 is 12-20 \% high. \\
+P5 misplaced mass $<$ 1 \% & PASS & Exactly 0 in all 16 flipped-B runs. Question: is the counter live? \\
+P6 H1, k $\le$ 0.03 within 0.5 \% & PASS & C 1.0663 vs linear 1.0669; C\_BC 1.1796 vs 1.1814 (n 8). \\
+P6 H1, k $\le$ 0.2 ranges & PASS & C 1.0687 $\pm$ 0.0001 in [1.06, 1.08]; C\_BC 1.1874 $\pm$ 0.0003 in [1.17, 1.20]. \\
+P6 vs Bibiano \& Croton 1.142 (recorded, no mark) & as predicted & C -6.4 \%, C\_BC +4.0 \%. Predicted -6 to -8 \% and +3 to +5 \%. \\
+P6 haloes & PASS & Pooled counts $\ge$ 100 particles: LCDM 12982, C 15062, C\_BC 18688. \\
+\bottomrule
+\end{longtable}
+\src{paper3/STAGE2.md (Verdicts)}
+
+\begin{longtable}{lllllll}
+\caption{P1, linear scales: $P_{\rm model}/P_{\rm twin}$ over $k \le 0.05$ against $[D_{\rm model}/D_{\rm
+twin}]^2$, mark $|$dev$|$ within 1 \%. fa runs, 256$^3$/512 Mpc/$h$, seeds 1--4.}\label{tab:p1}\\
+\toprule variant & coupling & z & sim (mean $\pm$ SE, n) & ODE & dev & pass \\ \midrule\endhead
+A & flipped & 2.0 & 0.9819 $\pm$ 0.0000 (n 8) & 0.9818 & +0.0001 & PASS \\
+A & flipped & 1.0 & 0.9836 $\pm$ 0.0000 (n 8) & 0.9836 & +0.0001 & PASS \\
+A & flipped & 0.5 & 0.9698 $\pm$ 0.0000 (n 8) & 0.9695 & +0.0003 & PASS \\
+A & flipped & 0.0 & 0.9624 $\pm$ 0.0001 (n 8) & 0.9615 & +0.0009 & PASS \\
+B1 & flipped & 2.0 & 1.0072 $\pm$ 0.0000 (n 8) & 1.0085 & -0.0013 & PASS \\
+B1 & flipped & 1.0 & 1.0734 $\pm$ 0.0000 (n 8) & 1.0872 & -0.0127 & FAIL \\
+B1 & flipped & 0.5 & 0.9140 $\pm$ 0.0000 (n 8) & 0.9253 & -0.0122 & FAIL \\
+B1 & flipped & 0.0 & 0.7599 $\pm$ 0.0001 (n 8) & 0.7695 & -0.0125 & FAIL \\
+B2 & flipped & 2.0 & 1.0072 $\pm$ 0.0000 (n 8) & 1.0085 & -0.0013 & PASS \\
+B2 & flipped & 1.0 & 1.0717 $\pm$ 0.0000 (n 8) & 1.0848 & -0.0121 & FAIL \\
+B2 & flipped & 0.5 & 0.8939 $\pm$ 0.0000 (n 8) & 0.9029 & -0.0099 & PASS \\
+B2 & flipped & 0.0 & 0.7092 $\pm$ 0.0000 (n 8) & 0.7153 & -0.0086 & PASS \\
+C & flipped & 2.0 & 1.0112 $\pm$ 0.0000 (n 8) & 1.0113 & -0.0000 & PASS \\
+C & flipped & 1.0 & 1.0143 $\pm$ 0.0000 (n 8) & 1.0145 & -0.0002 & PASS \\
+C & flipped & 0.5 & 1.0019 $\pm$ 0.0000 (n 8) & 1.0021 & -0.0001 & PASS \\
+C & flipped & 0.0 & 0.9870 $\pm$ 0.0000 (n 8) & 0.9868 & +0.0003 & PASS \\
+A & nu+0.02 & 2.0 & 0.9866 $\pm$ 0.0000 (n 8) & 0.9865 & +0.0001 & PASS \\
+A & nu+0.02 & 1.0 & 0.9771 $\pm$ 0.0000 (n 8) & 0.9769 & +0.0002 & PASS \\
+A & nu+0.02 & 0.5 & 0.9754 $\pm$ 0.0000 (n 8) & 0.9750 & +0.0004 & PASS \\
+A & nu+0.02 & 0.0 & 0.9834 $\pm$ 0.0000 (n 8) & 0.9828 & +0.0006 & PASS \\
+B1 & nu+0.02 & 2.0 & 0.9564 $\pm$ 0.0000 (n 8) & 0.9567 & -0.0003 & PASS \\
+B1 & nu+0.02 & 1.0 & 0.9135 $\pm$ 0.0000 (n 8) & 0.9139 & -0.0005 & PASS \\
+B1 & nu+0.02 & 0.5 & 0.8901 $\pm$ 0.0001 (n 8) & 0.8907 & -0.0006 & PASS \\
+B1 & nu+0.02 & 0.0 & 0.8668 $\pm$ 0.0001 (n 8) & 0.8675 & -0.0008 & PASS \\
+B2 & nu+0.02 & 2.0 & 0.9530 $\pm$ 0.0000 (n 8) & 0.9530 & +0.0000 & PASS \\
+B2 & nu+0.02 & 1.0 & 0.8990 $\pm$ 0.0000 (n 8) & 0.8989 & +0.0000 & PASS \\
+B2 & nu+0.02 & 0.5 & 0.8668 $\pm$ 0.0000 (n 8) & 0.8667 & +0.0001 & PASS \\
+B2 & nu+0.02 & 0.0 & 0.8325 $\pm$ 0.0001 (n 8) & 0.8322 & +0.0004 & PASS \\
+C & nu+0.02 & 2.0 & 0.9863 $\pm$ 0.0000 (n 8) & 0.9862 & +0.0001 & PASS \\
+C & nu+0.02 & 1.0 & 0.9744 $\pm$ 0.0000 (n 8) & 0.9742 & +0.0002 & PASS \\
+C & nu+0.02 & 0.5 & 0.9674 $\pm$ 0.0000 (n 8) & 0.9669 & +0.0005 & PASS \\
+C & nu+0.02 & 0.0 & 0.9617 $\pm$ 0.0001 (n 8) & 0.9608 & +0.0010 & PASS \\
+A & nu+0.05 & 2.0 & 0.9665 $\pm$ 0.0000 (n 8) & 0.9663 & +0.0001 & PASS \\
+A & nu+0.05 & 1.0 & 0.9434 $\pm$ 0.0001 (n 8) & 0.9428 & +0.0006 & PASS \\
+A & nu+0.05 & 0.5 & 0.9387 $\pm$ 0.0001 (n 8) & 0.9377 & +0.0010 & PASS \\
+A & nu+0.05 & 0.0 & 0.9581 $\pm$ 0.0001 (n 8) & 0.9567 & +0.0015 & PASS \\
+B1 & nu+0.05 & 2.0 & 0.8943 $\pm$ 0.0000 (n 8) & 0.8949 & -0.0006 & PASS \\
+B1 & nu+0.05 & 1.0 & 0.7970 $\pm$ 0.0001 (n 8) & 0.7980 & -0.0012 & PASS \\
+B1 & nu+0.05 & 0.5 & 0.7469 $\pm$ 0.0001 (n 8) & 0.7480 & -0.0015 & PASS \\
+B1 & nu+0.05 & 0.0 & 0.6998 $\pm$ 0.0002 (n 8) & 0.7012 & -0.0020 & PASS \\
+B2 & nu+0.05 & 2.0 & 0.8864 $\pm$ 0.0000 (n 8) & 0.8864 & +0.0000 & PASS \\
+B2 & nu+0.05 & 1.0 & 0.7658 $\pm$ 0.0001 (n 8) & 0.7658 & +0.0000 & PASS \\
+B2 & nu+0.05 & 0.5 & 0.6989 $\pm$ 0.0001 (n 8) & 0.6987 & +0.0003 & PASS \\
+B2 & nu+0.05 & 0.0 & 0.6317 $\pm$ 0.0001 (n 8) & 0.6312 & +0.0009 & PASS \\
+C & nu+0.05 & 2.0 & 0.9684 $\pm$ 0.0000 (n 8) & 0.9683 & +0.0001 & PASS \\
+C & nu+0.05 & 1.0 & 0.9414 $\pm$ 0.0001 (n 8) & 0.9408 & +0.0006 & PASS \\
+C & nu+0.05 & 0.5 & 0.9255 $\pm$ 0.0001 (n 8) & 0.9244 & +0.0012 & PASS \\
+C & nu+0.05 & 0.0 & 0.9124 $\pm$ 0.0001 (n 8) & 0.9104 & +0.0022 & PASS \\
+A & nu-0.02 & 2.0 & 1.0135 $\pm$ 0.0000 (n 8) & 1.0135 & -0.0001 & PASS \\
+A & nu-0.02 & 1.0 & 1.0231 $\pm$ 0.0000 (n 8) & 1.0234 & -0.0002 & PASS \\
+A & nu-0.02 & 0.5 & 1.0247 $\pm$ 0.0000 (n 8) & 1.0252 & -0.0004 & PASS \\
+A & nu-0.02 & 0.0 & 1.0164 $\pm$ 0.0000 (n 8) & 1.0170 & -0.0006 & PASS \\
+C & nu-0.02 & 2.0 & 1.0155 $\pm$ 0.0000 (n 8) & 1.0156 & -0.0001 & PASS \\
+C & nu-0.02 & 1.0 & 1.0293 $\pm$ 0.0000 (n 8) & 1.0296 & -0.0003 & PASS \\
+C & nu-0.02 & 0.5 & 1.0373 $\pm$ 0.0001 (n 8) & 1.0379 & -0.0006 & PASS \\
+C & nu-0.02 & 0.0 & 1.0438 $\pm$ 0.0001 (n 8) & 1.0450 & -0.0011 & PASS \\
+A & nu-0.05 & 2.0 & 1.0337 $\pm$ 0.0000 (n 8) & 1.0339 & -0.0001 & PASS \\
+A & nu-0.05 & 1.0 & 1.0583 $\pm$ 0.0001 (n 8) & 1.0590 & -0.0006 & PASS \\
+A & nu-0.05 & 0.5 & 1.0620 $\pm$ 0.0001 (n 8) & 1.0632 & -0.0011 & PASS \\
+A & nu-0.05 & 0.0 & 1.0407 $\pm$ 0.0001 (n 8) & 1.0423 & -0.0015 & PASS \\
+C & nu-0.05 & 2.0 & 1.0434 $\pm$ 0.0000 (n 8) & 1.0436 & -0.0002 & PASS \\
+C & nu-0.05 & 1.0 & 1.0824 $\pm$ 0.0001 (n 8) & 1.0833 & -0.0008 & PASS \\
+C & nu-0.05 & 0.5 & 1.1051 $\pm$ 0.0001 (n 8) & 1.1070 & -0.0017 & PASS \\
+C & nu-0.05 & 0.0 & 1.1234 $\pm$ 0.0002 (n 8) & 1.1269 & -0.0032 & PASS \\
+\bottomrule
+\end{longtable}
+\src{paper3/STAGE2.md (Scorer output, P1)}
+
+\begin{longtable}{lllllll}
+\caption{P2, B against A at fixed $\sigma_8$ today: $P_B/P_A$ at $z = 0$ over $0.5 < k \le 1$. Marks: B1/A in the
+frozen ranges; B2 below B1. (B2--A)/(B1--A) has no frozen tolerance (no SE in source).}\label{tab:p2}\\
+\toprule coupling & B1/A & mark & pass & B2/A & B2 $<$ B1 & (B2-A)/(B1-A) \\ \midrule\endhead
+flipped & 1.0225 $\pm$ 0.0019 (n 8) & [0.93, 0.99] & FAIL & 1.0981 $\pm$ 0.0027 (n 8) & FAIL & 4.37 \\
+nu+0.02 & 1.0145 $\pm$ 0.0007 (n 8) & [0.98, 1.0] & FAIL & 1.0487 $\pm$ 0.0009 (n 8) & FAIL & 3.35 \\
+nu+0.05 & 1.0280 $\pm$ 0.0020 (n 8) & [0.95, 0.99] & FAIL & 1.1141 $\pm$ 0.0027 (n 8) & FAIL & 4.07 \\
+\bottomrule
+\end{longtable}
+\src{paper3/STAGE2.md (Scorer output, P2)}
+
+\begin{longtable}{lllllll}
+\caption{P3, $f_{\theta\pi} - f_\delta$ against $\psi$ ($k \le k_{\rm Nyq}/3$): maximum over $k$ bins of
+$|$mean difference $-$ target$|$ (n 8); the source gives no SE for this maximum. Mark: within 2 \% of $|\psi|$.
+Scored at $z = 0.5$ and 0 only.}\label{tab:p3}\\
+\toprule reading & coupling & z & psi & max$_k$ $|$diff $-$ target$|$ & 2 \% of $|\psi|$ & pass \\ \midrule\endhead
+B1 & flipped & 0.5 & +0.2641 & 0.0022 (n 8) & 0.0053 & PASS \\
+B1 & flipped & 0.0 & +0.2641 & 0.0019 (n 8) & 0.0053 & PASS \\
+B1 & nu+0.02 & 0.5 & +0.0600 & 0.0019 (n 8) & 0.0012 & FAIL \\
+B1 & nu+0.02 & 0.0 & +0.0600 & 0.0009 (n 8) & 0.0012 & PASS \\
+B1 & nu+0.05 & 0.5 & +0.1500 & 0.0022 (n 8) & 0.0030 & PASS \\
+B1 & nu+0.05 & 0.0 & +0.1500 & 0.0023 (n 8) & 0.0030 & PASS \\
+B2 & flipped & 0.5 & +0.2641 & 0.0016 (n 8) & 0.0053 & PASS \\
+B2 & flipped & 0.0 & +0.2641 & 0.0015 (n 8) & 0.0053 & PASS \\
+B2 & nu+0.02 & 0.5 & +0.0600 & 0.0018 (n 8) & 0.0012 & FAIL \\
+B2 & nu+0.02 & 0.0 & +0.0600 & 0.0009 (n 8) & 0.0012 & PASS \\
+B2 & nu+0.05 & 0.5 & +0.1500 & 0.0017 (n 8) & 0.0030 & PASS \\
+B2 & nu+0.05 & 0.0 & +0.1500 & 0.0016 (n 8) & 0.0030 & PASS \\
+A & flipped & 0.5 & +0.2641 & 0.0020 (n 8) & 0.0053 & PASS \\
+A & flipped & 0.0 & +0.2641 & 0.0015 (n 8) & 0.0053 & PASS \\
+A & nu+0.02 & 0.5 & +0.0600 & 0.0019 (n 8) & 0.0012 & FAIL \\
+A & nu+0.02 & 0.0 & +0.0600 & 0.0009 (n 8) & 0.0012 & PASS \\
+A & nu+0.05 & 0.5 & +0.1500 & 0.0020 (n 8) & 0.0030 & PASS \\
+A & nu+0.05 & 0.0 & +0.1500 & 0.0012 (n 8) & 0.0030 & PASS \\
+A & nu-0.02 & 0.5 & -0.0600 & 0.0017 (n 8) & 0.0012 & FAIL \\
+A & nu-0.02 & 0.0 & -0.0600 & 0.0008 (n 8) & 0.0012 & PASS \\
+A & nu-0.05 & 0.5 & -0.1500 & 0.0017 (n 8) & 0.0030 & PASS \\
+A & nu-0.05 & 0.0 & -0.1500 & 0.0009 (n 8) & 0.0030 & PASS \\
+C & flipped & 0.5 & +0.2641 & 0.0018 (n 8) & 0.0053 & PASS \\
+C & flipped & 0.0 & +0.2641 & 0.0009 (n 8) & 0.0053 & PASS \\
+C & nu+0.02 & 0.5 & +0.0600 & 0.0018 (n 8) & 0.0012 & FAIL \\
+C & nu+0.02 & 0.0 & +0.0600 & 0.0009 (n 8) & 0.0012 & PASS \\
+C & nu+0.05 & 0.5 & +0.1500 & 0.0018 (n 8) & 0.0030 & PASS \\
+C & nu+0.05 & 0.0 & +0.1500 & 0.0013 (n 8) & 0.0030 & PASS \\
+C & nu-0.02 & 0.5 & -0.0600 & 0.0017 (n 8) & 0.0012 & FAIL \\
+C & nu-0.02 & 0.0 & -0.0600 & 0.0016 (n 8) & 0.0012 & FAIL \\
+C & nu-0.05 & 0.5 & -0.1500 & 0.0020 (n 8) & 0.0030 & PASS \\
+C & nu-0.05 & 0.0 & -0.1500 & 0.0018 (n 8) & 0.0030 & PASS \\
+C & H1 & 0.5 & -0.0120 & 0.0008 (n 8) & 0.0002 & FAIL \\
+C & H1 & 0.0 & -0.0120 & 0.0005 (n 8) & 0.0002 & FAIL \\
+CBC & H1 & 0.5 & -0.0120 & 0.0008 (n 8) & 0.0002 & FAIL \\
+CBC & H1 & 0.0 & -0.0120 & 0.0007 (n 8) & 0.0002 & FAIL \\
+\bottomrule
+\end{longtable}
+\src{paper3/STAGE2.md (Scorer output, P3)}
+
+\begin{longtable}{lllll}
+\caption{P3 RSD, round 1: $(P_2/P_0)_{B1}/(P_2/P_0)_A - 1$, $z = 0.5$, s8 runs. Measured with the unweighted
+\texttt{cs.rsd\_multipoles}; declared invalid in the same file (``Re-scored'' section) and re-measured in round 2
+(Table~\ref{tab:r2rsd}).}\label{tab:p3rsd1}\\
+\toprule coupling & $k \le 0.1$ & mark & pass & $k \in (0.3, 0.5]$ (no mark) \\ \midrule\endhead
+flipped & 0.2389 $\pm$ 0.0016 (n 8) & none & - & 0.1206 $\pm$ 0.0072 (n 8) \\
+nu+0.02 & 0.1035 $\pm$ 0.0007 (n 8) & none & - & 0.1649 $\pm$ 0.0043 (n 8) \\
+nu+0.05 & 0.2276 $\pm$ 0.0015 (n 8) & [0.04, 0.06] & FAIL & 0.2567 $\pm$ 0.0091 (n 8) \\
+\bottomrule
+\end{longtable}
+\src{paper3/STAGE2.md (Scorer output, P3 RSD)}
+
+\begin{longtable}{llllP{1.4cm}lll}
+\caption{P4, haloes at $z = 0$, $n(M)/n_{\rm twin}(M)$, fixed primordial amplitude, mass convention `phys' (the
+convention ruled after scoring, ``Changes after the freeze'' (a)). Ratio of pooled counts; SE from the realisation
+scatter.}\label{tab:p4}\\
+\toprule coupling & reading & M & ratio (pooled counts) & SE (n) & predicted & sign & size \\ \midrule\endhead
+flipped & A & 1e+13 & no twin halo $\ge$ 100 particles in the bin: not scored &  & 0.93 &  &  \\
+flipped & A & 1e+14 & 1.210 (23951/19790) & 0.003 (8) & 0.72 & FAIL & FAIL \\
+flipped & A & 3e+14 & 1.218 (5839/4792) & 0.012 (8) & 0.55 & FAIL & FAIL \\
+flipped & B1 & 1e+13 & no twin halo $\ge$ 100 particles in the bin: not scored &  & 0.86 &  &  \\
+flipped & B1 & 1e+14 & 0.996 (19701/19790) & 0.004 (8) & 0.53 & PASS & FAIL \\
+flipped & B1 & 3e+14 & 0.990 (4746/4792) & 0.006 (8) & 0.31 & PASS & FAIL \\
+flipped & B2 & 1e+13 & no twin halo $\ge$ 100 particles in the bin: not scored &  & 0.83 &  &  \\
+flipped & B2 & 1e+14 & 0.952 (18847/19790) & 0.003 (8) & 0.47 & PASS & FAIL \\
+flipped & B2 & 3e+14 & 0.949 (4546/4792) & 0.006 (8) & 0.25 & PASS & FAIL \\
+flipped & C & 1e+13 & no twin halo $\ge$ 100 particles in the bin: not scored &  & 1.0 &  &  \\
+flipped & C & 1e+14 & 1.038 (20549/19790) & 0.002 (8) & 0.99 & FAIL & FAIL \\
+flipped & C & 3e+14 & 1.023 (4903/4792) & 0.007 (8) & 0.98 & FAIL & FAIL \\
+nu+0.05 & A & 1e+13 & no twin halo $\ge$ 100 particles in the bin: not scored &  & 0.99 &  &  \\
+nu+0.05 & A & 1e+14 & 1.127 & below 100 particles: not scored & 0.96 &  &  \\
+nu+0.05 & A & 3e+14 & 1.344 (6516/4850) & 0.019 (8) & 0.93 & FAIL & FAIL \\
+nu+0.05 & B1 & 1e+13 & no twin halo $\ge$ 100 particles in the bin: not scored &  & 0.93 &  &  \\
+nu+0.05 & B1 & 1e+14 & 1.147 & below 100 particles: not scored & 0.7 &  &  \\
+nu+0.05 & B1 & 3e+14 & 1.067 (5176/4850) & 0.011 (8) & 0.51 & FAIL & FAIL \\
+nu+0.05 & B2 & 1e+13 & no twin halo $\ge$ 100 particles in the bin: not scored &  & 0.89 &  &  \\
+nu+0.05 & B2 & 1e+14 & 1.045 & below 100 particles: not scored & 0.61 &  &  \\
+nu+0.05 & B2 & 3e+14 & 0.965 (4680/4850) & 0.008 (8) & 0.39 & PASS & FAIL \\
+nu+0.05 & C & 1e+13 & no twin halo $\ge$ 100 particles in the bin: not scored &  & 0.99 &  &  \\
+nu+0.05 & C & 1e+14 & 0.996 (19783/19860) & 0.004 (8) & 0.92 & PASS & FAIL \\
+nu+0.05 & C & 3e+14 & 0.912 (4421/4850) & 0.010 (8) & 0.86 & PASS & FAIL \\
+nu+0.02 & A & 1e+13 & no twin halo $\ge$ 100 particles in the bin: not scored &  & 1.0 &  &  \\
+nu+0.02 & A & 1e+14 & 1.124 (22322/19860) & 0.005 (8) & 0.99 & FAIL & FAIL \\
+nu+0.02 & A & 3e+14 & 1.140 (5529/4850) & 0.009 (8) & 0.97 & FAIL & FAIL \\
+nu+0.02 & B1 & 1e+13 & no twin halo $\ge$ 100 particles in the bin: not scored &  & 0.98 &  &  \\
+nu+0.02 & B1 & 1e+14 & 1.064 (21132/19860) & 0.004 (8) & 0.88 & FAIL & FAIL \\
+nu+0.02 & B1 & 3e+14 & 1.024 (4964/4850) & 0.007 (8) & 0.79 & FAIL & FAIL \\
+nu+0.02 & B2 & 1e+13 & no twin halo $\ge$ 100 particles in the bin: not scored &  & 0.97 &  &  \\
+nu+0.02 & B2 & 1e+14 & 1.022 (20297/19860) & 0.004 (8) & 0.85 & FAIL & FAIL \\
+nu+0.02 & B2 & 3e+14 & 0.993 (4815/4850) & 0.006 (8) & 0.73 & PASS & FAIL \\
+nu+0.02 & C & 1e+13 & no twin halo $\ge$ 100 particles in the bin: not scored &  & 0.99 &  &  \\
+nu+0.02 & C & 1e+14 & 0.996 (19778/19860) & 0.005 (8) & 0.97 & PASS & FAIL \\
+nu+0.02 & C & 3e+14 & 0.962 (4664/4850) & 0.007 (8) & 0.94 & PASS & FAIL \\
+nu-0.05 & A & 1e+13 & no twin halo $\ge$ 100 particles in the bin: not scored &  & 1.0 &  &  \\
+nu-0.05 & A & 1e+14 & 0.747 (14839/19860) & 0.006 (8) & 1.03 & - & FAIL \\
+nu-0.05 & A & 3e+14 & 0.736 (3569/4850) & 0.008 (8) & 1.06 & - & FAIL \\
+nu-0.05 & C & 1e+13 & no twin halo $\ge$ 100 particles in the bin: not scored &  & 1.01 &  &  \\
+nu-0.05 & C & 1e+14 & 0.995 (19751/19860) & 0.006 (8) & 1.09 & - & FAIL \\
+nu-0.05 & C & 3e+14 & 1.108 (5376/4850) & 0.011 (8) & 1.18 & - & FAIL \\
+\bottomrule
+\end{longtable}
+\src{paper3/STAGE2.md (Scorer output, P4, mass convention 'phys')}
+
+\noindent P4 ``B deeper than A'' ('phys', pooled ratios; no SE in source):
+\begin{itemize}\small
+\item flipped, M 1e+14: A 1.210, B1 0.996, B2 0.952: PASS
+\item flipped, M 3e+14: A 1.218, B1 0.990, B2 0.949: PASS
+\item nu+0.02, M 1e+14: A 1.124, B1 1.064, B2 1.022: PASS
+\item nu+0.02, M 3e+14: A 1.140, B1 1.024, B2 0.993: PASS
+\item nu+0.05, M 1e+14: A 1.127, B1 1.147, B2 1.045: FAIL
+\item nu+0.05, M 3e+14: A 1.344, B1 1.067, B2 0.965: PASS
+\end{itemize}
+P4 ``fixed $\sigma_8$ today, within 10 \%'' ('phys', counts; no SE in source):
+\begin{itemize}\small
+\item flipped B1/A at 1e+14: 0.932 (counts 22794/24461): PASS
+\item flipped B2/A at 1e+14: 0.925 (counts 22634/24461): PASS
+\item flipped B1/A at 3e+14: 1.048 (counts 6438/6143): PASS
+\item flipped B2/A at 3e+14: 1.101 (counts 6766/6143): FAIL
+\item nu+0.02 B1/A at 1e+14: 1.024 (counts 23115/22568): PASS
+\item nu+0.02 B2/A at 1e+14: 1.011 (counts 22825/22568): PASS
+\item nu+0.02 B1/A at 3e+14: 1.077 (counts 6051/5618): PASS
+\item nu+0.02 B2/A at 3e+14: 1.082 (counts 6076/5618): PASS
+\item nu+0.05 B1/A at 1e+14: 1.197 (counts 27401/22887): FAIL
+\item nu+0.05 B2/A at 1e+14: 1.149 (counts 26288/22887): FAIL
+\item nu+0.05 B1/A at 3e+14: 1.129 (counts 7892/6990): FAIL
+\item nu+0.05 B2/A at 3e+14: 1.141 (counts 7979/6990): FAIL
+\end{itemize}
+\src{paper3/STAGE2.md (Scorer output, P4). Tallies 'phys': sign 10/21, size 0/25, B deeper 5/6, fixed sigma8 7/12; 'count': 18/24, 0/28, 6/6, 7/12 (same file).}
+
+\begin{longtable}{lll}
+\caption{P5, misplaced mass, flipped B, $z = 0$; mark $< 1$ \% of the removed mass (0.07918 $\rho_{m0}V$).}\label{tab:p5}\\
+\toprule reading & misplaced / removed (mean $\pm$ SE, n) & pass \\ \midrule\endhead
+B1 & 0.000e+00 $\pm$ 0.0e+00 (n 8); max 0.000e+00 & PASS \\
+B2 & 0.000e+00 $\pm$ 0.0e+00 (n 8); max 0.000e+00 & PASS \\
+\bottomrule
+\end{longtable}
+\src{paper3/STAGE2.md (Scorer output, P5)}
+
+\begin{longtable}{llllllll}
+\caption{P6, H1 head-to-head (nu = -0.004, 1024 Mpc/$h$), $P_{\rm model}/P_{\rm LCDM}$ at $z = 0$. The comparison
+with Bibiano \& Croton's 1.142 is recorded, not marked. Haloes: pooled counts $\ge$ 100 particles LCDM 12982,
+uniform-G C 15062, C\_BC 18688 (PASS; no SE in source).}\label{tab:p6}\\
+\toprule variant & $k \le 0.03$ & linear & within 0.5 \% & $k \le 0.2$ & range & pass & vs 1.142 \\ \midrule\endhead
+C & 1.0663 $\pm$ 0.0001 (n 8) & 1.0669 & PASS & 1.0687 $\pm$ 0.0001 (n 8) & (1.06, 1.08) & PASS & -0.064 \\
+CBC & 1.1796 $\pm$ 0.0002 (n 8) & 1.1814 & PASS & 1.1874 $\pm$ 0.0003 (n 8) & (1.17, 1.2) & PASS & +0.040 \\
+\bottomrule
+\end{longtable}
+\src{paper3/STAGE2.md (Scorer output, P6)}
+
+\begin{longtable}{llllll}
+\caption{Post-freeze P3 statistic (``Changes after the freeze'' (b); no pass mark):
+$D = [f_{\theta\pi} - f_\delta]_B - [f_{\theta\pi} - f_\delta]_A$, paired, $k \le k_{\rm Nyq}/3$.}\label{tab:p3post}\\
+\toprule reading & coupling & z & psi & D $\pm$ SE (n) & D/psi \\ \midrule\endhead
+B1 & flipped & 0.5 & +0.2641 & +0.2654 $\pm$ 0.0000 (8) & 1.005 \\
+B1 & flipped & 0.0 & +0.2641 & +0.2649 $\pm$ 0.0000 (8) & 1.003 \\
+B1 & nu+0.02 & 0.5 & +0.0600 & +0.0603 $\pm$ 0.0000 (8) & 1.005 \\
+B1 & nu+0.02 & 0.0 & +0.0600 & +0.0602 $\pm$ 0.0001 (8) & 1.003 \\
+B1 & nu+0.05 & 0.5 & +0.1500 & +0.1508 $\pm$ 0.0001 (8) & 1.005 \\
+B1 & nu+0.05 & 0.0 & +0.1500 & +0.1505 $\pm$ 0.0002 (8) & 1.003 \\
+B2 & flipped & 0.5 & +0.2641 & +0.2641 $\pm$ 0.0000 (8) & 1.000 \\
+B2 & flipped & 0.0 & +0.2641 & +0.2639 $\pm$ 0.0000 (8) & 0.999 \\
+B2 & nu+0.02 & 0.5 & +0.0600 & +0.0599 $\pm$ 0.0000 (8) & 0.999 \\
+B2 & nu+0.02 & 0.0 & +0.0600 & +0.0600 $\pm$ 0.0001 (8) & 1.000 \\
+B2 & nu+0.05 & 0.5 & +0.1500 & +0.1499 $\pm$ 0.0001 (8) & 0.999 \\
+B2 & nu+0.05 & 0.0 & +0.1500 & +0.1499 $\pm$ 0.0002 (8) & 0.999 \\
+\bottomrule
+\end{longtable}
+\src{paper3/STAGE2.md (Re-scored, section 5); script paper3/post_freeze_p3.py}
+
+\begin{longtable}{P{3cm}P{4cm}P{4cm}P{5cm}}
+\caption{Round-1 verdicts re-scored after the measurement fixes (rulings of 2026-12-15), beside the originals.}\label{tab:r1rescore}\\
+\toprule prediction & original & re-scored & why \\ \midrule\endhead
+P1 linear (1 \%) & FAIL (60/64; flipped B about -1.2 \%) & \textbf{FAIL}, unchanged (60/64) & P(k) was already weighted (snapshot check 30/30). Cause of the 4 fails traced (section 3). \\
+P2 B vs A at fixed sigma8 & FAIL (all 3; B1/A 1.015-1.028) & \textbf{FAIL}, unchanged & same P(k); velocities checked (section 4) \\
+P3 f\_theta\_pi - f\_delta (2 \%) & FAIL (25/36) & \textbf{FAIL} as frozen (ruling 5b) & theta\_pi was weighted. Post-freeze D/psi = 0.999-1.005 (section 5). \\
+P3 RSD P2/P0 (+4 to +6 \%) & FAIL (+22.8 $\pm$ 0.2 \%) & \textbf{not re-measurable}: the original value is invalid (unweighted rsd\_multipoles), and the snapshots have no momenta & needs new runs (not authorised): question \\
+P4 sign & FAIL ('phys' 10/21, 'count' 18/24) & \textbf{FAIL} ('phys' 10/21) & ruling 5a: weighted physical mass only; stored masses verified \\
+P4 size (x1.5) & FAIL (0/25 'phys') & \textbf{FAIL} (0/25) & as above \\
+P4 B deeper than A & FAIL (strict; 'phys' 5/6) & \textbf{FAIL} (5/6) & as above \\
+P4 fixed sigma8 within 10 \% & FAIL (7/12) & \textbf{FAIL} (7/12) & as above \\
+P5 misplaced $<$ 1 \% & PASS (exact 0) & \textbf{PASS}: counter verified live; the zero is real (section 2) &  \\
+P6 H1 & PASS & \textbf{PASS}, unchanged & P(k) and haloes verified \\
+\bottomrule
+\end{longtable}
+\src{paper3/STAGE2.md (Re-scored, section 6)}
+
+\subsection{Round 2 (STAGE3)}
+
+\begin{longtable}{P{0.7cm}P{3cm}P{3.4cm}P{4.2cm}P{1.2cm}P{3.2cm}}
+\caption{Round-2 readings.}\label{tab:r2}\\
+\toprule item & reading & rule & value & n & verdict \\ \midrule\endhead
+1 & split convergence, 16 $\to$ 64 & (J) $$|$$mean$$|$$ + 2 SE of R\_64/R\_16 - 1 $<$ 0.003 & +0.00003 $\pm$ 0.00001 & 8 & \textbf{converged} \\
+1 & split convergence, 4 $\to$ 16 & same & +0.00002 $\pm$ 0.00002 & 8 & \textbf{converged}; \textbf{S* = 4} (production's split) \\
+1 & null ''noise'' & mean P\_null/P\_twin - 1 $>$ 0.003 (0.5 $<$ k $\le$ 1, z = 0) & 1.00000 $\pm$ 0.00000, bitwise 8/8 & 8 & \textbf{not noise} (as predicted) \\
+1 & (no mark) P2 B1/A at S* &  & 1.0280 $\pm$ 0.0020 at splits 4, 16, 64 & 8 & B1 $>$ A is not injection noise \\
+2 & P3 RSD, nu = +0.05 (frozen mark +4 \% to +6 \%) & weighted rsd\_multipoles & +2.62 $\pm$ 0.12 \% & 8 & \textbf{FAIL} (round 1's +22.8 \% was the weight artefact) \\
+2 & RSD flipped, nu+0.02 (no mark) &  & +1.15 $\pm$ 0.14 \%, +1.10 $\pm$ 0.05 \% & 8 each & - \\
+3a & resolution 512$^{3}$ vs 256$^{3}$, nu = +0.05 fa (no mark) & ratio to own twin, paired & k $\le$ 0.05: all within 0.1 \%; 0.5 $<$ k $\le$ 1: A -0.28 $\pm$ 0.05 \%, B1 -0.01 $\pm$ 0.21 \%, B2 -0.53 $\pm$ 0.23 \% at z = 0 & 4 per variant & reported (section 3a) \\
+3b & flipped-B deficit ''explained'' & within 2 SE of -3.82 \% and (J) grows from 256 & -2.052 $\pm$ 0.022 \% (256: -1.254 $\pm$ 0.014 \%) & 4 & \textbf{NOT explained} (grows, but to about half the predicted size) \\
+3c & flipped seeds 5-8 (no mark) & score\_production.py unchanged & every flipped pass/fail as seeds 1-4; values within SEs & 8 & reproduces round 1 \\
+\bottomrule
+\end{longtable}
+\src{paper3/STAGE3.md (Readings)}
+
+\begin{longtable}{lllll}
+\caption{Step 1, split convergence, nu = +0.05 onset, s8.}\label{tab:r2s1}\\
+\toprule split & $R = P_{B1}/P_A$, $0.5<k\le1$, $z=0$ & created particles $z=0$ (s1p) & wall s, median & peak RSS GB \\ \midrule\endhead
+4 & 1.02804 $\pm$ 0.00199 (n 8) & 15511876 & 960 & 2.40 \\
+16 & 1.02806 $\pm$ 0.00199 (n 8) & 62047393 & 2414 & 4.17 \\
+64 & 1.02809 $\pm$ 0.00198 (n 8) & 248189458 & 6191 & 11.28 \\
+\bottomrule
+\end{longtable}
+\noindent $R_{16}/R_4 - 1 = 0.00002 \pm 0.00002$ (n 8); $R_{64}/R_{16} - 1 = 0.00003 \pm 0.00001$ (n 8); S$^*$ = 4;
+null $P_{\rm null}/P_{\rm twin} = 1.00000 \pm 0.00000$ (n 8), bitwise equal to the twin in 8/8.
+\src{paper3/out/split_conv/report.md}
+
+\begin{longtable}{P{1.4cm}P{2.6cm}P{1.6cm}P{1.2cm}P{3cm}P{3cm}P{1.4cm}}
+\caption{Step 2, frozen P3 RSD mark with the weight-aware multipoles, B1 s8 split 4, against round 1's A s8. The
+$(0.3, 0.5]$ column changes sign there (no mark).}\label{tab:r2rsd}\\
+\toprule coupling & round 2: $k \le 0.1$ & mark & verdict & round 2: $k \in (0.3, 0.5]$ & round 1 (invalid), $k \le 0.1$ & P(k) = round 1 \\ \midrule\endhead
+flipped & +0.0115 $\pm$ 0.0014 (n 8) & none & - & -1.2909 $\pm$ 0.0469 (n 8) & +0.2389 $\pm$ 0.0016 (n 8) & 8/8 \\
+nu+0.02 & +0.0110 $\pm$ 0.0005 (n 8) & none & - & -0.4436 $\pm$ 0.0168 (n 8) & +0.1035 $\pm$ 0.0007 (n 8) & 8/8 \\
+nu+0.05 & +0.0262 $\pm$ 0.0012 (n 8) & [0.04, 0.06] & FAIL & -1.1044 $\pm$ 0.0421 (n 8) & +0.2276 $\pm$ 0.0015 (n 8) & 8/8 \\
+\bottomrule
+\end{longtable}
+\src{paper3/out/round2_step2/rsd_table.md}
+
+\begin{longtable}{llllll}
+\caption{Step 3a, resolution, nu = +0.05 onset fa, seeds 1--2: $P/P_{\rm twin}$ at each resolution (no mark).}\label{tab:r2s3a}\\
+\toprule variant & band ($h$/Mpc) & z & 256$^3$ & 512$^3$ & 512/256 $-$ 1, paired \\ \midrule\endhead
+A & 0.0-0.05 & 2.0 & 0.9665 $\pm$ 0.0001 (n 4) & 0.9664 $\pm$ 0.0001 (n 4) & -0.0001 $\pm$ 0.0000 (n 4) \\
+A & 0.0-0.05 & 1.0 & 0.9434 $\pm$ 0.0001 (n 4) & 0.9432 $\pm$ 0.0002 (n 4) & -0.0002 $\pm$ 0.0001 (n 4) \\
+A & 0.0-0.05 & 0.5 & 0.9387 $\pm$ 0.0001 (n 4) & 0.9384 $\pm$ 0.0002 (n 4) & -0.0003 $\pm$ 0.0001 (n 4) \\
+A & 0.0-0.05 & 0.0 & 0.9581 $\pm$ 0.0001 (n 4) & 0.9578 $\pm$ 0.0002 (n 4) & -0.0003 $\pm$ 0.0001 (n 4) \\
+A & 0.5-1.0 & 2.0 & 0.9546 $\pm$ 0.0000 (n 4) & 0.9552 $\pm$ 0.0000 (n 4) & 0.0007 $\pm$ 0.0000 (n 4) \\
+A & 0.5-1.0 & 1.0 & 0.9288 $\pm$ 0.0003 (n 4) & 0.9259 $\pm$ 0.0003 (n 4) & -0.0031 $\pm$ 0.0005 (n 4) \\
+A & 0.5-1.0 & 0.5 & 0.9317 $\pm$ 0.0003 (n 4) & 0.9277 $\pm$ 0.0002 (n 4) & -0.0043 $\pm$ 0.0001 (n 4) \\
+A & 0.5-1.0 & 0.0 & 0.9749 $\pm$ 0.0003 (n 4) & 0.9722 $\pm$ 0.0003 (n 4) & -0.0028 $\pm$ 0.0005 (n 4) \\
+B1 & 0.0-0.05 & 2.0 & 0.8943 $\pm$ 0.0001 (n 4) & 0.8943 $\pm$ 0.0001 (n 4) & -0.0000 $\pm$ 0.0000 (n 4) \\
+B1 & 0.0-0.05 & 1.0 & 0.7970 $\pm$ 0.0002 (n 4) & 0.7968 $\pm$ 0.0002 (n 4) & -0.0002 $\pm$ 0.0001 (n 4) \\
+B1 & 0.0-0.05 & 0.5 & 0.7469 $\pm$ 0.0002 (n 4) & 0.7465 $\pm$ 0.0004 (n 4) & -0.0005 $\pm$ 0.0002 (n 4) \\
+B1 & 0.0-0.05 & 0.0 & 0.6998 $\pm$ 0.0003 (n 4) & 0.6993 $\pm$ 0.0005 (n 4) & -0.0008 $\pm$ 0.0003 (n 4) \\
+B1 & 0.5-1.0 & 2.0 & 0.8775 $\pm$ 0.0000 (n 4) & 0.8799 $\pm$ 0.0000 (n 4) & 0.0027 $\pm$ 0.0000 (n 4) \\
+B1 & 0.5-1.0 & 1.0 & 0.7568 $\pm$ 0.0002 (n 4) & 0.7596 $\pm$ 0.0003 (n 4) & 0.0037 $\pm$ 0.0005 (n 4) \\
+B1 & 0.5-1.0 & 0.5 & 0.6956 $\pm$ 0.0003 (n 4) & 0.6966 $\pm$ 0.0002 (n 4) & 0.0015 $\pm$ 0.0004 (n 4) \\
+B1 & 0.5-1.0 & 0.0 & 0.6394 $\pm$ 0.0005 (n 4) & 0.6393 $\pm$ 0.0010 (n 4) & -0.0001 $\pm$ 0.0021 (n 4) \\
+B2 & 0.0-0.05 & 2.0 & 0.8865 $\pm$ 0.0001 (n 4) & 0.8864 $\pm$ 0.0001 (n 4) & -0.0001 $\pm$ 0.0000 (n 4) \\
+B2 & 0.0-0.05 & 1.0 & 0.7659 $\pm$ 0.0001 (n 4) & 0.7657 $\pm$ 0.0002 (n 4) & -0.0002 $\pm$ 0.0001 (n 4) \\
+B2 & 0.0-0.05 & 0.5 & 0.6989 $\pm$ 0.0002 (n 4) & 0.6986 $\pm$ 0.0003 (n 4) & -0.0005 $\pm$ 0.0002 (n 4) \\
+B2 & 0.0-0.05 & 0.0 & 0.6318 $\pm$ 0.0002 (n 4) & 0.6311 $\pm$ 0.0004 (n 4) & -0.0010 $\pm$ 0.0003 (n 4) \\
+B2 & 0.5-1.0 & 2.0 & 0.8747 $\pm$ 0.0001 (n 4) & 0.8748 $\pm$ 0.0000 (n 4) & 0.0001 $\pm$ 0.0000 (n 4) \\
+B2 & 0.5-1.0 & 1.0 & 0.7420 $\pm$ 0.0002 (n 4) & 0.7387 $\pm$ 0.0003 (n 4) & -0.0044 $\pm$ 0.0006 (n 4) \\
+B2 & 0.5-1.0 & 0.5 & 0.6682 $\pm$ 0.0004 (n 4) & 0.6640 $\pm$ 0.0002 (n 4) & -0.0063 $\pm$ 0.0004 (n 4) \\
+B2 & 0.5-1.0 & 0.0 & 0.5963 $\pm$ 0.0006 (n 4) & 0.5932 $\pm$ 0.0010 (n 4) & -0.0053 $\pm$ 0.0023 (n 4) \\
+\bottomrule
+\end{longtable}
+\src{paper3/STAGE3.md (Step 3a); paper3/out/round2_n512/score_3a.md}
+
+\begin{longtable}{lllll}
+\caption{Step 3b, flipped-B1 deficit on a 2$\times$ finer mesh. Registered prediction $-3.82$ \% at 512$^3$; reading
+``explained'' iff within 2 SE of it and (J) it grows from 256$^3$.}\label{tab:r2s3b}\\
+\toprule z & ODE & deficit 256$^3$ & deficit 512$^3$ & 512 $-$ 256, paired \\ \midrule\endhead
+2.0 & 1.0085 & -0.133 $\pm$ 0.003 \% (n 4) & -0.275 $\pm$ 0.005 \% (n 4) & -0.142 $\pm$ 0.002 \% (n 4) \\
+1.0 & 1.0872 & -1.276 $\pm$ 0.002 \% (n 4) & -2.228 $\pm$ 0.004 \% (n 4) & -0.952 $\pm$ 0.004 \% (n 4) \\
+0.5 & 0.9253 & -1.218 $\pm$ 0.004 \% (n 4) & -2.066 $\pm$ 0.006 \% (n 4) & -0.848 $\pm$ 0.004 \% (n 4) \\
+0.0 & 0.7695 & -1.254 $\pm$ 0.014 \% (n 4) & -2.052 $\pm$ 0.022 \% (n 4) & -0.797 $\pm$ 0.009 \% (n 4) \\
+\bottomrule
+\end{longtable}
+\src{paper3/out/round2_n512/score_3b.md}
+
+\begin{longtable}{P{6cm}P{4.5cm}P{4.5cm}}
+\caption{Step 3c, flipped coupling, seeds 5--8 beside seeds 1--4 (no new mark; not pooled). The source gives SE
+only on the P2 and RSD rows; each cell is over n 8.}\label{tab:r2s3c}\\
+\toprule statistic (flipped) & seeds 1--4 & seeds 5--8 \\ \midrule\endhead
+P1 A / ODE - 1, z = 0 & +0.0009 & +0.0009 \\
+P1 B1 / ODE - 1, z = 1 / z = 0 & -0.0127 / -0.0125 & -0.0127 / -0.0126 \\
+P1 B2 / ODE - 1, z = 1 / z = 0 & -0.0121 / -0.0086 & -0.0120 / -0.0086 \\
+P1 C / ODE - 1, z = 0 & +0.0003 & +0.0002 \\
+P2 B1/A (s8, 0.5 $<$ k $\le$ 1) & 1.0225 $\pm$ 0.0019 & 1.0234 $\pm$ 0.0026 \\
+P2 B2/A & 1.0981 $\pm$ 0.0027 & 1.1005 $\pm$ 0.0035 \\
+P3 RSD (P2/P0)\_B1/(P2/P0)\_A - 1, k $\le$ 0.1 (weighted) & +0.0115 $\pm$ 0.0014 & +0.0129 $\pm$ 0.0022 \\
+P3 f\_theta\_pi - f\_delta (max dev., z = 0.5), B1 & 0.0022 & 0.0025 \\
+P4 'phys' n/n\_twin at 1e14, A / B1 / B2 / C & 1.210 / 0.996 / 0.952 / 1.038 & 1.205 / 0.995 / 0.958 / 1.039 \\
+P4 'phys' at 3e14, A / B1 / B2 / C & 1.218 / 0.990 / 0.949 / 1.023 & 1.234 / 1.003 / 0.946 / 1.031 \\
+P5 misplaced / removed, B1 and B2 & 0 & 0 (n 8) \\
+\bottomrule
+\end{longtable}
+\src{paper3/STAGE3.md (Step 3c); paper3/out/round2_c3/score_seeds5-8.md}
+
+\subsection{Round 3 (STAGE4)}
+
+\begin{longtable}{P{2cm}P{4cm}P{5cm}P{0.9cm}P{3.4cm}}
+\caption{Round-3 readings (main items and extras X1--X15).}\label{tab:r3}\\
+\toprule item & reading / rule & value & n & verdict \\ \midrule\endhead
+(a) unit test & removed field's fundamental mode $<$ 2 \% of its mean, misplaced 0 & 4/4 Rust tests pass & - & PASS \\
+(a) no-change check & A, twin, creation-only B1 bitwise equal to round 1 & 3/3 bitwise & - & PASS \\
+(a) gate & flipped B1 and B2 within 0.3 \% of the ODE at every z (k $\le$ 0.05) & max $$|$$dev$$|$$ 0.28 \% (B2, z = 0) & 2 each & \textbf{PASS} \\
+(a) round 3: P1, flipped B (frozen 1 \%) &  & B1 max $$|$$dev$$|$$ 0.15 \%, B2 0.27 \% & 16 & \textbf{PASS 8/8} (round 1: 4 fails) \\
+(a) P2 flipped B1/A (frozen 0.93-0.99) &  & 1.0428 $\pm$ 0.0016 & 16 & FAIL (round 1: 1.0225) \\
+(b) B1/A at 512$^{3}$, nu = +0.05, s8 (no mark) & against 1.028 (256$^{3}$) & 1.0449 $\pm$ 0.0041; paired 512/256 +1.88 $\pm$ 0.41 \% & 4 & B1's excess grows with resolution \\
+(c) growth history & validity: P\_hist/P\_B within 0.5 \% (k $\le$ 0.05) at every z & first runs: -4.2 to -3.1 \% (amplitude bug); v2: +0.70 \% (z = 0.5), +1.17 \% (z = 0) & 8 & \textbf{INVALID} (no reading) \\
+(d) Kaiser (post hoc, no runs) &  & linear +4.86 \%, with measured f +4.42 $\pm$ 0.02 \% vs measured +2.62 $\pm$ 0.12 \% & 8 & - \\
+X1 & (b) at n 8 & 1.0417 $\pm$ 0.0028; paired +1.33 $\pm$ 0.37 \% & 8 & grows with resolution \\
+X2 / X2-v2 & (c) at n 16 & INVALID / INVALID (+1.15 \% at z = 0) & 16 & \textbf{INVALID} \\
+X4 / X6 & 512$^{3}$ flipped B1 deficit within 2 SE of zero at every z (J) & -0.15 $\pm$ 0.01 \% (z = 0), +0.12 \% (z = 1) & 4 / 8 & \textbf{FAIL} (residual tiny but resolved; old removal -2.05 \%) \\
+X5 & (c) at 512$^{3}$ & validity +0.95 \% at z = 0 & 4 & \textbf{INVALID} \\
+X7, X11, X15 & P1 flipped B, seeds 9-40 & identical to seeds 1-8 (max 0.27 \%) & 8, 24, 32 & PASS (all z) \\
+X8 / X8-v2 & (c) for B2 & INVALID / INVALID & 8 & \textbf{INVALID} \\
+X9 & (b) seeds 5-6 at 512$^{3}$ & 1.0368 $\pm$ 0.0043; paired +0.23 $\pm$ 0.36 \% & 4 & no change at 512$^{3}$ for these seeds \\
+(b) + X1 + X9 & all 512$^{3}$ B1/A, seeds 1-6 & \textbf{1.0400 $\pm$ 0.0023} vs 1.0301 $\pm$ 0.0018 at 256$^{3}$; paired \textbf{+0.96 $\pm$ 0.31 \%} & 12 & grows with resolution (3.1 SE), by less than n 4 suggested \\
+X13 & 256$^{3}$ R; P3 RSD (frozen +4 to +6 \%) & 1.0312 $\pm$ 0.0011; +2.66 $\pm$ 0.06 \% & 48 & RSD \textbf{FAIL} \\
+X14 & P2 B2 below B1 & B2/A 1.1189 $\pm$ 0.0016 $>$ B1/A 1.0312 & 48 & \textbf{FAIL} \\
+\bottomrule
+\end{longtable}
+\src{paper3/STAGE4.md (Readings)}
+
+\begin{longtable}{lllll}
+\caption{(a) Gate: flipped B1 and B2 fa, seed 1, fixed removal; pass iff $|$mean dev$|$ $< 0.003$ at every $z$
+(n 2 each; per-realisation values given in place of an SE). Bitwise no-change checks: 3/3 True.}\label{tab:r3gate}\\
+\toprule reading & z & dev (s1p, s1m) & mean dev & $|$mean$|$ $< 0.003$ \\ \midrule\endhead
+B1 & 2.0 & +0.00036, +0.00025 & +0.00031 & True \\
+B1 & 1.0 & +0.00107, +0.00116 & +0.00112 & True \\
+B1 & 0.5 & +0.00002, +0.00000 & +0.00001 & True \\
+B1 & 0.0 & -0.00119, -0.00165 & -0.00142 & True \\
+B2 & 2.0 & +0.00036, +0.00025 & +0.00031 & True \\
+B2 & 1.0 & +0.00177, +0.00186 & +0.00182 & True \\
+B2 & 0.5 & +0.00231, +0.00244 & +0.00237 & True \\
+B2 & 0.0 & +0.00278, +0.00282 & +0.00280 & True \\
+\bottomrule
+\end{longtable}
+\src{paper3/out/round3/gate.txt}
+
+\begin{longtable}{lllllll}
+\caption{(a) Round-3 rerun, P1 for flipped B (fa), seeds 1--8 (n 16), fixed removal, beside round 1.}\label{tab:r3p1}\\
+\toprule variant & coupling & z & sim (mean $\pm$ SE, n) & ODE & dev & pass \\ \midrule\endhead
+B1 & flipped & 2.0 & 1.0088 $\pm$ 0.0000 (n 16) & 1.0085 & +0.0003 & PASS \\
+B1 & flipped & 1.0 & 1.0884 $\pm$ 0.0000 (n 16) & 1.0872 & +0.0011 & PASS \\
+B1 & flipped & 0.5 & 0.9253 $\pm$ 0.0000 (n 16) & 0.9253 & -0.0000 & PASS \\
+B1 & flipped & 0.0 & 0.7684 $\pm$ 0.0000 (n 16) & 0.7695 & -0.0015 & PASS \\
+B2 & flipped & 2.0 & 1.0088 $\pm$ 0.0000 (n 16) & 1.0085 & +0.0003 & PASS \\
+B2 & flipped & 1.0 & 1.0868 $\pm$ 0.0000 (n 16) & 1.0848 & +0.0018 & PASS \\
+B2 & flipped & 0.5 & 0.9050 $\pm$ 0.0000 (n 16) & 0.9029 & +0.0023 & PASS \\
+B2 & flipped & 0.0 & 0.7173 $\pm$ 0.0000 (n 16) & 0.7153 & +0.0027 & PASS \\
+\bottomrule
+\end{longtable}
+\noindent Same scorer, extras (all PASS, all within 0.3 \%): X7 seeds 9--12 (n 8), X11 seeds 13--24 (n 24), X15
+seeds 25--40 (n 32); see the sources. P2 flipped (frozen mark [0.93, 0.99]): B1/A 1.0428 $\pm$ 0.0016 (n 16), B2/A
+1.1226 $\pm$ 0.0022 (n 16), FAIL; X7 1.0473 $\pm$ 0.0027 / 1.1278 $\pm$ 0.0034 (n 8); X11 1.0460 $\pm$ 0.0018 /
+1.1283 $\pm$ 0.0024 (n 24); X15 1.0422 $\pm$ 0.0013 / 1.1241 $\pm$ 0.0016 (n 32).
+\src{paper3/out/round3/flipped_r3_score.md, x7_score.md, x11_score.md, x15_score.md}
+
+\begin{longtable}{lll}
+\caption{(b), X1, X9: $R = P_{B1}/P_A$ ($0.5 < k \le 1$, $z = 0$, s8) at 512$^3$/512 Mpc/$h$ (no mark).}\label{tab:r3b}\\
+\toprule set & $R$ at 512$^3$; $R$ at 256$^3$ (same realisations) & 512/256 $-$ 1, paired \\ \midrule\endhead
+(b), seeds 1--2 & 1.0449 $\pm$ 0.0041 (n 4); 1.0256 $\pm$ 0.0025 (n 4) & 0.0188 $\pm$ 0.0041 (n 4) \\
+X1, seeds 1--4 & 1.0417 $\pm$ 0.0028 (n 8); 1.0280 $\pm$ 0.0020 (n 8) & 0.0133 $\pm$ 0.0037 (n 8) \\
+(b)+X1+X9, seeds 1--6 & 1.0400 $\pm$ 0.0023 (n 12); 1.0301 $\pm$ 0.0018 (n 12) & 0.0096 $\pm$ 0.0031 (n 12) \\
+\bottomrule
+\end{longtable}
+\noindent X9 alone (seeds 5--6, n 4): 1.0368 $\pm$ 0.0043 at 512$^3$ against 1.0344 $\pm$ 0.0029 at 256$^3$, paired
++0.23 $\pm$ 0.36 \% (\path{paper3/STAGE4.md}).
+\src{paper3/out/round3/b_main.txt, x1_n8.txt, x9_n12.txt}
+
+\begin{longtable}{P{3cm}P{5.2cm}P{1.8cm}P{1.8cm}P{2cm}P{1.4cm}}
+\caption{(c) growth-history test, first runs (amplitude bug) and corrected v2 runs. Validity: $P_{\rm hist}/P_B$
+over $k \le 0.05$ within 0.5 \% at every $z$. All INVALID: no reading is made. Per-$z$ SEs are in the
+sources.}\label{tab:r3c}\\
+\toprule run & validity, $z$ = 2 / 1 / 0.5 / 0 & $E_B$ & $E_H$ & $q$ & verdict \\ \midrule\endhead
+(c), seeds 1-4, n 8 & -4.17 / -3.89 / -3.61 / -3.14 \% (mark 0.5 \%) & +0.0280 $\pm$ 0.0020 & -0.0576 $\pm$ 0.0005 & -2.13 $\pm$ 0.16 & \textbf{INVALID} \\
+X2 (extra), seeds 5-8, n 8 & -4.17 / -3.90 / -3.64 / -3.18 \% & +0.0298 $\pm$ 0.0027 & -0.0567 $\pm$ 0.0006 & -2.03 $\pm$ 0.22 & \textbf{INVALID} \\
+X8 (extra, B2), seeds 1-4, n 8 & -4.20 / -3.94 / -3.68 / -3.20 \% & +0.1141 $\pm$ 0.0027 & -0.0768 $\pm$ 0.0006 & -0.68 $\pm$ 0.02 & \textbf{INVALID} \\
+(c)-v2, seeds 1-4 & +0.15 / +0.43 / \textbf{+0.70} / \textbf{+1.17 \%} (mark 0.5 \%) & +0.0280 $\pm$ 0.0020 & +0.0073 $\pm$ 0.0002 & 0.269 $\pm$ 0.019 (n 8) & \textbf{INVALID} \\
+X2-v2 (extra), seeds 5-8 & +0.15 / +0.42 / +0.68 / +1.13 \% & +0.0298 $\pm$ 0.0027 & +0.0072 $\pm$ 0.0002 & 0.256 $\pm$ 0.026 (n 8) & \textbf{INVALID} \\
+X2-v2, seeds 1-8 & +0.15 / +0.42 / +0.69 / +1.15 \% & +0.0289 $\pm$ 0.0016 & +0.0072 $\pm$ 0.0001 & 0.262 $\pm$ 0.016 (n 16) & \textbf{INVALID} \\
+X8-v2 (extra, B2), seeds 1-4 & +0.12 / +0.37 / +0.63 / +1.10 \% & +0.1141 $\pm$ 0.0027 & -0.0138 $\pm$ 0.0004 & -0.122 $\pm$ 0.005 (n 8) & \textbf{INVALID} \\
+X5 (512$^3$, B1) & +0.138 / +0.367 / +0.583 / +0.946 \% & +0.0449 $\pm$ 0.0041 & +0.0024 $\pm$ 0.0004 & +0.053 $\pm$ 0.007 (n 4) & \textbf{INVALID} \\
+\bottomrule
+\end{longtable}
+\src{paper3/STAGE4.md; paper3/out/round3/c_main.txt, x2_s5-8.txt, x2_n16.txt, x8.txt, c_v2.txt, x2_v2_s5-8.txt, x2_v2_n16.txt, x8_v2.txt, x5.txt}
+
+\begin{longtable}{llll}
+\caption{X4 / X6: 512$^3$ flipped B1 fa with the fixed removal, P1 deficit; reading (J) within 2 SE of zero at every $z$.}\label{tab:r3x6}\\
+\toprule z & ODE & deficit X6 (n 8) & deficit X4 (n 4) \\ \midrule\endhead
+2.0 & 1.0085 & +0.031 $\pm$ 0.003 \% & +0.030 $\pm$ 0.005 \% \\
+1.0 & 1.0872 & +0.124 $\pm$ 0.002 \% & +0.124 $\pm$ 0.001 \% \\
+0.5 & 0.9253 & +0.008 $\pm$ 0.004 \% & +0.006 $\pm$ 0.003 \% \\
+0.0 & 0.7695 & -0.152 $\pm$ 0.012 \% & -0.159 $\pm$ 0.018 \% \\
+\bottomrule
+\end{longtable}
+\src{paper3/out/round3/x6_n8.txt, x4.txt}
+
+\begin{longtable}{P{6cm}P{3cm}P{2cm}P{4cm}}
+\caption{X13, X14: nu = +0.05 onset, s8, seeds 1--24 (n 48), reported beside the main readings against the frozen marks.}\label{tab:r3x13}\\
+\toprule reading & value (n 48) & frozen mark & verdict \\ \midrule\endhead
+256$^{3}$ reference R = P\_B1/P\_A, 0.5 $<$ k $\le$ 1, z = 0 & \textbf{1.0312 $\pm$ 0.0011} & (P2: 0.95-0.99) & P2 FAIL, as in round 1 (1.028 $\pm$ 0.002, n 8) \\
+P3 RSD (P2/P0)\_B1/(P2/P0)\_A - 1, k $\le$ 0.1, z = 0.5 & \textbf{+2.66 $\pm$ 0.06 \%} & +4 to +6 \% & \textbf{FAIL}, as step 2 (+2.62 $\pm$ 0.12 \%, n 8) \\
+P2 B2/A & \textbf{1.1189 $\pm$ 0.0016} & B2 below B1 & \textbf{FAIL} (B2 above B1), as round 1 \\
+\bottomrule
+\end{longtable}
+\src{paper3/out/round3/x13_x14.txt; paper3/STAGE4.md}
+
+\begin{longtable}{llll}
+\caption{(d) Linear Kaiser quadrupole, labelled post hoc by its registration (no runs, no mark).}\label{tab:r3d}\\
+\toprule input for $f$ & $f_\theta$ B1 & $f_\theta$ A & $(P_2/P_0)_{B1}/(P_2/P_0)_A - 1$ \\ \midrule\endhead
+linear.solve & 0.8091 & 0.7616 & +4.86 \% \\
+measured f\_theta\_pi (k $\le$ 0.1), n 8 & 0.7953 $\pm$ 0.0010 & 0.7528 $\pm$ 0.0010 & +4.42 $\pm$ 0.02 \% \\
+\textbf{measured RSD (STAGE3 step 2)} &  &  & \textbf{+2.62 $\pm$ 0.12 \% (n 8)} \\
+\bottomrule
+\end{longtable}
+\src{paper3/out/round3/kaiser_posthoc.txt; paper3/STAGE4.md (d)}
+
+\subsection{Round 4 (STAGE5)}
+
+\begin{longtable}{P{0.6cm}P{5cm}P{4.6cm}P{1.6cm}P{3.4cm}}
+\caption{Round-4 readings.}\label{tab:r4}\\
+\toprule item & reading / rule & value & n & verdict \\ \midrule\endhead
+1 & B1: r = dev(1.5x)/dev(0.5x); ''second order'' [6, 12], ''amplitude-independent'' [0.7, 1.4] (J: whole 2-SE interval) & r = 0.51 $\pm$ 0.13 (dev -0.257 / -0.201 / -0.131 \%) & 8 per amplitude & \textbf{unclear} \\
+1 & B2: same & r = -3.87 $\pm$ 0.66 (dev -0.080 / +0.087 / +0.308 \%) & 8 per amplitude & \textbf{unclear} \\
+1 & s8 runs on the fa curve (within 2 SE) & B1 -0.99 $\pm$ 0.04 \% vs curve -0.17 $\pm$ 0.02 \%; B2 -0.91 $\pm$ 0.07 \% vs +0.18 $\pm$ 0.02 \% & 8 & \textbf{does not fit} (both) \\
+2 & B1/A, 512$^{3}$ in 256 Mpc/h vs 512 Mpc/h box: ''converged'' iff $$|$$change$$|$$ + 2 SE $\le$ 0.5 \% & 1.0375 $\pm$ 0.0071 vs 1.0417 $\pm$ 0.0028; change -0.40 $\pm$ 0.73 \% & 8 vs 8 & \textbf{not converged} (change consistent with zero, but its 2-SE interval is +-1.5 \%) \\
+2 & B2/A & - & - & \textbf{cut} (budget, before any run) \\
+3 & validity: P\_hist vs B1's linear ODE within 0.5 \% at every z & max offset +0.17 \% (z = 0) & 16 & \textbf{valid} \\
+3 & prediction: q + 2 SE $<$ 0.5 (''history does not explain it'') & q = 0.269 $\pm$ 0.017; q + 2 SE = 0.302 & 16 & \textbf{prediction holds} \\
+\bottomrule
+\end{longtable}
+\src{paper3/STAGE5.md (Readings)}
+
+\begin{longtable}{lllllll}
+\caption{Item 1, amplitude scaling of B's large-scale offset (nu = +0.05 onset, fa; n 8 per amplitude); values as
+printed in the scorer file.}\label{tab:r4i1}\\
+\toprule variant & dev(0.5x) & dev(1x) & dev(1.5x) & $r$ & 2-SE interval & reading \\ \midrule\endhead
+B1 & -0.2573 $\pm$ 0.0124 \% & -0.2009 $\pm$ 0.0233 \% & -0.1314 $\pm$ 0.0335 \% & 0.511 $\pm$ 0.133 & [0.246, 0.776] & unclear \\
+B2 & -0.0795 $\pm$ 0.0108 \% & +0.0870 $\pm$ 0.0207 \% & +0.3075 $\pm$ 0.0312 \% & -3.867 $\pm$ 0.657 & [-5.181, -2.553] & unclear \\
+\bottomrule
+\end{longtable}
+\noindent s8 runs on the fa curve (within 2 SE ``fits''): B1 (1.1942 $\times$ fa) dev $= -0.9890 \pm 0.0426$ \% (n 8)
+against the curve's $-0.1668 \pm 0.0216$ \%; B2 (1.2587 $\times$ fa) $-0.9125 \pm 0.0655$ \% (n 8) against
+$+0.1782 \pm 0.0210$ \%: both ``does not fit''.
+\src{paper3/out/round4/item1.txt}
+
+\begin{longtable}{P{6cm}P{10cm}}
+\caption{Item 2, box study, $R = P_{B1}/P_A$ ($0.5 < k \le 1$, $z = 0$, s8); ``converged'' iff
+$|$change$|$ + 2 SE $\le$ 0.5 \% (unpaired, SEs in quadrature).}\label{tab:r4i2}\\
+\toprule configuration & $R$ \\ \midrule\endhead
+512$^3$ in 256 Mpc/$h$ & 1.0375 $\pm$ 0.0071 (n 8) \\
+512$^3$ in 512 Mpc/$h$, seeds 1--4 (registered comparison) & 1.0417 $\pm$ 0.0028 (n 8); change $-0.40 \pm 0.73$ \%; $|$change$|$ + 2 SE = 1.86 \%: not converged \\
+512$^3$ in 512 Mpc/$h$, seeds 1--6 (beside it) & 1.0400 $\pm$ 0.0023 (n 12); change $-0.25 \pm 0.71$ \%; 1.68 \%: not converged \\
+\bottomrule
+\end{longtable}
+\src{paper3/out/round4/item2.txt}
+
+\begin{longtable}{llll}
+\caption{Item 3, growth history re-registered (seeds 25--32, n 16): validity against B1's linear ODE (mark 0.5 \%).}\label{tab:r4i3}\\
+\toprule z & linear expectation & $P_{\rm hist}/P_{\rm twin}$ / expectation $-$ 1 & within 0.5 \% \\ \midrule\endhead
+2.0 & 1.27616 & -0.051 $\pm$ 0.022 \% (n 16) & True \\
+1.0 & 1.13801 & -0.009 $\pm$ 0.017 \% (n 16) & True \\
+0.5 & 1.06673 & +0.050 $\pm$ 0.012 \% (n 16) & True \\
+0.0 & 1.00000 & +0.168 $\pm$ 0.004 \% (n 16) & True \\
+\bottomrule
+\end{longtable}
+\noindent $E_{B1} = +0.0288 \pm 0.0021$, $E_H = +0.0072 \pm 0.0002$, $q = 0.269 \pm 0.017$ (n 16); $q$ + 2 SE = 0.302
+$< 0.5$: ``history does not explain it'', the prediction holds.
+\src{paper3/out/round4/item3.txt}
+
+\subsection{Round 5 (STAGE6)}
+
+\begin{longtable}{P{0.6cm}P{5cm}P{5cm}P{1.4cm}P{3.4cm}}
+\caption{Round-5 readings.}\label{tab:r5}\\
+\toprule item & reading / rule & value & n & verdict \\ \midrule\endhead
+1 & B2/A 512$^{3}$ vs 256$^{3}$, paired (no mark) & +1.74 $\pm$ 0.43 \% (256$^{3}$: 1.1141 $\pm$ 0.0027) & 8 & - \\
+2 & B1: $$|$$measured/predicted - 1$$|$$ + 2 SE $\le$ 0.3 \% & -0.026 $\pm$ 0.004 \% (0.034 \%) & 8 & \textbf{second order in the model's amplitude} \\
+2 & B2: same & -0.022 $\pm$ 0.004 \% (0.030 \%) & 8 & \textbf{second order in the model's amplitude} \\
+3 & $$|$$R/R\_ref - 1$$|$$ + 2 SE $\le$ 1 \%, 256$^{3}$/256 Mpc/h vs 512$^{3}$/512 Mpc/h & +0.01 $\pm$ 0.30 \% (0.60 \%) & 96 vs 12 & \textbf{box-converged at 1 \%} \\
+4 & pooled B1/A, 512$^{3}$/512 Mpc/h (no reading) & 1.0411 $\pm$ 0.0019 (seeds 1-6: 1.0400 $\pm$ 0.0023, n 12) & 16 & - \\
+\bottomrule
+\end{longtable}
+\src{paper3/STAGE6.md (Readings); paper3/out/round5/item1_4.txt, item2.txt, item3.txt}
+
+\begin{longtable}{llll}
+\caption{Item 2, the model's second-order term, $k \le 0.05$, $z = 0$, n 8.}\label{tab:r5i2}\\
+\toprule variant & $m$ & $x$ = measured/predicted $-$ 1 & $|x|$ + 2 SE \\ \midrule\endhead
+B1 (A = 1.1941921865764258) & -0.01633 $\pm$ 0.00108 (n 8) & -0.026 $\pm$ 0.004 \% (n 8) & 0.034 \% \\
+B2 (A = 1.258720114161278) & -0.01516 $\pm$ 0.00109 (n 8) & -0.022 $\pm$ 0.004 \% (n 8) & 0.030 \% \\
+\bottomrule
+\end{longtable}
+\noindent Reported, no mark (s8 offset per $k$ bin, $P_{s8}/(A^2 P_{fa}(1x)) - 1$, mean $\pm$ SE \%, n 8): see the source.
+\src{paper3/out/round5/item2.txt}
+
+\begin{longtable}{llll}
+\caption{Item 3, box at fixed mesh spacing; reading ``box-converged at 1 \%''.}\label{tab:r5i3}\\
+\toprule configuration & mesh spacing & $R$ = B1/A & n \\ \midrule\endhead
+256$^{3}$ in 512 Mpc/h (STAGE4 X13) & 2 Mpc/h & 1.0312 $\pm$ 0.0011 & 48 \\
+512$^{3}$ in 256 Mpc/h (STAGE5 item 2) & 0.5 Mpc/h & 1.0375 $\pm$ 0.0071 & 8 \\
+\textbf{256$^{3}$ in 256 Mpc/h (item 3)} & 1 Mpc/h & \textbf{1.0401 $\pm$ 0.0020} & 96 \\
+512$^{3}$ in 512 Mpc/h, seeds 1-6 (R\_ref) & 1 Mpc/h & 1.0400 $\pm$ 0.0023 & 12 \\
+\bottomrule
+\end{longtable}
+\noindent $R/R_{\rm ref} - 1 = +0.01 \pm 0.30$ \%; $|.|$ + 2 SE = 0.60 \% $\le$ 1.0 \%.
+\src{paper3/out/round5/item3.txt; paper3/STAGE6.md (Item 3)}
+
+\subsection{Round 6 (STAGE7)}
+
+\begin{longtable}{P{0.9cm}P{4.4cm}P{5cm}P{1.2cm}P{3.6cm}}
+\caption{Round-6 readings (registration and addendum).}\label{tab:r6}\\
+\toprule item & reading / rule & value & n & verdict \\ \midrule\endhead
+0b & B1p branch: 6 Rust tests + gate G1-G3 on the pod, then merge & 6/6; G1 bitwise, G2 2.05e-8, G3 $\le$ 0.14 \% & - & \textbf{PASS, merged (1fd3c94)} \\
+1 & B1 $$|$$R/R\_ref - 1$$|$$ + 2 SE $\le$ 1 \% (128$^{3}$/128 vs 256$^{3}$/256) & -0.05 $\pm$ 0.41 \% (0.86 \%) & 192 & \textbf{128 box usable} \\
+2 & B1 $$|$$c$$|$$ + 2 SE $\le$ 1 \% (0.5 vs 1 Mpc/h, paired) & c = -0.05 $\pm$ 0.46 \% (0.97 \%) & 192 & \textbf{mesh-converged at 1 \%} \\
+2 & B2 same & c = +0.57 $\pm$ 0.62 \% (1.81 \%) & 192 & \textbf{not converged} (correction +0.57 $\pm$ 0.62 \%) \\
+2 & B1p same & c = -0.08 $\pm$ 0.46 \% (0.99 \%) & 192 & \textbf{mesh-converged at 1 \%} \\
+B1p & g at 0.5 Mpc/h: ''numerical'' if $$|$$g$$|$$ + 2 SE $\le$ 1 \% & g = +0.252 $\pm$ 0.001 \% (1 Mpc/h +0.274 \%, 2 Mpc/h +2.137 \%) & 400 & \textbf{numerical} \\
+3 & B1 $$|$$c3$$|$$ + 2 SE $\le$ 1 \% (512$^{3}$/256 vs 512$^{3}$/512 Mpc/h) & c3 = -0.92 $\pm$ 0.43 \% (1.78 \%) & 18 vs 16 & \textbf{not converged} (correction -0.92 $\pm$ 0.43 \%) \\
+2 vs 3 & disagreement $>$ 2 SE? & c2(B1) - c3 = +0.87 $\pm$ 0.63 \% & - & consistent within 2 SE (no combined verdict) \\
+\bottomrule
+\end{longtable}
+\src{paper3/STAGE7.md (Readings)}
+
+\noindent Item 1 (128$^3$/128 Mpc/$h$, n 192): B1/A $= 1.0396 \pm 0.0037$, $R/R_{\rm ref} - 1 = -0.05 \pm 0.41$ \%
+against $R_{\rm ref} = 1.0401 \pm 0.0020$ (n 96): ``128 box usable''; B2/A $= 1.1268 \pm 0.0050$ (no mark); B1p/A
+$= 1.0424 \pm 0.0037$ (no mark).
+\src{paper3/out/round6/item1.txt}
+
+\begin{longtable}{P{0.9cm}P{2.2cm}P{2.2cm}P{2.2cm}P{1.2cm}P{3cm}P{2.2cm}}
+\caption{Item 2, mesh spacing 0.5 against 1 Mpc/$h$ in the 128 Mpc/$h$ box; the reading is the paired $c$ (n 192).}\label{tab:r6i2}\\
+\toprule variant & R item 2 (n 400) & R item 1 (n 192) & c paired (n 192) & $|c|$ + 2 SE & reading & c unpaired \\ \midrule\endhead
+B1 & 1.0339 $\pm$ 0.0025 & 1.0396 $\pm$ 0.0037 & -0.054 $\pm$ 0.459 \% & 0.97 \% & \textbf{mesh-converged at 1 \%} & -0.546 $\pm$ 0.431 \% \\
+B2 & 1.1247 $\pm$ 0.0034 & 1.1268 $\pm$ 0.0050 & +0.569 $\pm$ 0.619 \% & 1.81 \% & \textbf{not converged} & -0.191 $\pm$ 0.532 \% \\
+B1p & 1.0365 $\pm$ 0.0025 & 1.0424 $\pm$ 0.0037 & -0.077 $\pm$ 0.458 \% & 0.99 \% & \textbf{mesh-converged at 1 \%} & -0.567 $\pm$ 0.430 \% \\
+\bottomrule
+\end{longtable}
+\noindent Item 3: $R$ (512$^3$/256 Mpc/$h$, n 18) $= 1.0315 \pm 0.0041$; $R_{\rm ref}$ (512$^3$/512, n 16) $= 1.0411
+\pm 0.0019$; $c_3 = -0.922 \pm 0.430$ \%; $|c_3|$ + 2 SE = 1.78 \%: ``not converged''. Item 2 (B1) against item 3:
+$c_2 - c_3 = +0.869 \pm 0.629$ \%, within 2 SE (no combined verdict, as registered).
+\src{paper3/out/round6/item2_3.txt}
+
+\begin{longtable}{lllll}
+\caption{B1p (addendum): $g = P_{\rm B1p}/P_{\rm B1} - 1$ over $0.5 < k \le 1$, $z = 0$, at three mesh spacings;
+reading at 0.5 Mpc/$h$ only.}\label{tab:r6g}\\
+\toprule spacing (Mpc/$h$) & $g$ & B1p/A & B1/A & n \\ \midrule\endhead
+2 (256$^{3}$/512 Mpc/h) & +2.137 $\pm$ 0.012 \% & 1.0500 $\pm$ 0.0020 & 1.0280 $\pm$ 0.0020 & 8 \\
+1 (128$^{3}$/128 Mpc/h) & +0.274 $\pm$ 0.003 \% & 1.0424 $\pm$ 0.0037 & 1.0396 $\pm$ 0.0037 & 192 \\
+0.5 (256$^{3}$/128 Mpc/h) & +0.252 $\pm$ 0.001 \% & 1.0365 $\pm$ 0.0025 & 1.0339 $\pm$ 0.0025 & 400 \\
+\bottomrule
+\end{longtable}
+\noindent Reading at spacing 0.5: $|g|$ + 2 SE = 0.25 \%: ``numerical''.
+\src{paper3/out/round6/g.txt}
+
+\subsection{B1p registration (PREDICTIONS\_B1PRIME, REPORT\_B1PRIME)}
+
+\begin{longtable}{P{4.4cm}P{6.4cm}P{1.2cm}P{4cm}}
+\caption{B1p unit tests, gate and readings (Mac build d56e1f2; reproduced on the pod build in round 6 item 0b).}\label{tab:b1p}\\
+\toprule item & value & n & verdict \\ \midrule\endhead
+U1-U3 unit tests & 6/6 pass & - & PASS \\
+G1 nu = 0 null & positions and P(k) bitwise reading A's (trivial: no growth step fires) & 1 & PASS \\
+G2 mass schedule & max $$|$$M/M\_target - 1$$|$$ 9e-9 to 2.1e-8 (mark 1e-6) & 6 runs & PASS \\
+G3 linear limit, k $\le$ 0.05 & -0.05 / -0.09 / -0.11 / -0.14 \% at z = 2 / 1 / 0.5 / 0 (mark 0.3 \%) & 2 & PASS \\
+1c P\_B1p/P\_B1, k $\le$ 0.05, z = 0 & 1.00035 $\pm$ 0.00000 & 4 & inside 0.5 \% \\
+1c P\_B1p/P\_B1, 0.5 $<$ k $\le$ 1, z = 0 & \textbf{1.03096 $\pm$ 0.00028} & 4 & outside: \textbf{discretisation-dependent} \\
+1d s8 dev from ODE at z = 0, k $\le$ 0.05 & B1p -1.04 \% (s1p -1.16, s1m -0.92); B1 -1.08 \% & 2 & number only \\
+\bottomrule
+\end{longtable}
+\noindent 1c per realisation, $0.5 < k \le 1$: 1.03103, 1.03115, 1.03018, 1.03150; mean $\pm$ 2 SE [1.03041, 1.03152]
+outside [0.995, 1.005]: ``discretisation-dependent''.
+\src{paper3/REPORT_B1PRIME.md; paper3/out/b1prime/gate.txt, score_all.txt}
+
+\subsection{Round 7 (registered, no result)}
+
+\path{paper3/PREDICTIONS.md} ``Round 7'' (registered 2026-12-20 16:44 UTC, commits bd11532 and 5c30b51) registers
+items 1 (nu = +0.02, ``linear in nu'' iff the 2-SE interval of $E(0.02)/E(0.05)$ lies in [0.25, 0.55]), 2
+(nu = -0.05, gate: P1 within 0.3 \% for A, B1, B2 at seed 101; ``sign flips'' iff $E(-0.05) + 2$ SE $< 0$) and 3
+(nu = +0.01, against [0.1, 0.3]), the reference B2 at nu = +0.05 and the large-scale offset (no mark). The results
+file it names (STAGE8.md) is not committed at 5c30b51. Every round-7 item: \textbf{not run / not scored} at this
+commit.
+
+%======================================================================
+\section{Registered tests that failed}
+
+Part A lists every registered test with a pass/fail mark that failed. Part B lists readings whose registered outcome
+was the negative branch of a two- or three-way rule (``not converged'', ``unclear'', ``does not fit'', ``NOT
+explained'', ``discretisation-dependent'') and validity checks that failed (INVALID). Part C lists the pre-production
+code tests of STAGE1 that failed against marks fixed before they ran. Each row: item, registered mark, measured value
+$\pm$ SE (n), source. Round-1 P4 rows use the `phys' convention.
+
+\begin{longtable}{P{2cm}P{3.4cm}P{3.4cm}P{4.4cm}P{3.2cm}}
+\caption{Part A: failed registered tests.}\label{tab:failA}\\
+\toprule item & case & registered mark & measured & source \\ \midrule\endhead
+P1 & B1 flipped, z = 1.0 & $|$dev$|$ $\le$ 1 \% (ODE 1.0872) & sim 1.0734 $\pm$ 0.0000 (n 8); dev -0.0127 & \path{paper3/STAGE2.md} (P1) \\
+P1 & B1 flipped, z = 0.5 & $|$dev$|$ $\le$ 1 \% (ODE 0.9253) & sim 0.9140 $\pm$ 0.0000 (n 8); dev -0.0122 & \path{paper3/STAGE2.md} (P1) \\
+P1 & B1 flipped, z = 0.0 & $|$dev$|$ $\le$ 1 \% (ODE 0.7695) & sim 0.7599 $\pm$ 0.0001 (n 8); dev -0.0125 & \path{paper3/STAGE2.md} (P1) \\
+P1 & B2 flipped, z = 1.0 & $|$dev$|$ $\le$ 1 \% (ODE 1.0848) & sim 1.0717 $\pm$ 0.0000 (n 8); dev -0.0121 & \path{paper3/STAGE2.md} (P1) \\
+P2 & B1/A, flipped & B1/A in [0.93, 0.99] & 1.0225 $\pm$ 0.0019 (n 8) & \path{paper3/STAGE2.md} (P2) \\
+P2 & B2 below B1, flipped & B2/A $<$ B1/A & B2/A 1.0981 $\pm$ 0.0027 (n 8) vs B1/A 1.0225 $\pm$ 0.0019 (n 8) & \path{paper3/STAGE2.md} (P2) \\
+P2 & B1/A, nu+0.02 & B1/A in [0.98, 1.0] & 1.0145 $\pm$ 0.0007 (n 8) & \path{paper3/STAGE2.md} (P2) \\
+P2 & B2 below B1, nu+0.02 & B2/A $<$ B1/A & B2/A 1.0487 $\pm$ 0.0009 (n 8) vs B1/A 1.0145 $\pm$ 0.0007 (n 8) & \path{paper3/STAGE2.md} (P2) \\
+P2 & B1/A, nu+0.05 & B1/A in [0.95, 0.99] & 1.0280 $\pm$ 0.0020 (n 8) & \path{paper3/STAGE2.md} (P2) \\
+P2 & B2 below B1, nu+0.05 & B2/A $<$ B1/A & B2/A 1.1141 $\pm$ 0.0027 (n 8) vs B1/A 1.0280 $\pm$ 0.0020 (n 8) & \path{paper3/STAGE2.md} (P2) \\
+P3 & B1 nu+0.02, z = 0.5 & max$_k$ $|$diff - target$|$ $\le$ 0.0012 (2 \% of $|\psi|$) & 0.0019 (n 8) (max over k; no SE) & \path{paper3/STAGE2.md} (P3) \\
+P3 & B2 nu+0.02, z = 0.5 & max$_k$ $|$diff - target$|$ $\le$ 0.0012 (2 \% of $|\psi|$) & 0.0018 (n 8) (max over k; no SE) & \path{paper3/STAGE2.md} (P3) \\
+P3 & A nu+0.02, z = 0.5 & max$_k$ $|$diff - target$|$ $\le$ 0.0012 (2 \% of $|\psi|$) & 0.0019 (n 8) (max over k; no SE) & \path{paper3/STAGE2.md} (P3) \\
+P3 & A nu-0.02, z = 0.5 & max$_k$ $|$diff - target$|$ $\le$ 0.0012 (2 \% of $|\psi|$) & 0.0017 (n 8) (max over k; no SE) & \path{paper3/STAGE2.md} (P3) \\
+P3 & C nu+0.02, z = 0.5 & max$_k$ $|$diff - target$|$ $\le$ 0.0012 (2 \% of $|\psi|$) & 0.0018 (n 8) (max over k; no SE) & \path{paper3/STAGE2.md} (P3) \\
+P3 & C nu-0.02, z = 0.5 & max$_k$ $|$diff - target$|$ $\le$ 0.0012 (2 \% of $|\psi|$) & 0.0017 (n 8) (max over k; no SE) & \path{paper3/STAGE2.md} (P3) \\
+P3 & C nu-0.02, z = 0.0 & max$_k$ $|$diff - target$|$ $\le$ 0.0012 (2 \% of $|\psi|$) & 0.0016 (n 8) (max over k; no SE) & \path{paper3/STAGE2.md} (P3) \\
+P3 & C H1, z = 0.5 & max$_k$ $|$diff - target$|$ $\le$ 0.0002 (2 \% of $|\psi|$) & 0.0008 (n 8) (max over k; no SE) & \path{paper3/STAGE2.md} (P3) \\
+P3 & C H1, z = 0.0 & max$_k$ $|$diff - target$|$ $\le$ 0.0002 (2 \% of $|\psi|$) & 0.0005 (n 8) (max over k; no SE) & \path{paper3/STAGE2.md} (P3) \\
+P3 & CBC H1, z = 0.5 & max$_k$ $|$diff - target$|$ $\le$ 0.0002 (2 \% of $|\psi|$) & 0.0008 (n 8) (max over k; no SE) & \path{paper3/STAGE2.md} (P3) \\
+P3 & CBC H1, z = 0.0 & max$_k$ $|$diff - target$|$ $\le$ 0.0002 (2 \% of $|\psi|$) & 0.0007 (n 8) (max over k; no SE) & \path{paper3/STAGE2.md} (P3) \\
+P3 RSD (round 1) & B1 vs A, nu+0.05, $z = 0.5$ & +4 to +6 \% & +22.8 $\pm$ 0.2 \% (n 8); later declared invalid (unweighted multipoles) & \path{paper3/STAGE2.md} \\
+P4 sign & A flipped, M = 1e+14 & ratio $<$ 1 (nu $>$ 0) & 1.210 $\pm$ 0.003 (n 8); counts 23951/19790 & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 size & A flipped, M = 1e+14 & deficit within $\times$1.5 of 1 - 0.72 & 1.210 $\pm$ 0.003 (n 8); counts 23951/19790 & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 sign & A flipped, M = 3e+14 & ratio $<$ 1 (nu $>$ 0) & 1.218 $\pm$ 0.012 (n 8); counts 5839/4792 & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 size & A flipped, M = 3e+14 & deficit within $\times$1.5 of 1 - 0.55 & 1.218 $\pm$ 0.012 (n 8); counts 5839/4792 & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 size & B1 flipped, M = 1e+14 & deficit within $\times$1.5 of 1 - 0.53 & 0.996 $\pm$ 0.004 (n 8); counts 19701/19790 & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 size & B1 flipped, M = 3e+14 & deficit within $\times$1.5 of 1 - 0.31 & 0.990 $\pm$ 0.006 (n 8); counts 4746/4792 & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 size & B2 flipped, M = 1e+14 & deficit within $\times$1.5 of 1 - 0.47 & 0.952 $\pm$ 0.003 (n 8); counts 18847/19790 & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 size & B2 flipped, M = 3e+14 & deficit within $\times$1.5 of 1 - 0.25 & 0.949 $\pm$ 0.006 (n 8); counts 4546/4792 & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 sign & C flipped, M = 1e+14 & ratio $<$ 1 (nu $>$ 0) & 1.038 $\pm$ 0.002 (n 8); counts 20549/19790 & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 size & C flipped, M = 1e+14 & deficit within $\times$1.5 of 1 - 0.99 & 1.038 $\pm$ 0.002 (n 8); counts 20549/19790 & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 sign & C flipped, M = 3e+14 & ratio $<$ 1 (nu $>$ 0) & 1.023 $\pm$ 0.007 (n 8); counts 4903/4792 & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 size & C flipped, M = 3e+14 & deficit within $\times$1.5 of 1 - 0.98 & 1.023 $\pm$ 0.007 (n 8); counts 4903/4792 & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 sign & A nu+0.05, M = 3e+14 & ratio $<$ 1 (nu $>$ 0) & 1.344 $\pm$ 0.019 (n 8); counts 6516/4850 & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 size & A nu+0.05, M = 3e+14 & deficit within $\times$1.5 of 1 - 0.93 & 1.344 $\pm$ 0.019 (n 8); counts 6516/4850 & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 sign & B1 nu+0.05, M = 3e+14 & ratio $<$ 1 (nu $>$ 0) & 1.067 $\pm$ 0.011 (n 8); counts 5176/4850 & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 size & B1 nu+0.05, M = 3e+14 & deficit within $\times$1.5 of 1 - 0.51 & 1.067 $\pm$ 0.011 (n 8); counts 5176/4850 & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 size & B2 nu+0.05, M = 3e+14 & deficit within $\times$1.5 of 1 - 0.39 & 0.965 $\pm$ 0.008 (n 8); counts 4680/4850 & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 size & C nu+0.05, M = 1e+14 & deficit within $\times$1.5 of 1 - 0.92 & 0.996 $\pm$ 0.004 (n 8); counts 19783/19860 & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 size & C nu+0.05, M = 3e+14 & deficit within $\times$1.5 of 1 - 0.86 & 0.912 $\pm$ 0.010 (n 8); counts 4421/4850 & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 sign & A nu+0.02, M = 1e+14 & ratio $<$ 1 (nu $>$ 0) & 1.124 $\pm$ 0.005 (n 8); counts 22322/19860 & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 size & A nu+0.02, M = 1e+14 & deficit within $\times$1.5 of 1 - 0.99 & 1.124 $\pm$ 0.005 (n 8); counts 22322/19860 & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 sign & A nu+0.02, M = 3e+14 & ratio $<$ 1 (nu $>$ 0) & 1.140 $\pm$ 0.009 (n 8); counts 5529/4850 & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 size & A nu+0.02, M = 3e+14 & deficit within $\times$1.5 of 1 - 0.97 & 1.140 $\pm$ 0.009 (n 8); counts 5529/4850 & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 sign & B1 nu+0.02, M = 1e+14 & ratio $<$ 1 (nu $>$ 0) & 1.064 $\pm$ 0.004 (n 8); counts 21132/19860 & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 size & B1 nu+0.02, M = 1e+14 & deficit within $\times$1.5 of 1 - 0.88 & 1.064 $\pm$ 0.004 (n 8); counts 21132/19860 & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 sign & B1 nu+0.02, M = 3e+14 & ratio $<$ 1 (nu $>$ 0) & 1.024 $\pm$ 0.007 (n 8); counts 4964/4850 & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 size & B1 nu+0.02, M = 3e+14 & deficit within $\times$1.5 of 1 - 0.79 & 1.024 $\pm$ 0.007 (n 8); counts 4964/4850 & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 sign & B2 nu+0.02, M = 1e+14 & ratio $<$ 1 (nu $>$ 0) & 1.022 $\pm$ 0.004 (n 8); counts 20297/19860 & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 size & B2 nu+0.02, M = 1e+14 & deficit within $\times$1.5 of 1 - 0.85 & 1.022 $\pm$ 0.004 (n 8); counts 20297/19860 & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 size & B2 nu+0.02, M = 3e+14 & deficit within $\times$1.5 of 1 - 0.73 & 0.993 $\pm$ 0.006 (n 8); counts 4815/4850 & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 size & C nu+0.02, M = 1e+14 & deficit within $\times$1.5 of 1 - 0.97 & 0.996 $\pm$ 0.005 (n 8); counts 19778/19860 & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 size & C nu+0.02, M = 3e+14 & deficit within $\times$1.5 of 1 - 0.94 & 0.962 $\pm$ 0.007 (n 8); counts 4664/4850 & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 size & A nu-0.05, M = 1e+14 & deficit within $\times$1.5 of 1 - 1.03 & 0.747 $\pm$ 0.006 (n 8); counts 14839/19860 & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 size & A nu-0.05, M = 3e+14 & deficit within $\times$1.5 of 1 - 1.06 & 0.736 $\pm$ 0.008 (n 8); counts 3569/4850 & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 size & C nu-0.05, M = 1e+14 & deficit within $\times$1.5 of 1 - 1.09 & 0.995 $\pm$ 0.006 (n 8); counts 19751/19860 & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 size & C nu-0.05, M = 3e+14 & deficit within $\times$1.5 of 1 - 1.18 & 1.108 $\pm$ 0.011 (n 8); counts 5376/4850 & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 B deeper than A & nu+0.05, M 1e+14 & B1, B2 below A & A 1.127, B1 1.147, B2 1.045 (SE not given) & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 fixed sigma8 & flipped B2/A at 3e+14 & within 10 \% & 1.101 (counts 6766/6143) (SE not given) & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 fixed sigma8 & nu+0.05 B1/A at 1e+14 & within 10 \% & 1.197 (counts 27401/22887) (SE not given) & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 fixed sigma8 & nu+0.05 B2/A at 1e+14 & within 10 \% & 1.149 (counts 26288/22887) (SE not given) & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 fixed sigma8 & nu+0.05 B1/A at 3e+14 & within 10 \% & 1.129 (counts 7892/6990) (SE not given) & \path{paper3/STAGE2.md} (P4 'phys') \\
+P4 fixed sigma8 & nu+0.05 B2/A at 3e+14 & within 10 \% & 1.141 (counts 7979/6990) (SE not given) & \path{paper3/STAGE2.md} (P4 'phys') \\
+P3 RSD (round 2 step 2) & B1 vs A, nu+0.05, $z = 0.5$, $k \le 0.1$ & [0.04, 0.06] & +0.0262 $\pm$ 0.0012 (n 8) & \path{paper3/out/round2_step2/rsd_table.md} \\
+P2 (round 3 (a), frozen mark) & flipped B1/A, fixed removal & [0.93, 0.99] & 1.0428 $\pm$ 0.0016 (n 16); B2/A 1.1226 $\pm$ 0.0022 (n 16) & \path{paper3/out/round3/flipped_r3_score.md} \\
+P2 (X7, X11, X15, frozen mark) & flipped B1/A & [0.93, 0.99] & 1.0473 $\pm$ 0.0027 (n 8); 1.0460 $\pm$ 0.0018 (n 24); 1.0422 $\pm$ 0.0013 (n 32) & \path{paper3/out/round3/x7_score.md, x11_score.md, x15_score.md} \\
+X4 (round 3) & 512$^3$ flipped B1 deficit, every $z$ & within 2 SE of 0 & $z$ = 2/1/0: +0.030 $\pm$ 0.005, +0.124 $\pm$ 0.001, -0.159 $\pm$ 0.018 \% (n 4); $z = 0.5$ passes & \path{paper3/out/round3/x4.txt} \\
+X6 (round 3) & as X4, seeds 1--4 & within 2 SE of 0 & +0.031 $\pm$ 0.003, +0.124 $\pm$ 0.002, +0.008 $\pm$ 0.004, -0.152 $\pm$ 0.012 \% (n 8) at $z$ = 2/1/0.5/0 & \path{paper3/out/round3/x6_n8.txt} \\
+X13 P2 (frozen mark) & B1/A, nu+0.05, s8 & 0.95--0.99 & 1.0312 $\pm$ 0.0011 (n 48) & \path{paper3/out/round3/x13_x14.txt} \\
+X13 P3 RSD (frozen mark) & nu+0.05, $k \le 0.1$, $z = 0.5$ & +4 to +6 \% & +2.66 $\pm$ 0.06 \% (n 48) & \path{paper3/out/round3/x13_x14.txt} \\
+X14 P2 (frozen mark) & B2 below B1, nu+0.05, s8 & B2/A $<$ B1/A & B2/A 1.1189 $\pm$ 0.0016 (n 48) vs B1/A 1.0312 $\pm$ 0.0011 (n 48) & \path{paper3/out/round3/x13_x14.txt} \\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{P{2.4cm}P{3.4cm}P{3.4cm}P{4.4cm}P{2.8cm}}
+\caption{Part B: negative outcomes of registered readings, and failed validity checks.}\label{tab:failB}\\
+\toprule item & case & registered rule & measured & source \\ \midrule\endhead
+R2 3b & flipped B1 deficit, 512$^3$, $z = 0$ & within 2 SE of -3.82 \% and grows & -2.052 $\pm$ 0.022 \% (n 4); grows by -0.797 $\pm$ 0.009 \% (n 4): NOT explained & \path{paper3/out/round2_n512/score_3b.md} \\
+R3 (c) & growth history B1, first runs & $P_{\rm hist}/P_B$ within 0.5 \% & $z = 0$: -0.03135 $\pm$ 0.00048 (n 8): INVALID & \path{paper3/out/round3/c_main.txt} \\
+R3 X2 & as (c), seeds 1--8 & as (c) & $z = 0$: -0.03159 $\pm$ 0.00030 (n 16): INVALID & \path{paper3/out/round3/x2_n16.txt} \\
+R3 X8 & as (c), B2 & as (c) & $z = 0$: -0.03197 $\pm$ 0.00072 (n 8): INVALID & \path{paper3/out/round3/x8.txt} \\
+R3 (c)-v2 & corrected & as (c) & $z$ = 0.5 / 0: +0.00696 $\pm$ 0.00025, +0.01169 $\pm$ 0.00042 (n 8): INVALID & \path{paper3/out/round3/c_v2.txt} \\
+R3 X2-v2 & corrected, seeds 1--8 & as (c) & +0.00686 $\pm$ 0.00015, +0.01147 $\pm$ 0.00027 (n 16): INVALID & \path{paper3/out/round3/x2_v2_n16.txt} \\
+R3 X8-v2 & corrected, B2 & as (c) & +0.00629 $\pm$ 0.00040, +0.01102 $\pm$ 0.00067 (n 8): INVALID & \path{paper3/out/round3/x8_v2.txt} \\
+R3 X5 & (c) at 512$^3$ & as (c) & +0.00583 $\pm$ 0.00080, +0.00946 $\pm$ 0.00122 (n 4): INVALID & \path{paper3/out/round3/x5.txt} \\
+R4 item 1 & B1, $r$ = dev(1.5x)/dev(0.5x) & [6, 12] or [0.7, 1.4] (whole 2-SE interval) & 0.511 $\pm$ 0.133 (n 8 per amplitude): unclear & \path{paper3/out/round4/item1.txt} \\
+R4 item 1 & B2, same & same & -3.867 $\pm$ 0.657 (n 8 per amplitude): unclear & \path{paper3/out/round4/item1.txt} \\
+R4 item 1 & s8 runs on the fa curve, B1 / B2 & within 2 SE & -0.9890 $\pm$ 0.0426 \% vs -0.1668 $\pm$ 0.0216 \%; -0.9125 $\pm$ 0.0655 \% vs +0.1782 $\pm$ 0.0210 \% (n 8): does not fit & \path{paper3/out/round4/item1.txt} \\
+R4 item 2 & B1/A, 256 vs 512 Mpc/$h$ box & $|$change$|$ + 2 SE $\le$ 0.5 \% & -0.40 $\pm$ 0.73 \% (n 8 vs 8): not converged & \path{paper3/out/round4/item2.txt} \\
+R6 item 2 & B2, $c$ paired & $|c|$ + 2 SE $\le$ 1 \% & +0.569 $\pm$ 0.619 \% (n 192): not converged & \path{paper3/out/round6/item2_3.txt} \\
+R6 item 3 & B1, $c_3$ & $|c_3|$ + 2 SE $\le$ 1 \% & -0.922 $\pm$ 0.430 \% (n 18 vs 16): not converged & \path{paper3/out/round6/item2_3.txt} \\
+B1p 1c & $P_{\rm B1p}/P_{\rm B1}$, $0.5 < k \le 1$ & mean $\pm$ 2 SE inside [0.995, 1.005] & 1.03096 $\pm$ 0.00028 (n 4): discretisation-dependent & \path{paper3/out/b1prime/score_all.txt} \\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{P{2.2cm}P{3.6cm}P{3cm}P{4.6cm}P{2.4cm}}
+\caption{Part C: pre-production code tests (STAGE1) that failed. Single realisations: the source gives no SE
+(n 1) unless stated.}\label{tab:failC}\\
+\toprule test & case & mark & measured & source \\ \midrule\endhead
+S2 & onset B1, split 1, $k \le 0.03$ & within 0.5 \% at $z$ = 1, 0.5, 0 & -0.76 \% at $z = 0$ (n 1); passes at split 4 (-0.36 \%) & \path{paper3/STAGE1.md} \\
+S2 (first run) & flipped B1, B2, NGP removal & as above & +60 to +80 \% off (n 1); passes after the TSC rewrite & \path{paper3/STAGE1.md} \\
+S1b (first run) & C, nu = 0 & positions bitwise & NaN positions (range bug); passes on rerun & \path{paper3/STAGE1.md} \\
+S4 (ii) & Zhai et al.\ halo deficit & [0.45, 0.80] & 0.93 $\pm$ 0.02 (Poisson SE, n 1); dropped as a pass mark by ruling 2, result stands & \path{paper3/STAGE1.md} \\
+S5b & uniform-G C, H1, $k \le 0.2$ & [1.10, 1.16] & 1.043 (n 1) & \path{paper3/STAGE1.md} \\
+L8 & C\_BC: solve vs Eq.~25 & $< 10^{-5}$ & 2.5e-5 (deterministic); L8b passes (3.7e-8) & \path{paper3/STAGE1.md} \\
+S5b\_v & uniform-G C with ic\_f & [1.10, 1.16] & 1.069 (n 1) & \path{paper3/STAGE1.md} \\
+S5b\_bc\_v & C\_BC with ic\_f & [1.10, 1.16] & 1.187 (n 1); the earlier S5b\_bc PASS (1.152) is withdrawn & \path{paper3/STAGE1.md} \\
+\bottomrule
+\end{longtable}
+
+%======================================================================
+\section{Registered items with no result}
+
+\begin{itemize}
+\item \textbf{Round 7}, all items (1, 2 with its gate, 3, reference B2 at +0.05, twins, large-scale offset): not run /
+  not scored at commit 5c30b51; STAGE8.md does not exist.
+\item \textbf{Round 4 item 2, B2/A} at 512$^3$/256 Mpc/$h$: cut whole before any run (budget: one 512$^3$ B per
+  pod; \path{paper3/PREDICTIONS.md} Round 4 sizing; \path{paper3/STAGE5.md} cuts).
+\item \textbf{Round 5 extension E1, E2} (precision only, no reading): stopped at 21:21 UTC by the author's decision
+  to free the machines for round 6; ``nothing from the extension is scored'' (\path{paper3/PREDICTIONS.md}).
+\item \textbf{Round 3 (c), X2, X5, X8 and the v2 reruns}: the ``history explains it'' reading is not made, because
+  every validity check failed (INVALID; Table~\ref{tab:r3c}).
+\item \textbf{Round-1 P3 RSD}: the first value is invalid (unweighted multipoles) and was not re-measurable from the
+  snapshots (no momenta); it was re-measured in round 2 step 2.
+\item \textbf{P4 at M = 1e13} (every reading) and \textbf{nu+0.05 A, B1, B2 at 1e14} ('phys'): not scored, below
+  100 particles or no twin halo in the bin (\path{paper3/STAGE2.md}).
+\item \textbf{P3 at z = 2 and 1}: not scored; $f_\delta$ is measured only at $z = 0.5$ and 0.
+\item \textbf{P2 ``about half again of the B1--A gap''} and \textbf{P6 halo size}: no frozen tolerance / no
+  prediction; reported without a mark.
+\item \textbf{Not registered, with reasons} (\path{paper3/PREDICTIONS.md} Round 3 extras (3)): B2/A at 512$^3$
+  seeds 1--2 in round 3 (capacity); a 256$^3$ run on a 2$\times$ finer PM mesh (needs a code change).
+\end{itemize}
+
+%======================================================================
+\section{Registration status notes}
+
+Items where the order of registration and data, or the rule applied, is not plain from the registration text alone.
+Listed, not resolved.
+\begin{enumerate}
+\item \textbf{Round-1 scoring choices.} \path{paper3/STAGE2.md} (``Choices the frozen text leaves open'') fixed at
+  scoring time, after the freeze: P3 scored only at $z = 0.5, 0$; the P3 tolerance scale for A, C and H1; both P4
+  mass conventions with the stricter combination; P4 bins; ``every nu $>$ 0 reading'' includes uniform-G C; P2's
+  ``about half again'' unmarked; P6 ``high mass'' as every scored halo.
+\item \textbf{P4 mass convention} (``Changes after the freeze'' (a)) was ruled after the production round was scored.
+  Both conventions' results are kept in STAGE2; this draft shows 'phys' in full and 'count' as tallies.
+\item \textbf{Post-freeze P3 statistic D} (``Changes after the freeze'' (b)) was defined after the round-1 residual
+  was seen; it has no pass mark.
+\item \textbf{Round 2, 3b}: the predicted value ($-3.82$ \%) was appended after the section was pushed and before any
+  3b run (457dd80). The (J) sign condition interprets the word ``shrinks'' in the task text, recorded as a question.
+\item \textbf{Round 3 (c)-v2, X2-v2, X8-v2} were registered (18:22 UTC) after the first runs had failed the validity
+  check, before the reruns. X5 ran only with the corrected code.
+\item \textbf{Round 3 (d)} is labelled post hoc by its own registration (written after the +2.62 \% measurement).
+\item \textbf{Round 3 P2 rows} (a), X7, X11, X15, X13, X14 were registered as ``reported \ldots without new marks'';
+  STAGE4 scores them against the frozen P2/P3 marks. Part A lists them as fails against those frozen marks.
+\item \textbf{Round 4 item 1}: the registration quoted B2's extra\_scale as 1.231; the scorer used production.setup's
+  1.2587 (\path{paper3/STAGE5.md} deviation 4).
+\item \textbf{Round 6} is registered in \path{paper3/PREDICTIONS.md} (34e72e3, 21:24 UTC; addendum 531e35b, 21:26
+  UTC). Item 1's A, B1, B2 runs started at 21:26 UTC, before item 0 of the addendum ran (STAGE7 deviation 1); B1p was
+  added to items 1 and 2 by the addendum.
+\item \textbf{Round 6 pod loss}: the registered rule says an item unfinished when the pods die ``is recorded as cut
+  (`not done: pods ended')''. The pods died at about 02:17 UTC with item 2 at 1222/1600 runs and item 3 not started;
+  both were finished on new pods with their full seed lists by the author's decision (STAGE7 deviations 7--8) and scored. The
+  registration does not cover resumption.
+\item \textbf{B1p} was registered in its own file, \path{paper3/PREDICTIONS_B1PRIME.md} (57e9c9d), before its code
+  (d56e1f2), not in PREDICTIONS.md. Its G2 was first scored FAIL by a scorer bug (4-decimal z tag), then rescored
+  with the mark unchanged (\path{paper3/REPORT_B1PRIME.md} deviation 1; \path{paper3/out/b1prime/gate_v1_scorer_bug.txt}).
+\item \textbf{Round 7} runs B1 and B2 at constant nu = -0.05; \path{paper3/STAGE0.md} ruling 1 states ``Constant nu
+  $<$ 0 to today: B is ill-defined and only A and C are run''. The round-7 text cites round 3's removal kernel
+  ``which nu $<$ 0 needs'' but does not refer to that ruling.
+\item \textbf{STAGE1 L8b} was added after L8's diagnosis, with the same mark.
+\end{enumerate}
+
+\end{document}
