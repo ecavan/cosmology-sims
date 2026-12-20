@@ -78,6 +78,10 @@ The reading is at spacing 0.5 only (item 2, running).
   pods (RSS 14 GB, rising to ~78 GB at the end) with 4 item-2 lanes beside each; 0 runs with rc != 0. The pods use less
   than budgeted because budgets are 1.3 x end-of-run peaks. ETAs unchanged: wave 1 ~06:25, item 2 ~09:50, item 3 ~10:40.
 
+- 08:00 UTC: item 2 1448 of 1600 (B1 323, B2 325 of 400; A and B1p complete), ~30 B runs/h, ETA ~10:35; item 3 wave 1
+  done (5 B1, walls 8894-9010 s, ended 06:29-06:31), wave 2 (s7m, s8p, s8m, s9p, s9m) running 1 h 28-30 m on all five
+  pods, ETA ~09:00; item 3's 10 A runs start when item 2's list is exhausted, ETA ~11:25. 0 runs with rc != 0; 448 GB free.
+
 ## Deviations
 
 1. Item 1 started (21:26 UTC) before item 0: its B1, B2 and A runs do not depend on the removal test, so they were not
