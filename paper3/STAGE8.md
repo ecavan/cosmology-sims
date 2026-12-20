@@ -105,3 +105,11 @@ All 1064 runs (gate 8, reference B2 96, twins 96, items 1-3 3 x 288) exited rc 0
 
 No Round 7 process left on q7w5t, qgh8c or zhq6d (checked 22:11 UTC). Round 7 wrote 148 MB to the shared home
 (~/p3/r7); the small result files (191 MB) are also in git under out/round7/.
+
+## Clarification (2026-12-20 ~22:45 UTC)
+
+E is computed with R = sum_k N_k (P_B/P_A)_k / sum_k N_k (N_k = mode count, row 2 of pk_0.0000; P row 1), over bins
+whose centre (row 0) satisfies 0.5 < k <= 1 h/Mpc: the function `band` in score_production.py, the convention since
+round 1. The coordinator reproduced every E value independently with it. The ratio-of-sums estimator
+(sum N_k P_B / sum N_k P_A) gives E = +1.864 / +5.289 / -5.866 / +0.956 % (B1 +0.02, B2 +0.02, B1 -0.05, B1 +0.01)
+with every reading unchanged (rho 0.451, 0.404, 0.232, 0.202 inside their windows; E(-0.05) + 2 SE < 0).
