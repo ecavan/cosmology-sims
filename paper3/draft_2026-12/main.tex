@@ -190,7 +190,7 @@ R7 (registered, not run) & 256$^3$ & 256 & 1 & 101--148 (n 96) & s8 (gate: fa, s
 \section{Results}
 
 Rounds are numbered as in \path{paper3/PREDICTIONS.md}: round 1 = the frozen predictions P1--P6 (scored in
-STAGE2), rounds 2--6 = STAGE3--STAGE7, round 7 = registered, with no committed result.
+STAGE2), rounds 2--6 = STAGE3--STAGE7, round 7 = STAGE8 (in progress; only the item-2 gate is scored).
 
 \subsection{Round 1: frozen predictions P1--P6 (STAGE2)}
 
@@ -868,14 +868,44 @@ G3 linear limit, k $\le$ 0.05 & -0.05 / -0.09 / -0.11 / -0.14 \% at z = 2 / 1 / 
 outside [0.995, 1.005]: ``discretisation-dependent''.
 \src{paper3/REPORT_B1PRIME.md; paper3/out/b1prime/gate.txt, score_all.txt}
 
-\subsection{Round 7 (registered, no result)}
+\subsection{Round 7 (STAGE8, in progress)}
 
 \path{paper3/PREDICTIONS.md} ``Round 7'' (registered 2026-12-20 16:44 UTC, commits bd11532 and 5c30b51) registers
 items 1 (nu = +0.02, ``linear in nu'' iff the 2-SE interval of $E(0.02)/E(0.05)$ lies in [0.25, 0.55]), 2
 (nu = -0.05, gate: P1 within 0.3 \% for A, B1, B2 at seed 101; ``sign flips'' iff $E(-0.05) + 2$ SE $< 0$) and 3
-(nu = +0.01, against [0.1, 0.3]), the reference B2 at nu = +0.05 and the large-scale offset (no mark). The results
-file it names (STAGE8.md) is not committed at 5c30b51. Every round-7 item: \textbf{not run / not scored} at this
-commit.
+(nu = +0.01, against [0.1, 0.3]), the reference B2 at nu = +0.05 and the large-scale offset (no mark).
+\path{paper3/STAGE8.md} is filled in stages; at 121633c only the item-2 gate is scored.
+
+\begin{longtable}{lllll}
+\caption{Round 7, item 2 gate: P1 deviation from the ODE at nu = $-0.05$ (fa, seed 101 pair s101p/s101m, 256$^3$/256
+Mpc/$h$); mark $|$mean$|$ $<$ 0.3 \%. SE from the two realisations.}\label{tab:r7gate}\\
+\toprule reading & $z$ & mean dev $\pm$ SE & n & inside mark \\ \midrule\endhead
+A & 2.0 & -0.008 $\pm$ 0.034 \% & 2 & yes \\
+A & 1.0 & -0.033 $\pm$ 0.074 \% & 2 & yes \\
+A & 0.5 & -0.061 $\pm$ 0.090 \% & 2 & yes \\
+A & 0.0 & -0.087 $\pm$ 0.049 \% & 2 & yes \\
+B1 & 2.0 & +0.067 $\pm$ 0.045 \% & 2 & yes \\
+B1 & 1.0 & +0.136 $\pm$ 0.158 \% & 2 & yes \\
+B1 & 0.5 & +0.166 $\pm$ 0.273 \% & 2 & yes \\
+B1 & 0.0 & -0.217 $\pm$ 0.443 \% & 2 & yes \\
+B2 & all & as B1 (P(k) bitwise equal to B1 at nu $<$ 0) & 2 & yes \\
+\bottomrule
+\end{longtable}
+\noindent Gate: \textbf{PASS} (8/8 readings A, B1; B2 = B1). Item 2 production released 17:07 UTC.
+\src{paper3/STAGE8.md (Item 2 gate); paper3/round7\_gate.py; paper3/out/round7/gate.txt}
+
+\paragraph{Slot for the round-7 readings (not scored at 121633c).}
+\begin{longtable}{P{1.2cm}P{4.6cm}P{4.2cm}P{1.2cm}P{3.6cm}}
+\caption{Round 7 readings (to be filled from STAGE8.md).}\label{tab:r7}\\
+\toprule item & reading / rule & value & n & verdict \\ \midrule\endhead
+1 & $E(0.02)/E(0.05)$, 2-SE interval in [0.25, 0.55] & -- & -- & not scored \\
+2 & $E(-0.05)$ + 2 SE $<$ 0 (B1; B2 identical) & -- & -- & not scored \\
+3 & $E(0.01)/E(0.05)$ against [0.1, 0.3] & -- & -- & not scored \\
+ref & B2 at nu = +0.05 & -- & -- & not scored \\
+offset & large-scale offset (no mark) & -- & -- & not scored \\
+\bottomrule
+\end{longtable}
+\src{paper3/STAGE8.md (pending)}
 
 %======================================================================
 \section{Registered tests that failed}
@@ -1004,8 +1034,8 @@ S5b\_bc\_v & C\_BC with ic\_f & [1.10, 1.16] & 1.187 (n 1); the earlier S5b\_bc 
 \section{Registered items with no result}
 
 \begin{itemize}
-\item \textbf{Round 7}, all items (1, 2 with its gate, 3, reference B2 at +0.05, twins, large-scale offset): not run /
-  not scored at commit 5c30b51; STAGE8.md does not exist.
+\item \textbf{Round 7}, items 1, 2, 3, reference B2 at +0.05 and the large-scale offset: not scored at 121633c
+  (STAGE8.md progress 18:20 UTC: item 1 78/288, items 2 and 3 0/288, 0 runs failed). Item 2's gate is scored (PASS).
 \item \textbf{Round 4 item 2, B2/A} at 512$^3$/256 Mpc/$h$: cut whole before any run (budget: one 512$^3$ B per
   pod; \path{paper3/PREDICTIONS.md} Round 4 sizing; \path{paper3/STAGE5.md} cuts).
 \item \textbf{Round 5 extension E1, E2} (precision only, no reading): stopped at 21:21 UTC by the author's decision
