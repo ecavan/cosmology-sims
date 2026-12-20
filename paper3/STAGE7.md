@@ -91,3 +91,11 @@ The reading is at spacing 0.5 only (item 2, running).
 6. t2zzg released to paper 2 FU24 at 01:31 UTC by Eli. Its two pool controllers (item 2, item 3) were stopped so it
    claims nothing new; its 14 running item-2 jobs were left to finish (last ~01:57 UTC). Item 2's remainder and item 3
    run on d96sf, qz8rm, qzgzf and rvllw (shared claims).
+7. **The five round-6 pods died at about 02:17 UTC.** Item 2 then had 1222 of 1600 runs done, 0 failures (A 400/400,
+   B1p 400/400, B1 207/400, B2 215/400; 378 left); item 3 had not started (0 results).
+8. **Eli started new pods at about 03:57 UTC** (59d6549dc-466vg, -7gthl, -cs6kk, -fzg7p, -q47mj; xq97k is paper 2's).
+   Round 6 items 2 and 3 resume on them with no seed cut: item 2 is finished with its full registered seed list and
+   scored only when complete (never partly). Finishing instead of recording it as cut is Eli's call ("If we have to
+   spin up more pods, we will"). Claims from before the crash are not reused: the resumed pools use a new claims
+   directory (~/p3/r6/claims2), and every job without a result.json is rerun from scratch; partial outputs of jobs
+   killed mid-run stay on disk unused.
