@@ -17,11 +17,12 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 # vendored files in dependency order: (bare name they import each other by, folder under _vendor/)
 _FILES = (("common", "flood"), ("flood_symm", "flood"), ("cond_scan", "walls"), ("linstab", "walls"),
           ("chance_baseline", "walls"), ("run11", "walls"), ("run12", "walls"))
+_DIRS = dict(_FILES, make_density="walls")  # make_density is only run as a script
 _V = {}
 
 
 def _vendor_path(name):
-    return os.path.join(_HERE, "_vendor", dict(_FILES)[name], name + ".py")
+    return os.path.join(_HERE, "_vendor", _DIRS[name], name + ".py")
 
 
 @contextlib.contextmanager
