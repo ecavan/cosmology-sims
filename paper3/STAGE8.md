@@ -30,3 +30,9 @@ GATE PASS
 - At nu < 0 the onset model only removes matter, and B1 and B2 differ only in how created matter moves, so B1 and B2
   are the same run: their P(k) are bitwise equal (checked on s101p). Item 2's B1 and B2 readings will coincide; both
   are run and reported as registered.
+
+## Progress
+
+- 18:20 UTC: gate 8/8, reference B2 96/96, twins 96/96, item 1 78/288, item 2 0/288 (queued behind item 1), item 3
+  0/288; 0 runs with rc != 0; job threads per pod 52-56 (memory-limited lanes, <= 80); ETA ~23:30 UTC for everything.
+  Round 7 has written 47 MB to the shared home (~/p3/r7: results, logs, claims; no snapshots, no new build or venv).
