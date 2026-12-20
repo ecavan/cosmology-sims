@@ -1,4 +1,61 @@
-# Regression gates for the paper 2 port (PORT_PLAN.md section 6), round 2
+# Regression gates for the paper 2 port, round 4 (PORT_PLAN.md sections 6 and 8)
+
+Round 4 brings in `kz-symm --saveat`, part B's saved mode map (`KZ_SAVE_MODE`), B1/B2 and the ARI scorer from
+pm-gravity 5a551e8 (PORT_PLAN section 8). The marks below were written before anything was run; gates a-d are
+section 6's, unchanged. Round 2's results follow below the round 4 section, unchanged.
+
+## Round 4 marks (fixed before running; a fail is FAILED, nothing is loosened)
+
+- **a-d.** As section 6 / round 2 below, with the round 4 binary and `cosmology_sims.kz`.
+- **e. `--saveat`.** Gate a's `kz.run_symm` call repeated with `saveat='-0.013'`: per-epoch CSV byte-identical to
+  gate a's; `chi`/`eps` at z = -0.013 byte-identical (2/2); no other field file written; density dumps
+  byte-identical to gate a's (every file).
+- **f. Saved mode map.** Gate b's `kz.mode_partition` repeated with `save_mode=<dir>`: every column of the two rows
+  identical except `t_s`; `run12.skill_on(dm, settled, sgn, saved map, offsets)` equals the row's `full_mode_skill`
+  exactly (Python float `==`).
+- **New pytests (tests/test_kz.py), each must pass:**
+  - `test_b1`: on score24's two-well field (16^3), `kz.b1` has max label 2 and equals the vendored `score24.b1`
+    array exactly; a {eps < -0.1} slab that crosses the periodic face is one label.
+  - `test_b2`: on the same field, `kz.b2` gives two distinct positive labels at the two minima, exactly 2 labels on
+    eps < 0, 0 on eps >= 0, and equals the vendored `score24.b2` array exactly.
+  - `test_ari`: `kz.ari(x, x) == 1.0`; permuted labels give 1.0; `[0,0,1,1]` vs `[0,0,1,2]` within 1e-12 of
+    0.5714285714285715; `kz.ari_skill` of a perfect two-label prediction with 20 `kz.offsets` shifts gives ARI 1.0,
+    chance < 1 and skill 1.0; `sys.path` and the bare module names are clean afterwards.
+  - `test_mode_partition_save_mode`: with `run12.part_b` replaced by a recorder, `KZ_SAVE_MODE` equals the folder
+    during the call, and afterwards is as before (unset, and preset to another value); without `save_mode`, it is
+    unset during the call.
+  - `test_symm_saveat` (needs `kz-symm`; skip if not found): 32^3 run (box 48, L_C 2), outs `0,-0.117`, with and
+    without `saveat='-0.117'`: CSVs byte-identical; `chi`/`eps` at -0.117 byte-identical; the `--saveat` run wrote
+    exactly those 2 field files; `saveat='0.5'` (not in outs) exits nonzero.
+  - `test_vendored_test_score24`: `paper2/python/walls/test_score24.py` run as a script exits 0 and prints
+    `test_score24 PASS`.
+- **d counts.** cargo test: all pass, kz3d 31/31 (no kz3d test is added: none exists at 5a551e8 for `--saveat`).
+  pytest: round 2's 70 passed + the 6 new tests = 76 passed, 1 skipped, 1 xfailed.
+
+## Round 4 results
+
+Run 2026-12-20 on the same Mac (arm64, macOS 26.6.2), rustc 1.98.0, Python 3.13.18, numpy 2.5.5, scipy 1.18.1.
+Everything under `nice -n 15` on **1 core** (`cargo -j 1`, `RUST_TEST_THREADS=1`, `kz-symm --threads 1`, flood
+`workers=1`, `LS_THREADS=1`, BLAS/OMP threads 1). Driver `~/p2port4/gates.py` (outside git; round 2's with 1 thread
+and gates e, f added), outputs in `~/p2port4/runs`. Binary `target/release/kz-symm` sha256
+`6c41044e67357e8dd1384f42f0162995ca542ab8fbf0784c992177b871f80444` (built from the round 4 symm.rs).
+
+| gate | mark | result |
+|---|---|---|
+| a. C seed 4 | CSV byte-identical; skill exact C and control | (pending: full landscape) |
+| b. A seed 31, part B | 19/19 deterministic columns | (pending: full landscape) |
+| c. fifth force | fifth.rs 3/3; `beta=0` CSV and fields byte-identical | (i) **PASS** 3/3; (ii) pending |
+| d. test suites (local) | cargo all pass, kz3d 31/31; pytest 76 passed, 1 skipped, 1 xfailed; examples run | **PASS**: cargo 87 passed, 0 failed, 1 ignored (kz3d 31/31; no collision line); pytest **76 passed, 1 skipped, 1 xfailed** (188 s), the 6 new tests among them; examples 01 (11 s), 02 (68 s), 03 (206 s), 04 (65 s), 16 (62 s) rc 0, 04 and 16 print round 2's numbers (skill 0.9213) |
+| d. test suites (CI) | four runners pass | (pending) |
+| e. `--saveat` | CSV, 2/2 scored fields, only those written, dumps | (pending: full landscape) |
+| f. saved mode map | row equal but `t_s`; re-scored map = `full_mode_skill` | (pending: full landscape) |
+
+New pytests (all passed, also in a first `pytest tests/test_kz.py` run, 11 passed): `test_b1`, `test_b2`, `test_ari`,
+`test_mode_partition_save_mode`, `test_symm_saveat`, `test_vendored_test_score24`.
+
+---
+
+# Round 2 (PORT_PLAN.md section 6)
 
 Round 2 reruns the gates with the renamed binaries (`kz-symm`, `kz-pm`) and through the `cosmology_sims.kz` submodule
 (PORT_PLAN sections 5 and 7). Round 1's GATES.md (the same gates with kz3d's binary still called `symm` and the

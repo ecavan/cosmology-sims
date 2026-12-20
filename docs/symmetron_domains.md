@@ -102,7 +102,16 @@ dependencies beyond the Rust standard library.
 | `flood(dumps, fields, cache, *, n, box, lc, outs, tag, zstar=-0.3, cap=30.0, mode="A", out=None, workers=1)` | the flood-fill predictor; returns `{z: label map}` (int32, 0 = no domain), also saved in `cache`; with `out`, appends the comparison row to that CSV |
 | `load_fields(fields, tag, z, n)` | `(eps, chi)` of one saved `kz-symm` output, float64 |
 | `score(eps, chi, dom, *, lc, box, label, seed, z, nshift=200)` | purity, `purity_chance`, `sd_chance`, `skill`, `z_score`, `broken_frac`, `dominant_sign_share`, `condensed_frac`, `min_shift_cells` (dict) |
-| `mode_partition(setting, seed, out, *, runs, z, chance_csv)` | part B for one of the paper's 256³ settings (S, C, A, L, P2a, P2b): `runs` holds `fields/`, `dumps/`, `cache/` of the landscape, `z` is the scored redshift as a string, `chance_csv` the chance table that scored it. Writes `out/b_{setting}_l{seed}.csv`, returns its row |
+| `mode_partition(setting, seed, out, *, runs, z, chance_csv, save_mode=None)` | part B for one of the paper's 256³ settings (S, C, A, L, P2a, P2b): `runs` holds `fields/`, `dumps/`, `cache/` of the landscape, `z` is the scored redshift as a string, `chance_csv` the chance table that scored it. Writes `out/b_{setting}_l{seed}.csv`, returns its row. With `save_mode` (a folder), also saves the full-coverage mode map to `save_mode/mode_{setting}_l{seed}_z{z}.npy` (output only) |
+| `offsets(n, *, lc, box, label, seed, z, nshift=200)` | the periodic shifts `score` and part B use |
+| `measured_domains(settled, sgn, minsize=8)` | face-connected, periodic, same-sign regions of settled sites with at least `minsize` sites (int32 labels) |
+| `b1(eps)` | baseline B1: connected components (face, periodic) of {ε < −0.1} |
+| `b2(eps)` | baseline B2: steepest-descent basins of ε (6 neighbours, periodic), one per local minimum, kept on ε < 0 |
+| `ari(x, y)` | adjusted Rand index of two labelings (Hubert & Arabie 1985) |
+| `ari_skill(pred, meas, site, offs)` | `(ARI, chance ARI, ARI skill, sites)` on the mask `site`; chance is the mean ARI over `pred` rolled by `offs` |
+
+`kz-symm --saveat Z1,..` (with `--save`) writes the chi/eps fields only at the listed outputs (each must be in
+`--outs`); the run, its CSV and its density dumps are unchanged (`GATES.md`, gate e).
 
 File tags: `kz-symm` names its outputs `n{n}_box{box}_lc{L_C}_zs{z_*}_l{seed}_noise0` (`tag` above), with numbers
 in Rust's shortest form (`box96`, `lc2`, `zs-0.3`).

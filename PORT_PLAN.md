@@ -165,6 +165,8 @@ Public names (`cosmology_sims.kz`):
 | `load_fields` | `load_fields(fields, tag, z, n) -> (eps, chi)` | one saved `kz-symm` output as float64 arrays |
 | `score` | `score(eps, chi, dom, *, lc, box, label, seed, z, nshift=200) -> dict` | purity, chance purity (periodic shifts), skill, z-score and the other columns of `chance_baseline.job`, from the vendored `parts`/`purity`/`offsets`/`chance`/`stats`, with the same shift seed and minimum shift |
 | `mode_partition` | `mode_partition(setting, seed, out, *, runs, z, chance_csv) -> dict` | part B (vendored `run12.part_b`, 256³ named settings) with explicit run folder, scored z and chance CSV; writes `out/b_{setting}_l{seed}.csv`, returns its row |
+| (round 4) `mode_partition(..., save_mode=None)` | | with `save_mode`, `KZ_SAVE_MODE` is set for the call only: part B also saves its full-coverage map |
+| (round 4) `offsets`, `measured_domains`, `b1`, `b2`, `ari`, `ari_skill` | as vendored `score24.py` (and `chance_baseline.offsets` with `score`'s seed) | B1/B2 baselines, measured domains, ARI and ARI skill (section 8) |
 
 Example: `examples/16_kz_domains.py` (64³, under a minute, in CI; 05 is taken by `05_large_run.py`), using only these
 names. Docs: `docs/symmetron_domains.md` is updated to describe them. `paper2/` and `examples/04_symmetron_domains.py`

@@ -11,12 +11,13 @@ import contextlib, csv, importlib.util, math, os, shutil, subprocess, sys, zlib
 
 import numpy as np
 
-__all__ = ["find_binary", "run_symm", "run_pm", "make_density", "flood", "load_fields", "score", "mode_partition"]
+__all__ = ["find_binary", "run_symm", "run_pm", "make_density", "flood", "load_fields", "score", "mode_partition",
+           "offsets", "measured_domains", "b1", "b2", "ari", "ari_skill"]
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 # vendored files in dependency order: (bare name they import each other by, folder under _vendor/)
 _FILES = (("common", "flood"), ("flood_symm", "flood"), ("cond_scan", "walls"), ("linstab", "walls"),
-          ("chance_baseline", "walls"), ("run11", "walls"), ("run12", "walls"))
+          ("chance_baseline", "walls"), ("run11", "walls"), ("run12", "walls"), ("score24", "walls"))
 _DIRS = dict(_FILES, make_density="walls")  # make_density is only run as a script
 _V = {}
 
@@ -146,22 +147,32 @@ def score(eps, chi, dom, *, lc, box, label, seed, z, nshift=200):
                 condensed_frac=float(m["cm"].mean()), nshift=nshift, min_shift_cells=mc)
 
 
-def mode_partition(setting, seed, out, *, runs, z, chance_csv):
+def mode_partition(setting, seed, out, *, runs, z, chance_csv, save_mode=None):
     """Part B (run12.part_b): the local negative-mode partition against the flood fill, same-site and full coverage.
     `setting`: one of the paper's 256^3 settings (S, C, A, L, P2a, P2b); `runs`: folder with fields/, dumps/ and
     cache/ for this landscape; `z`: scored redshift as a string (e.g. '-0.117'); `chance_csv`: the chance CSV that
-    scored it (gives the shift seeds). Writes out/b_{setting}_l{seed}.csv and returns that row (strings)."""
+    scored it (gives the shift seeds). Writes out/b_{setting}_l{seed}.csv and returns that row (strings).
+    `save_mode`: a folder; part B then also saves its full-coverage mode map (KZ_SAVE_MODE, output only) to
+    save_mode/mode_{setting}_l{seed}_z{z}.npy."""
     v = _load(); r11, r12 = v["run11"], v["run12"]
     if setting not in r11.SET:
         raise ValueError(f"setting {setting!r} is not one of {sorted(r11.SET)}")
     saved = (r12.BEP.get(setting), r12.RES, r11.SET[setting])
+    env = os.environ.get("KZ_SAVE_MODE")
     os.makedirs(out, exist_ok=True)
     try:
         r12.BEP[setting] = (os.fspath(runs), str(z), os.path.basename(chance_csv))
         r12.RES = os.path.dirname(os.path.abspath(chance_csv))
+        os.environ.pop("KZ_SAVE_MODE", None)
+        if save_mode is not None:
+            os.environ["KZ_SAVE_MODE"] = os.fspath(save_mode)
         with _bare():
             r12.part_b(setting, int(seed), os.fspath(out))
     finally:
+        if env is None:
+            os.environ.pop("KZ_SAVE_MODE", None)
+        else:
+            os.environ["KZ_SAVE_MODE"] = env
         if saved[0] is None:
             r12.BEP.pop(setting, None)
         else:
@@ -169,3 +180,46 @@ def mode_partition(setting, seed, out, *, runs, z, chance_csv):
         r12.RES, r11.SET[setting] = saved[1], saved[2]
     with open(f"{out}/b_{setting}_l{seed}.csv", newline="") as f:
         return next(csv.DictReader(f))
+
+
+def offsets(n, *, lc, box, label, seed, z, nshift=200):
+    """The `nshift` periodic shifts `score` and part B use (chance_baseline.offsets, seeded by crc32 "label,seed,z",
+    each component at least 8 L_C)."""
+    cb = _load()["chance_baseline"]
+    mc = math.ceil(8 * float(lc) / (float(box) / n) - 1e-9)
+    with _bare():
+        return cb.offsets(n, mc, nshift, zlib.crc32(f"{label},{seed},{z}".encode()))
+
+
+def _s24(name, *args):
+    f = getattr(_load()["score24"], name)
+    with _bare():
+        return f(*args)
+
+
+def measured_domains(settled, sgn, minsize=8):
+    """Measured domains (score24): face-connected, periodic, same-sign regions of settled sites, >= minsize sites;
+    int32 labels, 0 = none. `settled`, `sgn` as chance_baseline.parts gives them."""
+    return _s24("measured_domains", settled, sgn, minsize)
+
+
+def b1(eps):
+    """Baseline B1 (score24): connected components (face, periodic) of {eps < -0.1}; int32 labels, 0 = none."""
+    return _s24("b1", eps)
+
+
+def b2(eps):
+    """Baseline B2 (score24): steepest-descent basins of eps (6 neighbours, periodic, ties to the lower flat index),
+    one per local minimum, kept on eps < 0; int32 labels, 0 = none."""
+    return _s24("b2", eps)
+
+
+def ari(x, y):
+    """Adjusted Rand index of two integer labelings of the same sites (score24; Hubert & Arabie 1985)."""
+    return _s24("ari", x, y)
+
+
+def ari_skill(pred, meas, site, offs):
+    """(ARI, chance ARI, ARI skill, sites) of the label map `pred` against `meas` on the boolean mask `site`; chance
+    is the mean ARI over np.roll(pred, o) for o in `offs` (e.g. from `offsets`). score24.ari_skill."""
+    return _s24("ari_skill", pred, meas, site, offs)

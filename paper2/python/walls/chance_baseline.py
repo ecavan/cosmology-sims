@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 from common import label_periodic  # noqa: E402
 import flood_symm as fs  # noqa: E402
 
-N = 256
+N = int(os.environ.get('KZ_N', '256'))  # lattice size (FU24 item 3: 512); default 256 as before
 ZS = os.environ.get('KZ_ZSTAR', '-0.3')  # z_star of the run (file tags); default as follow-ups 6-8
 
 

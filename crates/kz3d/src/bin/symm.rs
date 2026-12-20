@@ -5,6 +5,8 @@
 //!        [--density pm --glin FILE.f32 --np N --pmsteps S --deconv D --smooth R_s [--pmainit 0.02]]
 //!        [--ckdir DIR [--ckevery J] [--stopat J]] [--resume FILE.bin] [--dumpdens DIR [--dumpfrom A] [--dumpevery K]]
 //!        [--beta B]   (--density pm only: the symmetron fifth force on the particles, kz3d::pm::Fifth; default 0 = off)
+//!        [--saveat Z1,Z2,...]   (with --save: write the chi/eps fields only at these output redshifts; output only:
+//!                                the run, its CSV and its density dumps are unchanged; default: every output)
 //! Lengths in Mpc/h (comoving). --landscape is the linear density contrast today, little-endian f32,
 //! n^3 values, x fastest (python/make_density.py writes one with the LCDM spectrum). Without it a smooth
 //! Gaussian field with correlation length `ell` sites and rms `sigma` is used. The density is lognormal:
@@ -54,6 +56,12 @@ fn main() {
     assert!(dx <= 0.75 * lc, "lattice too coarse: need dx <= 0.75 L_C to resolve a wall (dx = {dx}, L_C = {lc})");
     let (deep, refresh) = (num("deep", 0.1), num("refresh", 4.0) as usize);
     let save = o.get("save").cloned();
+    // FU24 item 3: output only. None = save at every output (unchanged behaviour).
+    let saveat: Option<Vec<f64>> = o.get("saveat").map(|v| v.split(',').map(|x| x.parse().expect("--saveat needs numbers")).collect());
+    if let Some(sa) = &saveat {
+        assert!(save.is_some(), "--saveat needs --save");
+        assert!(sa.iter().all(|z| outs.contains(z)), "--saveat redshifts must be in --outs");
+    }
     if let Some(d) = &save {
         std::fs::create_dir_all(d).expect("create save dir");
     }
@@ -230,7 +238,7 @@ fn main() {
         );
         print!("{row}");
         csv += &row;
-        if let Some(d) = &save {
+        if let (Some(d), true) = (&save, saveat.as_ref().map_or(true, |sa| sa.contains(&z))) {
             let bytes: Vec<u8> = s.chi.iter().map(|v| (100.0 * v).round().clamp(-127.0, 127.0) as i8 as u8).collect();
             std::fs::write(format!("{d}/chi_{tag}_z{z}.i8"), bytes).expect("write field");
             let eb: Vec<u8> = eps.iter().flat_map(|v| (*v as f32).to_le_bytes()).collect();

@@ -59,6 +59,9 @@ def part_b(s, l, out):
     grown = mode.copy()
     for t in THR:
         fs.spread(grown, cm & (eps < t))
+    if os.environ.get('KZ_SAVE_MODE'):  # FU24 item 1b: output only, the full-coverage mode label map
+        sd = os.environ['KZ_SAVE_MODE']; os.makedirs(sd, exist_ok=True)
+        np.save(f'{sd}/mode_{s}_l{l}_z{z}.npy', grown)
     pff, cff, sff = skill_on(dm, settled, sgn, flood, offs)   # site set dm: as chance_baseline.job
     pgm, cgm, sgm = skill_on(dm, settled, sgn, grown, offs)
     row = dict(setting=s, lseed=l, z=z, modes=len(vecs), thr=thr, deep_sites=int(dm.sum()), same_sites=int(site.sum()),
