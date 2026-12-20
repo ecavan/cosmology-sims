@@ -64,6 +64,9 @@ The reading is at spacing 0.5 only (item 2, running).
 - 00:28 UTC: item 2 774 of 1600 done (B1p 360 of 400), 0 runs with rc != 0, all five pods running; rate ~6.1 runs/min,
   projected end ~02:45 UTC; item 3 (queued) then ~02:45 to ~07:45.
 
+- 01:01 UTC: item 2 944 of 1600 done (B1p 400 of 400 done; B1, B2, A 544 of 1200), 0 runs with rc != 0, five pods
+  running; rate ~5.2 runs/min, projected end ~03:10 UTC; item 3 (queued) then ~03:10 to ~08:10.
+
 ## Deviations
 
 1. Item 1 started (21:26 UTC) before item 0: its B1, B2 and A runs do not depend on the removal test, so they were not
