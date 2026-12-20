@@ -70,6 +70,10 @@ The reading is at spacing 0.5 only (item 2, running).
 - 01:31 UTC: item 2 1078 of 1600 done, 0 failures; t2zzg released (deviation 6). Projected on four pods: item 2
   ~03:35 UTC; item 3 (10 B1 at ~2.4 h in three waves on four pods, A beside) ~03:35 to ~10:50.
 
+- 02:35 UTC: no progress check possible: the cluster's AWS SSO credentials on the Mac have expired (kubectl cannot
+  authenticate; a person must run granted sso login). The pools on the four pods run on their own and write to the
+  shared home, so work continues; nothing is lost while the check is blind. Last verified state: 01:31 UTC (above).
+
 ## Deviations
 
 1. Item 1 started (21:26 UTC) before item 0: its B1, B2 and A runs do not depend on the removal test, so they were not
