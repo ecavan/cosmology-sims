@@ -170,3 +170,45 @@ Example: `examples/16_kz_domains.py` (64³, under a minute, in CI; 05 is taken b
 names. Docs: `docs/symmetron_domains.md` is updated to describe them. `paper2/` and `examples/04_symmetron_domains.py`
 stay in place (nothing is deleted); `paper2/README.md` points to the submodule. Gates a and b (section 6) are rerun
 through `make_density`, `run_symm`, `flood`, `load_fields`, `score` and `mode_partition`.
+
+## 8. Round 4: `symm --saveat`, part B's saved mode map, B1/B2 and the ARI scorer (written before any change)
+
+Source: ecavan/cosmology-research `pm-gravity` at **5a551e8**, every file taken with `git show 5a551e8:<path>`
+(vendor, do not rewrite). Not brought in: anything named "boundary" (score24.py at 5a551e8 has no boundary score;
+checked), anything from PREDICTIONS_25, pod scripts and drivers (`scripts/fu24_*.sh`, among them
+`fu24_saveat_gate.sh`), runbooks, budgets, PREDICTIONS_24 itself (it names pods and pod-home paths), paper 3 and
+wide binaries.
+
+Commits brought in (the only ones touching these files between the round 1 source 0a2943e and 5a551e8):
+19c5d5b (`symm --saveat`), 545af46 (score24.py, test_score24.py; chance_baseline `N` from `KZ_N`, default 256),
+7b221ac (score24.py item 2 only), 65d38ee (run12.part_b `KZ_SAVE_MODE`; score24.py `1b`).
+
+| # | file | change | reason |
+|---|---|---|---|
+| 1 | `crates/kz3d/src/bin/symm.rs` | replaced by 5a551e8's `rust/kz3d/src/bin/symm.rs` (sha256 `b9ef1066…`; 19c5d5b's 9-line diff, nothing else differs) | `--saveat Z1,..` (with `--save`, chi/eps written only at the listed outputs; asserts each is in `--outs`) |
+| 2 | `paper2/python/walls/run12.py` | replaced by 5a551e8's (sha256 `780d3338…`; 65d38ee's 3 added lines only) | `KZ_SAVE_MODE=<dir>`: part B saves its full-coverage map (`grown`) to `<dir>/mode_<setting>_l<seed>_z<z>.npy`; unset = unchanged |
+| 3 | `paper2/python/walls/chance_baseline.py` | replaced by 5a551e8's (sha256 `44f85adb…`; 545af46's one line, `N` from `KZ_N`, default 256) | score24 and run12 import it at 5a551e8; keeps every vendored file at one source commit; default unchanged |
+| 4 | `paper2/python/walls/score24.py` (new) | 5a551e8's (sha256 `c48f6b86…`) | B1, B2, measured domains, ARI and ARI skill |
+| 5 | `paper2/python/walls/test_score24.py` (new) | 5a551e8's (sha256 `a7f2e748…`) | its own unit test (ARI identity/permutation/0.5714/independence, measured domains, B1/B2 two wells) |
+| 6 | `python/cosmology_sims/kz/_vendor/walls/{run12,chance_baseline,score24}.py` | byte-identical copies of 2-4 | the submodule loads `_vendor` (section 7); `test_vendored_files_are_the_papers` checks them |
+| 7 | `python/cosmology_sims/kz/__init__.py` | `("score24", "walls")` appended to `_FILES` (loaded after run12, which it imports); new thin wrappers `ari`, `ari_skill`, `measured_domains`, `b1`, `b2`, `offsets`; `mode_partition(..., save_mode=None)` sets `KZ_SAVE_MODE` for the call only and puts the environment back | expose the new functions as the earlier ones are; no vendored code changes |
+| 8 | `tests/test_kz.py` | new tests: `b1`, `b2`, `ari`/`ari_skill`, `mode_partition(save_mode=...)` (env set during part B, restored after), `kz-symm --saveat` (small run with and without), and the vendored `test_score24.py` run as a script; `BARE` gains `score24` | one pytest per new wrapper; pass marks in GATES.md round 4, written before running |
+| 9 | `docs/symmetron_domains.md`, section 7 table here | the new names and `--saveat` | docs |
+| 10 | `GATES.md` | round 4 marks first, then results | gates |
+
+Rust test for `--saveat`: **none exists at 5a551e8** (19c5d5b changes symm.rs only; its byte-identity check was the
+pod script `scripts/fu24_saveat_gate.sh` with its log in r256aa, both left out). No Rust test is written (vendor
+rule). The check is the new pytest (item 8) and gate e below.
+
+**Known item, not edited (vendor rule):** score24.py's `SETS` holds home-relative pod-layout run roots
+(`~/pm256s/x3/...`, `~/pm256y/...`, `~/pm256z/...`), as run11/run12's defaults (section 4). They are used only by
+its `score`/`score1b`/`--regress` entry points, which the wrappers do not call; listed in the PR, not changed.
+Not wrapped (not requested): score24's `score`, `score1b`, `maps`, `--regress` (they read `SETS`).
+
+Gates (section 6 a-d unchanged) plus, round 4:
+- **e. `--saveat`.** Gate a's `kz-symm` call repeated with `saveat='-0.013'`. Pass if the per-epoch CSV is
+  byte-identical to gate a's, the chi/eps files at z = -0.013 are byte-identical (2/2), no other field file is
+  written, and the density dumps are byte-identical to gate a's.
+- **f. Saved mode map.** Gate b's `kz.mode_partition` repeated with `save_mode=<dir>`. Pass if every column of the two
+  rows is identical except `t_s`, and `run12.skill_on(dm, settled, sgn, saved_map, offsets)` gives the row's
+  `full_mode_skill` exactly (PREDICTIONS_24 item 1b step 1 marks).
