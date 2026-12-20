@@ -74,6 +74,10 @@ The reading is at spacing 0.5 only (item 2, running).
   authenticate; a person must run granted sso login). The pools on the four pods run on their own and write to the
   shared home, so work continues; nothing is lost while the check is blind. Last verified state: 01:31 UTC (above).
 
+- 05:04 UTC (new pods): item 2 1271 of 1600 (B1 233, B2 238 of 400), item 3 wave 1 B1 running 1 h 02 m on all five
+  pods (RSS 14 GB, rising to ~78 GB at the end) with 4 item-2 lanes beside each; 0 runs with rc != 0. The pods use less
+  than budgeted because budgets are 1.3 x end-of-run peaks. ETAs unchanged: wave 1 ~06:25, item 2 ~09:50, item 3 ~10:40.
+
 ## Deviations
 
 1. Item 1 started (21:26 UTC) before item 0: its B1, B2 and A runs do not depend on the removal test, so they were not
