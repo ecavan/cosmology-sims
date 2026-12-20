@@ -633,7 +633,7 @@ goes with it); an unfinished item is recorded as cut ("not done: pods ended"), n
 
 ## Round 7 (2026-12-20, pods 7f9f577fd4-q7w5t, -qgh8c, -zhq6d from ~16:42 UTC)
 
-Registered 2026-12-20 16:45 UTC, before any round-7 run. Nothing above is changed. Pods 8vlnw and kv2vt are paper 2's
+Registered 2026-12-20 16:44 UTC, before any round-7 run. Nothing above is changed. Pods 8vlnw and kv2vt are paper 2's
 and are not used. 12 h mark ~04:42 UTC Dec 21; last new start 03:12 UTC (10.5 h), everything pushed by 04:12 UTC
 (11.5 h). Results to ~/p3/r7/out (small files to git), STAGE8.md. Stricter readings where ambiguous are marked (J).
 
