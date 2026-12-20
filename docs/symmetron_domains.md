@@ -76,6 +76,21 @@ same sites ("same-site") and after growing the mode labels through the condensed
 joining rule ("full coverage"), each against its own 200-offset baseline. Only full coverage scores both
 predictors on the same sites.
 
+## Building the field binaries from source
+
+The pip wheel contains the Python side of `cosmology_sims.kz` but not the two Rust programs it drives, `kz-symm`
+(field run on particle-mesh density) and `kz-pm` (particle-mesh run). Build them from a source checkout:
+
+```bash
+git clone https://github.com/ecavan/cosmology-sims && cd cosmology-sims
+cargo build --release -p kz3d          # -> target/release/kz-symm, target/release/kz-pm (and onevoid, voids)
+export COSMOLOGY_SIMS_KZ_SYMM=$PWD/target/release/kz-symm
+export COSMOLOGY_SIMS_KZ_PM=$PWD/target/release/kz-pm
+```
+
+`kz.find_binary` looks at these variables first, then `PATH`, then `<repo>/target/release`. kz3d has no
+dependencies beyond the Rust standard library.
+
 ## API (`cosmology_sims.kz`)
 
 | name | what |

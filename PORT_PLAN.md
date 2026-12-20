@@ -66,6 +66,10 @@ the source folder. The `pm256` hits were read one by one.
   `run19.py` (imports run14, so it cannot run without it).
 - `python/walls/` with paths into a pod's repo checkout: `gate_fu23b.py` (`~/pm256z/repo`, `~/pm256s/x3`),
   `step1_fields_256e.py` (`~/pm256e/repo/...`, `~/pm256d/runs`, `~/pm256e/step1_fields.csv`).
+- **Round 3:** PREDICTIONS_19 and PREDICTIONS_23 (cited by the gates and the paper) are now included as redacted copies:
+  pod names replaced by "pod 1" ... "pod 5" (one mapping for both files; PREDICTIONS_23's own "pod 5" stays pod 5),
+  one header line saying so, with the sha256 of each unredacted file. Nothing else changed (1 and 2 lines differ).
+  Pod-home run folders such as `~/pm256z` and `~/cr7/symm_dump` are left as written (not pod names).
 - `results/pm_recipe/PREDICTIONS_{10,11,12,13,14,18,19,20,21,22,23,23b}.md`: name pods (pod ids, pod hostnames)
   and/or `/home/` or `k8s` paths. Kept: PREDICTIONS 2-9, 15, 16, 17 (7, 15, 16, 17 name `~/pm256X` run folders
   only, the same home-relative pod layout as the run11/run12 defaults below).
