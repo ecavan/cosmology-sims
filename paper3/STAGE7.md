@@ -1,8 +1,24 @@
 # Paper 3, Stage 7: round 6 (2026-12-19/20), scored against PREDICTIONS.md "Round 6" and its addendum
 
-In progress; filled in stages. Earlier rounds (STAGE2-6) are not changed. Pods d96sf, qz8rm, qzgzf, rvllw, t2zzg; no
+Final, 2026-12-20 ~10:50 UTC. Earlier rounds (STAGE2-6) are not changed. Pods d96sf, qz8rm, qzgzf, rvllw, t2zzg; no
 fixed end (Eli, ~21:25 UTC); if the pods die mid-item, the item is "not done: pods ended". Registration 34e72e3
 (21:24 UTC) and addendum 531e35b (21:26 UTC), both before any run they cover.
+
+## Readings (PREDICTIONS.md "Round 6" and addendum; registered before every run they cover)
+
+| item | reading / rule | value | n | verdict |
+|---|---|---|---|---|
+| 0 | rewritten removal test: passes on the right kernel, fails on a wrong one | right kernel 4/4 pass; wrong kernel mode/mean 0.055 > 0.02 (FAIL); round-3 test passed on the wrong kernel | - | **PASS** (test now discriminates) |
+| 0b | B1p branch: 6 Rust tests + gate G1-G3 on the pod, then merge | 6/6; G1 bitwise, G2 2.05e-8, G3 <= 0.14 % | - | **PASS, merged (1fd3c94)** |
+| 1 | B1 \|R/R_ref - 1\| + 2 SE <= 1 % (128^3/128 vs 256^3/256) | -0.05 ± 0.41 % (0.86 %) | 192 | **128 box usable** |
+| 2 | B1 \|c\| + 2 SE <= 1 % (0.5 vs 1 Mpc/h, paired) | c = -0.05 ± 0.46 % (0.97 %) | 192 | **mesh-converged at 1 %** |
+| 2 | B2 same | c = +0.57 ± 0.62 % (1.81 %) | 192 | **not converged** (correction +0.57 ± 0.62 %) |
+| 2 | B1p same | c = -0.08 ± 0.46 % (0.99 %) | 192 | **mesh-converged at 1 %** |
+| B1p | g at 0.5 Mpc/h: "numerical" if \|g\| + 2 SE <= 1 % | g = +0.252 ± 0.001 % (1 Mpc/h +0.274 %, 2 Mpc/h +2.137 %) | 400 | **numerical** |
+| 3 | B1 \|c3\| + 2 SE <= 1 % (512^3/256 vs 512^3/512 Mpc/h) | c3 = -0.92 ± 0.43 % (1.78 %) | 18 vs 16 | **not converged** (correction -0.92 ± 0.43 %) |
+| 2 vs 3 | disagreement > 2 SE? | c2(B1) - c3 = +0.87 ± 0.63 % | - | consistent within 2 SE (no combined verdict) |
+
+**Cuts:** none. Item 2 and item 3 finished with their full seed lists after the 02:17 pod deaths (deviations 7-8).
 
 ## Item 1: is a 128 Mpc/h box usable? (128^3 / 128 Mpc/h, spacing 1; done 21:44 UTC)
 
@@ -78,6 +94,24 @@ reading at spacing 0.5: |g| + 2 SE = 0.25 %, g - 2 SE = 0.25 % -> numerical
 - **Reading at spacing 0.5: "numerical"** (g = +0.252 ± 0.001 %, |g| + 2 SE = 0.25 % <= 1.0 %). B1p and B1 agree to
   0.25 % at 0.5 and 1 Mpc/h, against +2.14 % at 2 Mpc/h: the B1/B1p difference seen at production resolution (and in
   PREDICTIONS_B1PRIME 1c) is a coarse-mesh effect. No reading from the trend, as registered.
+
+## Item 3: spacing 0.5 in the 256 Mpc/h box (512^3 / 256 Mpc/h, B1 and A; done 10:27 UTC)
+
+10 new B1 (walls 8894-9010 s) and 10 new A, all rc 0, pooled with round 4's seeds 1-4 (n 18); reference 512^3/512
+Mpc/h seeds 1-8 (n 16). round6_score_23.py; out/round6/item2_3.txt.
+
+R (512^3/256 Mpc/h, n 18) = 1.0315 ± 0.0041; R_ref (512^3/512, n 16) = 1.0411 ± 0.0019; c3 = -0.922 ± 0.430 %; |c3| + 2 SE = 1.78 % -> **not converged**
+item 2 (B1) vs item 3: c2 - c3 = +0.869 ± 0.629 % -> consistent within 2 SE (no combined verdict)
+
+- **"not converged"** as registered: c3 = -0.92 ± 0.43 %, |c3| + 2 SE = 1.78 % > 1.0 %. At 0.5 Mpc/h in the 256 box
+  B1/A is ~0.9 % lower than at 1 Mpc/h in the 512 box; item 2 (128 box) measures -0.05 ± 0.46 %. The two differ by
+  +0.87 ± 0.63 %, i.e. within 2 SE, so they are not in disagreement; no combined verdict, as registered.
+
+## Correction
+
+- Commit 3fb99f1's message says "427 directories missing" from 3bf7866's item-2 copy. That is wrong: 3fb99f1 changed 28
+  files, i.e. about 14 result directories were missing or truncated (including B1p s322p's result.npz). The scores
+  (computed on the pod from the full set) are unaffected; the git copy is now complete (1600 directories, all load).
 
 ## Progress
 

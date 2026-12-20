@@ -6,4 +6,5 @@
 | B1p | 1.0365 ± 0.0025 | 1.0424 ± 0.0037 | -0.077 ± 0.458 % | 0.99 % | **mesh-converged at 1 %** | -0.567 ± 0.430 % |
 
 ## Item 3
-item 3: not done
+R (512^3/256 Mpc/h, n 18) = 1.0315 ± 0.0041; R_ref (512^3/512, n 16) = 1.0411 ± 0.0019; c3 = -0.922 ± 0.430 %; |c3| + 2 SE = 1.78 % -> **not converged**
+item 2 (B1) vs item 3: c2 - c3 = +0.869 ± 0.629 % -> consistent within 2 SE (no combined verdict)
