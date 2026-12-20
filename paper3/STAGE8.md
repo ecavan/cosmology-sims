@@ -36,3 +36,11 @@ GATE PASS
 - 18:20 UTC: gate 8/8, reference B2 96/96, twins 96/96, item 1 78/288, item 2 0/288 (queued behind item 1), item 3
   0/288; 0 runs with rc != 0; job threads per pod 52-56 (memory-limited lanes, <= 80); ETA ~23:30 UTC for everything.
   Round 7 has written 47 MB to the shared home (~/p3/r7: results, logs, claims; no snapshots, no new build or venv).
+- 21:19 UTC: item 1 288/288, item 2 288/288, item 3 118/288; 0 runs with rc != 0; 148 MB in ~/p3/r7; ETA ~22:10 UTC.
+
+## Deviations
+
+1. The 96 twin runs (twin_onset_fa, 256^3/256 Mpc/h, seeds 101-148 x 2) were added at registration so that the
+   large-scale offset from the ODE could be reported; they are in their own claim block and no item reading depends on
+   them. Eli's ruling (relayed 2026-12-20): "no change; finish Round 7 as registered. The 96 twin runs are accepted as a
+   recorded deviation."
