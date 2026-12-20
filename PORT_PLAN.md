@@ -84,9 +84,24 @@ of `run11.py` that caps the eigensolver block at 512 modes per component (md5 9e
 per component"). That copy is not in git; pm-gravity's `run11.py` (fb56c41) has no such cap. The port vendors
 pm-gravity's file unchanged. Gate b tests whether the difference matters on A seed 31.
 
-## 5. Edits needed to build (each listed with its reason; none yet)
+## 5. Edits needed to build (each listed with its reason)
 
-None expected. Any that turn out to be needed are added here, with the reason, before the code is pushed.
+Round 1: none. Round 2 (binary rename and the `cosmology_sims.kz` submodule, section 7), listed before they are made:
+
+1. `crates/kz3d/Cargo.toml` (vendored manifest): add two `[[bin]]` entries, `name = "kz-symm", path =
+   "src/bin/symm.rs"` and `name = "kz-pm", path = "src/bin/pm.rs"`. Reason: kz3d's `symm` and `pm` collide with
+   `crates/cli`'s binaries of the same names (round 1 finding: cargo's "output filename collision" warning, and the
+   ubuntu-24.04-arm push-run failure on 580d4a6). `onevoid` and `voids` do not collide and keep their names. No
+   Rust source under `src/` changes. If cargo still infers a `symm`/`pm` target from `src/bin/` beside the explicit
+   ones, that is reported, not worked around.
+2. `crates/kz3d/tests/dumpdens.rs` line 20 and `crates/kz3d/tests/checkpoint.rs` line 18: `env!("CARGO_BIN_EXE_symm")`
+   becomes `env!("CARGO_BIN_EXE_kz-symm")`, nothing else. Reason: cargo names that variable after the binary target;
+   with the target renamed, `CARGO_BIN_EXE_symm` is not set and the two tests no longer compile.
+3. Vendored `.py` files: **none**. The submodule carries byte-identical copies and loads them so that their bare
+   imports resolve without leaving `common`, `flood_symm`, ... on `sys.path` or in `sys.modules`. The pod run-root
+   defaults (`run11.SET`, `run12.BEP`, `run12.RES`) are not edited: `kz.mode_partition` takes explicit paths, sets
+   those entries for the duration of the call and puts them back afterwards (`part_b` itself overwrites
+   `run11.SET[setting]`; that is put back too).
 
 ## 6. Regression gates (marks fixed here; a fail is reported as a fail; nothing is adjusted to pass)
 
@@ -106,3 +121,48 @@ scripts. Run outputs stay outside git.
   gives a per-epoch CSV and saved `chi`/`eps` files byte-identical to gate a's run without the flag.
 - **d. Test suites.** `cargo test --release` at the workspace root passes, including all 31 kz3d tests; `pytest -q
   tests` passes; examples 01-03 run. Locally on macOS (arm64), and in CI on the four runners of ci.yml.
+
+## 7. The `cosmology_sims.kz` submodule (round 2; written before any file is copied)
+
+Paper 2's code becomes a submodule of the Python package that the core never imports: `import cosmology_sims` does
+not load it (a test checks `sys.modules`), and `cs.Symmetron` and every other core file stay as on `main` (a test
+checks that `git diff main -- python/cosmology_sims` outside `kz/` is empty). It needs numpy and scipy only.
+
+    python/cosmology_sims/kz/
+      __init__.py                       the public names below and the loader for the vendored files
+      _vendor/flood/common.py           \  byte-identical copies of paper2/python/flood/
+      _vendor/flood/flood_symm.py       /
+      _vendor/walls/chance_baseline.py  \
+      _vendor/walls/cond_scan.py         |
+      _vendor/walls/linstab.py           |  byte-identical copies of paper2/python/walls/
+      _vendor/walls/make_density.py      |  (run12 imports run11, chance_baseline, linstab; run11 imports cond_scan)
+      _vendor/walls/run11.py             |
+      _vendor/walls/run12.py            /
+
+How the vendored files are loaded:
+- `make_density.py` and `flood_symm.py` are run as scripts (`sys.executable <file> ...`), as the paper ran them, so
+  their own `sys.path.insert` happens in the child process only.
+- The scorers and part B are loaded in process on first use, under the names `cosmology_sims.kz._vendor.<file>`, in
+  dependency order, inside a context manager that (a) puts the already-loaded copies into `sys.modules` under their
+  bare names (`common`, `flood_symm`, `cond_scan`, `linstab`, `chance_baseline`, `run11`, `run12`), so that `import
+  flood_symm` and `from common import ...` find them, and (b) on exit restores `sys.path` and removes (or restores)
+  those bare names. The same context wraps every call into vendored code, so the function-level imports
+  (`run11.local_counts`, `run12.unstable_volume`: `from common import ...`) resolve at call time as well.
+
+Public names (`cosmology_sims.kz`):
+
+| name | signature | what |
+|---|---|---|
+| `find_binary` | `find_binary(name) -> str` | path of `kz-symm` or `kz-pm`: env `COSMOLOGY_SIMS_KZ_SYMM` / `COSMOLOGY_SIMS_KZ_PM`, then `PATH`, then `<repo>/target/release`; `FileNotFoundError` naming all three |
+| `run_symm` | `run_symm(csv=None, **flags) -> subprocess.CompletedProcess` | run `kz-symm` with `--key value` per keyword (`True`: bare flag); the per-epoch CSV (stdout) goes to `csv` |
+| `run_pm` | `run_pm(csv=None, **flags) -> subprocess.CompletedProcess` | the same for `kz-pm` |
+| `make_density` | `make_density(out, *, n, box, seed, smooth=0.0) -> str` | linear density field for `--glin` (vendored `make_density.py`) |
+| `flood` | `flood(dumps, fields, cache, *, n, box, lc, outs, tag, zstar=-0.3, cap=30.0, mode='A', out=None, workers=1) -> dict` | the flood-fill predictor (vendored `flood_symm.py --density-dumps`); returns `{z: label map}` read back from `cache` |
+| `load_fields` | `load_fields(fields, tag, z, n) -> (eps, chi)` | one saved `kz-symm` output as float64 arrays |
+| `score` | `score(eps, chi, dom, *, lc, box, label, seed, z, nshift=200) -> dict` | purity, chance purity (periodic shifts), skill, z-score and the other columns of `chance_baseline.job`, from the vendored `parts`/`purity`/`offsets`/`chance`/`stats`, with the same shift seed and minimum shift |
+| `mode_partition` | `mode_partition(setting, seed, out, *, runs, z, chance_csv) -> dict` | part B (vendored `run12.part_b`, 256³ named settings) with explicit run folder, scored z and chance CSV; writes `out/b_{setting}_l{seed}.csv`, returns its row |
+
+Example: `examples/16_kz_domains.py` (64³, under a minute, in CI; 05 is taken by `05_large_run.py`), using only these
+names. Docs: `docs/symmetron_domains.md` is updated to describe them. `paper2/` and `examples/04_symmetron_domains.py`
+stay in place (nothing is deleted); `paper2/README.md` points to the submodule. Gates a and b (section 6) are rerun
+through `make_density`, `run_symm`, `flood`, `load_fields`, `score` and `mode_partition`.
