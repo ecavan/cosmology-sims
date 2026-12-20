@@ -630,3 +630,72 @@ otherwise "unclear". (J) If item 2 is not run, the reading is "not done". g at a
 are reported; no reading from the trend.
 **Time and cuts.** No fixed end. Items 0 and 0b are never cut. If the pods die: item 3, then item 2 (B1p inside an item
 goes with it); an unfinished item is recorded as cut ("not done: pods ended"), never partly scored.
+
+## Round 7 (2026-12-20, pods 7f9f577fd4-q7w5t, -qgh8c, -zhq6d from ~16:42 UTC)
+
+Registered 2026-12-20 16:45 UTC, before any round-7 run. Nothing above is changed. Pods 8vlnw and kv2vt are paper 2's
+and are not used. 12 h mark ~04:42 UTC Dec 21; last new start 03:12 UTC (10.5 h), everything pushed by 04:12 UTC
+(11.5 h). Results to ~/p3/r7/out (small files to git), STAGE8.md. Stricter readings where ambiguous are marked (J).
+
+Eli's text, verbatim:
+"""
+PAPER 3, ROUND 7 (cosmology-sims, paper3-stage0; PREDICTIONS.md "Round 7")
+Question: does the small-scale effect scale with the coupling, and flip sign with it?
+All runs 256^3 in a 256 Mpc/h box, onset, s8, readings A, B1, B2, seeds 101-148 x 2 phases (n 96).
+Reference: nu = +0.05, same box and seeds (round 5 item 3 for B1 and A; run B2 if missing).
+E(nu) = R - 1, R = B/A over 0.5 < k <= 1 at z = 0, for B1 and for B2.
+Item 1: nu = +0.02. Reading per variant: "linear in nu" if the 2-SE interval of E(0.02)/E(0.05) lies inside [0.25, 0.55]; otherwise "not linear", with the ratio.
+Item 2: nu = -0.05. Gate first: P1 (k <= 0.05 against the linear ODE within 0.3 %) for A, B1, B2 on seed 101. Reading per variant: "sign flips" if E(-0.05) < 0 by at least 2 SE. Report E(-0.05)/E(+0.05), no mark.
+Item 3: nu = +0.01, same reading as item 1 against [0.1, 0.3].
+Also report, no mark: the large-scale offset from the ODE at each nu.
+Cut order: item 3, then item 2. End with STAGE8.md.
+"""
+General rules: register each before any of its runs; no extras; nothing deleted; cuts are whole items, never seeds.
+
+### Settings and references
+
+- "onset, s8" = round 5's settings exactly: production.py setup for job `<X>_nu<+-v>_s8_s<seed><p|m>` (onset at z_on = 3,
+  sigma8 = 0.811 base, s8 normalisation by production.s8_scale, split 4, 200 steps from z = 49), P3_N = 256,
+  P3_BOX = 256, round-4 build (~/venv-p3r3, package 3a56623, paper3 code 950543b in ~/p3/r4/cs: the code round 5
+  item 3 used; removal is round 3's fixed kernel, which nu < 0 needs).
+- Reference nu = +0.05: round 5 item 3's B1_nu+0.05_s8 and A_nu+0.05_s8, seeds 101-148 x 2 phases (192 result files in
+  ~/p3/r5/out/item3, checked). **B2 at +0.05 does not exist there: it is run** (96 jobs).
+- Large-scale offset (no mark): (J) needs the LCDM twin in the same box and seeds; twin_onset_fa (shared by every onset
+  coupling) at 256^3/256 Mpc/h, seeds 101-148 x 2, is run (96 jobs). Offset = [P/P_twin over k <= 0.05 at z = 0] /
+  [extra_scale^2 x ODE (D/D_twin)^2] - 1, per realisation, mean ± SE, for A, B1, B2 at each nu.
+
+### Statistics
+
+- E_i(nu) = R_i - 1 per realisation i (R mode-weighted over 0.5 < k <= 1 h/Mpc at z = 0, B and A of the same
+  realisation). E(nu) = mean ± SE (n 96).
+- **Ratio and its SE (fixed now):** rho = mean_i E_i(nu) / mean_i E_i(0.05), the two means over the same 96
+  realisations (paired); SE by the delta method with the paired covariance:
+  var(rho) = rho^2 [var(m_nu)/m_nu^2 + var(m_05)/m_05^2 - 2 cov(m_nu, m_05)/(m_nu m_05)], with var(m) = s^2/n and
+  cov(m_nu, m_05) = cov_i(E_i(nu), E_i(0.05))/n. 2-SE interval = rho ± 2 SE.
+- Item 1 (nu = +0.02), per variant B1, B2: "linear in nu" iff [rho - 2 SE, rho + 2 SE] lies inside [0.25, 0.55];
+  otherwise "not linear", with rho ± SE.
+- Item 3 (nu = +0.01): the same against [0.1, 0.3].
+- Item 2 (nu = -0.05), per variant: "sign flips" iff E(-0.05) + 2 SE < 0. rho(-0.05) reported, no mark.
+- **Item 2 gate (before its production):** (J) "P1" is the frozen P1 statistic, which is defined at fixed primordial
+  amplitude: A_nu-0.05_fa, B1_nu-0.05_fa, B2_nu-0.05_fa and twin_onset_fa, seed 101 both phases, 256^3/256 Mpc/h;
+  dev(z) = [P/P_twin over k <= 0.05, paired] / ODE [D/D_twin]^2 - 1 (score_production.py's ODE). (J) Pass only if the
+  mean over the two phases is within 0.3 % at every z in {2, 1, 0.5, 0}, for each of A, B1 and B2. If any fails, item 2
+  stops and is reported as a gate FAIL; the other items continue.
+
+### Estimates (measured walls at 256^3: 256 Mpc/h box at 4 threads, round 6; budgets 1.3 x peak; 80 threads per pod)
+
+| block | jobs | wall each | budget | lane-hours |
+|---|---|---|---|---|
+| reference B2 +0.05 | 96 | ~1265 s | 12.7 GB | ~34 |
+| twins | 96 | ~525 s | 7.5 GB | ~14 |
+| item 1 (+0.02): A, B1, B2 | 288 | 525 / <=1616 / <=1265 s | 7.5 / 12.7 / 12.7 GB | ~91 (less: fewer created particles) |
+| item 2 gate (-0.05 fa): A, B1, B2 | 6 | <= 1616 s | 12.7 GB | ~2 |
+| item 2 (-0.05): A, B1, B2 | 288 | ~as item 1 | as item 1 | ~91 |
+| item 3 (+0.01): A, B1, B2 | 288 | <= item 1 | as item 1 | ~91 (less) |
+| total | 1062 | | | ~320 |
+
+At 4 threads, memory (not threads) limits the lanes: ~12-16 per pod, ~40 on three pods, so ~8 h: 16:50 to ~01:00 UTC,
+inside the 03:12 last start. **No cut is forced.** Order: reference B2 and twins, item 2 gate, item 1, item 2 (after
+its gate passes), item 3. If time runs short, the cut order applies to whole items (item 3, then item 2), decided
+before an item's first run starts. Disk: ~170 kB per result directory (~0.2 GB in all); no snapshots (seeds >= 101);
+the pools keep starting only while >= 20 GB is free on the shared home (paper 2 needs ~50 GB of the ~164 GB free).
