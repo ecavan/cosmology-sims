@@ -2,20 +2,23 @@
 
 Vendored, byte for byte, from the research repository (`p2-kibble-zurek/`, branch pm-gravity at 0a2943e); see
 `PORT_PLAN.md` at the repository root for what was copied, what was left out and why, and `GATES.md` for the
-regression gates against the paper's numbers. The method is described in `docs/symmetron_domains.md`; a 64³ run of
-the whole chain is `examples/04_symmetron_domains.py`.
+regression gates against the paper's numbers. The method is described in `docs/symmetron_domains.md`.
 
-The scripts need numpy and scipy only. They are run as files, not imported from `cosmology_sims`.
+**Use the submodule `cosmology_sims.kz`** (`python/cosmology_sims/kz/`): it carries byte-identical copies of the
+scripts the chain needs (predictor, scores, part B, density field) and calls them through `make_density`,
+`run_symm`, `flood`, `load_fields`, `score` and `mode_partition`; its 64³ example is `examples/16_kz_domains.py`.
+This folder stays as the paper's record (and for the scripts the submodule does not cover). The scripts here need
+numpy and scipy only and are run as files; `examples/04_symmetron_domains.py` runs the chain that way.
 
 ## The chain
 
 ```sh
-cargo build --release -p kz3d                       # target/release/symm (also pm, onevoid, voids)
+cargo build --release -p kz3d                       # target/release/kz-symm (also kz-pm, onevoid, voids)
 P=paper2/python
 # 1. linear density field (little-endian f32, n^3)
 python $P/walls/make_density.py --n 256 --box 128 --seed 4 --smooth 0 --out RUN/glin.f32
 # 2. field run on the PM density; saves chi/eps at each output and the density grids for the predictor
-target/release/symm --n 256 --np 256 --box 128 --lc 1 --zstar -0.3 --lseed 4 --noise 0 --cap 30 \
+target/release/kz-symm --n 256 --np 256 --box 128 --lc 1 --zstar -0.3 --lseed 4 --noise 0 --cap 30 \
   --density pm --deconv 2 --pmsteps 200 --outs 0.25,0.1,0,-0.013 --smooth 1 --threads 3 \
   --glin RUN/glin.f32 --save RUN/fields/TAG --dumpdens RUN/dumps/TAG --dumpfrom 0.6 --dumpevery 4 > symm_TAG.csv
 # 3. flood-fill prediction (mode A) at the scored redshift; writes the label map to RUN/cache/TAG
@@ -63,14 +66,13 @@ a). The per-setting flags (L_C, R_s, box, outputs, pmsteps, scored z) are in the
 
 ## Known items
 
-- `crates/cli` also has binaries named `symm` and `pm` (cargo warns "output filename collision"), so
-  `target/release/symm` is whichever package cargo built last. Run `cargo build --release -p kz3d` just before
-  using it; kz3d's `symm` is the one that accepts `--dumpdens` and `--beta`.
+- kz3d's binaries `symm` and `pm` are built as `kz-symm` and `kz-pm` (they collided with `crates/cli`'s `symm` and
+  `pm`; PORT_PLAN section 5). The paper's text and the pre-registrations call them `symm` and `pm`.
 
-- `run11.py` and `run12.py` default their run roots to `~/pm256X/runs` (the layout the runs were made in). Point
-  them elsewhere by setting `run11.SET[setting]` / `run12.BEP[setting]` before calling (as `GATES.md` does).
-- `run12.py` reads chance CSVs from `RES = <repo>/paper2/results/pm_recipe`; in this repository the tables are in
-  `paper2/results/`, so set `run12.RES` to that folder.
+- `run11.py` and `run12.py` default their run roots to `~/pm256X/runs` (the layout the runs were made in), and
+  `run12.py` reads chance CSVs from `RES = <repo>/paper2/results/pm_recipe` (here they are in `paper2/results/`).
+  `cosmology_sims.kz.mode_partition` takes all three as arguments; to call `run12.part_b` directly, set
+  `run12.BEP[setting]` and `run12.RES` first.
 - The paper's mode-partition numbers were made with a copy of `run11.py` that capped the eigensolver at 512 modes per
   component; the vendored `run11.py` has no such cap (see `PORT_PLAN.md` section 4 and gate b).
 

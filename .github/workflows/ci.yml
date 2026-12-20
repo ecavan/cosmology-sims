@@ -23,13 +23,13 @@ jobs:
           maturin develop --release
       - name: Python tests
         run: . .venv/bin/activate && pytest -q tests
-      - name: Build kz3d binaries (symm for example 04; last, because crates/cli also has a symm and a pm)
+      - name: Build kz3d binaries (kz-symm, kz-pm for cosmology_sims.kz and examples 04, 16)
         run: cargo build --release -p kz3d
-      - name: Examples 01-03 and 04 (symmetron domains)
+      - name: Examples 01-03, 04 and 16 (symmetron domains; 16 through cosmology_sims.kz)
         run: |
           . .venv/bin/activate
           cd examples
-          for e in 01_first_gravity_run 02_power_spectrum_vs_linear 03_symmetron_walls 04_symmetron_domains; do python $e.py; done
+          for e in 01_first_gravity_run 02_power_spectrum_vs_linear 03_symmetron_walls 04_symmetron_domains 16_kz_domains; do python $e.py; done
       - name: README quickstart, verbatim, from the built wheel in a fresh venv (no extras)
         run: |
           . .venv/bin/activate

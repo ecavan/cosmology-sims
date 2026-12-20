@@ -1,9 +1,23 @@
 # Symmetron domains from the density field (paper 2)
 
-The code for paper 2 is in `crates/kz3d` (the field run, binary `symm`) and `paper2/python` (the predictor and the
-scores). It is run as files, not through the `cosmology_sims` package; `cs.Symmetron` is a separate, simpler
+The code for paper 2 is the submodule `cosmology_sims.kz` (Python: the predictor, the scores and thin wrappers) and
+the crate `crates/kz3d` (the field run, binary `kz-symm`; also `kz-pm`, `onevoid`, `voids`). The submodule is
+separate from the core: `import cosmology_sims` does not import it, and `cs.Symmetron` is a different, simpler
 implementation of the same field equation. A runnable 64³ version of the whole chain is
-`examples/04_symmetron_domains.py`; `paper2/README.md` lists the scripts.
+`examples/16_kz_domains.py`. The paper's scripts, byte for byte, are in `paper2/python` (see `paper2/README.md`);
+`cosmology_sims.kz` runs or loads copies of them.
+
+```python
+from cosmology_sims import kz
+kz.make_density("glin.f32", n=64, box=96, seed=2)
+kz.run_symm("symm.csv", n=64, np=64, box=96, lc=2, zstar=-0.3, lseed=2, noise=0, cap=30, density="pm", deconv=2,
+            pmsteps=60, outs="0,-0.117", smooth=2, threads=1, glin="glin.f32", save="fields", dumpdens="dumps",
+            dumpfrom=0.6, dumpevery=4)
+tag = "n64_box96_lc2_zs-0.3_l2_noise0"
+dom = kz.flood("dumps", "fields", "cache", n=64, box=96, lc=2, outs=[-0.117], tag=tag)[-0.117]
+eps, chi = kz.load_fields("fields", tag, -0.117, 64)
+print(kz.score(eps, chi, dom, lc=2, box=96, label="example", seed=2, z=-0.117)["skill"])
+```
 
 ## Model
 
@@ -16,7 +30,7 @@ Primes are conformal-time derivatives, L_C is the vacuum range of the force and 
 at which the mean density equals the critical density. The symmetry is broken where ε < 0. 1 + δ comes from a
 particle-mesh run started from the same linear field (`paper2/python/walls/make_density.py`, Zel'dovich at
 a = 0.02), deposited with TSC on the field lattice, smoothed with a Gaussian of radius R_s and interpolated linearly
-in a between PM steps (`symm --density pm`). The field does not act on the matter unless `--beta` (fifth force) is
+in a between PM steps (`kz-symm --density pm`). The field does not act on the matter unless `--beta` (fifth force) is
 given; `--beta 0` reproduces the run without it bit for bit.
 
 ## Measured domains
@@ -26,8 +40,8 @@ piece; a condensed site is settled when |χ| > ½ √(−ε).
 
 ## The flood-fill predictor
 
-`paper2/python/flood/flood_symm.py --density-dumps DIR --mode A` predicts the domains from the density grids alone
-(the ones `symm --dumpdens` wrote, so ε is built exactly as in the field run). Stepping in a from the first broken
+`kz.flood` (`flood_symm.py --density-dumps DIR --mode A`) predicts the domains from the density grids alone
+(the ones `kz-symm --dumpdens` wrote, so ε is built exactly as in the field run). Stepping in a from the first broken
 site, it forms the operator
 
     −∇² + a²μ² ε(x, a)
@@ -39,7 +53,7 @@ the same predicted domain. It predicts groupings, not signs.
 
 ## Scoring: purity, chance and skill
 
-`paper2/python/walls/chance_baseline.py`.
+`kz.score` (the functions of `chance_baseline.py`; the same shift seeds and minimum shift).
 
 - **Purity**: on the deep, settled sites inside predicted domains, the share of sites that carry their predicted
   domain's majority sign.
@@ -55,9 +69,30 @@ broken fraction the flood map's purity in setting A is 0.837 ± 0.026 against a 
 
 ## Comparator: the mode partition
 
-`paper2/python/walls/run12.py B` builds the negative modes of the local Dirichlet problems on the components of the
+`kz.mode_partition` (`run12.py B`) builds the negative modes of the local Dirichlet problems on the components of the
 dilated set {ε < t} (t the first of −0.5, …, −0.9 whose largest component has at most 2×10⁵ sites, up to 4000 modes)
 and gives each site the label of the mode with the largest |ψ| there. It is scored against the flood fill on the
 same sites ("same-site") and after growing the mode labels through the condensed region with the flood fill's own
 joining rule ("full coverage"), each against its own 200-offset baseline. Only full coverage scores both
 predictors on the same sites.
+
+## API (`cosmology_sims.kz`)
+
+| name | what |
+|---|---|
+| `find_binary(name)` | path of `kz-symm` or `kz-pm`: `$COSMOLOGY_SIMS_KZ_SYMM` / `$COSMOLOGY_SIMS_KZ_PM`, then `PATH`, then `<repo>/target/release`; `FileNotFoundError` if none |
+| `run_symm(csv=None, **flags)` | run `kz-symm`, `--key value` per keyword (`True`: bare flag, `None`/`False`: left out); the per-epoch CSV (stdout) goes to `csv`. Returns the `CompletedProcess`; raises on a non-zero exit |
+| `run_pm(csv=None, **flags)` | the same for `kz-pm` |
+| `make_density(out, *, n, box, seed, smooth=0.0)` | linear density field (Eisenstein-Hu no-wiggle; little-endian f32, n³) for `--glin` |
+| `flood(dumps, fields, cache, *, n, box, lc, outs, tag, zstar=-0.3, cap=30.0, mode="A", out=None, workers=1)` | the flood-fill predictor; returns `{z: label map}` (int32, 0 = no domain), also saved in `cache`; with `out`, appends the comparison row to that CSV |
+| `load_fields(fields, tag, z, n)` | `(eps, chi)` of one saved `kz-symm` output, float64 |
+| `score(eps, chi, dom, *, lc, box, label, seed, z, nshift=200)` | purity, `purity_chance`, `sd_chance`, `skill`, `z_score`, `broken_frac`, `dominant_sign_share`, `condensed_frac`, `min_shift_cells` (dict) |
+| `mode_partition(setting, seed, out, *, runs, z, chance_csv)` | part B for one of the paper's 256³ settings (S, C, A, L, P2a, P2b): `runs` holds `fields/`, `dumps/`, `cache/` of the landscape, `z` is the scored redshift as a string, `chance_csv` the chance table that scored it. Writes `out/b_{setting}_l{seed}.csv`, returns its row |
+
+File tags: `kz-symm` names its outputs `n{n}_box{box}_lc{L_C}_zs{z_*}_l{seed}_noise0` (`tag` above), with numbers
+in Rust's shortest form (`box96`, `lc2`, `zs-0.3`).
+
+The skill is seeded: the shifts come from crc32 of `"label,seed,z"`, so the same inputs give the same number, and
+`score` with `label="C"`, `seed=4`, `z="-0.013"` on the setting C seed 4 run reproduces the paper's table entry
+exactly (`GATES.md`, gate a). `score` and `mode_partition` load the paper's files in process without leaving their
+module names (`common`, `flood_symm`, ...) on `sys.path` or in `sys.modules`; this is not thread-safe (use processes).

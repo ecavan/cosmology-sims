@@ -1,5 +1,5 @@
 """Paper 2's domain predictor, end to end at 64^3 (96 Mpc/h box, L_C = R_s = 2 Mpc/h, z_* = -0.3; under a minute).
-Linear density (make_density.py) -> symmetron field on the PM density (kz3d's `symm`, from `cargo build --release -p kz3d`)
+Linear density (make_density.py) -> symmetron field on the PM density (kz3d's `kz-symm`, from `cargo build --release -p kz3d`)
 -> flood-fill prediction of the domains from the density grids alone (flood_symm.py, mode A) -> purity, chance purity
 from 200 periodic shifts and skill (chance_baseline.py). Prints the skill; run files go to a temporary folder.
 See docs/symmetron_domains.md.
@@ -10,7 +10,7 @@ import math, os, subprocess, sys, tempfile, zlib
 import numpy as np
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-SYMM, P2 = os.path.join(ROOT, "target", "release", "symm"), os.path.join(ROOT, "paper2", "python")
+SYMM, P2 = os.path.join(ROOT, "target", "release", "kz-symm"), os.path.join(ROOT, "paper2", "python")
 sys.path.insert(0, os.path.join(P2, "walls"))
 import chance_baseline as cb  # noqa: E402
 
@@ -24,8 +24,7 @@ with tempfile.TemporaryDirectory() as d:
         "--cap", 30, "--density", "pm", "--deconv", 2, "--pmsteps", 60, "--outs", f"0,{z}", "--smooth", rs,
         "--threads", 1, "--glin", f"{d}/glin.f32", "--save", f"{d}/fields", "--dumpdens", f"{d}/dumps",
         "--dumpfrom", 0.6, "--dumpevery", 4)
-    # crates/cli also has a binary called symm (without --dumpdens); the last cargo build decides which one is here
-    assert os.path.exists(f"{d}/dumps/dumps.txt"), "target/release/symm is not kz3d's: run cargo build --release -p kz3d"
+    assert os.path.exists(f"{d}/dumps/dumps.txt"), "kz-symm wrote no density dumps"
     run(sys.executable, f"{P2}/flood/flood_symm.py", "--density-dumps", f"{d}/dumps", "--n", n, "--box", box,
         "--lc", lc, "--zstar", -0.3, "--cap", 30, "--mode", "A", f"--outs={z}", "--fields", f"{d}/fields",
         "--tag", tag, "--cache", f"{d}/cache")

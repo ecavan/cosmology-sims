@@ -17,7 +17,7 @@ fn symm(glin: &str, extra: &[&str]) -> String {
     .map(String::from)
     .collect();
     args.extend(extra.iter().map(|s| s.to_string()));
-    let out = Command::new(env!("CARGO_BIN_EXE_symm")).args(&args).output().expect("run symm");
+    let out = Command::new(env!("CARGO_BIN_EXE_kz-symm")).args(&args).output().expect("run symm");
     assert!(out.status.success(), "symm failed: {}", String::from_utf8_lossy(&out.stderr));
     String::from_utf8(out.stdout).unwrap()
 }
