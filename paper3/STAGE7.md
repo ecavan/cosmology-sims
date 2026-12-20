@@ -67,6 +67,9 @@ The reading is at spacing 0.5 only (item 2, running).
 - 01:01 UTC: item 2 944 of 1600 done (B1p 400 of 400 done; B1, B2, A 544 of 1200), 0 runs with rc != 0, five pods
   running; rate ~5.2 runs/min, projected end ~03:10 UTC; item 3 (queued) then ~03:10 to ~08:10.
 
+- 01:31 UTC: item 2 1078 of 1600 done, 0 failures; t2zzg released (deviation 6). Projected on four pods: item 2
+  ~03:35 UTC; item 3 (10 B1 at ~2.4 h in three waves on four pods, A beside) ~03:35 to ~10:50.
+
 ## Deviations
 
 1. Item 1 started (21:26 UTC) before item 0: its B1, B2 and A runs do not depend on the removal test, so they were not
@@ -81,3 +84,6 @@ The reading is at spacing 0.5 only (item 2, running).
    and restarted on 4-thread copies of the same job lists and claims; running jobs were not touched). Jobs are mostly
    serial (load ~2.7 per 8-thread job) and memory, not threads, then limits the lanes (~14-16 per pod instead of 10).
    Thread count changes floating-point summation order, not the physics; done jobs are not rerun.
+6. t2zzg released to paper 2 FU24 at 01:31 UTC by Eli. Its two pool controllers (item 2, item 3) were stopped so it
+   claims nothing new; its 14 running item-2 jobs were left to finish (last ~01:57 UTC). Item 2's remainder and item 3
+   run on d96sf, qz8rm, qzgzf and rvllw (shared claims).
