@@ -1,0 +1,17 @@
+[package]
+name = "kz3d"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "Density-triggered symmetry breaking on a 3D lattice: do domains follow the voids? (Paper 2). No external dependencies."
+
+[dependencies]
+
+# Renamed so they do not collide with crates/cli's symm and pm (PORT_PLAN section 5).
+[[bin]]
+name = "kz-symm"
+path = "src/bin/symm.rs"
+
+[[bin]]
+name = "kz-pm"
+path = "src/bin/pm.rs"

@@ -1,0 +1,2 @@
+N_u,N_u_capped,N_D,thr,method,lobpcg_negative,max_res,setting,lseed,t_nu_s
+8,False,0,-0.7,global LOBPCG block 8,8,9.62866750677357e-07,P3b,4,858

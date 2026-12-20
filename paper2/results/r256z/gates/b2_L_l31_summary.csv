@@ -1,0 +1,2 @@
+setting,lseed,z,thr,thr_local_counts,components,comps_a,comps_b,nd_total_a,nd_dense_a,nd_total_b,nd_local_counts,nd_consistency,consistent,mismatch_a,mismatch_b,mismatch_detail
+L,31,-0.2,-0.5,-0.5,1764,1671,93,1,1,122,123,123,True,0,0,

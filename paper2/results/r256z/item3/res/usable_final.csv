@@ -1,0 +1,14 @@
+cell,skill_mean,skill_se,n_finite,n_scored,boost_mean,boost_se,n_boost,skill_ok,force_ok,usable
+L8_z1_e1.05,0.0000,0.0000,7,7,0.00000,0.00000,7,False,False,False
+L8_z1_e1.15,0.0000,0.0000,7,7,0.00000,0.00000,7,False,False,False
+L8_z0.5_e1.05,0.0000,0.0000,7,7,0.00000,0.00000,7,False,False,False
+L8_z0.5_e1.15,0.0213,0.0219,4,7,0.00000,0.00000,7,False,False,False
+L8_z0.2_e1.05,0.1429,0.1429,7,7,0.00000,0.00000,7,False,False,False
+L8_z0.2_e1.15,0.0004,0.0010,7,7,0.00065,0.00005,7,False,False,False
+L4_z1_e1.05,0.0000,0.0000,7,7,0.00000,0.00000,7,False,False,False
+L4_z1_e1.15,0.0029,0.0022,7,7,0.00071,0.00008,7,False,False,False
+L4_z0.5_e1.05,-0.0041,0.0035,7,7,0.00051,0.00005,7,False,False,False
+L4_z0.5_e1.15,0.0067,0.0050,4,7,0.00371,0.00015,7,False,False,False
+L4_z0.2_e1.05,-0.0012,0.0003,2,7,0.00058,0.00000,7,False,False,False
+L4_z0.2_e1.15,nan,nan,0,7,0.00365,0.00001,7,False,False,False
+STEP2 none: no setting with skill and force on this grid
