@@ -32,7 +32,9 @@
 \path{paper3/STAGE2.md}--\path{paper3/STAGE8.md} and \path{paper3/REPORT_B1PRIME.md}. No interpretation is added
 beyond what those files state; quoted statements are marked as quotations. Every simulation number is copied from the
 committed file named after it, with the rounding of that file; arithmetic done for this draft on reported numbers is
-labelled ``arithmetic in this draft'' and listed in \path{paper3/draft_2026-12/README.md}.
+labelled ``arithmetic in this draft'' and listed in \path{paper3/draft_2026-12/README.md}. Values computed for this
+draft from committed outputs (Sections~\ref{sec:meshbox} and \ref{sec:extra}) are labelled ``computed in this draft''
+and come from \path{paper3/draft_2026-12/results_extra.py}.
 Uncertainties are the standard error SE = sd/$\sqrt{n}$ over $n$ realisations, as in the sources; "(n N)" gives
 $n$. Linear-theory (ODE) values and pass marks are deterministic and carry no SE. Where a source gives no SE, the
 table says so. "Paired" means per realisation, model and reference from the same seed and phase.
@@ -258,9 +260,12 @@ R7 gate, twins & 256$^3$ & 256 & 1 & gate 101 (n 2), $\nu = -0.05$; twins 101--1
 
 Rounds are numbered as in \path{paper3/PREDICTIONS.md}: round 1 = the frozen predictions P1--P6 (scored in
 STAGE2), rounds 2--7 = STAGE3--STAGE8. Sections~\ref{sec:b1p}--\ref{sec:r7} collect, across rounds, the results on
-four questions: the second discretisation B1p (\ref{sec:b1p}), mesh spacing and box size of $B/A$ (\ref{sec:mesh}),
-the large-scale offset at fixed $\sigma_8$ (\ref{sec:offset}) and the scaling of the small-scale excess with the
-coupling (\ref{sec:r7}). Section~\ref{sec:rounds} gives every other registered reading, round by round. Each
+four questions: the second discretisation B1p (\ref{sec:b1p}), mesh spacing and box size of $B/A$ (\ref{sec:mesh},
+with the evidence side by side in \ref{sec:meshbox}), the large-scale offset at fixed $\sigma_8$ (\ref{sec:offset})
+and the scaling of the small-scale excess with the coupling (\ref{sec:r7}). Section~\ref{sec:r8} is the round-8 slot
+(not registered). Section~\ref{sec:extra} gives two unregistered statistics computed for this draft from saved
+outputs ($E(z)$ and the halo mass function ratio). Section~\ref{sec:rounds} gives every other registered reading,
+round by round. Each
 statement is followed by the file it is taken from. Values are mean $\pm$ SE with $n$ as in the source; where this
 draft did arithmetic on reported numbers, it says so (``arithmetic in this draft'').
 
@@ -331,9 +336,10 @@ reading at 0.5 Mpc/$h$ only.}\label{tab:r6g}\\
 difference seen at production resolution (and in PREDICTIONS\_B1PRIME 1c) is a coarse-mesh effect. No reading from
 the trend, as registered.''
 \src{paper3/STAGE7.md (B1p)}
-\noindent The 1c value (fa, seeds 1--2, n 4) and $g$ at 2 Mpc/$h$ (s8, seeds 1--4, n 8) are at the same mesh spacing
-but differ in normalisation and seeds; neither file compares the two numbers.
-\src{paper3/REPORT_B1PRIME.md; paper3/STAGE7.md}
+\noindent Two values of B1p against B1 at 2 Mpc/$h$ (256$^3$/512 Mpc/$h$, $0.5 < k \le 1$, $z = 0$) are on file:
+1c, fa, seeds 1--2 (n 4): $P_{\rm B1p}/P_{\rm B1} = 1.03096 \pm 0.00028$ (REPORT\_B1PRIME: ``3.1 \% more power'');
+round 6, s8, seeds 1--4 (n 8): $g = +2.137 \pm 0.012$ \%. The difference between them is not resolved.
+\src{paper3/REPORT_B1PRIME.md (1c); paper3/out/round6/g.txt}
 
 \paragraph{B1p in the mesh test.} In round 6 item 2 (spacing 0.5 against 1 Mpc/$h$ in the 128 Mpc/$h$ box), B1p reads
 \textbf{``mesh-converged at 1 \%''}: $c = -0.077 \pm 0.458$ \% (paired, n 192), $|c| + 2\,{\rm SE} = 0.99$ \%;
@@ -376,7 +382,8 @@ entry is given in the source as $E = R - 1$.}\label{tab:ba_spacing}\\
 \begin{longtable}{P{1.5cm}P{1.1cm}P{3.0cm}P{3.3cm}P{2.3cm}P{2.5cm}P{1.9cm}}
 \caption{Every mesh-spacing and box-size comparison of $B/A$. ``Paired'' = same seeds and phases in both
 configurations; otherwise SEs in quadrature. Round 4 item 2 and round 6 item 3 compare the same two configurations
-(512$^3$/512 against 512$^3$/256 Mpc/$h$), in which box and mesh spacing both change.}\label{tab:meshbox}\\
+(512$^3$/512 against 512$^3$/256 Mpc/$h$), in which box and mesh spacing both change; round 5 item 3 is the test
+that isolates the box.}\label{tab:meshbox}\\
 \toprule round / item & variant & from $\to$ to & value $\pm$ SE (n) & rule & reading & source \\ \midrule\endfirsthead
 \toprule round / item & variant & from $\to$ to & value $\pm$ SE (n) & rule & reading & source \\ \midrule\endhead
 R2 3a (fa) & A, B1, B2 & 2 $\to$ 1 Mpc/$h$, box 512; statistic $P/P_{\rm twin}$, 512$^3$/256$^3$ $-$ 1 & A $-0.28 \pm 0.05$ \%, B1 $-0.01 \pm 0.21$ \%, B2 $-0.53 \pm 0.23$ \% (n 4, paired) & no mark & reported & STAGE3 (3a) \\
@@ -410,7 +417,10 @@ $-0.28 \pm 0.05$ \% (A), $-0.01 \pm 0.21$ \% (B1) and $-0.53 \pm 0.23$ \% (B2) a
 Table~\ref{tab:r2s3a}).
 \src{paper3/STAGE3.md (Step 3a); paper3/out/round2_n512/score_3a.md}
 
-\paragraph{Box size at 1 Mpc/$h$.} At the same mesh spacing, the 256 and 512 Mpc/$h$ boxes give the same B1/A:
+\paragraph{Box size at 1 Mpc/$h$.} Round 4 item 2 and round 6 item 3 change box and mesh spacing together
+(512$^3$ in 512 Mpc/$h$ against 512$^3$ in 256 Mpc/$h$, 1 against 0.5 Mpc/$h$). Round 5 item 3 (256$^3$ in
+256 Mpc/$h$ against 512$^3$ in 512 Mpc/$h$, both 1 Mpc/$h$) is the test that isolates the box. At the same mesh
+spacing, the 256 and 512 Mpc/$h$ boxes give the same B1/A:
 $R/R_{\rm ref} - 1 = +0.01 \pm 0.30$ \% (n 96 vs 12), ``box-converged at 1 \%''. STAGE6: ``what moved B1/A from 1.031
 to 1.040 between 256\^{}3 and 512\^{}3 in the 512 box is the mesh spacing, not the box. Round 4's `not converged' at
 0.5 \% stands, not rescored.'' The 128 Mpc/$h$ box against the 256 Mpc/$h$ box: $-0.05 \pm 0.41$ \% (n 192 vs 96),
@@ -424,7 +434,8 @@ converged'' ($c = +0.569 \pm 0.619$ \%, 1.81 \%; unpaired $-0.191 \pm 0.532$ \%)
 ``Pairing across spacings barely reduces the SE (the 128 Mpc/h box's realisations scatter widely), so the 1 \% marks
 are met only narrowly or not at n 192.''
 \src{paper3/STAGE7.md (Item 2); paper3/out/round6/item2_3.txt}
-\noindent In the 256 Mpc/$h$ box (512$^3$, against 512$^3$/512 Mpc/$h$, unpaired) B1 reads ``not converged'':
+\noindent In the 256 Mpc/$h$ box (512$^3$, against 512$^3$/512 Mpc/$h$, unpaired; box and spacing change together)
+B1 reads ``not converged'':
 $c_3 = -0.922 \pm 0.430$ \%, $|c_3| + 2\,{\rm SE} = 1.78$ \%. The round-4 box study (same two configurations, seeds
 1--4, n 8 vs 8) read ``not converged'' at its 0.5 \% mark, with change $-0.40 \pm 0.73$ \%. Items 2 and 3 of round 6
 differ by $c_2 - c_3 = +0.869 \pm 0.629$ \%, within 2 SE; no combined verdict, as registered.
@@ -506,6 +517,52 @@ Section~\ref{sec:r7} are at 1 Mpc/$h$ in the 256 Mpc/$h$ box, the configuration 
 \src{paper3/STAGE7.md; paper3/STAGE6.md; paper3/PREDICTIONS.md (Round 7, Settings)}
 
 %----------------------------------------------------------------------
+\subsection{Mesh and box evidence side by side}\label{sec:meshbox}
+
+Table~\ref{tab:b1a_conf} lists B1/A ($0.5 < k \le 1$, $z = 0$, $\nu = +0.05$ onset, band estimator of
+Section~\ref{sec:stats}, paired per realisation) for every configuration in git with A and B1 at the same
+normalisation; Table~\ref{tab:corr3} lists the three measured corrections. Round 4 item 2 and round 6 item 3 change
+box and mesh spacing together (512$^3$ in 512 Mpc/$h$ against 512$^3$ in 256 Mpc/$h$). Round 5 item 3 (256$^3$ in
+256 Mpc/$h$) is the test that isolates the box. No combined systematic is formed from these numbers. Every value
+taken from a STAGE or \path{out/} file was recomputed from the committed P(k) by
+\path{paper3/draft_2026-12/results_extra.py} and agrees at the file's rounding; the rows marked ``computed in this
+draft'' are reported in no other file (rules in \path{paper3/draft_2026-12/FIGURE_NOTES.md}).
+
+\begin{longtable}{P{1.9cm}P{1.4cm}P{0.8cm}P{2.6cm}P{3.6cm}P{5.2cm}}
+\caption{B1/A by configuration ($N^3$ particles in a box $L$; force mesh $= N^3$, spacing $L/N$).}\label{tab:b1a_conf}\\
+\toprule $N^3$ / box (Mpc/$h$) & spacing (Mpc/$h$) & norm. & seeds (n) & B1/A & source \\ \midrule\endfirsthead
+\toprule $N^3$ / box (Mpc/$h$) & spacing (Mpc/$h$) & norm. & seeds (n) & B1/A & source \\ \midrule\endhead
+256$^3$ / 512 & 2 & s8 & 1--4 (n 8) & 1.0280 $\pm$ 0.0020 & STAGE2 (P2) \\
+256$^3$ / 512 & 2 & s8 & 1--24 (n 48) & 1.0312 $\pm$ 0.0011 & STAGE4 (X13); \path{out/round3/x13_x14.txt} \\
+256$^3$ / 512 & 2 & s8 & 25--32 (n 16) & 1.0288 $\pm$ 0.0021 & computed in this draft (\path{out/round4/item3.txt} gives it as $E_{B1} = +0.0288 \pm 0.0021$) \\
+512$^3$ / 512 & 1 & s8 & 1--4 (n 8) & 1.0417 $\pm$ 0.0028 & STAGE4 (X1); STAGE5 (item 2, $R_{\rm ref}$) \\
+512$^3$ / 512 & 1 & s8 & 1--6 (n 12) & 1.0400 $\pm$ 0.0023 & STAGE4 ((b)+X1+X9); STAGE6 (item 3, $R_{\rm ref}$) \\
+512$^3$ / 512 & 1 & s8 & 1--8 (n 16) & 1.0411 $\pm$ 0.0019 & STAGE6 (item 4); STAGE7 (item 3, $R_{\rm ref}$) \\
+512$^3$ / 256 & 0.5 & s8 & 1--4 (n 8) & 1.0375 $\pm$ 0.0071 & STAGE5 (item 2) \\
+512$^3$ / 256 & 0.5 & s8 & 1--9 (n 18) & 1.0315 $\pm$ 0.0041 & STAGE7 (item 3) \\
+256$^3$ / 256 & 1 & s8 & 101--148 (n 96) & 1.0401 $\pm$ 0.0020 & STAGE6 (item 3) \\
+128$^3$ / 128 & 1 & s8 & 201--296 (n 192) & 1.0396 $\pm$ 0.0037 & STAGE7 (item 1) \\
+256$^3$ / 128 & 0.5 & s8 & 201--400 (n 400) & 1.0339 $\pm$ 0.0025 & STAGE7 (item 2) \\
+256$^3$ / 512 & 2 & fa & 1--4 (n 8) & 0.6561 $\pm$ 0.0005 & computed in this draft \\
+512$^3$ / 512 & 1 & fa & 1--2 (n 4) & 0.6576 $\pm$ 0.0008 & computed in this draft \\
+\bottomrule
+\end{longtable}
+\src{paper3/draft_2026-12/results_extra.py, results_extra.txt (section iii); the STAGE files named in the table}
+
+\begin{longtable}{P{2.6cm}P{5.4cm}P{2.6cm}P{1.8cm}P{3.6cm}}
+\caption{The three measured corrections to B1/A ($c = R/R_{\rm ref} - 1$; s8, $0.5 < k \le 1$, $z = 0$). Unpaired
+comparisons: SEs in quadrature. Not combined.}\label{tab:corr3}\\
+\toprule correction & from ($R_{\rm ref}$) $\to$ to ($R$) & $c$ (\%) & n & source \\ \midrule\endfirsthead
+\toprule correction & from ($R_{\rm ref}$) $\to$ to ($R$) & $c$ (\%) & n & source \\ \midrule\endhead
+mesh: R6 item 2 & 128$^3$/128 (1 Mpc/$h$) $\to$ 256$^3$/128 (0.5 Mpc/$h$), same box & $-0.054 \pm 0.459$ & 192, paired & STAGE7 (item 2); \path{out/round6/item2_3.txt} \\
+box + spacing: R6 item 3 & 512$^3$/512 (1 Mpc/$h$) $\to$ 512$^3$/256 (0.5 Mpc/$h$) & $-0.922 \pm 0.430$ & 18 vs 16 & STAGE7 (item 3); \path{out/round6/item2_3.txt} \\
+box + spacing: R4 item 2 & same configurations, seeds 1--4 & $-0.40 \pm 0.73$ & 8 vs 8 & STAGE5 (item 2); \path{out/round4/item2.txt} \\
+box: R5 item 3 & 512$^3$/512 $\to$ 256$^3$/256, both 1 Mpc/$h$ & $+0.01 \pm 0.30$ & 96 vs 12 & STAGE6 (item 3); \path{out/round5/item3.txt} \\
+\bottomrule
+\end{longtable}
+\src{paper3/STAGE5.md, STAGE6.md, STAGE7.md (Readings)}
+
+%----------------------------------------------------------------------
 \subsection{The large-scale offset at fixed $\sigma_8$}\label{sec:offset}
 
 The statistic is P1's deviation, ${\rm dev} = [P/P_{\rm twin}$ over $k \le 0.05$ at $z = 0] / {\rm ODE} - 1$, with the
@@ -528,8 +585,7 @@ $r = {\rm dev}(1.5\times)/{\rm dev}(0.5\times)$ (``second order'' if the 2-SE in
 interpolated at their amplitude (extra\_scale $\times$ fa). Both variants read \textbf{``unclear''} ($r = 0.511 \pm
 0.133$ for B1, $-3.867 \pm 0.657$ for B2) and the s8 runs \textbf{``does not fit''} (B1 $-0.9890 \pm 0.0426$ \% against
 the curve's $-0.1668 \pm 0.0216$ \%; B2 $-0.9125 \pm 0.0655$ \% against $+0.1782 \pm 0.0210$ \%). STAGE5: ``the \textasciitilde 1 \%
-offset of the s8 runs is not the fa offset at a higher amplitude''; its further attribution to the s8 normalisation
-is labelled there as post hoc.
+offset of the s8 runs is not the fa offset at a higher amplitude''.
 \src{paper3/PREDICTIONS.md (Round 4, Item 1); paper3/STAGE5.md (Item 1); paper3/out/round4/item1.txt}
 \begin{longtable}{lllllll}
 \caption{Item 1, amplitude scaling of B's large-scale offset (nu = +0.05 onset, fa; n 8 per amplitude); values as
@@ -553,9 +609,8 @@ amplitude'' iff $|x| + 2\,{\rm SE} \le 0.3$ \%.
 \src{paper3/PREDICTIONS.md (Round 5, Item 2)}
 \noindent Measured: B1 $m = -0.01633 \pm 0.00108$, $x = -0.026 \pm 0.004$ \% ($|x| + 2\,{\rm SE} = 0.034$ \%); B2
 $m = -0.01516 \pm 0.00109$, $x = -0.022 \pm 0.004$ \% (0.030 \%), n 8 each: both read \textbf{``second order in the
-model's amplitude''}. STAGE6: ``the \textasciitilde 1 \% s8 offset is the model's amplitude dependence (non-linear coupling reaching
-the k <= 0.05 band), not a normalisation error. This supersedes round 4's post hoc guess that extra\_scale was at
-fault.''
+model's amplitude''}. This is the standing reading of the fixed-$\sigma_8$ offset. STAGE6: ``the \textasciitilde 1 \% s8 offset is
+the model's amplitude dependence (non-linear coupling reaching the k <= 0.05 band), not a normalisation error.''
 \src{paper3/STAGE6.md (Item 2); paper3/out/round5/item2.txt}
 \begin{longtable}{llll}
 \caption{Item 2, the model's second-order term, $k \le 0.05$, $z = 0$, n 8.}\label{tab:r5i2}\\
@@ -723,6 +778,70 @@ registration so that the large-scale offset from the ODE could be reported; they
 item reading depends on them. The author's ruling: ``no change; finish Round 7 as registered. The 96 twin runs are
 accepted as a recorded deviation.''
 \src{paper3/STAGE8.md (Deviations)}
+
+%----------------------------------------------------------------------
+\subsection{Round 8}\label{sec:r8}
+
+Not registered; no result. \path{paper3/PREDICTIONS.md} has no round-8 section and there is no STAGE9 file.
+
+\begin{longtable}{P{1.2cm}P{4.4cm}P{3.6cm}P{1.2cm}P{4.4cm}}
+\caption{Round 8 readings (slot).}\label{tab:r8}\\
+\toprule item & reading / rule & value & n & verdict \\ \midrule\endfirsthead
+\toprule item & reading / rule & value & n & verdict \\ \midrule\endhead
+-- & not registered & no result & -- & -- \\
+\bottomrule
+\end{longtable}
+
+%----------------------------------------------------------------------
+\subsection{Results computed for this draft from saved outputs (not registered)}\label{sec:extra}
+
+Two statistics with no registration and no mark, computed from committed \path{result.npz} files by
+\path{paper3/draft_2026-12/results_extra.py} under rules written before any value was computed
+(\path{paper3/draft_2026-12/FIGURE_NOTES.md}, ``Rules for added results''). No new runs. Both use one realisation set:
+$\nu = +0.05$ onset, s8, 256$^3$ in 256 Mpc/$h$ (1 Mpc/$h$), seeds 101--148 $\times$ 2 phases (n 96); A and B1 from
+\path{out/round5/item3/}, B2 from \path{out/round7/ref/} (round 7's reference set). Paired per realisation, mean
+$\pm$ SE (ddof 1).
+
+\paragraph{$E(z)$.} $E = R - 1$, $R = P_B/P_A$ by the band estimator over $0.5 < k \le 1$ at each output redshift
+(Table~\ref{tab:Ez}). A is the reference: its $E$ is 0 by definition. A's own large-scale check against the ODE is
+scored only at $z = 0$ (round 7: $+0.035 \pm 0.003$ \%, n 96, Table~\ref{tab:r7off}); at $z > 0$ no file scores it and
+it is not computed here. The $z = 0$ row reproduces \path{out/round7/scores.txt} ($\nu = +0.05$ row) exactly, the gate
+set in the rules. The s8 normalisation fixes the linear $\sigma_8$ at $z = 0$ (Section~\ref{sec:settings}).
+
+\begin{longtable}{llll}
+\caption{$E(z) = P_B/P_A - 1$ over $0.5 < k \le 1$, $\nu = +0.05$ onset, s8, 256$^3$/256 Mpc/$h$, mean $\pm$ SE
+(n 96 per cell). Not registered; no mark.}\label{tab:Ez}\\
+\toprule $z$ & A & $E$(B1) & $E$(B2) \\ \midrule\endfirsthead
+\toprule $z$ & A & $E$(B1) & $E$(B2) \\ \midrule\endhead
+2 & reference ($E \equiv 0$) & $+42.331 \pm 0.074$ \% & $+64.689 \pm 0.121$ \% \\
+1 & reference & $+30.623 \pm 0.101$ \% & $+49.298 \pm 0.174$ \% \\
+0.5 & reference & $+20.147 \pm 0.161$ \% & $+34.700 \pm 0.232$ \% \\
+0 & reference & $+4.012 \pm 0.201$ \% & $+13.011 \pm 0.272$ \% \\
+\bottomrule
+\end{longtable}
+\src{paper3/draft_2026-12/results_extra.py; paper3/draft_2026-12/results_extra.txt (section i); inputs out/round5/item3/, out/round7/ref/}
+
+\paragraph{Halo mass function ratio.} Halo masses are saved at $z = 0$ only (\path{paper3/production.py} writes
+\texttt{halo\_mass} at the $z = 0$ output); at $z = 2$, 1 and 0.5 the halo mass function is not saved. Masses as
+stored (FoF $b = 0.2$, $\ge 100$ members, `phys' convention; Section~\ref{sec:stats}). Bins: $m_p = \Omega_m({\rm
+today})\, \rho_c L^3 / N^3 = 1.0591 \times 10^{11}\,M_\odot/h$ (A's \path{result.json}), edges $100\, m_p \times
+10^{0.4 i}$, $i = 0 \ldots 4$, last bin open; haloes below $100\, m_p$ are excluded (A's catalogue is complete only
+above it). Per realisation $N_B/N_A$ in each bin, mean $\pm$ SE; no realisation had $N_A = 0$ in any bin. The ratio
+of pooled counts is given beside it (Table~\ref{tab:hmf}).
+
+\begin{longtable}{P{2.6cm}P{1.5cm}P{2.2cm}P{3.4cm}P{2.2cm}P{3.4cm}}
+\caption{$n(M)$ ratio B/A at $z = 0$, $\nu = +0.05$ onset, s8, 256$^3$/256 Mpc/$h$, n 96 per cell; bins $[{\rm lo},
+{\rm hi})$. Not registered; no mark.}\label{tab:hmf}\\
+\toprule $M$ ($M_\odot/h$) & $M/m_p$ & B1/A & pooled B1/A (counts) & B2/A & pooled B2/A (counts) \\ \midrule\endfirsthead
+\toprule $M$ ($M_\odot/h$) & $M/m_p$ & B1/A & pooled B1/A (counts) & B2/A & pooled B2/A (counts) \\ \midrule\endhead
+1.059e13--2.660e13 & 100--251 & 0.8846 $\pm$ 0.0009 & 0.8846 (461026/521194) & 0.8117 $\pm$ 0.0009 & 0.8117 (423044/521194) \\
+2.660e13--6.682e13 & 251--631 & 0.9315 $\pm$ 0.0016 & 0.9314 (209043/224430) & 0.8879 $\pm$ 0.0015 & 0.8878 (199256/224430) \\
+6.682e13--1.679e14 & 631--1585 & 0.9803 $\pm$ 0.0025 & 0.9801 (88531/90332) & 0.9613 $\pm$ 0.0026 & 0.9610 (86805/90332) \\
+1.679e14--4.216e14 & 1585--3981 & 1.0686 $\pm$ 0.0037 & 1.0682 (31843/29809) & 1.0740 $\pm$ 0.0041 & 1.0735 (31999/29809) \\
+$\ge$ 4.216e14 & $\ge$ 3981 & 1.3013 $\pm$ 0.0086 & 1.2970 (9809/7563) & 1.3746 $\pm$ 0.0094 & 1.3696 (10358/7563) \\
+\bottomrule
+\end{longtable}
+\src{paper3/draft_2026-12/results_extra.py; paper3/draft_2026-12/results_extra.txt (section ii); inputs out/round5/item3/, out/round7/ref/}
 
 %----------------------------------------------------------------------
 \subsection{Other registered readings, by round}\label{sec:rounds}
@@ -1287,9 +1406,13 @@ measured f\_theta\_pi (k $\le$ 0.1), n 8 & 0.7953 $\pm$ 0.0010 & 0.7528 $\pm$ 0.
 \end{longtable}
 \src{paper3/out/round3/kaiser_posthoc.txt; paper3/STAGE4.md (d)}
 
-\subsubsection{Round 4 (STAGE5)}
+\subsubsection{Round 4 (STAGE5)}\label{sec:r4hist}
 
-Round 4: item 1 (amplitude scaling) and item 2 (box study) are in Sections~\ref{sec:offset} and \ref{sec:mesh}. Item
+Round 4: item 1 (amplitude scaling) and item 2 (box study) are in Sections~\ref{sec:offset} and \ref{sec:mesh}.
+History of the item-1 reading: STAGE5 added, post hoc, that the \textasciitilde 1 \% s8 offset ``comes from the s8
+normalisation itself (the linear-theory extra\_scale), not from B's non-linear evolution. (Post hoc interpretation;
+the reading is `does not fit'.)'' STAGE6 (round 5 item 2): ``This supersedes round 4's post hoc guess that
+extra\_scale was at fault.'' The standing reading is STAGE6's (Section~\ref{sec:offset}). Item
 3, the growth history re-registered with a new validity check, is \textbf{valid} (max offset +0.17 \% at $z = 0$, n 16)
 and the prediction \textbf{holds}: $q = 0.269 \pm 0.017$, $q + 2\,{\rm SE} = 0.302 < 0.5$, ``history does not explain
 it''. STAGE5: ``The matched linear growth history reproduces about a quarter of B1's small-scale excess over A (E\_H =
@@ -1511,6 +1634,10 @@ S5b\_bc\_v & C\_BC with ic\_f & [1.10, 1.16] & 1.187 (n 1); the earlier S5b\_bc 
 \section{Registered items with no result}
 
 \begin{itemize}
+\item \textbf{Round 8}: not registered; no result (Section~\ref{sec:r8}).
+\item \textbf{Added statistics (Section~\ref{sec:extra}), not saved}: the halo mass function at $z = 2$, 1, 0.5
+  (\texttt{halo\_mass} is written at $z = 0$ only). A's large-scale check against the ODE at $z > 0$ is not scored in
+  any file and not computed here.
 \item \textbf{Round 7}: none. All 1064 runs exited with return code 0 and every item was scored; no cuts
   (\path{paper3/STAGE8.md}).
 \item \textbf{Round 4 item 2, B2/A} at 512$^3$/256 Mpc/$h$: cut whole before any run (budget: one 512$^3$ B per
@@ -1551,6 +1678,9 @@ Listed, not resolved.
 \item \textbf{Round 3 (d)} is labelled post hoc by its own registration (written after the +2.62 \% measurement).
 \item \textbf{Round 3 P2 rows} (a), X7, X11, X15, X13, X14 were registered as ``reported \ldots without new marks'';
   STAGE4 scores them against the frozen P2/P3 marks. Part A lists them as fails against those frozen marks.
+\item \textbf{Round 4 item 1, post hoc attribution}: STAGE5 attributed the s8 runs' \textasciitilde 1 \% offset, post
+  hoc, to the s8 normalisation (extra\_scale); STAGE6 (round 5 item 2) supersedes it (``second order in the model's
+  amplitude''), which is the standing reading (Sections~\ref{sec:offset}, \ref{sec:r4hist}).
 \item \textbf{Round 4 item 1}: the registration quoted B2's extra\_scale as 1.231; the scorer used production.setup's
   1.2587 (\path{paper3/STAGE5.md} deviation 4).
 \item \textbf{Round 6} is registered in \path{paper3/PREDICTIONS.md} (34e72e3, 21:24 UTC; addendum 531e35b, 21:26
@@ -1563,6 +1693,8 @@ Listed, not resolved.
 \item \textbf{B1p} was registered in its own file, \path{paper3/PREDICTIONS_B1PRIME.md} (57e9c9d), before its code
   (d56e1f2), not in PREDICTIONS.md. Its G2 was first scored FAIL by a scorer bug (4-decimal z tag), then rescored
   with the mark unchanged (\path{paper3/REPORT_B1PRIME.md} deviation 1; \path{paper3/out/b1prime/gate_v1_scorer_bug.txt}).
+\item \textbf{B1p at 2 Mpc/$h$}: 1c ($1.03096 \pm 0.00028$, fa, seeds 1--2, n 4) and round 6's $g$ ($+2.137 \pm
+  0.012$ \%, s8, seeds 1--4, n 8) are both on file; the difference is not resolved (Section~\ref{sec:b1p}).
 \item \textbf{Round 7} runs B1 and B2 at constant nu = -0.05; \path{paper3/STAGE0.md} ruling 1 states ``Constant nu
   $<$ 0 to today: B is ill-defined and only A and C are run''. The round-7 text cites round 3's removal kernel
   ``which nu $<$ 0 needs'' but does not refer to that ruling.

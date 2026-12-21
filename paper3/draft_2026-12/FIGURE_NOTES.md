@@ -106,3 +106,55 @@ format), and one `result.json` header (box and normalisation of round 5 item 2).
   matplotlib's default nu ticks, because hand-set ticks at 0.01 and 0.02 overlapped. In figs 2 and 3 the ±1 SE bars
   are hidden by the markers, as the captions say. In fig 1 and fig 4 they are visible.
 - Fig 4: the k = 0.0498 bin centre lies just inside the k <= 0.05 line.
+
+## Rules for added results (E(z), HMF, B1/A by configuration) (written 2026-12-21 15:30 UTC, before any value was computed)
+
+Before writing these rules I listed which committed `result.json`/`result.npz` exist under `paper3/out/` (job name,
+reading, norm, N, box, seed range, which npz keys are present). No P(k), ratio or halo mass was loaded. All three
+results below are computed by `paper3/draft_2026-12/results_extra.py`, which reads only files tracked in git, prints
+every value as mean ± SE (n), and uses no typed-in number except the bin rule constants stated here. No new runs.
+
+Common: the band function is `score_production.band` (copied verbatim: R = sum_i N_i (P_B/P_A)_i / sum_i N_i over bins
+whose centre satisfies 0.5 < k <= 1 h/Mpc; N_i = mode count, row 2 of `pk_*`). A realisation = one seed in one phase
+(labels p, m). Every ratio is formed per realisation, model and A from the same seed and phase (paired), then averaged.
+SE = sd / sqrt(n), ddof 1, over the per-realisation values. nu = +0.05 onset throughout.
+
+### (i) E(z) = B/A - 1 at z = 2, 1, 0.5, 0
+
+- Configuration: 256^3 in 256 Mpc/h (mesh spacing 1 Mpc/h), s8, seeds 101-148 x 2 phases, n 96: A and B1 from
+  `out/round5/item3/`, B2 from `out/round7/ref/` (round 7's reference set at +0.05; the same realisations). Keys
+  `pk_2.0000`, `pk_1.0000`, `pk_0.5000`, `pk_0.0000` (all present in every one of these npz files).
+- Chosen because it is the one configuration where A, B1 and B2 share 96 realisations and the z = 0 value is a
+  registered reference (round 7). Other configurations are not tabulated for E(z).
+- Gate: the z = 0 values must reproduce `out/round7/scores.txt` (+0.05 row: E(B1) +4.012 ± 0.201 %, E(B2) +13.011 ±
+  0.272 %) at that file's rounding; if not, nothing is reported and the mismatch is stated.
+- A's row: E is relative to A, so A's E is 0 by definition; the table says so. A's own large-scale check (A/twin
+  against the ODE) is scored only at z = 0 (round 7, +0.035 ± 0.003 %); its z > 0 values need the ODE and are not
+  computed here.
+
+### (ii) Halo mass function ratio B/A, five mass bins
+
+- Same 96 realisations and files as (i). `halo_mass` is saved at z = 0 only (production.py writes it at tag 0.0000),
+  so the HMF ratio is at z = 0 only; at z = 2, 1, 0.5 it is "not saved". Masses as stored (FoF b = 0.2 of the initial
+  lattice spacing, >= 100 members, mass = weight fraction x Omega_m(today) rho_c V: the 'phys' convention).
+- Bins fixed from the particle mass only: m_p = om0_today x 2.775e11 x box^3 / N^3 Msun/h (score_production's
+  formula), taken from A's `result.json`. Edges 100 m_p x 10^(0.4 i), i = 0..4, the last bin open above
+  10^3.6 x 100 m_p (half-open bins [lo, hi)). Below 100 m_p is excluded: A's catalogue (equal-mass particles) is
+  complete only above 100 m_p. B's particles are no heavier than A's (originals carry n0 / total_weight of m_p, < 1,
+  checked in the script from `stats["0.0000"]`; created ones are lighter), so B's catalogue is complete there too.
+- Statistic per bin: per realisation N_B / N_A, mean ± SE over the realisations with N_A > 0 in that bin (n per bin
+  printed; realisations with N_A = 0 are excluded from that bin and counted). Beside it, the ratio of pooled counts
+  sum N_B / sum N_A with the counts (no SE).
+- Excluded: s8 is the only normalisation (same set as (i)); the 2 Mpc/h production HMF (round 1 P4) is already in the
+  draft; no other configuration.
+
+### (iii) B1/A by configuration (z = 0, 0.5 < k <= 1)
+
+- Every configuration in git with paired A and B1 at nu = +0.05, same normalisation, z = 0: s8 at 256^3/512
+  (production seeds 1-4; production + round3/x2_s8 + round3/x13_s8 seeds 1-24; round4/item3 seeds 25-32), 512^3/512
+  (round3/b_512 seeds 1-6; + round5/item4 seeds 7-8), 512^3/256 (round4/box256 seeds 1-4; + round6/item3 seeds 5-9),
+  256^3/256 (round5/item3), 128^3/128 (round6/item1), 256^3/128 (round6/item2); fa at 256^3/512 (production seeds
+  1-4) and 512^3/512 (round2_n512 seeds 1-2).
+- Where a STAGE/out file reports the value, the draft copies the file's value and the script's recomputation is a
+  check only (mismatches reported). The fa rows and round4/item3 (reported there as E_B1) are given from the script,
+  labelled "computed in this draft".
