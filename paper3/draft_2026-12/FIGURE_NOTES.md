@@ -158,3 +158,79 @@ SE = sd / sqrt(n), ddof 1, over the per-realisation values. nu = +0.05 onset thr
 - Where a STAGE/out file reports the value, the draft copies the file's value and the script's recomputation is a
   check only (mismatches reported). The fa rows and round4/item3 (reported there as E_B1) are given from the script,
   labelled "computed in this draft".
+
+## Rulings D1, D2 and the E(z) checks (written 2026-12-21 16:05 UTC, before any linear ratio, k <= 0.05 ratio or weight was computed)
+
+Rulings (Eli): D1, the E(z) table leaves the results and goes into a section titled "Not final: E(z) pending linear and
+shot-noise checks", with the two checks below. D2, the two fa B1/A rows leave the s8 configuration table and get
+their own table, "computed in this draft", with the linear [D_B1/D_A]^2 at z = 0 beside each. HMF: ratios stay; add
+the counts per bin and n, and the definition of halo mass for weighted particles (quoted code lines).
+
+All computed by `paper3/draft_2026-12/ez_checks.py` (linear part and cross-check: committed files only) and
+`paper3/draft_2026-12/rerun_weights.py` (the one-realisation rerun). Same 96 realisations as (i) above
+(seeds 101-148 x 2 phases, 256^3 in 256 Mpc/h, nu = +0.05 onset, s8; A and B1 from out/round5/item3, B2 from
+out/round7/ref). SE = sd/sqrt(n), ddof 1, over per-realisation values.
+
+### Linear ratio L_X(z), X = B1, B2
+
+- L_X(z) = [D_X(z)/D_A(z)]^2 at fixed sigma8 today, i.e. L_X(z) = [(D_X(z)/D_X(0)) / (D_A(z)/D_A(0))]^2, so
+  L_X(0) = 1 by construction. This is what the s8 runs are normalised to: `production.s8_scale` sets
+  extra_scale = [D_t(0)/D_t(a_i)] / [D_m(0)/D_m(a_i)] for every reading (A included), so each run's linear
+  delta today equals the twin's.
+- D from `linear.solve(bg, r, [2, 1, 0.5, 0, z_i], start=(sim.A_INIT, f_core))`, with exactly s8_scale's inputs:
+  bg = `production._onset_bg(L, 0.05)` (= `linear.onset(0.31 * 4**(3 * 0.05), 0.05, 3.0)`), tw = `linear.twin(bg)`,
+  base = `cs.Cosmology(omega_m=tw.om0, sigma8=0.811)`, f_core = `cs.Gravity(sim.cosmo_for(bg, r, base), n=16,
+  box=256, a_init=sim.A_INIT, steps=200).pm.growth(sim.A_INIT)[1]`, z_i = 1/sim.A_INIT - 1 = 49; r = "A", "B1",
+  "B2". P3_BOX = 256 as in round 5 item 3. The script also recomputes s8_scale for A, B1, B2 and checks it against
+  the committed `extra_scale` of s101p (bitwise or not, stated).
+- linear.py's system is sub-horizon and has no k: L_X(z) is scale-independent. The same L_X(z) is used for every k.
+- E_nl(z) = R_X(z)/L_X(z) - 1, R_X = band(P_X, P_A) over 0.5 < k <= 1 (score_production.band), per realisation,
+  then mean ± SE, n 96.
+- Cross-check: C_X(z) = mode-weighted P_X/P_A over bins with centre 0 < k <= 0.05 (the rule of score_production.lsr
+  and sim.large_scale_ratio; in a 256 Mpc/h box with this binning that is ONE bin, centre k = 0.0313 h/Mpc,
+  18 modes, as read from the k row of pk_0.0000 of A s101p before writing this rule), per realisation, mean ± SE,
+  n 96, compared with L_X(z) as C_X/L_X - 1.
+
+### fa B1/A rows: linear [D_B1(0)/D_A(0)]^2
+
+- Same linear.solve call with norm fa: both start at delta = A_INIT (same delta at a_init, as sim.run's
+  ic_growth rescaling gives for A and B1 on the same bg) on the core's f_core; value = [D_B1(z=0)/D_A(z=0)]^2,
+  box = 512 (BOX of those runs). linear.py has no N, so the 256^3 and 512^3 rows get the same linear value.
+
+### Shot noise
+
+- Saved? Checked first: committed result.json `stats` per output have total_weight (= sum w), particles, injected,
+  n0, m_init, intended_weight, misplaced; no sum w^2; result.npz holds no weights (keys pk_*, tpi_*, rsd_0.5000,
+  halo_*). Weight snapshots exist only for seed 1 phase p (not in git, not this set). So sum w^2 is not saved:
+  rerun.
+- Rerun: ONE realisation, seed 101 phase p (s101p), of A, B1, B2 (`A_nu+0.05_s8_s101p` etc.), P3_N = 256,
+  P3_BOX = 256, split 4, by `production.run_job` UNCHANGED, called from `rerun_weights.py`, which only wraps
+  `sim.run` so that the returned Gravity object's `run_to` records, after each call, sum(w) and sum(w^2) (float64,
+  from `pm.weights()`) and the particle count. Output to ~/p3local/ (not git). Package built from this worktree
+  (HEAD 6197896; the committed runs used 3a56623; pm.rs differs only by B1p mode 3 and a refactor of remove()
+  that does not change modes 1-2 creation). 4 threads, nice 15, one run at a time.
+- GATE (fixed now): for each of A, B1, B2, the rerun's z = 0 band power, Pb = sum_i N_i P_i / sum_i N_i over
+  0.5 < k <= 1 of pk_0.0000, must equal the committed s101p value bitwise (float equality). Also reported, not
+  gating: whether the whole pk_0.0000 array is bitwise equal, and the relative difference. Gate FAILED => the
+  weights are not used and no shot-noise number enters the draft.
+- P_shot,X(z) = V sum w^2 / (sum w)^2, V = 256^3 (Mpc/h)^3, from the rerun (one realisation). No window
+  correction (the deposit is CIC with the CIC window divided out; the formula is the stated one, flat in k).
+- S_X(z) = band-weighted P_shot,X / P_X over 0.5 < k <= 1 (band with P_shot in the numerator), per realisation on
+  the committed P (n 96), mean ± SE; P_shot from the one rerun realisation (stated).
+- E_nl,sub(z) = band(P_X - P_shot,X, P_A - P_shot,A)/L_X - 1, per realisation (n 96, the committed P), P_shot from
+  the one rerun realisation; reported beside E_nl(z) without subtraction.
+
+### After computing (2026-12-21 16:55 UTC)
+
+- Linear: f_core = 0.99998 for A, B1, B2 (same cosmo_for inputs). s8_scale recomputed from these inputs matches the
+  committed extra_scale of s101p to 3-4e-15 relative, not bitwise (arm64 build of HEAD 6197896 vs the committed
+  runs' build). L_B1 = 1.26338, 1.15471, 1.08827, 1; L_B2 = 1.39039, 1.23114, 1.12935, 1 at z = 2, 1, 0.5, 0.
+  fa linear [D_B1/D_A]^2 at z = 0 = 0.73298 (box 512; also 0.73298 with box 256: f_core does not depend on box).
+- Cross-check bin: one bin, k = 0.0313, 18 modes (as stated in the rule). C_X/L_X - 1 from -0.15 % (z = 2) to
+  -0.78 % (z = 0); the z = 0 values equal round 7's twin offsets (B over A) to the printed digits.
+- Rerun (A, B1, B2 s101p; 4 threads, nice 15, sequential): wall 510, 1318, 997 s. GATE: A PASS, B1 FAIL (band power
+  477.56760616661984 vs committed 477.56760616662, rel -3.3e-16), B2 PASS; no variant's whole pk_0.0000 is bitwise
+  equal (max rel diff 4-7e-16). Gate FAILED => weights not used; no shot-noise number computed or reported
+  (ez_checks.py stops section (d) before reading weights.json values when any gate fails).
+- Side note: production.py's peak_rss_gb is ru_maxrss / 2^20, correct for Linux (KiB) but not macOS (bytes), so the
+  local reruns' result.json shows thousands of "GB" (outside git; no committed file affected).

@@ -34,7 +34,8 @@ beyond what those files state; quoted statements are marked as quotations. Every
 committed file named after it, with the rounding of that file; arithmetic done for this draft on reported numbers is
 labelled ``arithmetic in this draft'' and listed in \path{paper3/draft_2026-12/README.md}. Values computed for this
 draft from committed outputs (Sections~\ref{sec:meshbox} and \ref{sec:extra}) are labelled ``computed in this draft''
-and come from \path{paper3/draft_2026-12/results_extra.py}.
+and come from \path{paper3/draft_2026-12/results_extra.py} and \path{paper3/draft_2026-12/ez_checks.py}.
+Section~\ref{sec:notfinal} is marked ``Not final'' and holds no result of this draft.
 Uncertainties are the standard error SE = sd/$\sqrt{n}$ over $n$ realisations, as in the sources; "(n N)" gives
 $n$. Linear-theory (ODE) values and pass marks are deterministic and carry no SE. Where a source gives no SE, the
 table says so. "Paired" means per realisation, model and reference from the same seed and phase.
@@ -263,8 +264,9 @@ STAGE2), rounds 2--7 = STAGE3--STAGE8. Sections~\ref{sec:b1p}--\ref{sec:r7} coll
 four questions: the second discretisation B1p (\ref{sec:b1p}), mesh spacing and box size of $B/A$ (\ref{sec:mesh},
 with the evidence side by side in \ref{sec:meshbox}), the large-scale offset at fixed $\sigma_8$ (\ref{sec:offset})
 and the scaling of the small-scale excess with the coupling (\ref{sec:r7}). Section~\ref{sec:r8} is the round-8 slot
-(not registered). Section~\ref{sec:extra} gives two unregistered statistics computed for this draft from saved
-outputs ($E(z)$ and the halo mass function ratio). Section~\ref{sec:rounds} gives every other registered reading,
+(not registered). Section~\ref{sec:extra} gives an unregistered statistic computed for this draft from saved
+outputs (the halo mass function ratio). $E(z)$ is not a result of this draft: it is in Section~\ref{sec:notfinal},
+``Not final'', with the checks it is pending. Section~\ref{sec:rounds} gives every other registered reading,
 round by round. Each
 statement is followed by the file it is taken from. Values are mean $\pm$ SE with $n$ as in the source; where this
 draft did arithmetic on reported numbers, it says so (``arithmetic in this draft'').
@@ -520,8 +522,8 @@ Section~\ref{sec:r7} are at 1 Mpc/$h$ in the 256 Mpc/$h$ box, the configuration 
 \subsection{Mesh and box evidence side by side}\label{sec:meshbox}
 
 Table~\ref{tab:b1a_conf} lists B1/A ($0.5 < k \le 1$, $z = 0$, $\nu = +0.05$ onset, band estimator of
-Section~\ref{sec:stats}, paired per realisation) for every configuration in git with A and B1 at the same
-normalisation; Table~\ref{tab:corr3} lists the three measured corrections. Round 4 item 2 and round 6 item 3 change
+Section~\ref{sec:stats}, paired per realisation) for every configuration in git with A and B1 both at fixed $\sigma_8$
+today (s8); the fa configurations are kept apart, in Table~\ref{tab:b1a_fa}. Table~\ref{tab:corr3} lists the three measured corrections. Round 4 item 2 and round 6 item 3 change
 box and mesh spacing together (512$^3$ in 512 Mpc/$h$ against 512$^3$ in 256 Mpc/$h$). Round 5 item 3 (256$^3$ in
 256 Mpc/$h$) is the test that isolates the box. No combined systematic is formed from these numbers. Every value
 taken from a STAGE or \path{out/} file was recomputed from the committed P(k) by
@@ -529,7 +531,8 @@ taken from a STAGE or \path{out/} file was recomputed from the committed P(k) by
 draft'' are reported in no other file (rules in \path{paper3/draft_2026-12/FIGURE_NOTES.md}).
 
 \begin{longtable}{P{1.9cm}P{1.4cm}P{0.8cm}P{2.6cm}P{3.6cm}P{5.2cm}}
-\caption{B1/A by configuration ($N^3$ particles in a box $L$; force mesh $= N^3$, spacing $L/N$).}\label{tab:b1a_conf}\\
+\caption{B1/A by configuration at fixed $\sigma_8$ today (s8) ($N^3$ particles in a box $L$; force mesh $= N^3$,
+spacing $L/N$). The fa runs are in Table~\ref{tab:b1a_fa}.}\label{tab:b1a_conf}\\
 \toprule $N^3$ / box (Mpc/$h$) & spacing (Mpc/$h$) & norm. & seeds (n) & B1/A & source \\ \midrule\endfirsthead
 \toprule $N^3$ / box (Mpc/$h$) & spacing (Mpc/$h$) & norm. & seeds (n) & B1/A & source \\ \midrule\endhead
 256$^3$ / 512 & 2 & s8 & 1--4 (n 8) & 1.0280 $\pm$ 0.0020 & STAGE2 (P2) \\
@@ -543,11 +546,30 @@ draft'' are reported in no other file (rules in \path{paper3/draft_2026-12/FIGUR
 256$^3$ / 256 & 1 & s8 & 101--148 (n 96) & 1.0401 $\pm$ 0.0020 & STAGE6 (item 3) \\
 128$^3$ / 128 & 1 & s8 & 201--296 (n 192) & 1.0396 $\pm$ 0.0037 & STAGE7 (item 1) \\
 256$^3$ / 128 & 0.5 & s8 & 201--400 (n 400) & 1.0339 $\pm$ 0.0025 & STAGE7 (item 2) \\
-256$^3$ / 512 & 2 & fa & 1--4 (n 8) & 0.6561 $\pm$ 0.0005 & computed in this draft \\
-512$^3$ / 512 & 1 & fa & 1--2 (n 4) & 0.6576 $\pm$ 0.0008 & computed in this draft \\
 \bottomrule
 \end{longtable}
 \src{paper3/draft_2026-12/results_extra.py, results_extra.txt (section iii); the STAGE files named in the table}
+
+Table~\ref{tab:b1a_fa} gives B1/A for the two configurations in git with A and B1 at fixed early amplitude (fa:
+the same $\delta$ at $a_i = 1/50$, no s8 rescaling), computed in this draft by the same band estimator, beside the
+linear $[D_{B1}(0)/D_A(0)]^2$. The linear value is from \texttt{linear.solve(bg, r, [49, 0], start=(1/50, f\_core))}
+for $r$ = A and B1, with \texttt{bg = production.\_onset\_bg(L, 0.05)}, both started at $\delta = a_i$ (as
+\texttt{sim.run}'s \texttt{ic\_growth} rescaling gives the same $\delta(a_i)$ for A and B1 on one background) on the
+core's initial growth rate \texttt{f\_core = cs.Gravity(sim.cosmo\_for(bg, r, base), n=16, box=512, a\_init=1/50,
+steps=200).pm.growth(1/50)[1]}, the input \texttt{production.s8\_scale} uses; \texttt{base = cs.Cosmology(omega\_m =
+twin's $\Omega_m$, sigma8 = 0.811)}. linear.py has no $N$ and no $k$, so both rows get the same linear value.
+Not registered; no mark.
+
+\begin{longtable}{P{2.0cm}P{1.4cm}P{2.0cm}P{3.0cm}P{3.0cm}P{4.6cm}}
+\caption{B1/A at fixed early amplitude (fa), $0.5 < k \le 1$, $z = 0$, $\nu = +0.05$ onset: computed in this
+draft.}\label{tab:b1a_fa}\\
+\toprule $N^3$ / box (Mpc/$h$) & spacing (Mpc/$h$) & seeds (n) & B1/A (computed in this draft) & linear $[D_{B1}(0)/D_A(0)]^2$ & source \\ \midrule\endfirsthead
+\toprule $N^3$ / box (Mpc/$h$) & spacing (Mpc/$h$) & seeds (n) & B1/A (computed in this draft) & linear $[D_{B1}(0)/D_A(0)]^2$ & source \\ \midrule\endhead
+256$^3$ / 512 & 2 & 1--4 (n 8) & 0.6561 $\pm$ 0.0005 & 0.73298 & \path{out/production/} \\
+512$^3$ / 512 & 1 & 1--2 (n 4) & 0.6576 $\pm$ 0.0008 & 0.73298 & \path{out/round2_n512/} \\
+\bottomrule
+\end{longtable}
+\src{paper3/draft_2026-12/results_extra.py, results_extra.txt (section iii, fa rows); linear value: paper3/draft_2026-12/ez_checks.py, ez_checks.txt (section c)}
 
 \begin{longtable}{P{2.6cm}P{5.4cm}P{2.6cm}P{1.8cm}P{3.6cm}}
 \caption{The three measured corrections to B1/A ($c = R/R_{\rm ref} - 1$; s8, $0.5 < k \le 1$, $z = 0$). Unpaired
@@ -795,53 +817,48 @@ Not registered; no result. \path{paper3/PREDICTIONS.md} has no round-8 section a
 %----------------------------------------------------------------------
 \subsection{Results computed for this draft from saved outputs (not registered)}\label{sec:extra}
 
-Two statistics with no registration and no mark, computed from committed \path{result.npz} files by
+One statistic with no registration and no mark, computed from committed \path{result.npz} files by
 \path{paper3/draft_2026-12/results_extra.py} under rules written before any value was computed
-(\path{paper3/draft_2026-12/FIGURE_NOTES.md}, ``Rules for added results''). No new runs. Both use one realisation set:
+(\path{paper3/draft_2026-12/FIGURE_NOTES.md}, ``Rules for added results''). No new runs. One realisation set:
 $\nu = +0.05$ onset, s8, 256$^3$ in 256 Mpc/$h$ (1 Mpc/$h$), seeds 101--148 $\times$ 2 phases (n 96); A and B1 from
 \path{out/round5/item3/}, B2 from \path{out/round7/ref/} (round 7's reference set). Paired per realisation, mean
-$\pm$ SE (ddof 1).
-
-\paragraph{$E(z)$.} $E = R - 1$, $R = P_B/P_A$ by the band estimator over $0.5 < k \le 1$ at each output redshift
-(Table~\ref{tab:Ez}). A is the reference: its $E$ is 0 by definition. A's own large-scale check against the ODE is
-scored only at $z = 0$ (round 7: $+0.035 \pm 0.003$ \%, n 96, Table~\ref{tab:r7off}); at $z > 0$ no file scores it and
-it is not computed here. The $z = 0$ row reproduces \path{out/round7/scores.txt} ($\nu = +0.05$ row) exactly, the gate
-set in the rules. The s8 normalisation fixes the linear $\sigma_8$ at $z = 0$ (Section~\ref{sec:settings}).
-
-\begin{longtable}{llll}
-\caption{$E(z) = P_B/P_A - 1$ over $0.5 < k \le 1$, $\nu = +0.05$ onset, s8, 256$^3$/256 Mpc/$h$, mean $\pm$ SE
-(n 96 per cell). Not registered; no mark.}\label{tab:Ez}\\
-\toprule $z$ & A & $E$(B1) & $E$(B2) \\ \midrule\endfirsthead
-\toprule $z$ & A & $E$(B1) & $E$(B2) \\ \midrule\endhead
-2 & reference ($E \equiv 0$) & $+42.331 \pm 0.074$ \% & $+64.689 \pm 0.121$ \% \\
-1 & reference & $+30.623 \pm 0.101$ \% & $+49.298 \pm 0.174$ \% \\
-0.5 & reference & $+20.147 \pm 0.161$ \% & $+34.700 \pm 0.232$ \% \\
-0 & reference & $+4.012 \pm 0.201$ \% & $+13.011 \pm 0.272$ \% \\
-\bottomrule
-\end{longtable}
-\src{paper3/draft_2026-12/results_extra.py; paper3/draft_2026-12/results_extra.txt (section i); inputs out/round5/item3/, out/round7/ref/}
+$\pm$ SE (ddof 1). ($E(z)$ on the same set is in Section~\ref{sec:notfinal}, not final.)
 
 \paragraph{Halo mass function ratio.} Halo masses are saved at $z = 0$ only (\path{paper3/production.py} writes
 \texttt{halo\_mass} at the $z = 0$ output); at $z = 2$, 1 and 0.5 the halo mass function is not saved. Masses as
 stored (FoF $b = 0.2$, $\ge 100$ members, `phys' convention; Section~\ref{sec:stats}). Bins: $m_p = \Omega_m({\rm
 today})\, \rho_c L^3 / N^3 = 1.0591 \times 10^{11}\,M_\odot/h$ (A's \path{result.json}), edges $100\, m_p \times
 10^{0.4 i}$, $i = 0 \ldots 4$, last bin open; haloes below $100\, m_p$ are excluded (A's catalogue is complete only
-above it). Per realisation $N_B/N_A$ in each bin, mean $\pm$ SE; no realisation had $N_A = 0$ in any bin. The ratio
-of pooled counts is given beside it (Table~\ref{tab:hmf}).
+above it). Per realisation $N_B/N_A$ in each bin, mean $\pm$ SE over n 96 realisations; no realisation had $N_A = 0$
+in any bin. The halo counts per bin, summed over the 96 realisations, and the ratio of these pooled counts are given
+beside it (Table~\ref{tab:hmf}).
 
-\begin{longtable}{P{2.6cm}P{1.5cm}P{2.2cm}P{3.4cm}P{2.2cm}P{3.4cm}}
-\caption{$n(M)$ ratio B/A at $z = 0$, $\nu = +0.05$ onset, s8, 256$^3$/256 Mpc/$h$, n 96 per cell; bins $[{\rm lo},
-{\rm hi})$. Not registered; no mark.}\label{tab:hmf}\\
-\toprule $M$ ($M_\odot/h$) & $M/m_p$ & B1/A & pooled B1/A (counts) & B2/A & pooled B2/A (counts) \\ \midrule\endfirsthead
-\toprule $M$ ($M_\odot/h$) & $M/m_p$ & B1/A & pooled B1/A (counts) & B2/A & pooled B2/A (counts) \\ \midrule\endhead
-1.059e13--2.660e13 & 100--251 & 0.8846 $\pm$ 0.0009 & 0.8846 (461026/521194) & 0.8117 $\pm$ 0.0009 & 0.8117 (423044/521194) \\
-2.660e13--6.682e13 & 251--631 & 0.9315 $\pm$ 0.0016 & 0.9314 (209043/224430) & 0.8879 $\pm$ 0.0015 & 0.8878 (199256/224430) \\
-6.682e13--1.679e14 & 631--1585 & 0.9803 $\pm$ 0.0025 & 0.9801 (88531/90332) & 0.9613 $\pm$ 0.0026 & 0.9610 (86805/90332) \\
-1.679e14--4.216e14 & 1585--3981 & 1.0686 $\pm$ 0.0037 & 1.0682 (31843/29809) & 1.0740 $\pm$ 0.0041 & 1.0735 (31999/29809) \\
-$\ge$ 4.216e14 & $\ge$ 3981 & 1.3013 $\pm$ 0.0086 & 1.2970 (9809/7563) & 1.3746 $\pm$ 0.0094 & 1.3696 (10358/7563) \\
+\emph{Halo mass with weighted particles.} \path{paper3/production.py:136} calls the halo finder with the particle
+weights, \texttt{h = cs.find\_halos(pm.positions(), box, 0.2, 100, om0, weights=pm.weights(), n\_lattice=n)}, and
+stores \texttt{h.mass}. In \path{python/cosmology_sims/halos.py}: the linking length is $0.2\,L/N$ (line 38--39,
+\texttt{nl = float(n\_lattice)}, \texttt{b * box / nl}); the $\ge 100$-member cut counts particles, not weight
+(line 41, \texttt{keep = np.flatnonzero(sizes >= min\_members)}); with weights, lines 45--47 read
+\texttt{w = np.asarray(weights, float)}, \texttt{gw, tot = np.bincount(labels, w, len(sizes)), float(w.sum())},
+\texttt{mp = omega\_m * RHO\_CRIT * box**3 / tot}, and line 55 returns \texttt{gw[keep] * mp}. So a halo's mass is
+$M = \Omega_m({\rm today})\,\rho_c L^3 \sum_{i \in {\rm halo}} w_i / \sum_{\rm all} w_i$: the sum of its members'
+weights over the total weight in the box, times the box's matter mass today. For A, \texttt{pm.weights()} is 1 for every
+particle (\path{crates/py/src/lib.rs:317--322}), so $M = $ members $\times\, m_p$. For B the originals keep weight 1 and
+created particles carry fractions of a unit, so the mass per unit weight is $m_p N^3/\sum w < m_p$.
+
+\begin{longtable}{P{2.3cm}P{1.4cm}P{2.6cm}P{1.9cm}P{1.9cm}P{2.0cm}P{2.0cm}}
+\caption{$n(M)$ ratio B/A at $z = 0$, $\nu = +0.05$ onset, s8, 256$^3$/256 Mpc/$h$; n 96 realisations in every bin
+(none excluded); bins $[{\rm lo}, {\rm hi})$. Counts are haloes in the bin summed over the 96 realisations. Not
+registered; no mark.}\label{tab:hmf}\\
+\toprule $M$ ($M_\odot/h$) & $M/m_p$ & counts A / B1 / B2 & B1/A (n 96) & B2/A (n 96) & pooled B1/A & pooled B2/A \\ \midrule\endfirsthead
+\toprule $M$ ($M_\odot/h$) & $M/m_p$ & counts A / B1 / B2 & B1/A (n 96) & B2/A (n 96) & pooled B1/A & pooled B2/A \\ \midrule\endhead
+1.059e13--2.660e13 & 100--251 & 521194 / 461026 / 423044 & 0.8846 $\pm$ 0.0009 & 0.8117 $\pm$ 0.0009 & 0.8846 & 0.8117 \\
+2.660e13--6.682e13 & 251--631 & 224430 / 209043 / 199256 & 0.9315 $\pm$ 0.0016 & 0.8879 $\pm$ 0.0015 & 0.9314 & 0.8878 \\
+6.682e13--1.679e14 & 631--1585 & 90332 / 88531 / 86805 & 0.9803 $\pm$ 0.0025 & 0.9613 $\pm$ 0.0026 & 0.9801 & 0.9610 \\
+1.679e14--4.216e14 & 1585--3981 & 29809 / 31843 / 31999 & 1.0686 $\pm$ 0.0037 & 1.0740 $\pm$ 0.0041 & 1.0682 & 1.0735 \\
+$\ge$ 4.216e14 & $\ge$ 3981 & 7563 / 9809 / 10358 & 1.3013 $\pm$ 0.0086 & 1.3746 $\pm$ 0.0094 & 1.2970 & 1.3696 \\
 \bottomrule
 \end{longtable}
-\src{paper3/draft_2026-12/results_extra.py; paper3/draft_2026-12/results_extra.txt (section ii); inputs out/round5/item3/, out/round7/ref/}
+\src{paper3/draft_2026-12/results_extra.py; paper3/draft_2026-12/results_extra.txt (section ii); inputs out/round5/item3/, out/round7/ref/; code paper3/production.py:132-137, python/cosmology_sims/halos.py:31-55}
 
 %----------------------------------------------------------------------
 \subsection{Other registered readings, by round}\label{sec:rounds}
@@ -1707,5 +1724,113 @@ Listed, not resolved.
 \item \textbf{Round 5 item 1, frozen P2}: the round-5 registration says the frozen P2 ``FAIL stands''; STAGE6 states it
   ``fails at both resolutions''. Part A lists it beside the round-3 frozen-mark rows (note 7).
 \end{enumerate}
+
+%======================================================================
+\section{Not final: \texorpdfstring{$E(z)$}{E(z)} pending linear and shot-noise checks}\label{sec:notfinal}
+
+\textbf{Not final. Nothing in this section is a result of the draft} (ruling D1: the $E(z)$ table stays out of the
+results until both checks are done). The linear check is done (Tables~\ref{tab:Lz}--\ref{tab:xcheck}); the
+shot-noise check is not: its gate failed (Table~\ref{tab:shotgate}), so no shot-noise value is used. Rules and the gate
+were written before computing (\path{paper3/draft_2026-12/FIGURE_NOTES.md}, ``Rulings D1, D2 and the $E(z)$
+checks''). One realisation set throughout: $\nu = +0.05$ onset, s8, 256$^3$ in 256 Mpc/$h$, seeds 101--148
+$\times$ 2 phases (n 96); A and B1 from \path{out/round5/item3/}, B2 from \path{out/round7/ref/}. Paired per
+realisation, mean $\pm$ SE (ddof 1).
+
+\paragraph{$E(z)$ as measured.} $E = R - 1$, $R = P_B/P_A$ by the band estimator over $0.5 < k \le 1$ at each output
+redshift (Table~\ref{tab:Ez}). A is the reference: its $E$ is 0 by definition. The $z = 0$ row reproduces
+\path{out/round7/scores.txt} ($\nu = +0.05$ row) exactly. The s8 normalisation fixes the linear $\sigma_8$ at $z = 0$
+only (Section~\ref{sec:settings}), so at $z > 0$ $R$ contains the linear growth difference; Table~\ref{tab:Lz} removes it.
+
+\begin{longtable}{llll}
+\caption{Not final. $E(z) = P_B/P_A - 1$ over $0.5 < k \le 1$, $\nu = +0.05$ onset, s8, 256$^3$/256 Mpc/$h$, mean
+$\pm$ SE (n 96 per cell). Not registered; no mark.}\label{tab:Ez}\\
+\toprule $z$ & A & $E$(B1) & $E$(B2) \\ \midrule\endfirsthead
+\toprule $z$ & A & $E$(B1) & $E$(B2) \\ \midrule\endhead
+2 & reference ($E \equiv 0$) & $+42.331 \pm 0.074$ \% & $+64.689 \pm 0.121$ \% \\
+1 & reference & $+30.623 \pm 0.101$ \% & $+49.298 \pm 0.174$ \% \\
+0.5 & reference & $+20.147 \pm 0.161$ \% & $+34.700 \pm 0.232$ \% \\
+0 & reference & $+4.012 \pm 0.201$ \% & $+13.011 \pm 0.272$ \% \\
+\bottomrule
+\end{longtable}
+\src{paper3/draft_2026-12/results_extra.py; paper3/draft_2026-12/results_extra.txt (section i); inputs out/round5/item3/, out/round7/ref/}
+
+\paragraph{Linear check.} $L_X(z) = [D_X(z)/D_A(z)]^2$ at fixed $\sigma_8$ today, i.e.
+$L_X(z) = [(D_X(z)/D_X(0))/(D_A(z)/D_A(0))]^2$, $L_X(0) = 1$: every s8 run (A included) is rescaled by
+\texttt{production.s8\_scale} so that its linear $\delta$ today equals the twin's. $D$ is from
+\texttt{linear.solve(bg, r, [2, 1, 0.5, 0, 49], start=(1/50, f\_core))} with s8\_scale's own inputs:
+\texttt{bg = production.\_onset\_bg(L, 0.05)}, \texttt{base = cs.Cosmology(omega\_m = twin's $\Omega_m$, sigma8=0.811)},
+\texttt{f\_core = cs.Gravity(sim.cosmo\_for(bg, r, base), n=16, box=256, a\_init=1/50, steps=200).pm.growth(1/50)[1]}
+($= 0.99998$ for A, B1 and B2). Recomputing s8\_scale this way gives the committed \texttt{extra\_scale} of s101p to
+a relative $4 \times 10^{-15}$ (not bitwise; different build and machine). linear.py's system has no $k$, so $L_X$
+is scale-independent and the same $L_X(z)$ is applied at every $k$. $E_{\rm nl} = R/L_X - 1$ per realisation
+(Table~\ref{tab:Lz}). Cross-check: $C_X = P_X/P_A$ mode-weighted over bins with centre $0 < k \le 0.05$, which in
+this box is one bin ($k = 0.0313\,h$/Mpc, 18 modes), against $L_X$ (Table~\ref{tab:xcheck}).
+
+\begin{longtable}{lllllll}
+\caption{Not final. Linear ratio $L_X(z)$ (deterministic, no SE) and $E_{\rm nl}(z) = R/L_X - 1$ over $0.5 < k \le
+1$, mean $\pm$ SE (n 96 per cell), beside $E = R - 1$. Computed in this draft; not registered; no mark.}\label{tab:Lz}\\
+\toprule $z$ & $L_{B1}$ & $E$(B1) (\%) & $E_{\rm nl}$(B1) (\%) & $L_{B2}$ & $E$(B2) (\%) & $E_{\rm nl}$(B2) (\%) \\ \midrule\endfirsthead
+\toprule $z$ & $L_{B1}$ & $E$(B1) (\%) & $E_{\rm nl}$(B1) (\%) & $L_{B2}$ & $E$(B2) (\%) & $E_{\rm nl}$(B2) (\%) \\ \midrule\endhead
+2 & 1.26338 & $+42.331 \pm 0.074$ & $+12.659 \pm 0.058$ & 1.39039 & $+64.689 \pm 0.121$ & $+18.448 \pm 0.087$ \\
+1 & 1.15471 & $+30.623 \pm 0.101$ & $+13.121 \pm 0.087$ & 1.23114 & $+49.298 \pm 0.174$ & $+21.267 \pm 0.141$ \\
+0.5 & 1.08827 & $+20.147 \pm 0.161$ & $+10.402 \pm 0.148$ & 1.12935 & $+34.700 \pm 0.232$ & $+19.272 \pm 0.206$ \\
+0 & 1.00000 & $+4.012 \pm 0.201$ & $+4.012 \pm 0.201$ & 1.00000 & $+13.011 \pm 0.272$ & $+13.011 \pm 0.272$ \\
+\bottomrule
+\end{longtable}
+\src{paper3/draft_2026-12/ez_checks.py; paper3/draft_2026-12/ez_checks.txt (sections a, a'); inputs out/round5/item3/, out/round7/ref/}
+
+\begin{longtable}{lllllll}
+\caption{Not final. Cross-check: $C_X = P_X/P_A$ over $0 < k \le 0.05$ (one bin, $k = 0.0313$, 18 modes), mean
+$\pm$ SE (n 96 per cell), against $L_X$; $C_X/L_X - 1$ per realisation. Computed in this draft; not registered; no
+mark.}\label{tab:xcheck}\\
+\toprule $z$ & $C_{B1}$ & $L_{B1}$ & $C_{B1}/L_{B1} - 1$ (\%) & $C_{B2}$ & $L_{B2}$ & $C_{B2}/L_{B2} - 1$ (\%) \\ \midrule\endfirsthead
+\toprule $z$ & $C_{B1}$ & $L_{B1}$ & $C_{B1}/L_{B1} - 1$ (\%) & $C_{B2}$ & $L_{B2}$ & $C_{B2}/L_{B2} - 1$ (\%) \\ \midrule\endhead
+2 & $1.26127 \pm 0.00026$ & 1.26338 & $-0.167 \pm 0.021$ & $1.38838 \pm 0.00041$ & 1.39039 & $-0.145 \pm 0.029$ \\
+1 & $1.15057 \pm 0.00031$ & 1.15471 & $-0.359 \pm 0.027$ & $1.22722 \pm 0.00050$ & 1.23114 & $-0.319 \pm 0.040$ \\
+0.5 & $1.08251 \pm 0.00033$ & 1.08827 & $-0.529 \pm 0.031$ & $1.12389 \pm 0.00054$ & 1.12935 & $-0.483 \pm 0.048$ \\
+0 & $0.99224 \pm 0.00033$ & 1.00000 & $-0.776 \pm 0.033$ & $0.99283 \pm 0.00055$ & 1.00000 & $-0.717 \pm 0.055$ \\
+\bottomrule
+\end{longtable}
+\src{paper3/draft_2026-12/ez_checks.py; paper3/draft_2026-12/ez_checks.txt (section b); inputs out/round5/item3/, out/round7/ref/}
+
+The measured large-scale $C_X$ lies below $L_X$ at every $z$, by 0.15--0.78 \%, growing towards $z = 0$. At $z = 0$ it matches round 7's large-scale offsets from the twin on the same
+realisations (Table~\ref{tab:r7off}, $\nu = +0.05$: B1 $-0.742$, B2 $-0.682$, A $+0.035$ \%):
+$(1 - 0.00742)/(1 + 0.00035) - 1 = -0.777$ \% and $(1 - 0.00682)/(1 + 0.00035) - 1 = -0.717$ \% (arithmetic in this
+draft), against $-0.776 \pm 0.033$ and $-0.717 \pm 0.055$ \% here. It is
+$\le 0.8$ \% against $E_{\rm nl}$ of 4--21 \%. No correction for it is applied to $E_{\rm nl}$.
+
+\paragraph{Shot-noise check (not done: gate failed).} The committed outputs do not hold $\sum w^2$:
+\texttt{result.json} \texttt{stats} per output give \texttt{total\_weight} ($= \sum w$), \texttt{particles},
+\texttt{injected}, \texttt{n0}, \texttt{m\_init}, \texttt{intended\_weight}, \texttt{misplaced}; \texttt{result.npz}
+holds \texttt{pk\_*}, \texttt{tpi\_*}, \texttt{rsd\_0.5000}, \texttt{halo\_*} and no weights. One realisation (seed
+101, phase $+$, s101p) of A, B1 and B2 was therefore rerun outside git by
+\path{paper3/draft_2026-12/rerun_weights.py}, which calls \texttt{production.run\_job} unchanged (P3\_N = 256,
+P3\_BOX = 256, split 4) and only wraps \texttt{sim.run} so that the returned \texttt{run\_to} records $\sum w$,
+$\sum w^2$ after each output; package built from this tree, 4 threads. The gate fixed beforehand: each rerun's $z = 0$
+band power $\sum N_i P_i/\sum N_i$ over $0.5 < k \le 1$ equal to the committed value bitwise. It failed for B1
+(Table~\ref{tab:shotgate}), so by the rule the weights are not used and $P_{\rm shot} = V\sum w^2/(\sum w)^2$, its
+band ratio to $P$ and the shot-subtracted $E_{\rm nl}$ are not given.
+
+\begin{longtable}{lllll}
+\caption{Not final. Shot-noise rerun gate, s101p, $z = 0$, band power over $0.5 < k \le 1$ ((Mpc/$h$)$^3$, printed
+in full); n 1 per row.}\label{tab:shotgate}\\
+\toprule variant & rerun & committed & gate & whole \texttt{pk\_0.0000} bitwise (max $|$rel.\ diff$|$) \\ \midrule\endfirsthead
+\toprule variant & rerun & committed & gate & whole \texttt{pk\_0.0000} bitwise (max $|$rel.\ diff$|$) \\ \midrule\endhead
+A & 456.3593988476584 & 456.3593988476584 & PASS & no ($6.7 \times 10^{-16}$) \\
+B1 & 477.56760616661984 & 477.56760616662 & \textbf{FAIL} ($-3.3 \times 10^{-16}$) & no ($4.4 \times 10^{-16}$) \\
+B2 & 518.4612174510605 & 518.4612174510605 & PASS & no ($5.6 \times 10^{-16}$) \\
+\bottomrule
+\end{longtable}
+\src{paper3/draft_2026-12/ez_checks.py; paper3/draft_2026-12/ez_checks.txt (section d); rerun outputs outside git (not committed)}
+
+\begin{longtable}{lll}
+\caption{Not final. Shot noise $P_{\rm shot}/P$ (band-weighted, $0.5 < k \le 1$) and $E_{\rm nl}$ with and without
+subtraction.}\label{tab:shot}\\
+\toprule $z$ & $P_{\rm shot}/P$ (A, B1, B2) & $E_{\rm nl}$ with subtraction \\ \midrule\endfirsthead
+\toprule $z$ & $P_{\rm shot}/P$ (A, B1, B2) & $E_{\rm nl}$ with subtraction \\ \midrule\endhead
+2, 1, 0.5, 0 & not given: gate FAILED (Table~\ref{tab:shotgate}) & not given: gate FAILED; without subtraction see Table~\ref{tab:Lz} \\
+\bottomrule
+\end{longtable}
+\src{paper3/draft_2026-12/FIGURE_NOTES.md (Rulings D1, D2 and the E(z) checks: gate rule); paper3/draft_2026-12/ez_checks.txt (section d)}
 
 \end{document}

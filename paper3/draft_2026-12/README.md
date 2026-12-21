@@ -15,15 +15,21 @@ Contents:
    (codes and builds, grids, boxes, spacings, seeds, outputs, couplings, fa/s8) and the per-round settings table.
 2. Results: (2.1) B1p and its mesh convergence (1c and round 6's g at 2 Mpc/h both quoted, difference not
    resolved); (2.2) mesh spacing and box size of B/A, with the systematic stated as the files support it; (2.3) mesh
-   and box evidence side by side: B1/A for every configuration in git (13 rows, fa and s8) and the three measured
+   and box evidence side by side: B1/A for every s8 configuration in git (11 rows), the fa B1/A in their own table
+   (2 rows, computed in this draft, beside the linear [D_B1/D_A]^2 at z = 0; ruling D2) and the three measured
    corrections, no combined systematic; (2.4) the large-scale offset at fixed sigma8 (STAGE6 item 2 is the standing
    reading; STAGE5's post hoc attribution only in 2.8.4 and the notes); (2.5) round 7 (E(nu), rho, sign flip, gate,
-   deviation 1, estimator clarification); (2.6) round 8 slot (not registered, no result); (2.7) E(z) and the halo
-   mass function ratio, computed for this draft from saved outputs (not registered); (2.8) every other registered
+   deviation 1, estimator clarification); (2.6) round 8 slot (not registered, no result); (2.7) the halo mass function
+   ratio, computed for this draft from saved outputs (not registered; counts per bin, n, and the weighted halo mass
+   definition with code lines); (2.8) every other registered
    reading, by round (rounds 1-6).
 3. Registered tests that failed: A (pass/fail marks; 73 rows), B (negative outcomes and INVALID; 15), C (STAGE1; 8).
    Round 7 has none.
 4. Registered items with no result. 5. Registration-status notes.
+6. Not final: E(z) pending linear and shot-noise checks (ruling D1). The E(z) table, the linear ratio L_X(z), E_nl(z),
+   the k <= 0.05 cross-check and the shot-noise check (`ez_checks.py`, output `ez_checks.txt`; one-realisation rerun
+   by `rerun_weights.py`, outputs outside git in ~/p3local/). Rules in FIGURE_NOTES.md, "Rulings D1, D2 and the
+   E(z) checks", written before computing.
 
 Figures (made separately; see FIGURE_NOTES.md): fig1_ba_spacing, fig2_excess_nu, fig3_g_spacing, fig4_offset_k.
 
@@ -42,4 +48,8 @@ Figures (made separately; see FIGURE_NOTES.md): fig1_ba_spacing, fig2_excess_nu,
   rounding; round4/item3 (1.0288 ± 0.0021, n 16; the file gives E_B1 = +0.0288 ± 0.0021) and the two fa rows
   (0.6561 ± 0.0005, n 8; 0.6576 ± 0.0008, n 4) are reported in no other file.
 - Run with: `OMP_NUM_THREADS=1 nice -n 15 python results_extra.py` (numpy only).
+- `ez_checks.py` needs cosmology_sims (linear.solve's start uses the core's IC growth rate): run with a venv that
+  has the package built from this tree (`maturin develop --release`), `OMP_NUM_THREADS=1 nice -n 15 python
+  ez_checks.py > ez_checks.txt`. `rerun_weights.py`: see its docstring (production.run_job unchanged; only
+  sim.run's returned run_to is wrapped to read sum w, sum w^2).
 - No other number is computed. No systematic on B/A is combined or estimated.
