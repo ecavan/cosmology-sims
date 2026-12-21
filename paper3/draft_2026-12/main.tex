@@ -35,6 +35,8 @@ committed file named after it, with the rounding of that file; arithmetic done f
 labelled ``arithmetic in this draft'' and listed in \path{paper3/draft_2026-12/README.md}. Values computed for this
 draft from committed outputs (Sections~\ref{sec:meshbox} and \ref{sec:extra}) are labelled ``computed in this draft''
 and come from \path{paper3/draft_2026-12/results_extra.py} and \path{paper3/draft_2026-12/ez_checks.py}.
+Section~\ref{sec:continuum} is an analysis of committed spectra, not registered on pods (method registered in
+\path{paper3/draft_2026-12/FIGURE_NOTES.md} before loading, \path{fit_continuum.py}).
 Section~\ref{sec:notfinal} is marked ``Not final'' and holds no result of this draft.
 Uncertainties are the standard error SE = sd/$\sqrt{n}$ over $n$ realisations, as in the sources; "(n N)" gives
 $n$. Linear-theory (ODE) values and pass marks are deterministic and carry no SE. Where a source gives no SE, the
@@ -1724,6 +1726,149 @@ Listed, not resolved.
 \item \textbf{Round 5 item 1, frozen P2}: the round-5 registration says the frozen P2 ``FAIL stands''; STAGE6 states it
   ``fails at both resolutions''. Part A lists it beside the round-3 frozen-mark rows (note 7).
 \end{enumerate}
+
+%======================================================================
+\section{Continuum extrapolation (analysis, not registered on pods)}\label{sec:continuum}
+
+\textbf{Analysis, not registered on pods.} Computed in this draft from committed spectra only (no runs); it changes no
+registered reading. The method, including the test and its verdict rule, was written in
+\path{paper3/draft_2026-12/FIGURE_NOTES.md} (``Continuum extrapolation: registered method'') and committed and pushed
+as 17b07550 before any spectrum was loaded; no deviation from it was needed. Script
+\path{paper3/draft_2026-12/fit_continuum.py}, output \path{fit_continuum.txt}.
+
+\paragraph{Method.} Ratio per realisation per bin $r = P_B/P_A$ ($z = 0$, $\nu = +0.05$ onset, s8; B and A from the
+same seed and phase), on each configuration's own bins (shells one fundamental wide) with centre $k \le 1.5\,h$/Mpc.
+Per (configuration, bin): $\bar R$ = mean over realisations, SE = sd$/\sqrt{n}$ (ddof 1), weight $1/{\rm SE}^2$; bins
+treated as independent. Configurations: every $N^3$/box row of Tables~\ref{tab:ba_spacing} and \ref{tab:b1a_conf}
+(s8), each with the union of its listed seed sets (Table~\ref{tab:cx_conf}); fa rows excluded. Mesh spacing
+$h = L/N$. Model M1 (primary): $R(k, h) = R_0(L, k)\,[1 + a (k h)^p]$, $R_0$ free per (box, bin) and $a, p$ shared.
+Weighted least squares with $R_0$ solved in closed form for given $(a, p)$ (variable projection), $p \in [0.1, 8]$,
+$a \in [-10, 10]$, 12 starting points. ``$R_0$ band'' = band estimator ($0.5 < k \le 1$, mode weights) applied to
+$R_0$ on the box's bins. SEs from 1000 bootstrap resamples of realisations within each configuration (weights fixed),
+each refitted; SE = sd of the bootstrap values. M2 (for the box term and the secondary test): $R_0(k)$ shared across
+boxes, piecewise linear on 30 nodes $k_j = 2\pi j/128$ (bins outside $[k_1, k_{30}]$ dropped), M2a with $b = 0$,
+M2b with a factor $[1 + b/L]$.
+
+\paragraph{Test (fixed before fitting).} Fit on the $h = 2$ and $h = 1$ configurations only; predict the band ratio
+($0.5 < k \le 1$) of the $h = 0.5$ configuration per box, with $R_0$ from the training fit's same box (from its
+$h = 1$ configuration). Verdict ``model predicts the fine mesh'' iff $|{\rm pred} - {\rm meas}| \le 2\sqrt{{\rm
+SE}_{\rm pred}^2 + {\rm SE}_{\rm meas}^2}$, else ``does not predict'' (FAIL). ``Not possible'' when there is no
+$h = 0.5$ measurement in that box or $a, p$ are not identified by the training set (no box with two spacings).
+Primary verdict: M1; M2a reported beside it as secondary.
+
+\begin{longtable}{P{1.3cm}P{2.0cm}P{1.0cm}P{6.2cm}P{4.6cm}}
+\caption{Configurations used (z = 0, $\nu = +0.05$ onset, s8), with the measured band ratio $B/A$ over
+$0.5 < k \le 1$ (mean $\pm$ SE).}\label{tab:cx_conf}\\
+\toprule variant & $N^3$/$L$ (Mpc/$h$) & $h$ & seeds (n) & $B/A$ \\ \midrule\endfirsthead
+\toprule variant & $N^3$/$L$ (Mpc/$h$) & $h$ & seeds (n) & $B/A$ \\ \midrule\endhead
+B1 & 256$^3$/512 & 2 & 1--32 (n 64) & 1.0306 $\pm$ 0.0010 \\
+B1 & 512$^3$/512 & 1 & 1--8 (n 16) & 1.0411 $\pm$ 0.0019 \\
+B1 & 256$^3$/256 & 1 & 101--148 (n 96) & 1.0401 $\pm$ 0.0020 \\
+B1 & 128$^3$/128 & 1 & 201--296 (n 192) & 1.0396 $\pm$ 0.0037 \\
+B1 & 512$^3$/256 & 0.5 & 1--9 (n 18) & 1.0315 $\pm$ 0.0041 \\
+B1 & 256$^3$/128 & 0.5 & 201--400 (n 400) & 1.0339 $\pm$ 0.0025 \\
+B1p & 256$^3$/512 & 2 & 1--4 (n 8) & 1.0500 $\pm$ 0.0020 \\
+B1p & 128$^3$/128 & 1 & 201--296 (n 192) & 1.0424 $\pm$ 0.0037 \\
+B1p & 256$^3$/128 & 0.5 & 201--400 (n 400) & 1.0365 $\pm$ 0.0025 \\
+B1p & 512$^3$/512, 256$^3$/256, 512$^3$/256 & & not available, excluded & \\
+B2 & 256$^3$/512 & 2 & 1--24 (n 48) & 1.1189 $\pm$ 0.0016 \\
+B2 & 512$^3$/512 & 1 & 1--4 (n 8) & 1.1334 $\pm$ 0.0032 \\
+B2 & 256$^3$/256 & 1 & 101--148 (n 96) & 1.1301 $\pm$ 0.0027 \\
+B2 & 128$^3$/128 & 1 & 201--296 (n 192) & 1.1268 $\pm$ 0.0050 \\
+B2 & 256$^3$/128 & 0.5 & 201--400 (n 400) & 1.1247 $\pm$ 0.0034 \\
+B2 & 512$^3$/256 & 0.5 & not available (cut, round 4), excluded & \\
+\bottomrule
+\end{longtable}
+\src{paper3/draft_2026-12/fit_continuum.txt (Configurations used)}
+
+\begin{longtable}{P{1.0cm}P{1.3cm}P{1.0cm}P{1.8cm}P{1.6cm}P{2.0cm}P{2.0cm}P{2.0cm}P{2.6cm}}
+\caption{M1 fit on all spacings: $a$, $p$ and the $R_0$ band per box ($\pm$ bootstrap SE, 1000 resamples; no refit
+failed). $\chi^2$/dof with its $p$-value.}\label{tab:cx_fit}\\
+\toprule variant & points & dof & $a$ & $p$ & $R_0$ band, box 128 & $R_0$ band, box 256 & $R_0$ band, box 512 & $\chi^2$/dof ($p$-value) \\ \midrule\endfirsthead
+\toprule variant & points & dof & $a$ & $p$ & $R_0$ band, box 128 & $R_0$ band, box 256 & $R_0$ band, box 512 & $\chi^2$/dof ($p$-value) \\ \midrule\endhead
+B1 & 426 & 211 & $-0.0021 \pm 0.0009$ & $3.08 \pm 0.31$ & 1.0362 $\pm$ 0.0020 & 1.0395 $\pm$ 0.0019 & 1.0413 $\pm$ 0.0021 & 1.761 ($5.6\times10^{-11}$) \\
+B1p & 182 & 28 & $+0.0084 \pm 0.0089$ & $2.29 \pm 1.03$ & 1.0358 $\pm$ 0.0068 & -- (no data) & 1.0237 $\pm$ 0.0148 & 1.595 (0.024) \\
+B2 & 365 & 150 & $-0.0027 \pm 0.0014$ & $3.13 \pm 0.40$ & 1.1260 $\pm$ 0.0029 & 1.1317 $\pm$ 0.0028 & 1.1336 $\pm$ 0.0036 & 0.798 (0.97) \\
+\bottomrule
+\end{longtable}
+\noindent Fraction of bootstrap refits with $p$ at a bound: B1 0.000, B1p 0.014, B2 0.000. The B1p box-512 $R_0$ is
+from $h = 2$ only (one spacing in that box).
+\src{paper3/draft_2026-12/fit_continuum.txt (M1 full fit)}
+
+\begin{longtable}{P{1.0cm}P{1.6cm}P{3.6cm}P{2.1cm}P{2.3cm}P{1.3cm}P{1.5cm}P{2.6cm}}
+\caption{Test: fit on $h = 2$ and 1, predict the $h = 0.5$ band ratio ($0.5 < k \le 1$) per box. Training fits
+(primary M1): B1 $a = -0.0029 \pm 0.0013$, $p = 2.81 \pm 0.34$; B2 $a = -0.0030 \pm 0.0016$, $p = 3.03 \pm 0.41$;
+B1p not identified. Secondary M2a: B1 $a = -0.0026 \pm 0.0009$, $p = 2.90 \pm 0.28$; B1p $a = +0.104 \pm 0.020$,
+$p = 0.100 \pm 0.062$ (at the lower bound, full sample; 61 \% of refits); B2 $a = -0.0023 \pm 0.0009$,
+$p = 3.25 \pm 0.33$. No refit failed.}\label{tab:cx_test}\\
+\toprule variant & box (Mpc/$h$) & model & predicted & measured (n) & $|$diff$|$ & 2 SE (quadr.) & verdict \\ \midrule\endfirsthead
+\toprule variant & box (Mpc/$h$) & model & predicted & measured (n) & $|$diff$|$ & 2 SE (quadr.) & verdict \\ \midrule\endhead
+B1 & 128 & M1 (primary) & 1.0411 $\pm$ 0.0038 & 1.0339 $\pm$ 0.0025 (n 400) & 0.0072 & 0.0091 & model predicts the fine mesh \\
+B1 & 256 & M1 (primary) & 1.0416 $\pm$ 0.0021 & 1.0315 $\pm$ 0.0041 (n 18) & 0.0101 & 0.0092 & \textbf{does not predict (FAIL)} \\
+B1 & 128 & M2a (secondary) & 1.0415 $\pm$ 0.0017 & 1.0339 $\pm$ 0.0025 (n 400) & 0.0076 & 0.0061 & \textbf{does not predict (FAIL)} \\
+B1 & 256 & M2a (secondary) & 1.0421 $\pm$ 0.0017 & 1.0315 $\pm$ 0.0041 (n 18) & 0.0106 & 0.0088 & \textbf{does not predict (FAIL)} \\
+B1p & 128 & M1 (primary) & -- & 1.0365 $\pm$ 0.0025 (n 400) & & & not possible ($a, p$ not identified by the training set) \\
+B1p & 256 & both & -- & not available & & & not possible (no $h = 0.5$ measurement) \\
+B1p & 128 & M2a (secondary) & 1.0359 $\pm$ 0.0036 & 1.0365 $\pm$ 0.0025 (n 400) & 0.0006 & 0.0088 & model predicts the fine mesh \\
+B2 & 128 & M1 (primary) & 1.1285 $\pm$ 0.0052 & 1.1247 $\pm$ 0.0034 (n 400) & 0.0038 & 0.0123 & model predicts the fine mesh \\
+B2 & 256 & both & -- & not available & & & not possible (no $h = 0.5$ measurement) \\
+B2 & 128 & M2a (secondary) & 1.1323 $\pm$ 0.0022 & 1.1247 $\pm$ 0.0034 (n 400) & 0.0077 & 0.0081 & model predicts the fine mesh \\
+\bottomrule
+\end{longtable}
+\src{paper3/draft_2026-12/fit_continuum.txt (Test)}
+
+\paragraph{Residuals against $k h$.} Residual = $(\bar R - {\rm model})/{\rm SE}$ from the M1 fit on all spacings
+(Figure~\ref{fig:cx_resid}, Table~\ref{tab:cx_resid}). Statement rule (registered, descriptive): spacings with
+$p \ge 0.05$ are ``consistent with one curve''. B1: the full fit ($p = 5.6\times10^{-11}$) and $h = 0.5$
+($p = 2.2\times10^{-7}$) have $p < 0.05$; the mean residual per $k h$ bin of width 0.25 is negative at $h = 2$
+($-0.16$ to $-0.48$ for $k h \le 1.5$), positive at $h = 1$ ($+0.24$ to $+0.72$) and negative at $h = 0.5$ ($-0.11$,
+$-1.25$, $-1.79$). B1p: the full fit has $p = 0.024 < 0.05$; each spacing has $p \ge 0.05$ (the 122 $h = 2$ points
+are fitted exactly). B2: all spacings are consistent with one curve in $k h$ at the 5 \% level (full fit
+$p = 0.97$; 61 $h = 1$ points, box 256, are fitted exactly).
+
+\begin{longtable}{P{1.0cm}P{0.8cm}P{1.2cm}P{1.8cm}P{2.0cm}P{6.0cm}P{2.0cm}}
+\caption{M1 residuals by spacing: $\chi^2$ per point and its $p$-value ($\chi^2$ with that many points). Points in a
+box fitted at one spacing only have residual 0 by construction (last column).}\label{tab:cx_resid}\\
+\toprule variant & $h$ & points & $\chi^2$/points & $p$-value & configurations (n) & fitted exactly \\ \midrule\endfirsthead
+\toprule variant & $h$ & points & $\chi^2$/points & $p$-value & configurations (n) & fitted exactly \\ \midrule\endhead
+B1 & 2 & 122 & 0.182 & 1 & 256$^3$/512 (n 64) & 0 \\
+B1 & 1 & 213 & 0.813 & 0.979 & 512$^3$/512 (n 16), 256$^3$/256 (n 96), 128$^3$/128 (n 192) & 0 \\
+B1 & 0.5 & 91 & 1.936 & $2.2\times10^{-7}$ & 512$^3$/256 (n 18), 256$^3$/128 (n 400) & 0 \\
+B1p & 2 & 122 & 0.000 & 1 & 256$^3$/512 (n 8) & 122 \\
+B1p & 1 & 30 & 1.011 & 0.45 & 128$^3$/128 (n 192) & 0 \\
+B1p & 0.5 & 30 & 0.478 & 0.993 & 256$^3$/128 (n 400) & 0 \\
+B2 & 2 & 122 & 0.157 & 1 & 256$^3$/512 (n 48) & 0 \\
+B2 & 1 & 213 & 0.414 & 1 & 512$^3$/512 (n 8), 256$^3$/256 (n 96), 128$^3$/128 (n 192) & 61 \\
+B2 & 0.5 & 30 & 0.410 & 0.998 & 256$^3$/128 (n 400) & 0 \\
+\bottomrule
+\end{longtable}
+\src{paper3/draft_2026-12/fit_continuum.txt (Residuals; mean residual per k h bin)}
+
+\begin{figure}[htbp]\centering
+\IfFileExists{figures/fig5_continuum_resid.pdf}{\includegraphics[width=0.62\textwidth]{figures/fig5_continuum_resid.pdf}}%
+{\fbox{\parbox{0.6\textwidth}{\centering\small figures/fig5\_continuum\_resid.pdf not present at compile time.}}}
+\caption{M1 residuals $(\bar R - {\rm model})/{\rm SE}$ per (configuration, bin) against $k h$, $z = 0$, fit on all
+spacings. Open markers $h = 2$, filled $h = 1$, $+$ $h = 0.5$ Mpc/$h$. Dotted: $\pm 2$. n per configuration: B1
+256$^3$/512 64, 512$^3$/512 16, 256$^3$/256 96, 128$^3$/128 192, 512$^3$/256 18, 256$^3$/128 400; B1p 256$^3$/512 8,
+128$^3$/128 192, 256$^3$/128 400; B2 256$^3$/512 48, 512$^3$/512 8, 256$^3$/256 96, 128$^3$/128 192, 256$^3$/128 400.
+Rules in \protect\path{paper3/draft_2026-12/FIGURE_NOTES.md}.}\label{fig:cx_resid}
+\end{figure}
+
+\paragraph{Box term.} M2 on all spacings, without (M2a) and with (M2b) the factor $[1 + b/L]$ (Table~\ref{tab:cx_box};
+descriptive, no mark).
+
+\begin{longtable}{P{1.0cm}P{1.3cm}P{2.6cm}P{2.6cm}P{2.6cm}P{2.0cm}P{1.9cm}P{1.9cm}}
+\caption{Box term: M2a ($b = 0$) and M2b ($b$ free), $R_0(k)$ shared across boxes; $\pm$ bootstrap SE (1000; no
+refit failed). $\Delta\chi^2 = \chi^2({\rm M2a}) - \chi^2({\rm M2b})$, one parameter.}\label{tab:cx_box}\\
+\toprule variant & points & M2a: $a$; $p$ & M2b: $a$; $p$ & $b$ (Mpc/$h$) & $\chi^2$/dof M2a; M2b & $\Delta\chi^2$ & $p$-value ($\chi^2_1$) \\ \midrule\endfirsthead
+\toprule variant & points & M2a: $a$; $p$ & M2b: $a$; $p$ & $b$ (Mpc/$h$) & $\chi^2$/dof M2a; M2b & $\Delta\chi^2$ & $p$-value ($\chi^2_1$) \\ \midrule\endhead
+B1 & 406 & $-0.0015 \pm 0.0005$; $3.42 \pm 0.25$ & $-0.0021 \pm 0.0006$; $3.11 \pm 0.25$ & $-0.739 \pm 0.095$ & 2.477; 1.354 & 421.2 & $1.3\times10^{-93}$ \\
+B1p & 174 & $+0.0186 \pm 0.0023$; $0.44 \pm 0.09$ & $+0.0086 \pm 0.0062$; $0.58 \pm 0.85$ & $-0.542 \pm 0.242$ & 2.705; 2.550 & 24.5 & $7.3\times10^{-7}$ \\
+B2 & 348 & $-0.0017 \pm 0.0006$; $3.53 \pm 0.29$ & $-0.0029 \pm 0.0010$; $3.07 \pm 0.28$ & $-1.159 \pm 0.164$ & 2.194; 0.822 & 434.3 & $1.9\times10^{-96}$ \\
+\bottomrule
+\end{longtable}
+\noindent Fraction of bootstrap refits with $p$ at a bound: B1p M2b 0.012, all others 0.000.
+\src{paper3/draft_2026-12/fit_continuum.txt (Box term)}
 
 %======================================================================
 \section{Not final: \texorpdfstring{$E(z)$}{E(z)} pending linear and shot-noise checks}\label{sec:notfinal}

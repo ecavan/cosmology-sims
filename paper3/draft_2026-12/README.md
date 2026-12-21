@@ -26,12 +26,17 @@ Contents:
 3. Registered tests that failed: A (pass/fail marks; 73 rows), B (negative outcomes and INVALID; 15), C (STAGE1; 8).
    Round 7 has none.
 4. Registered items with no result. 5. Registration-status notes.
-6. Not final: E(z) pending linear and shot-noise checks (ruling D1). The E(z) table, the linear ratio L_X(z), E_nl(z),
+6. Continuum extrapolation (analysis, not registered on pods): B/A(k, h) = R0(k)[1 + a (k h)^p] fitted to the
+   committed spectra, test predicting h = 0.5 from h = 2 and 1, residuals against k h, box term. Method registered in
+   FIGURE_NOTES.md (commit 17b07550) before any spectrum was loaded; `fit_continuum.py` (scipy; output
+   `fit_continuum.txt`, `fit_continuum.npz` for fig 5), run `OMP_NUM_THREADS=4 nice -n 15 python fit_continuum.py >
+   fit_continuum.txt` (~6 min).
+7. Not final: E(z) pending linear and shot-noise checks (ruling D1). The E(z) table, the linear ratio L_X(z), E_nl(z),
    the k <= 0.05 cross-check and the shot-noise check (`ez_checks.py`, output `ez_checks.txt`; one-realisation rerun
    by `rerun_weights.py`, outputs outside git in ~/p3local/). Rules in FIGURE_NOTES.md, "Rulings D1, D2 and the
    E(z) checks", written before computing.
 
-Figures (made separately; see FIGURE_NOTES.md): fig1_ba_spacing, fig2_excess_nu, fig3_g_spacing, fig4_offset_k.
+Figures (made separately; see FIGURE_NOTES.md): fig1_ba_spacing, fig2_excess_nu, fig3_g_spacing, fig4_offset_k, fig5_continuum_resid.
 
 ## Arithmetic in this draft (inputs from the files named)
 

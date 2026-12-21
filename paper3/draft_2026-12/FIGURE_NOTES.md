@@ -355,3 +355,16 @@ types in no number except the constants stated here.
   Results go into main.tex in a section "Continuum extrapolation (analysis, not registered on pods)", before the
   "Not final" section. If anything here proves impossible once data is loaded, a dated "Deviation" entry is
   appended below; nothing is changed silently.
+
+### After computing (2026-12-21 ~20:00 UTC): no deviation from the registered method
+
+- Spectra were first loaded after the registration commit 17b07550 was pushed. `fit_continuum.py` ran with B = 1000
+  (output `fit_continuum.txt`). The only addition to the script is an environment override `FC_B` of B, used for
+  smoke tests (B = 5, 10) while debugging the print format; the reported run uses the registered B = 1000.
+- Every configuration loaded as registered; the per-configuration band values reproduce the draft's tables where
+  the draft has the same seed set (the B1 256^3/512 union, seeds 1-32, n 64, is new: 1.0306 ± 0.0010). Mode counts per
+  shell agree within each box (checked). No refit failed (failed fraction 0.000 in every fit).
+- Reported as found, not a deviation: under M1 a box fitted at one spacing only is fitted exactly by its R0 (B1p
+  box 512 at h = 2, 122 points; B2 box 256 at h = 1, 61 points); the residual table counts them. The secondary B1p
+  training fit (M2a) has p at its lower bound 0.1 (full sample; 61 % of refits).
+- Fig 5, presentation only: the per-configuration n is in the caption, not in the panels (the panel text overflowed).
