@@ -164,3 +164,11 @@ item 2 (B1) vs item 3: c2 - c3 = +0.869 ± 0.629 % -> consistent within 2 SE (no
    spin up more pods, we will"). Claims from before the crash are not reused: the resumed pools use a new claims
    directory (~/p3/r6/claims2), and every job without a result.json is rerun from scratch; partial outputs of jobs
    killed mid-run stay on disk unused.
+
+## Note (2026-12-21): B1p at 2 Mpc/h, fixed amplitude vs fixed sigma8
+
+Confirmed: REPORT_B1PRIME's 1c gives P_B1p/P_B1 - 1 = +3.096 ± 0.028 % over 0.5 < k <= 1 (fixed amplitude, seeds 1-2,
+n 4); this round's g at spacing 2 is +2.137 ± 0.012 % (fixed sigma8, seeds 1-4, n 8). Fixed-amplitude B1p runs exist
+only for seeds 1-2 (none for 3-4), so g at fa cannot be computed on seeds 1-4. On the same seeds 1-2, the s8 runs give
++2.125 ± 0.015 % (n 4), against +2.137 % for seeds 1-4: the seed sets agree, and the ~1 point gap is the normalisation
+(fa vs s8) alone. Report only; nothing was run for this.

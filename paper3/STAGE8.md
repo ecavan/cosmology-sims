@@ -113,3 +113,13 @@ whose centre (row 0) satisfies 0.5 < k <= 1 h/Mpc: the function `band` in score_
 round 1. The coordinator reproduced every E value independently with it. The ratio-of-sums estimator
 (sum N_k P_B / sum N_k P_A) gives E = +1.864 / +5.289 / -5.866 / +0.956 % (B1 +0.02, B2 +0.02, B1 -0.05, B1 +0.01)
 with every reading unchanged (rho 0.451, 0.404, 0.232, 0.202 inside their windows; E(-0.05) + 2 SE < 0).
+
+## Corrections (2026-12-21, dated notes; registered text and earlier sections unchanged)
+
+a. The items 1-3 paragraph above says the excess is "a little below proportional at small nu for B2 (rho 0.406 and
+   0.203 against 0.4 and 0.2 for exact proportionality; B1 0.454 and 0.233)". That is wrong in direction: all four
+   ratios are ABOVE the proportional values 0.4 and 0.2 (B2 0.406 and 0.203; B1 0.454 and 0.233), so the excess is
+   slightly MORE than proportional at small nu, more so for B1. The readings ("linear in nu") are unchanged.
+b. The 22:45 UTC clarification's ratio-of-sums values, labelled (n 96 each): item 1 (+0.02) B1 +1.864 ± 0.090 %,
+   item 1 (+0.02) B2 +5.289 ± 0.126 %, item 2 (-0.05) B1 (= B2) -5.866 ± 0.144 %, item 3 (+0.01) B1 +0.956 ± 0.044 %,
+   and item 3 (+0.01) B2 +2.639 ± 0.062 %. With the registered `band` estimator item 3's B2 is +2.635 ± 0.064 %.
