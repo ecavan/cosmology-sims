@@ -234,3 +234,124 @@ out/round7/ref). SE = sd/sqrt(n), ddof 1, over per-realisation values.
   (ez_checks.py stops section (d) before reading weights.json values when any gate fails).
 - Side note: production.py's peak_rss_gb is ru_maxrss / 2^20, correct for Linux (KiB) but not macOS (bytes), so the
   local reruns' result.json shows thousands of "GB" (outside git; no committed file affected).
+
+## Continuum extrapolation: registered method (before any spectrum is loaded) (written 2026-12-21 19:35 UTC)
+
+Analysis only, files already in git, no runs. Not registered on pods; it changes no registered reading. Before
+writing this I read: main.tex (tables tab:ba_spacing, tab:b1a_conf, tab:b1a_fa), results_extra.py, ez_checks.py,
+`crates/analysis/src/spectrum.rs` (the binning code), the list of committed `result.npz` under `paper3/out/`, the
+`result.json` metadata (job, reading, norm, n, box, steps, split, seeds) and the npz key names and shapes
+(`pk_*` arrays are 3 x N/2). No P(k), k row, mode count or ratio was loaded. Script: `fit_continuum.py` (this
+directory), output `fit_continuum.txt`, figure `figures/fig5_continuum_resid.pdf`. It reads only committed files and
+types in no number except the constants stated here.
+
+### Data
+
+- z = 0 (`pk_0.0000`), nu = +0.05 onset, s8 normalisation, variants B1, B1p, B2, each over A. Rows of `pk_*`:
+  centre k (mean |k| of the shell), P, N modes. Shells are one fundamental k_f = 2 pi / L wide; shell index
+  b = round(k / k_f) (spectrum.rs: b = round(|m|)).
+- Ratio per realisation per bin: r = P_B / P_A, B and A from the same seed and phase in the same configuration
+  (asserted: same n, box, norm in both result.json). Bins: the configuration's own bins with centre k <= 1.5 h/Mpc.
+- Per (configuration, bin): Rbar = mean of r over realisations, SE = sd / sqrt(n) (ddof 1); weight 1/SE^2.
+  Bins are treated as independent (no covariance between bins). Small n (8, 16, 18) is used as is, no SE floor;
+  their weights are noisier, which the bootstrap carries.
+- Configurations = the N^3/box rows of the draft's tables tab:ba_spacing and tab:b1a_conf (s8 only). Where the
+  table lists several seed sets for one configuration, the union of the listed sets is used (every realisation in
+  git for it). fa rows (tab:b1a_fa) are excluded (not fixed sigma8). h = L/N.
+
+| N^3 / L | h | B1 (seeds, n; dirs) | B1p | B2 |
+|---|---|---|---|---|
+| 256^3 / 512 | 2 | 1-32, n 64 (production 1-4, round3/x2_s8 5-8, round3/x13_s8 9-24, round4/item3 25-32) | 1-4, n 8 (round6/b1p_512box; A production) | 1-24, n 48 (production 1-4, round3/x14_s8 5-24; A production, x2_s8, x13_s8) |
+| 512^3 / 512 | 1 | 1-8, n 16 (round3/b_512 1-6, round5/item4 7-8) | not available, excluded | 1-4, n 8 (round5/item1; A round3/b_512) |
+| 256^3 / 256 | 1 | 101-148, n 96 (round5/item3) | not available, excluded | 101-148, n 96 (round7/ref; A round5/item3) |
+| 128^3 / 128 | 1 | 201-296, n 192 (round6/item1) | 201-296, n 192 | 201-296, n 192 |
+| 512^3 / 256 | 0.5 | 1-9, n 18 (round4/box256 1-4, round6/item3 5-9) | not available, excluded | not available (cut, round 4), excluded |
+| 256^3 / 128 | 0.5 | 201-400, n 400 (round6/item2) | 201-400, n 400 | 201-400, n 400 |
+
+  Seeds x 2 phases (p, m). The B1p 256^3/512 s8 seed-1 runs in `b1prime/` and `round6/item0b/` (Mac and pod
+  builds of the B1p gate) are duplicates of round6/b1p_512box seed 1 and are excluded.
+
+### Model M1 (primary; the author's model)
+
+- R(k, h) = R0(box, b) [1 + a (k h)^p]: R0 free per (box, shell index b), so configurations in the same box share
+  R0 per shell (same modes; matched by b) and different boxes have separate R0; a and p are shared across all k,
+  boxes and spacings of one variant. k is the configuration's own bin centre.
+- "R0 band" per box = band() of R0 over 0.5 < k <= 1 with that box's mode counts (score_production.band:
+  sum N_b R0_b / sum N_b over shells with centre in (0.5, 1]); centres and modes taken from the configuration with
+  the largest n in that box (mode counts of a shell do not depend on N; checked in the script, a mismatch is a
+  deviation). Reported per box per variant.
+- Consequence, stated now: under M1, a and p are identified only by boxes with two or more spacings in the fitted
+  set. Full fit: B1 boxes 512 (h 2, 1) and 256 (h 1, 0.5) and 128 (h 1, 0.5); B1p box 128 only; B2 boxes 512 and 128.
+
+### Fit procedure
+
+- Weighted least squares, chi^2 = sum over (configuration, bin) of ((Rbar - model) / SE)^2. Variable projection:
+  for given (a, p) the model is linear in R0, so R0 is solved in closed form (weighted linear least squares) and
+  chi^2(a, p) is minimised over (a, p) with scipy.optimize.least_squares (method trf, finite-difference Jacobian,
+  bounds a in [-10, 10], p in [0.1, 8], ftol = xtol = 1e-12, max_nfev 2000).
+- Starting values (full-sample fit): every pair from p0 in {0.5, 1, 2, 3, 4, 6} x a0 in {-0.01, +0.01}; the
+  solution with the lowest chi^2 is kept. Converged = least_squares status > 0 and finite chi^2. A solution with
+  p within 1e-3 of a bound is reported as "at bound" (kept).
+- dof = number of points - number of R0 - number of shared parameters.
+
+### Bootstrap
+
+- B = 1000 resamples, numpy default_rng(20261221). Each resample draws, independently in each configuration,
+  n realisations with replacement from that configuration's n; Rbar is recomputed; weights stay at the full-sample
+  1/SE^2. Each fit (full, training, M2a, M2b) is refitted on every resample (the same resample indices for all fits),
+  started at the full-sample solution. SE of any reported quantity = sd (ddof 1) of its bootstrap values. Failed
+  refit = not converged (rule above); failed refits are dropped and their fraction is reported per fit and variant;
+  the fraction at a p bound is reported too.
+
+### Test (fixed before fitting)
+
+- Training fit: M1 on the h = 2 and h = 1 configurations only. Prediction at h = 0.5, per box separately:
+  128 Mpc/h box (256^3/128) and 256 Mpc/h box (512^3/256): pred = band over 0.5 < k <= 1 of
+  R0(box, b) [1 + a (k 0.5)^p], with the h = 0.5 configuration's own bin centres and mode counts, a and p from the
+  training fit, and R0(box, b) the training fit's R0 for that box (from the h = 1 configuration in the same box:
+  128^3/128 for box 128, 256^3/256 for box 256). SE_pred = bootstrap sd of pred (training resamples).
+- Measured: per-realisation band ratio band(P_B, P_A) over 0.5 < k <= 1 at the h = 0.5 configuration (all its
+  bins, the existing estimator), mean ± SE (ddof 1) over realisations.
+- Verdict: "model predicts the fine mesh" iff |pred - meas| <= 2 sqrt(SE_pred^2 + SE_meas^2); else
+  "does not predict" (a FAIL, stated as a fail). Per variant per box.
+- "not possible" (stated, nothing invented) when: (i) there is no h = 0.5 measurement in that box for the variant
+  (B1p box 256, B2 box 256); (ii) the training set has no data in that box; (iii) a and p are not identified by the
+  training set (no box with both h = 2 and h = 1 in it). By (iii), B1p (training: 256^3/512 at h 2 and 128^3/128 at
+  h 1, different boxes) has no M1 prediction: "not possible under M1". B1 boxes 128 and 256 and B2 box 128 are
+  testable.
+- Secondary test (reported beside, labelled secondary, same verdict rule): the same training/prediction with M2a
+  (below), where R0 is shared across boxes, so B1p gets a prediction. The primary verdict is M1's.
+
+### Residuals ("one curve")
+
+- From the M1 full fit (all spacings): residual = (Rbar - model) / SE per (configuration, bin), against k h.
+- Printed: chi^2 / dof and its chi^2 p-value for the full fit; per spacing, chi^2 / (points at that spacing) and
+  its p-value (chi^2 with that many points, no parameter subtraction). Statement rule (descriptive, no mark): if
+  every p-value >= 0.05, the text says "all spacings are consistent with one curve in k h at the 5 % level";
+  otherwise it names the spacings (and the full fit) with p < 0.05. Also printed: mean residual per spacing in
+  k h bins of width 0.25.
+- Figure 5 (`figures/fig5_continuum_resid.pdf/.png`, `make_fig5_continuum_resid.py`, figures/style.py):
+  three stacked panels sharing x (top to bottom B1, B1p, B2), x = k h (linear), y = residual (dimensionless).
+  All points in the variant's colour; spacing by marker style: h = 2 open variant marker, h = 1 filled variant
+  marker, h = 0.5 '+'; marker size 2.5. Grey line at 0, dotted grey at ±2. Values read from `fit_continuum.npz`
+  (written by fit_continuum.py; not committed by me). Caption states n per configuration and that these are the
+  M1 full-fit residuals.
+
+### Box term
+
+- M1 cannot carry a box term (R0 per box absorbs any function of L), so the box test uses M2, with R0 shared
+  across boxes: R(k, h, L) = R0(k) [1 + a (k h)^p] [1 + b / L], L in Mpc/h.
+- R0(k) is piecewise linear in k on nodes k_j = j 2 pi / 128, j = 1..30 (the 128 box's nominal shell k; 30 nodes,
+  k_30 = 1.473); points with centre outside [k_1, k_30] are excluded from M2 (so M2 uses fewer points than M1;
+  counts printed).
+- M2a: b = 0. M2b: b free (bounds [-100, 100] Mpc/h, start 0). Both fitted on all spacings, same procedure and
+  bootstrap. Reported: b ± SE (bootstrap), chi^2/dof of M2a and M2b, and Delta chi^2 = chi^2(M2a) - chi^2(M2b)
+  (1 extra parameter) with its chi^2_1 p-value. Descriptive, no mark. Also reported for M2b: a, p ± SE.
+- M2a is also the secondary test model (above).
+
+### Output and reporting
+
+- Every number printed as estimate ± SE with n (realisations per configuration, B and failed refits per fit).
+  Results go into main.tex in a section "Continuum extrapolation (analysis, not registered on pods)", before the
+  "Not final" section. If anything here proves impossible once data is loaded, a dated "Deviation" entry is
+  appended below; nothing is changed silently.
