@@ -702,7 +702,7 @@ the pools keep starting only while >= 20 GB is free on the shared home (paper 2 
 
 ## Round 8 (2026-12-21, pods 699f4bcdc4-7nn79 and -ddmtq from ~15:28 UTC)
 
-Registered 2026-12-21 15:33 UTC, before any round-8 run. Nothing above is changed. wt26t is paper 2's and is not used.
+Registered 2026-12-21 15:31 UTC, before any round-8 run. Nothing above is changed. wt26t is paper 2's and is not used.
 Pods end ~03:28 UTC Dec 22: last new start 01:58 UTC (10.5 h), everything pushed by 02:58 UTC (11.5 h). Results to
 ~/p3/r8/out (small files to git), STAGE9.md. Stricter readings where ambiguous are marked (J).
 
