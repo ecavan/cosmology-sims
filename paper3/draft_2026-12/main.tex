@@ -2157,6 +2157,50 @@ SE. Log $k$ axis. Values in \protect\path{paper3/draft_2026-12/ez_configs.txt}; 
 \protect\path{paper3/draft_2026-12/FIGURE_NOTES.md}.}\label{fig:enlconf}
 \end{figure}
 
+\paragraph{Growth-history runs: fraction of $E_{\rm nl}$ reproduced (not registered).}
+\begin{sloppypar}The growth-history run (round 3 (c), round 4 item 3; \path{paper3/round3_hist.py}) is an LCDM run on
+the onset twin's background whose linear $D(a)$ is made equal to B1's ($\nu = +0.05$ onset, s8) by a
+scale-independent growth source and a momentum impulse $\times 0.8433$ at onset, from B1 s8's initial $\delta$ (same
+phases); its velocities are LCDM's. Two sets, both 256$^3$ in 512 Mpc/$h$ (not the 256$^3$/256 set above), each with
+A and B1 of the same seeds and phases: R4 (round 4 item 3, seeds 25--32, \path{out/round4/item3}) and R3 (round 3
+(c)-v2 + X2-v2, seeds 1--8, \path{out/round3/hist_v2}, A and B1 from \path{out/production} 1--4 and
+\path{out/round3/x2_s8} 5--8); n 16 each, phases p and m; not pooled. All runs saved $z = 2, 1, 0.5, 0$.
+$E_{{\rm nl},X} = [P_X/P_A]/L_X(z) - 1$, with $[\cdot]$ the mode-weighted band ratio over $0.5 < k \le 1\,h$/Mpc;
+$L_{\rm hist}(z)$ from the history run's own linear $D(a)$ (B1's), equal to $L_{B1}(z)$ to the printed digits
+(1.26338, 1.15471, 1.08827, 1 at $z = 2, 1, 0.5, 0$). $F = \overline{E_{\rm nl,hist}}/\overline{E_{\rm nl,B1}}$
+(ratio of means; SE by the paired delta method); the mean $\pm$ SE of the per-realisation ratio is given beside it.
+Rule written before computing (\path{paper3/draft_2026-12/FIGURE_NOTES.md}, ``Fraction of E\_nl reproduced by the
+growth-history runs''). Per $k$ bin (81 bins, centre $\le 1\,h$/Mpc): \path{paper3/draft_2026-12/ez_hist.txt} and
+Fig.~\ref{fig:histfrac}; $F(k)$ is left out where $|\overline{E_{\rm nl,B1}}| \le 2$ SE (8 of 324 bin--$z$ pairs in
+R4, 5 of 324 in R3, all at $0.11 \le k \le 0.20\,h$/Mpc); both $E_{\rm nl}$ values are listed in every bin.\end{sloppypar}
+
+\begin{longtable}{P{0.6cm}P{0.4cm}P{0.4cm}P{2.6cm}P{2.6cm}P{2.6cm}P{2.6cm}}
+\caption{Not final. Growth-history runs, $0.5 < k \le 1\,h$/Mpc: $E_{\rm nl,B1}$ and $E_{\rm nl,hist}$ (\%), $F =
+\overline{E_{\rm nl,hist}}/\overline{E_{\rm nl,B1}}$, and the mean of the per-realisation ratio; mean $\pm$ SE.
+Computed in this draft; not registered; no mark.}\label{tab:histfrac}\\
+\toprule set & $z$ & n & $E_{\rm nl,B1}$ (\%) & $E_{\rm nl,hist}$ (\%) & $F$ & mean of per-real.\ ratio \\ \midrule\endfirsthead
+\toprule set & $z$ & n & $E_{\rm nl,B1}$ (\%) & $E_{\rm nl,hist}$ (\%) & $F$ & mean of per-real.\ ratio \\ \midrule\endhead
+R4 & 2 & 16 & $+12.780 \pm 0.053$ & $+10.481 \pm 0.039$ & $0.8201 \pm 0.0004$ & $0.8201 \pm 0.0004$ \\
+R4 & 1 & 16 & $+10.633 \pm 0.101$ & $+8.303 \pm 0.049$ & $0.7809 \pm 0.0033$ & $0.7813 \pm 0.0034$ \\
+R4 & 0.5 & 16 & $+8.021 \pm 0.148$ & $+6.290 \pm 0.064$ & $0.7842 \pm 0.0096$ & $0.7865 \pm 0.0097$ \\
+R4 & 0 & 16 & $+2.878 \pm 0.209$ & $+0.725 \pm 0.019$ & $0.2519 \pm 0.0165$ & $0.2687 \pm 0.0169$ \\
+R3 & 2 & 16 & $+12.827 \pm 0.040$ & $+10.533 \pm 0.030$ & $0.8212 \pm 0.0005$ & $0.8212 \pm 0.0005$ \\
+R3 & 1 & 16 & $+10.617 \pm 0.076$ & $+8.288 \pm 0.040$ & $0.7807 \pm 0.0024$ & $0.7809 \pm 0.0024$ \\
+R3 & 0.5 & 16 & $+8.058 \pm 0.150$ & $+6.277 \pm 0.046$ & $0.7790 \pm 0.0100$ & $0.7815 \pm 0.0094$ \\
+R3 & 0 & 16 & $+2.894 \pm 0.163$ & $+0.725 \pm 0.015$ & $0.2505 \pm 0.0131$ & $0.2623 \pm 0.0155$ \\
+\bottomrule
+\end{longtable}
+\src{paper3/draft_2026-12/ez_hist.py; paper3/draft_2026-12/ez_hist.txt; inputs out/round4/item3/, out/round3/hist_v2/, out/production/, out/round3/x2_s8/}
+
+\begin{figure}[htbp]\centering
+\IfFileExists{figures/fig8_hist_fraction.pdf}{\includegraphics[width=0.62\textwidth]{figures/fig8_hist_fraction.pdf}}%
+{\fbox{\parbox{0.6\textwidth}{\centering\small figures/fig8\_hist\_fraction.pdf not present at compile time.}}}
+\caption{Not final. $F(k, z) = \overline{E_{\rm nl,hist}}/\overline{E_{\rm nl,B1}}$ per $k$ bin (centre $\le
+1\,h$/Mpc) for the growth-history runs, (a) R4 (seeds 25--32) and (b) R3 (seeds 1--8), 256$^3$/512 Mpc/$h$, n 16
+each; one curve per $z$ (2, 1, 0.5, 0); gaps where $|\overline{E_{\rm nl,B1}}| \le 2$ SE. Bars $\pm 1$ SE (paired
+delta method). Grey lines at $F = 0$ and 1. Log $k$ axis. Values in \protect\path{paper3/draft_2026-12/ez_hist.txt}.}\label{fig:histfrac}
+\end{figure}
+
 %======================================================================
 \clearpage
 \input{discussion.tex}

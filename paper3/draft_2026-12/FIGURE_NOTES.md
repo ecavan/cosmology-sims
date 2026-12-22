@@ -488,3 +488,67 @@ per configuration, and the k row (bin centres) of `pk_2.0000` of one A file per 
   extra_scale (not bitwise; as ez_checks.py).
 - Check: the 256^3/256 rows equal `ez_k.txt` (B1, z = 2 and 0) in every bin, to the printed digits.
 - Fig 7 as specified (`figures/make_fig7_enl_configs.py`, reads `ez_configs.txt`).
+
+## Fraction of E_nl reproduced by the growth-history runs (written 2026-12-22 ~14:35 UTC, before any ratio of these runs was computed or plotted; not registered)
+
+Author's ruling: "E(z) test, existing runs only, definition fixed in FIGURE_NOTES first: from the growth-history runs
+(round 3 (c) / round 4 item 3), compute the fraction of E_nl reproduced at z = 2, 1, 0.5 and 0, in the band and
+versus k, if those runs saved those redshifts. Mean ± SE and n. No interpretation." Before writing this rule I read
+only file presence, the `result.npz` key lists and `result.json` metadata (n, box, extra_scale, ic_f); no P value
+was loaded and no ratio was formed.
+
+- What the run is (PREDICTIONS.md "Round 3" (c) and its clarification; round 4 item 3; `round3_hist.py`): an LCDM
+  run on the onset twin's background (twin's Omega_m and expansion, no exchange, matter conserved) whose linear D(a)
+  is made equal to B1's (nu = +0.05 onset, s8) by a scale-independent growth source g(a) = G_eff/G (reading C's
+  mechanism), plus a momentum impulse x 0.8433 at onset (a = 0.25), where B1's dD/dln a jumps. Initial delta = B1
+  s8's (extra_scale 1.19419, same phases), initial growth rate ic_f = B1's f_delta(a_init) = 0.9999769. Velocities
+  are LCDM's; only the linear growth history is B1's. Linear check of the construction: max |D_hist/D_B1 - 1| =
+  1.5e-5 (stored per run as `max_rel_D_mismatch`).
+- Sets (both 256^3 in 512 Mpc/h, 200 steps; i.e. not the 256^3/256 configuration of `ez_checks.py` / `ez_k.py`, so
+  A and B1 are those of the same seeds and phases in 256^3/512, not ez_k's):
+
+| set | history runs | A and B1 (s8, nu = +0.05) | seeds x phases (n) | registered status |
+|---|---|---|---|---|
+| R4 (round 4 item 3) | out/round4/item3/hist4_s<seed><p,m> | out/round4/item3 | 25-32 x p, m (n 16) | valid (re-registered check) |
+| R3 (round 3 (c)-v2 + X2-v2) | out/round3/hist_v2/histv2_s<seed><p,m> | out/production (1-4), out/round3/x2_s8 (5-8) | 1-8 x p, m (n 16) | INVALID (round 3's check vs P_B1) |
+
+  R3 and R4 are reported separately, not pooled. Not used: round 3's first `hist_*` runs (amplitude bug, INVALID),
+  X5 `hist512_*` (512^3, n 4), X8 `histB2*` (B2's history, not B1's).
+- Saved redshifts: every history run's `result.npz` has `pk_2.0000`, `pk_1.0000`, `pk_0.5000`, `pk_0.0000` (plus
+  0.0202, 0.0408, 0.4703, 0.5303, not used); A and B1 have the same four. None of z = 2, 1, 0.5, 0 is "not saved".
+- L_X(z) = [(D_X(z)/D_X(0)) / (D_A(z)/D_A(0))]^2, X = B1, hist. L_B1 exactly as `ez_configs.py` (box 512 in f_core).
+  L_hist from the history run's own linear D(a) as built in `round3_hist.background()`: `linear.solve(bg, "B1",
+  zs, start=(1/50, f0))`, f0 = `linear.solve(bg, "B1", [49]).f_delta[0]` (= ic_f), divided by the same D_A as L_B1.
+  So L_hist(z) = L_B1(z) up to the start-value difference f0 vs f_core (printed by the script, with both L's);
+  L_hist(0) = 1. The history run is not normalised to L = 1 at z > 0 (it carries B1's growth history), so it is
+  divided by its own L_hist.
+- Definitions, per realisation i (same seed and phase for hist, B1 and A):
+  E_nl,B1,i(z) = [P_B1/P_A]_i / L_B1(z) - 1 and E_nl,hist,i(z) = [P_hist/P_A]_i / L_hist(z) - 1, where [.] is
+  `score_production.band` (mode-weighted mean of the per-bin ratio over 0.5 < k <= 1 h/Mpc) for the band, or the
+  per-bin ratio for the per-k values.
+  F(z) = mean_i(E_nl,hist,i) / mean_i(E_nl,B1,i) (ratio of means). SE by the paired delta method: u_i =
+  (E_nl,hist,i - F E_nl,B1,i) / mean(E_nl,B1), SE(F) = sd(u, ddof 1) / sqrt(n). E_nl means with SE = sd/sqrt(n) (ddof
+  1). Beside the band F, the mean ± SE of the per-realisation ratio E_nl,hist,i / E_nl,B1,i is printed (at z = 0,
+  L = 1, it is the registered q of round 4 item 3 / round 3 (c), a check of the script).
+- Per k: every bin with centre k <= 1 h/Mpc (the spectrum's own bins; 256^3/512: 81 bins, k = 0.0157-0.9941); the
+  script asserts identical k rows and mode counts across hist, A, B1, realisations and z. Both E_nl values (mean ± SE)
+  are reported in every bin; F(k) is reported only where |mean E_nl,B1(k)| > 2 SE(E_nl,B1(k)), otherwise "masked".
+- Output: `ez_hist.py` -> `ez_hist.txt` (L's, band rows, per-k rows: set, z, k, modes, E_nl,B1 mean SE, E_nl,hist
+  mean SE, F, SE(F) or masked, n). Table in main.tex "Not final" section: band F(z) mean ± SE, n, with the two E_nl
+  values, z = 2, 1, 0.5, 0, both sets.
+- Figure `figures/fig8_hist_fraction.pdf` / `.png`, style from `figures/style.py`: two stacked panels sharing x,
+  (a) R4, (b) R3; one curve per z (F(k) on unmasked bins), line and marker style as fig 6 (z = 0 solid, filled;
+  0.5 dashed, open; 1 dash-dot, filled; 2 dotted, open), one Okabe-Ito colour per z (z = 0 `#000000`, 0.5 `#0072B2`,
+  1 `#009E73`, 2 `#D55E00`). Error bars ±1 SE. x: log k (h/Mpc), 0.014 to 1.1; y: linear F. Grey lines at F = 0 and 1.
+  No offsets, no fit. Caption describes what is plotted only. The figure script reads `ez_hist.txt`.
+
+### After computing (2026-12-22 ~14:45 UTC): no deviation from the rule above
+
+- `ez_hist.py` ran on the committed spectra (seed and phase of hist, A, B1 asserted equal per realisation; n = 256 and
+  box 512 asserted for A and B1; k row and mode counts identical across hist, A, B1, realisations and z: asserted).
+  f0 (hist start) = 0.9999768809485723 vs f_core = 0.9999768809506907; L_hist = L_B1 = 1.263383, 1.154711,
+  1.088266, 1 at z = 2, 1, 0.5, 0 (six digits).
+- Check: at z = 0 (L = 1) the mean of the per-realisation ratio is 0.2687 ± 0.0169 (R4) and 0.2623 ± 0.0155 (R3),
+  the registered q of round 4 item 3 (0.269 ± 0.017) and of round 3 X2-v2 n 16 (0.262 ± 0.016).
+- Masked per-k values (|mean E_nl,B1| <= 2 SE): 8 bin-z pairs in R4, 5 in R3, all at 0.11 <= k <= 0.20 h/Mpc.
+- Fig 8 as specified, except the panel labels are "(a) R4" and "(b) R3" (set and seeds given in the caption).
