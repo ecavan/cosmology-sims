@@ -45,3 +45,28 @@ def test_round4_knobs_default_and_set(monkeypatch):
     monkeypatch.delenv("P3_AMP")
     monkeypatch.delenv("P3_BOX")
     importlib.reload(pr)
+
+
+def test_round9_sumw_readout_leaves_power_bitwise():
+    """Round 9: reading the weights for sum w, sum w^2 (P3_SUMW) leaves the power spectrum bitwise unchanged:
+    two identical small B1 runs, one reading pm.weights() before each spectrum, give equal P(k) at every output."""
+    import numpy as np
+    import cosmology_sims as cs
+    import linear as L
+    import production as pr
+    import sim
+    bg = pr._onset_bg(L, 0.05)
+    tw = L.twin(bg)
+    out = []
+    for read in (False, True):
+        o = sim.run(bg, "B1", tw, n=16, box=64.0, steps=20, seed=3, z_out=(), threads=1, exchange_kw=dict(split=4))
+        g, pm = o["gravity"], o["gravity"].pm
+        ps = []
+        for z in (2.0, 1.0, 0.0):
+            g.run_to(z)
+            if read:
+                w = np.asarray(pm.weights(), np.float64)
+                assert w.size > 16 ** 3 and np.isfinite(np.sum(w * w))
+            ps.append(cs.power_spectrum(pm.deposit(16, 2), 64.0, order=2, threads=1)[1])
+        out.append(ps)
+    assert all(np.array_equal(a, b) for a, b in zip(*out))

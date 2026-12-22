@@ -45,7 +45,8 @@ N, BOX, STEPS = int(os.environ.get("P3_N", 256)), float(os.environ.get("P3_BOX",
 AMP = float(os.environ.get("P3_AMP", 1.0))   # round 4 item 1: initial amplitude x AMP (sigma8 of the base, twin and model)
 SPLIT = int(os.environ.get("P3_SPLIT", 4))                          # created particles per unit weight (round 2: P3_SPLIT)
 SNAP = Path(os.environ.get("P3_SNAP", OUT.parent / "snapshots"))    # particle snapshots: never in git
-VEL_SNAP = os.environ.get("P3_VEL_SNAP") == "1"                      # round 2: positions, momenta, weights at z = 0.5 (all jobs)
+VEL_SNAP = os.environ.get("P3_VEL_SNAP") == "1"
+SUMW = os.environ.get("P3_SUMW") == "1"     # round 9 (shot noise): also store sum w and sum w^2 at z = 2, 1, 0.5, 0                      # round 2: positions, momenta, weights at z = 0.5 (all jobs)
 H1 = dict(nu=-0.004, om=0.3175, h=0.6711, omega_b=0.049, ns=0.9624, sigma8=0.8344, box=1024.0)
 # outputs: z = 2, 1, 0.5, 0 and neighbours at d ln a = 0.02 around 0.5 (central) and below 0 (one-sided)
 A05 = 1 / 1.5
@@ -157,6 +158,9 @@ def run_job(job, threads):
         tag = f"{z:.4f}"
         k, P, modes = cs.power_spectrum(pm.deposit(n, 2), box, order=2, threads=g.threads)
         res[f"pk_{tag}"] = np.array([k, P, modes])
+        if SUMW and tag in ("2.0000", "1.0000", "0.5000", "0.0000"):   # output only: reads the weights, changes nothing
+            w = np.asarray(pm.weights(), np.float64)
+            res[f"sumw_{tag}"] = np.array([w.sum(), np.sum(w * w), float(w.size)])
         st = pm.exchange_stats()
         if st is not None:
             meta["stats"][tag] = dict(st)
