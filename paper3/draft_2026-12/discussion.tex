@@ -1,0 +1,89 @@
+% Paper 3 discussion and conclusions. Coordinator draft, 2026-12-22. Numbers to be traced as in intro.tex.
+\section{Discussion}\label{sec:discussion}
+
+\subsection{What the simulations show}
+
+The rule for where new matter appears changes the non-linear power spectrum at fixed background and fixed linear
+amplitude. For $\nu = +0.05$ the change is $4\,\%$ without a drag and $13\,\%$ with one, in the band
+$0.5 < k \le 1\,h\,{\rm Mpc}^{-1}$ at $z = 0$. A coupling of this size is larger than fits to background data
+prefer for the minimal model, but it is the size at which a sign-changing variant reproduces the DESI signal
+\cite{SolaGomezValentDESI,Cavan2026}. The excess scales nearly in proportion to $\nu$: at $\nu = +0.01$ it is
+$0.94 \pm 0.05\,\%$ and $2.64 \pm 0.06\,\%$.  % STAGE8
+For negative $\nu$, where matter is removed, the two homogeneous rules are the same by construction and the
+excess is negative: $-5.80 \pm 0.15\,\%$ at $\nu = -0.05$.  % STAGE8
+
+A survey analysis that aims at per-cent accuracy on these scales cannot therefore treat ``the running vacuum'' as
+one model. A simulation that rescales every particle mass implements the local rule. Whether that is the right
+rule for a given theory is a question about the theory's perturbations, not about its background.
+
+\subsection{Why the homogeneous rule has more small-scale power}
+
+We can account for part of the effect. Uniform creation dilutes the density contrast, so to reach the same
+$\sigma_8$ today the homogeneous model must start with a larger amplitude. Structure therefore forms earlier, and
+earlier formation leaves more power on small scales today. We tested this with $\Lambda$CDM runs given the
+homogeneous model's linear growth history. They reproduce a fraction $0.27 \pm 0.02$ of the excess ($n = 16$).
+% STAGE3-5 growth-history test: q = 0.269 +- 0.017
+The remaining three quarters are not explained by the growth history. We do not have a model for them. One
+candidate is that uniform creation adds mass to voids and to the outskirts of haloes at the expense of their
+centres, which changes halo profiles and abundances in a way that linear growth cannot capture. We have not tested
+this.
+
+Two of our own predictions failed and are worth stating. We predicted before the first runs that the rule at rest
+would have \emph{less} small-scale power than the rule without drag. It has more. We also predicted the size of the
+redshift-space signal and found about half of it.  % STAGE2 frozen predictions; RSD +2.66 +- 0.06 vs 4-6 predicted
+Both are listed in Section~\ref{sec:failed}. They show that intuition from linear theory is a poor guide here, which
+is the reason to simulate.
+
+\subsection{Numerical checks and their limits}
+
+\paragraph{Particle scheme.} The homogeneous rule was run with two schemes: new particles at low-discrepancy
+points, and growth of the weights of existing particles as in \cite{KaeonikhomThesis}. They differ by $2.1\,\%$ at
+a mesh spacing of $2\,h^{-1}{\rm Mpc}$ and by $0.3\,\%$ at $1$ and $0.5\,h^{-1}{\rm Mpc}$.  % STAGE6
+The difference is numerical and small at the production spacing.
+
+\paragraph{Box size.} At a spacing of $1\,h^{-1}{\rm Mpc}$ the result is the same in boxes of $128$, $256$ and
+$512\,h^{-1}{\rm Mpc}$ to within the errors; between the two smaller boxes the difference is $0.01 \pm 0.30\,\%$.
+% STAGE7 (round 6)
+
+\paragraph{Mesh spacing.} This is the weakest check. In the $128\,h^{-1}{\rm Mpc}$ box, halving the spacing from
+$1$ to $0.5\,h^{-1}{\rm Mpc}$ changes the homogeneous result by $-0.05 \pm 0.46\,\%$. In the
+$256\,h^{-1}{\rm Mpc}$ box a registered paired test was inconclusive ($+2.1 \pm 1.2\,\%$, $n = 4$) and failed its
+pass mark; all available runs together give $-0.25 \pm 0.46\,\%$, a value that was not registered.  % STAGE7, STAGE11
+For the rule at rest the corresponding change is $+0.57 \pm 0.62\,\%$, which is not shown to be converged.
+We therefore assign a resolution uncertainty of about $1\,\%$ of the power ratio to the quoted excesses.
+An attempt to remove the dependence by a single extrapolation in $k \times$ spacing failed one of its two hold-out
+tests and is not used (Appendix~\ref{sec:continuum}).
+
+\paragraph{Range of the coupling.} At $|\nu| = 0.07$ the homogeneous scheme failed the large-scale consistency gate
+that every production run must pass, so no results are quoted there. The results hold for $|\nu| \le 0.05$. Within
+that range a fit shows a small negative curvature for the rule without drag. The fit was made after seeing the
+data and is not a registered result.  % STAGE11; STAGE9 item 2
+
+\subsection{What this paper does not show}
+
+\begin{itemize}
+\item The code is particle-mesh with a spacing of $1\,h^{-1}{\rm Mpc}$. We quote nothing above
+  $k = 1\,h\,{\rm Mpc}^{-1}$ and nothing that depends on halo interiors.
+\item There are no baryons and no neutrinos.
+\item The results are at $z = 0$. The redshift dependence of the excess was measured but is not yet understood,
+  and is not reported as a result.
+\item The coupling switches on at $z = 3$ with a constant $\nu$ afterwards. Other histories were not run in
+  production.
+\item No comparison with survey data is made. The purpose is to measure how much the choice of rule matters, not
+  to constrain $\nu$.
+\item We make no statement about which rule published simulations of related models implement. That requires
+  reading each scheme's particle equations and, ideally, asking the authors.
+\end{itemize}
+
+\section{Conclusions}\label{sec:conclusions}
+
+A vacuum that exchanges energy with matter is not specified by its background. We ran three rules for where the
+exchanged matter appears, at the same expansion history and the same linear $\sigma_8$. For $\nu = +0.05$ the
+homogeneous rules have $4\,\%$ and $13\,\%$ more power than the local rule at $0.5 < k \le 1\,h\,{\rm Mpc}^{-1}$
+today, with a resolution uncertainty of about $1\,\%$. The effect is nearly linear in the coupling and reverses
+with its sign. Two particle schemes for the homogeneous rule agree. A quarter of the effect follows from the
+growth history; the rest is open.
+
+The practical point is for anyone who simulates or emulates these models: the perturbation rule must be stated,
+and the local rule, which is the easiest to code, is not interchangeable with the homogeneous one. The code and
+the pre-registered test records are public.

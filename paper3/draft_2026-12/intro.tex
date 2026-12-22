@@ -1,0 +1,66 @@
+% Paper 3 introduction. Coordinator draft, 2026-12-22. Every number here must be traced to the STAGE file named in
+% the comment beside it before submission. Citation keys are listed in REFS_TODO.md with arXiv numbers to verify.
+\section{Introduction}\label{sec:intro}
+
+Models in which the vacuum exchanges energy with matter are among the simplest alternatives to a cosmological
+constant. The background is fixed by one function, the rate $Q$ at which energy passes from vacuum to matter. In the
+running vacuum model $Q = 3\nu H \rho_m$, with $\nu$ a small constant, and the matter density in a comoving volume
+grows as $a^{3\nu}$ \cite{SolaReview,SolaGomezValentDESI}. Interest in such models has grown since DESI reported a
+preference for evolving dark energy \cite{DESIDR2}.
+
+The background does not fix the model. One must also say \emph{where} the new matter appears and \emph{with what
+velocity}. In linear theory these choices are well known \cite{WangWandsZhaoXu2014,BorgesWands2020,Martinelli2019}.
+They matter more on non-linear scales, where an N-body code must turn each choice into a rule for particles. We
+consider three rules, all with the same background.
+\begin{itemize}
+\item \textbf{Local transfer (A).} New matter appears in proportion to the matter already there. Every particle's
+  mass grows by the same factor. This is the standard method for interacting dark energy and decaying dark matter
+  \cite{Baldi2010,MEGADGET,Silva2024,Zhai2026}.
+\item \textbf{Homogeneous transfer (B1).} New matter appears uniformly in space and moves with the local flow. This
+  is the interacting vacuum with geodesic dark matter \cite{WangWandsZhaoXu2014,BorgesWands2020}. Its Newtonian
+  equations were written down for N-body use by Kaeonikhom \cite{KaeonikhomThesis}, who left the simulations to
+  future work.
+\item \textbf{Homogeneous transfer at rest (B2).} New matter appears uniformly and at rest in the comoving frame,
+  which adds a drag on the matter. A term of this form is the leading non-linear effect in coupled quintessence
+  \cite{Baldi2011}.
+\end{itemize}
+The linear equations differ by two switches. With $' = d/d\ln a$, $\theta = \nabla\!\cdot\!v/(aH)$ and
+$\psi = d\ln m/d\ln a = 3\nu$,
+\begin{align}
+  \delta' &= -\theta - s_B\,\psi\,\delta, \\
+  \theta' &= -\Big(2 + \frac{d\ln E}{d\ln a} + s_D\,\psi\Big)\theta - \tfrac32\,\Omega_m(a)\,\delta ,
+\end{align}
+with $(s_B, s_D) = (0,0)$ for A, $(1,0)$ for B1 and $(1,1)$ for B2. In words: uniform creation dilutes the density
+contrast ($s_B$), and creation at rest slows the flow ($s_D$).
+
+We have found no N-body simulation of the homogeneous case, and no comparison of homogeneous against local transfer
+at one background. For the running vacuum itself we have found only spherical-collapse and Press--Schechter
+calculations \cite{BasilakosPlionisSola2010,Grande2011}. A model with a running gravitational constant, which we do
+not study in detail here, has been simulated \cite{BibianoCroton2016,BibianoCroton2017}. Our search was not
+exhaustive, and we state the claim accordingly: to our knowledge these are the first simulations of a homogeneous
+interacting vacuum, and the first comparison of the three rules at a fixed background.
+
+The question of this paper is narrow. \emph{Given the same expansion history and the same linear amplitude today,
+how much does the non-linear matter power spectrum depend on the rule?} If the answer were ``not at all'', a
+simulation of any one rule would serve for all. It is not.
+
+Our main results are as follows. All refer to $z = 0$, to the band $0.5 < k \le 1\,h\,{\rm Mpc}^{-1}$, and to
+models normalised to the same linear $\sigma_8$ today.
+\begin{enumerate}
+\item For $\nu = +0.05$ the homogeneous rule has $4.0 \pm 0.2\,\%$ more power than the local rule, and the
+  homogeneous rule at rest has $13.0 \pm 0.3\,\%$ more ($n = 96$).  % STAGE8: 4.012 +- 0.201, 13.011 +- 0.272
+\item The excess is close to linear in $\nu$ for $|\nu| \le 0.05$ and changes sign with $\nu$.
+  % STAGE8, STAGE9
+\item Two different particle schemes for the homogeneous rule agree to $0.3\,\%$ once the mesh spacing is
+  $1\,h^{-1}{\rm Mpc}$ or finer.  % REPORT_B1PRIME / STAGE6: +0.274 +- 0.003 (1), +0.252 +- 0.001 (0.5)
+\item About a quarter of the excess of the homogeneous rule comes from its different growth history. The rest is
+  not explained by linear growth.  % STAGE3-5: q = 0.269 +- 0.017, n 16
+\item On large scales the three rules differ by about $1\,\%$ at fixed $\sigma_8$. This offset is second order in
+  the coupling and is predicted by the model's own linear theory.  % STAGE6 item 2, STAGE5 round 5
+\end{enumerate}
+
+Every test in this paper was written down, with its pass mark, before the runs it concerns. Tests that failed are
+reported as failures (Section~\ref{sec:failed}). The simulations use the particle-mesh code of the open-source
+package \texttt{cosmology-sims}; the release used is cited in the data statement.
+Section~\ref{sec:readings} defines the rules and their particle schemes. Section~\ref{sec:results} gives the results.
+Section~\ref{sec:discussion} discusses what they do and do not show.
