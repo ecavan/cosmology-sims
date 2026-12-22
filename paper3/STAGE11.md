@@ -102,3 +102,8 @@ No mark: pooled R(h = 0.5, 256 box), seeds 1-9 and 41-42: 1.0375 ± 0.0043 (n 22
 3. Item A's gate and B1 = B2 jobs (14) all ran on 2slwk; their pool log shows rc 0 for each.
    Correction (2026-12-22 09:50 UTC): 13 of the 14 ran on 2slwk and 1 on 9f8bq; both pool logs show rc 0 for each
    (13 + 1).
+
+## Ruling (Eli, 2026-12-22)
+- Paper 3 stops at Round 9.
+- The P1 gate failure at |nu| = 0.07 stands, and the gate is not changed.
+- Item B stands as "fails (inconclusive, n 4)". No more 512^3 runs.
