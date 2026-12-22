@@ -1,0 +1,2 @@
+compared 8 P(k) arrays (pk_0.0000, pk_0.0202, pk_0.0408, pk_0.4703, pk_0.5000, pk_0.5303, pk_1.0000, pk_2.0000)
+GATE PASS

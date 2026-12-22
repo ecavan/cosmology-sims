@@ -1,0 +1,20 @@
++ PY=/home/elijahcavan/venv-p3r3/bin/python
++ C=/home/elijahcavan/p3/r4/cs/paper3
++ df -BG /home/elijahcavan
++ tail -1
+10.116.164.82@tcp:/334nfbev/elijahcavan    11459G 11070G      390G  97% /home/elijahcavan
++ cd /home/elijahcavan/p3/r4/cs/paper3
++ env P3_N=256 P3_BOX=256 P3_SPLIT=4 P3_OUT=/home/elijahcavan/p3/r10/out/gate P3_SNAP=/home/elijahcavan/p3/r10/snap_gate OMP_NUM_THREADS=1 /home/elijahcavan/venv-p3r3/bin/python production.py job B2_nu+0.05_s8_s101p --threads 4
++ echo 'gate job rc 0'
+gate job rc 0
++ /home/elijahcavan/venv-p3r3/bin/python -
++ cat /home/elijahcavan/p3/r10/logs/gate.txt
+compared 8 P(k) arrays (pk_0.0000, pk_0.0202, pk_0.0408, pk_0.4703, pk_0.5000, pk_0.5303, pk_1.0000, pk_2.0000)
+GATE PASS
++ grep -q 'GATE PASS' /home/elijahcavan/p3/r10/logs/gate.txt
++ /home/elijahcavan/venv-p3r3/bin/python /home/elijahcavan/p3/r4/cs/paper3/round2_pool.py /home/elijahcavan/p3/r10/logs/r10_hist.jsonl /home/elijahcavan/p3/r10/logs/pool_hist.log --mem-frac 0.88 --cores 80 --min-free-gb 20 --claims /home/elijahcavan/p3/r10/claims --last-start 2026-12-23T02:40:00+00:00
++ df -BG /home/elijahcavan
++ tail -1
+10.116.164.82@tcp:/334nfbev/elijahcavan    11459G 11088G      371G  97% /home/elijahcavan
++ echo DRIVER_DONE
+DRIVER_DONE

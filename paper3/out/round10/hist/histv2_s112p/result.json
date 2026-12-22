@@ -1,0 +1,1 @@
+{"job": "histv2_s112p", "reading": "B1", "n": 256, "seed": 112, "flipped": false, "extra_scale": 1.1941921865764258, "ic_f": 0.9999768809485721, "momentum_jump": 0.8433419366500972, "max_rel_D_mismatch": 1.5130161392651331e-05, "git": "3a5662372c54", "threads": 4, "start": "2026-12-22T15:53:42+00:00", "wall_s": 549.6, "peak_rss_gb": 1.938, "status": "done"}
