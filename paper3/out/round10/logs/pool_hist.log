@@ -1,0 +1,386 @@
+2026-12-22T15:35:05+00:00 pool start: 192 jobs, cores 80, memory budget 163 GB, last start 2026-12-23T02:40:00+00:00
+2026-12-22T15:35:06+00:00 start histv2_s101p threads 4 mem_est 7.5 GB
+2026-12-22T15:35:06+00:00 start histB2v2_s101p threads 4 mem_est 7.5 GB
+2026-12-22T15:35:06+00:00 start histv2_s101m threads 4 mem_est 7.5 GB
+2026-12-22T15:35:06+00:00 start histB2v2_s101m threads 4 mem_est 7.5 GB
+2026-12-22T15:35:06+00:00 start histv2_s102p threads 4 mem_est 7.5 GB
+2026-12-22T15:35:06+00:00 start histB2v2_s102p threads 4 mem_est 7.5 GB
+2026-12-22T15:35:06+00:00 start histv2_s102m threads 4 mem_est 7.5 GB
+2026-12-22T15:35:06+00:00 start histB2v2_s102m threads 4 mem_est 7.5 GB
+2026-12-22T15:35:06+00:00 start histv2_s103p threads 4 mem_est 7.5 GB
+2026-12-22T15:35:06+00:00 start histB2v2_s103p threads 4 mem_est 7.5 GB
+2026-12-22T15:35:06+00:00 start histv2_s103m threads 4 mem_est 7.5 GB
+2026-12-22T15:35:06+00:00 start histB2v2_s103m threads 4 mem_est 7.5 GB
+2026-12-22T15:35:06+00:00 start histv2_s104p threads 4 mem_est 7.5 GB
+2026-12-22T15:35:06+00:00 start histB2v2_s104p threads 4 mem_est 7.5 GB
+2026-12-22T15:35:06+00:00 start histv2_s104m threads 4 mem_est 7.5 GB
+2026-12-22T15:35:06+00:00 start histB2v2_s104m threads 4 mem_est 7.5 GB
+2026-12-22T15:35:06+00:00 start histv2_s105p threads 4 mem_est 7.5 GB
+2026-12-22T15:35:06+00:00 start histB2v2_s105p threads 4 mem_est 7.5 GB
+2026-12-22T15:35:06+00:00 start histv2_s105m threads 4 mem_est 7.5 GB
+2026-12-22T15:35:06+00:00 start histB2v2_s105m threads 4 mem_est 7.5 GB
+2026-12-22T15:44:25+00:00 end histv2_s101p rc=0 wall 559 s
+2026-12-22T15:44:25+00:00 end histB2v2_s101p rc=0 wall 559 s
+2026-12-22T15:44:25+00:00 end histv2_s101m rc=0 wall 559 s
+2026-12-22T15:44:25+00:00 end histB2v2_s101m rc=0 wall 559 s
+2026-12-22T15:44:25+00:00 end histv2_s102p rc=0 wall 559 s
+2026-12-22T15:44:25+00:00 end histB2v2_s102p rc=0 wall 559 s
+2026-12-22T15:44:25+00:00 end histv2_s102m rc=0 wall 559 s
+2026-12-22T15:44:25+00:00 end histB2v2_s102m rc=0 wall 559 s
+2026-12-22T15:44:25+00:00 end histv2_s103p rc=0 wall 559 s
+2026-12-22T15:44:25+00:00 end histB2v2_s103p rc=0 wall 559 s
+2026-12-22T15:44:25+00:00 end histv2_s103m rc=0 wall 559 s
+2026-12-22T15:44:25+00:00 end histB2v2_s103m rc=0 wall 559 s
+2026-12-22T15:44:25+00:00 end histv2_s104p rc=0 wall 559 s
+2026-12-22T15:44:25+00:00 end histB2v2_s104p rc=0 wall 559 s
+2026-12-22T15:44:25+00:00 end histv2_s104m rc=0 wall 559 s
+2026-12-22T15:44:25+00:00 end histB2v2_s104m rc=0 wall 559 s
+2026-12-22T15:44:25+00:00 end histv2_s105p rc=0 wall 559 s
+2026-12-22T15:44:25+00:00 end histB2v2_s105p rc=0 wall 559 s
+2026-12-22T15:44:25+00:00 end histv2_s105m rc=0 wall 559 s
+2026-12-22T15:44:25+00:00 end histB2v2_s105m rc=0 wall 559 s
+2026-12-22T15:44:25+00:00 start histv2_s106p threads 4 mem_est 7.5 GB
+2026-12-22T15:44:25+00:00 start histB2v2_s106p threads 4 mem_est 7.5 GB
+2026-12-22T15:44:25+00:00 start histv2_s106m threads 4 mem_est 7.5 GB
+2026-12-22T15:44:25+00:00 start histB2v2_s106m threads 4 mem_est 7.5 GB
+2026-12-22T15:44:25+00:00 start histv2_s107p threads 4 mem_est 7.5 GB
+2026-12-22T15:44:25+00:00 start histB2v2_s107p threads 4 mem_est 7.5 GB
+2026-12-22T15:44:25+00:00 start histv2_s107m threads 4 mem_est 7.5 GB
+2026-12-22T15:44:25+00:00 start histB2v2_s107m threads 4 mem_est 7.5 GB
+2026-12-22T15:44:25+00:00 start histv2_s108p threads 4 mem_est 7.5 GB
+2026-12-22T15:44:25+00:00 start histB2v2_s108p threads 4 mem_est 7.5 GB
+2026-12-22T15:44:25+00:00 start histv2_s108m threads 4 mem_est 7.5 GB
+2026-12-22T15:44:25+00:00 start histB2v2_s108m threads 4 mem_est 7.5 GB
+2026-12-22T15:44:25+00:00 start histv2_s109p threads 4 mem_est 7.5 GB
+2026-12-22T15:44:25+00:00 start histB2v2_s109p threads 4 mem_est 7.5 GB
+2026-12-22T15:44:25+00:00 start histv2_s109m threads 4 mem_est 7.5 GB
+2026-12-22T15:44:25+00:00 start histB2v2_s109m threads 4 mem_est 7.5 GB
+2026-12-22T15:44:25+00:00 start histv2_s110p threads 4 mem_est 7.5 GB
+2026-12-22T15:44:25+00:00 start histB2v2_s110p threads 4 mem_est 7.5 GB
+2026-12-22T15:44:25+00:00 start histv2_s110m threads 4 mem_est 7.5 GB
+2026-12-22T15:44:25+00:00 start histB2v2_s110m threads 4 mem_est 7.5 GB
+2026-12-22T15:53:41+00:00 end histv2_s106p rc=0 wall 557 s
+2026-12-22T15:53:41+00:00 end histB2v2_s106p rc=0 wall 557 s
+2026-12-22T15:53:41+00:00 end histv2_s106m rc=0 wall 557 s
+2026-12-22T15:53:41+00:00 end histB2v2_s106m rc=0 wall 557 s
+2026-12-22T15:53:41+00:00 end histv2_s107p rc=0 wall 557 s
+2026-12-22T15:53:41+00:00 end histB2v2_s107p rc=0 wall 557 s
+2026-12-22T15:53:41+00:00 end histv2_s107m rc=0 wall 557 s
+2026-12-22T15:53:41+00:00 end histB2v2_s107m rc=0 wall 557 s
+2026-12-22T15:53:41+00:00 end histv2_s108p rc=0 wall 556 s
+2026-12-22T15:53:41+00:00 end histB2v2_s108p rc=0 wall 556 s
+2026-12-22T15:53:41+00:00 end histv2_s108m rc=0 wall 556 s
+2026-12-22T15:53:41+00:00 end histB2v2_s108m rc=0 wall 556 s
+2026-12-22T15:53:41+00:00 end histv2_s109p rc=0 wall 556 s
+2026-12-22T15:53:41+00:00 end histB2v2_s109p rc=0 wall 556 s
+2026-12-22T15:53:41+00:00 end histv2_s109m rc=0 wall 556 s
+2026-12-22T15:53:42+00:00 end histB2v2_s109m rc=0 wall 556 s
+2026-12-22T15:53:42+00:00 end histv2_s110p rc=0 wall 556 s
+2026-12-22T15:53:42+00:00 end histB2v2_s110p rc=0 wall 556 s
+2026-12-22T15:53:42+00:00 end histv2_s110m rc=0 wall 556 s
+2026-12-22T15:53:42+00:00 end histB2v2_s110m rc=0 wall 556 s
+2026-12-22T15:53:42+00:00 start histv2_s111p threads 4 mem_est 7.5 GB
+2026-12-22T15:53:42+00:00 start histB2v2_s111p threads 4 mem_est 7.5 GB
+2026-12-22T15:53:42+00:00 start histv2_s111m threads 4 mem_est 7.5 GB
+2026-12-22T15:53:42+00:00 start histB2v2_s111m threads 4 mem_est 7.5 GB
+2026-12-22T15:53:42+00:00 start histv2_s112p threads 4 mem_est 7.5 GB
+2026-12-22T15:53:42+00:00 start histB2v2_s112p threads 4 mem_est 7.5 GB
+2026-12-22T15:53:42+00:00 start histv2_s112m threads 4 mem_est 7.5 GB
+2026-12-22T15:53:42+00:00 start histB2v2_s112m threads 4 mem_est 7.5 GB
+2026-12-22T15:53:42+00:00 start histv2_s113p threads 4 mem_est 7.5 GB
+2026-12-22T15:53:42+00:00 start histB2v2_s113p threads 4 mem_est 7.5 GB
+2026-12-22T15:53:42+00:00 start histv2_s113m threads 4 mem_est 7.5 GB
+2026-12-22T15:53:42+00:00 start histB2v2_s113m threads 4 mem_est 7.5 GB
+2026-12-22T15:53:42+00:00 start histv2_s114p threads 4 mem_est 7.5 GB
+2026-12-22T15:53:42+00:00 start histB2v2_s114p threads 4 mem_est 7.5 GB
+2026-12-22T15:53:42+00:00 start histv2_s114m threads 4 mem_est 7.5 GB
+2026-12-22T15:53:42+00:00 start histB2v2_s114m threads 4 mem_est 7.5 GB
+2026-12-22T15:53:42+00:00 start histv2_s115p threads 4 mem_est 7.5 GB
+2026-12-22T15:53:42+00:00 start histB2v2_s115p threads 4 mem_est 7.5 GB
+2026-12-22T15:53:42+00:00 start histv2_s115m threads 4 mem_est 7.5 GB
+2026-12-22T15:53:42+00:00 start histB2v2_s115m threads 4 mem_est 7.5 GB
+2026-12-22T16:02:58+00:00 end histv2_s111p rc=0 wall 557 s
+2026-12-22T16:02:58+00:00 end histB2v2_s111p rc=0 wall 557 s
+2026-12-22T16:02:58+00:00 end histv2_s111m rc=0 wall 557 s
+2026-12-22T16:02:58+00:00 end histB2v2_s111m rc=0 wall 557 s
+2026-12-22T16:02:58+00:00 end histv2_s112p rc=0 wall 557 s
+2026-12-22T16:02:58+00:00 end histB2v2_s112p rc=0 wall 557 s
+2026-12-22T16:02:58+00:00 end histv2_s112m rc=0 wall 557 s
+2026-12-22T16:02:58+00:00 end histB2v2_s112m rc=0 wall 557 s
+2026-12-22T16:02:58+00:00 end histv2_s113p rc=0 wall 557 s
+2026-12-22T16:02:58+00:00 end histB2v2_s113p rc=0 wall 557 s
+2026-12-22T16:02:58+00:00 end histv2_s113m rc=0 wall 557 s
+2026-12-22T16:02:59+00:00 end histB2v2_s113m rc=0 wall 557 s
+2026-12-22T16:02:59+00:00 end histv2_s114p rc=0 wall 557 s
+2026-12-22T16:02:59+00:00 end histB2v2_s114p rc=0 wall 557 s
+2026-12-22T16:02:59+00:00 end histv2_s114m rc=0 wall 557 s
+2026-12-22T16:02:59+00:00 end histB2v2_s114m rc=0 wall 557 s
+2026-12-22T16:02:59+00:00 end histv2_s115p rc=0 wall 557 s
+2026-12-22T16:02:59+00:00 end histB2v2_s115p rc=0 wall 557 s
+2026-12-22T16:02:59+00:00 end histv2_s115m rc=0 wall 557 s
+2026-12-22T16:02:59+00:00 end histB2v2_s115m rc=0 wall 557 s
+2026-12-22T16:02:59+00:00 start histv2_s116p threads 4 mem_est 7.5 GB
+2026-12-22T16:02:59+00:00 start histB2v2_s116p threads 4 mem_est 7.5 GB
+2026-12-22T16:02:59+00:00 start histv2_s116m threads 4 mem_est 7.5 GB
+2026-12-22T16:02:59+00:00 start histB2v2_s116m threads 4 mem_est 7.5 GB
+2026-12-22T16:02:59+00:00 start histv2_s117p threads 4 mem_est 7.5 GB
+2026-12-22T16:02:59+00:00 start histB2v2_s117p threads 4 mem_est 7.5 GB
+2026-12-22T16:02:59+00:00 start histv2_s117m threads 4 mem_est 7.5 GB
+2026-12-22T16:02:59+00:00 start histB2v2_s117m threads 4 mem_est 7.5 GB
+2026-12-22T16:02:59+00:00 start histv2_s118p threads 4 mem_est 7.5 GB
+2026-12-22T16:02:59+00:00 start histB2v2_s118p threads 4 mem_est 7.5 GB
+2026-12-22T16:02:59+00:00 start histv2_s118m threads 4 mem_est 7.5 GB
+2026-12-22T16:02:59+00:00 start histB2v2_s118m threads 4 mem_est 7.5 GB
+2026-12-22T16:02:59+00:00 start histv2_s119p threads 4 mem_est 7.5 GB
+2026-12-22T16:02:59+00:00 start histB2v2_s119p threads 4 mem_est 7.5 GB
+2026-12-22T16:02:59+00:00 start histv2_s119m threads 4 mem_est 7.5 GB
+2026-12-22T16:02:59+00:00 start histB2v2_s119m threads 4 mem_est 7.5 GB
+2026-12-22T16:02:59+00:00 start histv2_s120p threads 4 mem_est 7.5 GB
+2026-12-22T16:02:59+00:00 start histB2v2_s120p threads 4 mem_est 7.5 GB
+2026-12-22T16:02:59+00:00 start histv2_s120m threads 4 mem_est 7.5 GB
+2026-12-22T16:02:59+00:00 start histB2v2_s120m threads 4 mem_est 7.5 GB
+2026-12-22T16:12:15+00:00 end histv2_s116p rc=0 wall 557 s
+2026-12-22T16:12:15+00:00 end histB2v2_s116p rc=0 wall 557 s
+2026-12-22T16:12:15+00:00 end histv2_s116m rc=0 wall 557 s
+2026-12-22T16:12:15+00:00 end histB2v2_s116m rc=0 wall 557 s
+2026-12-22T16:12:15+00:00 end histv2_s117p rc=0 wall 557 s
+2026-12-22T16:12:15+00:00 end histB2v2_s117p rc=0 wall 557 s
+2026-12-22T16:12:15+00:00 end histv2_s117m rc=0 wall 557 s
+2026-12-22T16:12:15+00:00 end histB2v2_s117m rc=0 wall 557 s
+2026-12-22T16:12:15+00:00 end histv2_s118p rc=0 wall 557 s
+2026-12-22T16:12:15+00:00 end histB2v2_s118p rc=0 wall 557 s
+2026-12-22T16:12:15+00:00 end histv2_s118m rc=0 wall 557 s
+2026-12-22T16:12:15+00:00 end histB2v2_s118m rc=0 wall 557 s
+2026-12-22T16:12:15+00:00 end histv2_s119p rc=0 wall 557 s
+2026-12-22T16:12:15+00:00 end histB2v2_s119p rc=0 wall 557 s
+2026-12-22T16:12:15+00:00 end histv2_s119m rc=0 wall 557 s
+2026-12-22T16:12:15+00:00 end histB2v2_s119m rc=0 wall 557 s
+2026-12-22T16:12:15+00:00 end histv2_s120p rc=0 wall 557 s
+2026-12-22T16:12:15+00:00 end histB2v2_s120p rc=0 wall 557 s
+2026-12-22T16:12:16+00:00 end histv2_s120m rc=0 wall 557 s
+2026-12-22T16:12:16+00:00 end histB2v2_s120m rc=0 wall 557 s
+2026-12-22T16:12:16+00:00 start histv2_s121p threads 4 mem_est 7.5 GB
+2026-12-22T16:12:16+00:00 start histB2v2_s121p threads 4 mem_est 7.5 GB
+2026-12-22T16:12:16+00:00 start histv2_s121m threads 4 mem_est 7.5 GB
+2026-12-22T16:12:16+00:00 start histB2v2_s121m threads 4 mem_est 7.5 GB
+2026-12-22T16:12:16+00:00 start histv2_s122p threads 4 mem_est 7.5 GB
+2026-12-22T16:12:16+00:00 start histB2v2_s122p threads 4 mem_est 7.5 GB
+2026-12-22T16:12:16+00:00 start histv2_s122m threads 4 mem_est 7.5 GB
+2026-12-22T16:12:16+00:00 start histB2v2_s122m threads 4 mem_est 7.5 GB
+2026-12-22T16:12:16+00:00 start histv2_s123p threads 4 mem_est 7.5 GB
+2026-12-22T16:12:16+00:00 start histB2v2_s123p threads 4 mem_est 7.5 GB
+2026-12-22T16:12:16+00:00 start histv2_s123m threads 4 mem_est 7.5 GB
+2026-12-22T16:12:16+00:00 start histB2v2_s123m threads 4 mem_est 7.5 GB
+2026-12-22T16:12:16+00:00 start histv2_s124p threads 4 mem_est 7.5 GB
+2026-12-22T16:12:16+00:00 start histB2v2_s124p threads 4 mem_est 7.5 GB
+2026-12-22T16:12:16+00:00 start histv2_s124m threads 4 mem_est 7.5 GB
+2026-12-22T16:12:16+00:00 start histB2v2_s124m threads 4 mem_est 7.5 GB
+2026-12-22T16:12:16+00:00 start histv2_s125p threads 4 mem_est 7.5 GB
+2026-12-22T16:12:16+00:00 start histB2v2_s125p threads 4 mem_est 7.5 GB
+2026-12-22T16:12:16+00:00 start histv2_s125m threads 4 mem_est 7.5 GB
+2026-12-22T16:12:16+00:00 start histB2v2_s125m threads 4 mem_est 7.5 GB
+2026-12-22T16:21:33+00:00 end histv2_s121p rc=0 wall 557 s
+2026-12-22T16:21:33+00:00 end histB2v2_s121p rc=0 wall 557 s
+2026-12-22T16:21:33+00:00 end histv2_s121m rc=0 wall 557 s
+2026-12-22T16:21:33+00:00 end histB2v2_s121m rc=0 wall 557 s
+2026-12-22T16:21:33+00:00 end histv2_s122p rc=0 wall 557 s
+2026-12-22T16:21:33+00:00 end histB2v2_s122p rc=0 wall 557 s
+2026-12-22T16:21:33+00:00 end histv2_s122m rc=0 wall 557 s
+2026-12-22T16:21:33+00:00 end histB2v2_s122m rc=0 wall 557 s
+2026-12-22T16:21:33+00:00 end histv2_s123p rc=0 wall 557 s
+2026-12-22T16:21:33+00:00 end histB2v2_s123p rc=0 wall 557 s
+2026-12-22T16:21:33+00:00 end histv2_s123m rc=0 wall 557 s
+2026-12-22T16:21:33+00:00 end histB2v2_s123m rc=0 wall 557 s
+2026-12-22T16:21:33+00:00 end histv2_s124p rc=0 wall 557 s
+2026-12-22T16:21:33+00:00 end histB2v2_s124p rc=0 wall 557 s
+2026-12-22T16:21:33+00:00 end histv2_s124m rc=0 wall 557 s
+2026-12-22T16:21:33+00:00 end histB2v2_s124m rc=0 wall 557 s
+2026-12-22T16:21:33+00:00 end histv2_s125p rc=0 wall 557 s
+2026-12-22T16:21:33+00:00 end histB2v2_s125p rc=0 wall 557 s
+2026-12-22T16:21:33+00:00 end histv2_s125m rc=0 wall 557 s
+2026-12-22T16:21:33+00:00 end histB2v2_s125m rc=0 wall 557 s
+2026-12-22T16:21:33+00:00 start histv2_s126p threads 4 mem_est 7.5 GB
+2026-12-22T16:21:33+00:00 start histB2v2_s126p threads 4 mem_est 7.5 GB
+2026-12-22T16:21:33+00:00 start histv2_s126m threads 4 mem_est 7.5 GB
+2026-12-22T16:21:33+00:00 start histB2v2_s126m threads 4 mem_est 7.5 GB
+2026-12-22T16:21:33+00:00 start histv2_s127p threads 4 mem_est 7.5 GB
+2026-12-22T16:21:33+00:00 start histB2v2_s127p threads 4 mem_est 7.5 GB
+2026-12-22T16:21:33+00:00 start histv2_s127m threads 4 mem_est 7.5 GB
+2026-12-22T16:21:33+00:00 start histB2v2_s127m threads 4 mem_est 7.5 GB
+2026-12-22T16:21:33+00:00 start histv2_s128p threads 4 mem_est 7.5 GB
+2026-12-22T16:21:33+00:00 start histB2v2_s128p threads 4 mem_est 7.5 GB
+2026-12-22T16:21:33+00:00 start histv2_s128m threads 4 mem_est 7.5 GB
+2026-12-22T16:21:33+00:00 start histB2v2_s128m threads 4 mem_est 7.5 GB
+2026-12-22T16:21:33+00:00 start histv2_s129p threads 4 mem_est 7.5 GB
+2026-12-22T16:21:33+00:00 start histB2v2_s129p threads 4 mem_est 7.5 GB
+2026-12-22T16:21:33+00:00 start histv2_s129m threads 4 mem_est 7.5 GB
+2026-12-22T16:21:33+00:00 start histB2v2_s129m threads 4 mem_est 7.5 GB
+2026-12-22T16:21:33+00:00 start histv2_s130p threads 4 mem_est 7.5 GB
+2026-12-22T16:21:33+00:00 start histB2v2_s130p threads 4 mem_est 7.5 GB
+2026-12-22T16:21:33+00:00 start histv2_s130m threads 4 mem_est 7.5 GB
+2026-12-22T16:21:33+00:00 start histB2v2_s130m threads 4 mem_est 7.5 GB
+2026-12-22T16:30:49+00:00 end histv2_s126p rc=0 wall 557 s
+2026-12-22T16:30:49+00:00 end histB2v2_s126p rc=0 wall 557 s
+2026-12-22T16:30:49+00:00 end histv2_s126m rc=0 wall 557 s
+2026-12-22T16:30:49+00:00 end histB2v2_s126m rc=0 wall 557 s
+2026-12-22T16:30:49+00:00 end histv2_s127p rc=0 wall 557 s
+2026-12-22T16:30:49+00:00 end histB2v2_s127p rc=0 wall 557 s
+2026-12-22T16:30:49+00:00 end histv2_s127m rc=0 wall 557 s
+2026-12-22T16:30:49+00:00 end histB2v2_s127m rc=0 wall 557 s
+2026-12-22T16:30:49+00:00 end histv2_s128p rc=0 wall 557 s
+2026-12-22T16:30:49+00:00 end histB2v2_s128p rc=0 wall 557 s
+2026-12-22T16:30:49+00:00 end histv2_s128m rc=0 wall 557 s
+2026-12-22T16:30:49+00:00 end histB2v2_s128m rc=0 wall 557 s
+2026-12-22T16:30:49+00:00 end histv2_s129p rc=0 wall 557 s
+2026-12-22T16:30:49+00:00 end histB2v2_s129p rc=0 wall 557 s
+2026-12-22T16:30:49+00:00 end histv2_s129m rc=0 wall 557 s
+2026-12-22T16:30:50+00:00 end histB2v2_s129m rc=0 wall 557 s
+2026-12-22T16:30:50+00:00 end histv2_s130p rc=0 wall 557 s
+2026-12-22T16:30:50+00:00 end histB2v2_s130p rc=0 wall 557 s
+2026-12-22T16:30:50+00:00 end histv2_s130m rc=0 wall 557 s
+2026-12-22T16:30:50+00:00 end histB2v2_s130m rc=0 wall 557 s
+2026-12-22T16:30:50+00:00 start histv2_s131p threads 4 mem_est 7.5 GB
+2026-12-22T16:30:50+00:00 start histB2v2_s131p threads 4 mem_est 7.5 GB
+2026-12-22T16:30:50+00:00 start histv2_s131m threads 4 mem_est 7.5 GB
+2026-12-22T16:30:50+00:00 start histB2v2_s131m threads 4 mem_est 7.5 GB
+2026-12-22T16:30:50+00:00 start histv2_s132p threads 4 mem_est 7.5 GB
+2026-12-22T16:30:50+00:00 start histB2v2_s132p threads 4 mem_est 7.5 GB
+2026-12-22T16:30:50+00:00 start histv2_s132m threads 4 mem_est 7.5 GB
+2026-12-22T16:30:50+00:00 start histB2v2_s132m threads 4 mem_est 7.5 GB
+2026-12-22T16:30:50+00:00 start histv2_s133p threads 4 mem_est 7.5 GB
+2026-12-22T16:30:50+00:00 start histB2v2_s133p threads 4 mem_est 7.5 GB
+2026-12-22T16:30:50+00:00 start histv2_s133m threads 4 mem_est 7.5 GB
+2026-12-22T16:30:50+00:00 start histB2v2_s133m threads 4 mem_est 7.5 GB
+2026-12-22T16:30:50+00:00 start histv2_s134p threads 4 mem_est 7.5 GB
+2026-12-22T16:30:50+00:00 start histB2v2_s134p threads 4 mem_est 7.5 GB
+2026-12-22T16:30:50+00:00 start histv2_s134m threads 4 mem_est 7.5 GB
+2026-12-22T16:30:50+00:00 start histB2v2_s134m threads 4 mem_est 7.5 GB
+2026-12-22T16:30:50+00:00 start histv2_s135p threads 4 mem_est 7.5 GB
+2026-12-22T16:30:50+00:00 start histB2v2_s135p threads 4 mem_est 7.5 GB
+2026-12-22T16:30:50+00:00 start histv2_s135m threads 4 mem_est 7.5 GB
+2026-12-22T16:30:50+00:00 start histB2v2_s135m threads 4 mem_est 7.5 GB
+2026-12-22T16:40:06+00:00 end histv2_s131p rc=0 wall 557 s
+2026-12-22T16:40:06+00:00 end histB2v2_s131p rc=0 wall 557 s
+2026-12-22T16:40:06+00:00 end histv2_s131m rc=0 wall 557 s
+2026-12-22T16:40:06+00:00 end histB2v2_s131m rc=0 wall 557 s
+2026-12-22T16:40:06+00:00 end histv2_s132p rc=0 wall 557 s
+2026-12-22T16:40:06+00:00 end histB2v2_s132p rc=0 wall 557 s
+2026-12-22T16:40:06+00:00 end histv2_s132m rc=0 wall 557 s
+2026-12-22T16:40:06+00:00 end histB2v2_s132m rc=0 wall 557 s
+2026-12-22T16:40:06+00:00 end histv2_s133p rc=0 wall 557 s
+2026-12-22T16:40:06+00:00 end histB2v2_s133p rc=0 wall 557 s
+2026-12-22T16:40:06+00:00 end histv2_s133m rc=0 wall 557 s
+2026-12-22T16:40:06+00:00 end histB2v2_s133m rc=0 wall 557 s
+2026-12-22T16:40:06+00:00 end histv2_s134p rc=0 wall 557 s
+2026-12-22T16:40:06+00:00 end histB2v2_s134p rc=0 wall 557 s
+2026-12-22T16:40:06+00:00 end histv2_s134m rc=0 wall 557 s
+2026-12-22T16:40:06+00:00 end histB2v2_s134m rc=0 wall 557 s
+2026-12-22T16:40:06+00:00 end histv2_s135p rc=0 wall 557 s
+2026-12-22T16:40:06+00:00 end histB2v2_s135p rc=0 wall 557 s
+2026-12-22T16:40:06+00:00 end histv2_s135m rc=0 wall 557 s
+2026-12-22T16:40:06+00:00 end histB2v2_s135m rc=0 wall 557 s
+2026-12-22T16:40:06+00:00 start histv2_s136p threads 4 mem_est 7.5 GB
+2026-12-22T16:40:06+00:00 start histB2v2_s136p threads 4 mem_est 7.5 GB
+2026-12-22T16:40:06+00:00 start histv2_s136m threads 4 mem_est 7.5 GB
+2026-12-22T16:40:07+00:00 start histB2v2_s136m threads 4 mem_est 7.5 GB
+2026-12-22T16:40:07+00:00 start histv2_s137p threads 4 mem_est 7.5 GB
+2026-12-22T16:40:07+00:00 start histB2v2_s137p threads 4 mem_est 7.5 GB
+2026-12-22T16:40:07+00:00 start histv2_s137m threads 4 mem_est 7.5 GB
+2026-12-22T16:40:07+00:00 start histB2v2_s137m threads 4 mem_est 7.5 GB
+2026-12-22T16:40:07+00:00 start histv2_s138p threads 4 mem_est 7.5 GB
+2026-12-22T16:40:07+00:00 start histB2v2_s138p threads 4 mem_est 7.5 GB
+2026-12-22T16:40:07+00:00 start histv2_s138m threads 4 mem_est 7.5 GB
+2026-12-22T16:40:07+00:00 start histB2v2_s138m threads 4 mem_est 7.5 GB
+2026-12-22T16:40:07+00:00 start histv2_s139p threads 4 mem_est 7.5 GB
+2026-12-22T16:40:07+00:00 start histB2v2_s139p threads 4 mem_est 7.5 GB
+2026-12-22T16:40:07+00:00 start histv2_s139m threads 4 mem_est 7.5 GB
+2026-12-22T16:40:07+00:00 start histB2v2_s139m threads 4 mem_est 7.5 GB
+2026-12-22T16:40:07+00:00 start histv2_s140p threads 4 mem_est 7.5 GB
+2026-12-22T16:40:07+00:00 start histB2v2_s140p threads 4 mem_est 7.5 GB
+2026-12-22T16:40:07+00:00 start histv2_s140m threads 4 mem_est 7.5 GB
+2026-12-22T16:40:07+00:00 start histB2v2_s140m threads 4 mem_est 7.5 GB
+2026-12-22T16:49:23+00:00 end histv2_s136p rc=0 wall 556 s
+2026-12-22T16:49:23+00:00 end histB2v2_s136p rc=0 wall 556 s
+2026-12-22T16:49:23+00:00 end histv2_s136m rc=0 wall 556 s
+2026-12-22T16:49:23+00:00 end histB2v2_s136m rc=0 wall 556 s
+2026-12-22T16:49:23+00:00 end histv2_s137p rc=0 wall 556 s
+2026-12-22T16:49:23+00:00 end histB2v2_s137p rc=0 wall 556 s
+2026-12-22T16:49:23+00:00 end histv2_s137m rc=0 wall 556 s
+2026-12-22T16:49:23+00:00 end histB2v2_s137m rc=0 wall 556 s
+2026-12-22T16:49:23+00:00 end histv2_s138p rc=0 wall 556 s
+2026-12-22T16:49:23+00:00 end histB2v2_s138p rc=0 wall 556 s
+2026-12-22T16:49:23+00:00 end histv2_s138m rc=0 wall 556 s
+2026-12-22T16:49:23+00:00 end histB2v2_s138m rc=0 wall 556 s
+2026-12-22T16:49:23+00:00 end histv2_s139p rc=0 wall 556 s
+2026-12-22T16:49:23+00:00 end histB2v2_s139p rc=0 wall 556 s
+2026-12-22T16:49:23+00:00 end histv2_s139m rc=0 wall 556 s
+2026-12-22T16:49:23+00:00 end histB2v2_s139m rc=0 wall 556 s
+2026-12-22T16:49:23+00:00 end histv2_s140p rc=0 wall 556 s
+2026-12-22T16:49:23+00:00 end histB2v2_s140p rc=0 wall 556 s
+2026-12-22T16:49:23+00:00 end histv2_s140m rc=0 wall 556 s
+2026-12-22T16:49:23+00:00 end histB2v2_s140m rc=0 wall 556 s
+2026-12-22T16:49:23+00:00 start histv2_s141p threads 4 mem_est 7.5 GB
+2026-12-22T16:49:23+00:00 start histB2v2_s141p threads 4 mem_est 7.5 GB
+2026-12-22T16:49:23+00:00 start histv2_s141m threads 4 mem_est 7.5 GB
+2026-12-22T16:49:23+00:00 start histB2v2_s141m threads 4 mem_est 7.5 GB
+2026-12-22T16:49:23+00:00 start histv2_s142p threads 4 mem_est 7.5 GB
+2026-12-22T16:49:23+00:00 start histB2v2_s142p threads 4 mem_est 7.5 GB
+2026-12-22T16:49:23+00:00 start histv2_s142m threads 4 mem_est 7.5 GB
+2026-12-22T16:49:23+00:00 start histB2v2_s142m threads 4 mem_est 7.5 GB
+2026-12-22T16:49:23+00:00 start histv2_s143p threads 4 mem_est 7.5 GB
+2026-12-22T16:49:23+00:00 start histB2v2_s143p threads 4 mem_est 7.5 GB
+2026-12-22T16:49:23+00:00 start histv2_s143m threads 4 mem_est 7.5 GB
+2026-12-22T16:49:23+00:00 start histB2v2_s143m threads 4 mem_est 7.5 GB
+2026-12-22T16:49:23+00:00 start histv2_s144p threads 4 mem_est 7.5 GB
+2026-12-22T16:49:23+00:00 start histB2v2_s144p threads 4 mem_est 7.5 GB
+2026-12-22T16:49:23+00:00 start histv2_s144m threads 4 mem_est 7.5 GB
+2026-12-22T16:49:23+00:00 start histB2v2_s144m threads 4 mem_est 7.5 GB
+2026-12-22T16:49:23+00:00 start histv2_s145p threads 4 mem_est 7.5 GB
+2026-12-22T16:49:23+00:00 start histB2v2_s145p threads 4 mem_est 7.5 GB
+2026-12-22T16:49:23+00:00 start histv2_s145m threads 4 mem_est 7.5 GB
+2026-12-22T16:49:23+00:00 start histB2v2_s145m threads 4 mem_est 7.5 GB
+2026-12-22T16:58:39+00:00 end histv2_s141p rc=0 wall 556 s
+2026-12-22T16:58:39+00:00 end histB2v2_s141p rc=0 wall 556 s
+2026-12-22T16:58:39+00:00 end histv2_s141m rc=0 wall 556 s
+2026-12-22T16:58:39+00:00 end histB2v2_s141m rc=0 wall 556 s
+2026-12-22T16:58:39+00:00 end histv2_s142p rc=0 wall 556 s
+2026-12-22T16:58:39+00:00 end histB2v2_s142p rc=0 wall 556 s
+2026-12-22T16:58:39+00:00 end histv2_s142m rc=0 wall 556 s
+2026-12-22T16:58:39+00:00 end histB2v2_s142m rc=0 wall 556 s
+2026-12-22T16:58:39+00:00 end histv2_s143p rc=0 wall 556 s
+2026-12-22T16:58:39+00:00 end histB2v2_s143p rc=0 wall 556 s
+2026-12-22T16:58:39+00:00 end histv2_s143m rc=0 wall 556 s
+2026-12-22T16:58:39+00:00 end histB2v2_s143m rc=0 wall 556 s
+2026-12-22T16:58:39+00:00 end histv2_s144p rc=0 wall 556 s
+2026-12-22T16:58:39+00:00 end histB2v2_s144p rc=0 wall 556 s
+2026-12-22T16:58:39+00:00 end histv2_s144m rc=0 wall 556 s
+2026-12-22T16:58:39+00:00 end histB2v2_s144m rc=0 wall 556 s
+2026-12-22T16:58:39+00:00 end histv2_s145p rc=0 wall 556 s
+2026-12-22T16:58:39+00:00 end histB2v2_s145p rc=0 wall 556 s
+2026-12-22T16:58:39+00:00 end histv2_s145m rc=0 wall 556 s
+2026-12-22T16:58:39+00:00 end histB2v2_s145m rc=0 wall 556 s
+2026-12-22T16:58:39+00:00 start histv2_s146p threads 4 mem_est 7.5 GB
+2026-12-22T16:58:39+00:00 start histB2v2_s146p threads 4 mem_est 7.5 GB
+2026-12-22T16:58:39+00:00 start histv2_s146m threads 4 mem_est 7.5 GB
+2026-12-22T16:58:39+00:00 start histB2v2_s146m threads 4 mem_est 7.5 GB
+2026-12-22T16:58:39+00:00 start histv2_s147p threads 4 mem_est 7.5 GB
+2026-12-22T16:58:39+00:00 start histB2v2_s147p threads 4 mem_est 7.5 GB
+2026-12-22T16:58:39+00:00 start histv2_s147m threads 4 mem_est 7.5 GB
+2026-12-22T16:58:39+00:00 start histB2v2_s147m threads 4 mem_est 7.5 GB
+2026-12-22T16:58:39+00:00 start histv2_s148p threads 4 mem_est 7.5 GB
+2026-12-22T16:58:39+00:00 start histB2v2_s148p threads 4 mem_est 7.5 GB
+2026-12-22T16:58:39+00:00 start histv2_s148m threads 4 mem_est 7.5 GB
+2026-12-22T16:58:39+00:00 start histB2v2_s148m threads 4 mem_est 7.5 GB
+2026-12-22T17:07:24+00:00 end histv2_s146p rc=0 wall 525 s
+2026-12-22T17:07:24+00:00 end histB2v2_s146p rc=0 wall 525 s
+2026-12-22T17:07:24+00:00 end histv2_s146m rc=0 wall 525 s
+2026-12-22T17:07:24+00:00 end histB2v2_s146m rc=0 wall 525 s
+2026-12-22T17:07:24+00:00 end histv2_s147p rc=0 wall 525 s
+2026-12-22T17:07:24+00:00 end histB2v2_s147p rc=0 wall 525 s
+2026-12-22T17:07:24+00:00 end histv2_s147m rc=0 wall 525 s
+2026-12-22T17:07:24+00:00 end histB2v2_s147m rc=0 wall 525 s
+2026-12-22T17:07:24+00:00 end histv2_s148p rc=0 wall 525 s
+2026-12-22T17:07:24+00:00 end histB2v2_s148p rc=0 wall 525 s
+2026-12-22T17:07:24+00:00 end histv2_s148m rc=0 wall 525 s
+2026-12-22T17:07:24+00:00 end histB2v2_s148m rc=0 wall 525 s
+2026-12-22T17:07:39+00:00 pool ALL DONE
