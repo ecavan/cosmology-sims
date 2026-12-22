@@ -1,0 +1,511 @@
+% Paper 3, journal-article version. Assembled 2026-12-22 from main.tex (the full record), intro.tex and
+% discussion.tex (revision 2, input unchanged). Source map and every non-verbatim sentence: ARTICLE_NOTES.md.
+% Everything not placed here is in supplement.tex (main.tex unchanged apart from the title).
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{longtable,booktabs,array}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage{graphicx}
+\usepackage{etoolbox}
+\AtBeginEnvironment{longtable}{\footnotesize}
+\usepackage[hidelinks]{hyperref}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\LTcapwidth}{\textwidth}
+\setlength{\tabcolsep}{3pt}
+\emergencystretch=2em
+% A label that points to a section of the Supplement (supplement.tex). The number is that section's number in
+% supplement.pdf (check against supplement.aux after any change to main.tex).
+\makeatletter
+\newcommand{\supplabel}[2]{\begingroup\def\@currentlabel{#2 of the Supplement}\label{#1}\endgroup}
+\makeatother
+\newcommand{\slot}[1]{\fbox{\parbox{0.95\textwidth}{\centering\textbf{[#1]}}}}
+
+\title{Energy-exchange running vacuum in N-body simulations}
+\author{Elijah Cavan}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\slot{Abstract: to be written}
+
+%======================================================================
+\input{intro.tex}
+
+%======================================================================
+\section{Models and methods}\label{sec:methods}
+
+\subsection{The three rules and the two particle schemes}\label{sec:readings}
+
+\begin{description}
+\item[Local (A).] $dQ = Q\,\delta$, $u = v$: $\delta' = -\theta$ and the Euler equation is unchanged. In the N-body
+  code: equal-mass particles, Poisson source $\times$ m(a).
+\item[Homogeneous (B1).] $dQ = 0$, $u = v$: $\delta' = -\theta - \psi\delta$, Euler unchanged. Every step, the created
+  mass (uniform per volume) is put on \emph{new} particles at R3 low-discrepancy points, split = 4 per unit weight,
+  with the local mass-weighted momentum. Removed matter ($\psi < 0$) leaves with its own velocity. Removal kernel:
+  ``each mesh cell c loses exactly r = dW / nm$^3$ of the weight that TSC attributes to it'' (from round 3 on).
+\item[B1p (homogeneous, second particle scheme).] The particle number is conserved. Every step, the created mass is
+  given to \emph{existing} particles, uniformly per volume at the force-mesh resolution: the round-3 removal kernel
+  with the sign reversed. Mesh cell c gains r = dW / nm$^3$ of the weight that TSC attributes to it, so particle i's
+  weight is multiplied by 1 + r sum\_c W\_c(x\_i) / rho\_c \ldots\ Momenta (velocities) are not changed. Its linear
+  theory is B1's ODE; the s8 normalisation uses B1's extra\_scale computation.
+\item[Homogeneous at rest (B2).] $dQ = 0$, $u = 0$: the Euler equation gains the momentum term
+  $-(Q/\rho)(v - u) = -\psi H v$, i.e.\ $-\psi\theta$ in $\theta'$. The drag acts only where $\psi > 0$: removed
+  matter ($\psi < 0$) leaves with the local velocity, i.e.\ B1 there. Created particles carry zero momentum.
+\item[Twin.] Flat $\Lambda$CDM ``with the same early matter density (the same initial conditions)''.
+\end{description}
+
+\noindent Couplings: ``onset'' = constant nu for $z \le z_{\rm on} = 3$, $\Lambda$CDM before.
+``Flipped'' is paper one's flipped RVM best fit, a sign-changing history, whose runs are reported in the Supplement.
+Uniform-G C (running $G$, matter conserved) is this paper's own model, not a published one; it was run in round 1
+only and is reported in the Supplement.
+C\_BC is Bibiano \& Croton's running-$G$ model with their $\delta G/G$; it was run in round 1 only and is reported in
+the Supplement.
+H1 is Bibiano \& Croton's nu = $-0.004$ case, run in round 1 as a head-to-head comparison and reported in the
+Supplement.
+
+\subsection{Linear equations}\label{sec:linear}
+
+The linear equations are those of Section~\ref{sec:intro}, with $\Omega_m(a) = \Omega_{m0}\, m(a) / (a^3 E^2)$.
+$f_\delta = \delta'/\delta$, $f_\theta = -\theta/\delta = f_\delta + s_B \psi$. $\theta$ and $\delta$ are continuous
+across a switch of $\psi$, so $D'$ jumps by $-\Delta\psi\, D$ there. Start: the growing mode with frozen
+coefficients at $a = 10^{-3}$, or a given $(a_0, f_{\delta 0})$ (an N-body run's start).
+
+Onset background: for $a \ge a_{\rm on}$,
+$E^2 = 1 + \Omega_m (a^{-3(1-\nu)} - 1)/(1-\nu)$, $m = a^{3\nu}$, $\psi = 3\nu$; before, $E^2 = E^2_{\rm on} +
+\Omega_m m_{\rm on} (a^{-3} - a_{\rm on}^{-3})$, $m = m_{\rm on}$, $\psi = 0$. Production uses $\Omega_m$ today
+$= 0.31\,(1 + z_{\rm on})^{3\nu}$, so the early matter density equals the twin's $\Omega_m = 0.31$.
+
+Growth-history test: an LCDM run on the twin's background with
+$G_{\rm eff}/G = g(a) = [D'' + (2 + d\ln E/d\ln a) D'] / (1.5\, \Omega_{m,\rm twin}(a)\, D)$, $D$ = B1's (or B2's)
+linear $D(a)$; momenta scaled by $f_{\rm after}/f_{\rm before} = 0.8433$ at $a = 0.25$.
+
+\subsection{Normalisation}\label{sec:norm}
+
+Base cosmology of twin and model: $\Omega_m$ = the twin's, $\sigma_8 = 0.811$. Normalisation ``fa'': the model's
+$\delta(a_{\rm init})$ equals the twin's (same primordial amplitude); ``s8'': the model's initial amplitude is
+multiplied by extra\_scale so that its linear $\sigma_8$ today equals the twin's; for nu = +0.05 onset, extra\_scale
+= 1.1941921865764258 (B1) and 1.258720114161278 (B2). The s8 normalisation fixes the linear $\sigma_8$ at $z = 0$
+only, so at $z > 0$ $R$ contains the linear growth difference.
+
+\subsection{Simulations}\label{sec:settings}
+
+All runs: PM, force mesh equal to the particle grid ($n_m = n_p$, so the mesh spacing is box$/N$), 200 steps from
+$z = 49$, fixed amplitude, paired phases (each seed with its phase-flipped partner, labels p/m), P(k) from the
+weighted CIC deposit with deconvolution, outputs at $z = 2, 1, 0.5, 0$. The simulations use the particle-mesh code of
+the open-source package \texttt{cosmology-sims}. Rounds are numbered as registered: round 1 = the frozen predictions
+P1--P6, rounds 2--9 the rounds registered after it. Table~\ref{tab:settings} lists the configurations used in this
+article.
+
+\begin{longtable}{P{2.2cm}P{1.6cm}P{11.2cm}P{1.6cm}}
+\caption{Configurations used in this article: $N^3$ particles in a periodic box of side $L$ with an $N^3$ force
+mesh, so the mesh spacing is $L/N$. Seeds are run in both phases, so $n = 2 \times$ (number of seeds).}\label{tab:settings}\\
+\toprule $N^3$ / box (Mpc/$h$) & spacing (Mpc/$h$) & round / item: seeds (n) & norm. \\ \midrule\endfirsthead
+\toprule $N^3$ / box (Mpc/$h$) & spacing (Mpc/$h$) & round / item: seeds (n) & norm. \\ \midrule\endhead
+256$^3$ / 512 & 2 & R1 production: 1--4 (n 8); R3 (c)-v2, X2-v2: 1--8 (n 16); R3 X13, X14: 1--24 (n 48); R4 item 1: 1--4 (n 8), amplitude 0.5$\times$, 1.5$\times$; R4 item 3: 25--32 (n 16); R5 item 2: 5--8 (n 8), 1$\times$, 1.5$\times$; R6 B1p: 1--4 (n 8); B1p 1c: 1--2 (n 4) & fa, s8 \\
+512$^3$ / 512 & 1 & R2 3a: 1--2 (n 4); R3 (b), X1, X9: 1--6 (n 12); R5 items 1, 4: 1--8 (n 16) & fa (3a), s8 \\
+256$^3$ / 256 & 1 & R5 item 3: 101--148 (n 96); R7, R8: 101--148 (n 96), gates 101 (n 2); R9 item A gate: 101 (n 2); R9 item B: 41--42 (n 4) & s8; gates fa \\
+128$^3$ / 128 & 1 & R6 item 1: 201--296 (n 192) & s8 \\
+512$^3$ / 256 & 0.5 & R4 item 2: 1--4 (n 8); R6 item 3: 1--9 (n 18); R9 item B: 41--42 (n 4) & s8 \\
+256$^3$ / 128 & 0.5 & R6 item 2: 201--400 (n 400) & s8 \\
+\bottomrule
+\end{longtable}
+
+\subsection{Statistics}\label{sec:stats}
+
+\paragraph{Realisations, mean and SE.} A realisation is one seed in one phase (each seed is run with its
+phase-flipped partner, labels p and m), so $n = 2 \times$ (number of seeds). Every statistic is formed per realisation
+and then averaged: mean $\pm$ SE, SE $=$ sd$/\sqrt{n}$ with the sample standard deviation (ddof 1).
+
+\paragraph{Pairing.} ``Paired'' means that model and reference come from the same seed and phase, and the ratio (or
+difference) is formed per realisation before averaging. Comparisons across different boxes have different modes and
+are unpaired: the SE is the quadrature sum of the two SEs.
+
+\paragraph{Band estimator.} Over the bins whose centre $k_i$ lies in the band,
+\begin{equation}
+  R = \frac{\sum_i N_i\, (P_B/P_A)_i}{\sum_i N_i},
+\end{equation}
+$N_i$ the mode count of bin $i$: the mode-weighted mean of the per-bin ratio, not the ratio of mode-weighted sums.
+The large-scale band $k \le 0.05$ uses the same form.
+
+\paragraph{Statistics.}
+\begin{itemize}
+\item P1 deviation: dev $= [P/P_{\rm twin}$ over $k \le 0.05\,h/$Mpc$] / [D/D_{\rm twin}]^2_{\rm ODE} - 1$, the
+  ODE from the run's own start. For s8 runs the expectation is multiplied by extra\_scale$^2$.
+\item $R = P_B/P_A$ over $0.5 < k \le 1\,h/$Mpc at $z = 0$, paired; $E = R - 1$ per realisation; $q = E_H/E_B$
+  (growth-history test); $c = R/R_{\rm ref} - 1$; $g = P_{\rm B1p}/P_{\rm B1} - 1$ (round 6).
+\item Ratio of means and its SE (round 7): $\rho = \bar E(\nu)/\bar E(0.05)$, the two means over the same 96
+  realisations, with the SE by the paired delta method.
+\end{itemize}
+
+\paragraph{Two-SE rules.} The registered readings use the mean and 2 SE in three forms: (i) a bound,
+``$|x| + 2\,{\rm SE} \le$ mark'' (convergence at 1 \% or 0.5 \%; round 5 item 2 at 0.3 \%; round 6 $g$ at 1 \%), or
+a one-sided bound (``$E(-0.05) + 2\,{\rm SE} < 0$'', ``$q + 2\,{\rm SE} < 0.5$'', ``$g - 2\,{\rm SE} \ge 1.5$ \%'');
+(ii) an interval, where the whole interval $x \pm 2$ SE must lie inside the range (round 4 $r$, round 7 $\rho$,
+B1p 1c); (iii) agreement, ``within 2 SE'' of a value or of each other.
+
+\subsection{Validity gate}\label{sec:gate}
+
+The frozen P1 statistic at fixed amplitude (fa), seed 101 both phases; pass iff $|$mean of the two phases$|$ $< 0.3$
+\% at every $z \in \{2, 1, 0.5, 0\}$; a gate fail stops that $\nu$'s production. Round 7's gate ($\nu = -0.05$, A, B1
+and B2) passed; the largest deviation is B1/B2 $-0.22$ \% at $z = 0$ (A $-0.09$ \%). Round 8's gate ($\nu = -0.02$ and
+$-0.01$, A and B1) passed (16/16); the largest $|$mean dev$|$ is B1 $+0.081$ \% at $\nu = -0.02$, $z = 0$. Round 9's
+gate failed at $\nu = +0.07$ (B1, $z = 0$: mean dev $-0.334$ \%; s101p $-0.878$ \%, s101m $+0.210$ \%) and at
+$\nu = -0.07$ (B1, $z = 0$: mean dev $-1.633$ \%; s101p $-0.929$ \%, s101m $-2.337$ \%); A and B2 pass at every $z$.
+As registered, item A's production at $\nu = +0.07$ and $-0.07$ was not run. By the author's ruling (2026-12-22),
+the range covered by passing gates and readings is $|\nu| \le 0.05$. At $\nu < 0$ the onset model only removes
+matter and B1 and B2 differ only in how created matter moves, so B1 and B2 are the same run: their $P(k)$ are bitwise
+equal (checked in rounds 7, 8 and 9).
+
+%======================================================================
+\section{Results}\label{sec:results}
+
+All values in this section are $R = P_B/P_A$ over $0.5 < k \le 1\,h/$Mpc at $z = 0$, $\nu = +0.05$ onset, s8,
+paired per realisation, unless stated. Values are mean $\pm$ SE with $n$ as given.
+
+%----------------------------------------------------------------------
+\subsection{Small-scale excess at \texorpdfstring{$\nu = +0.05$}{nu = +0.05}}\label{sec:excess}
+
+The reference at $\nu = +0.05$ is 256$^3$ in a 256 Mpc/$h$ box (1 Mpc/$h$), seeds 101--148 $\times$ 2 phases
+(n 96): $E$(B1) $= +4.012 \pm 0.201$ \% and $E$(B2) $= +13.011 \pm 0.272$ \% (Table~\ref{tab:ba_spacing}). At
+512$^3$/512 Mpc/$h$, $d = $ B2/A $-$ B1/A $= +0.0917 \pm 0.0009$ (n 8, paired; B2/A $1.1334 \pm 0.0032$, B1/A
+$1.0417 \pm 0.0028$): ``ordering holds''.
+
+\begin{longtable}{P{1.6cm}P{2.0cm}P{5.2cm}P{4.4cm}P{3.2cm}}
+\caption{$B/A$ by configuration ($0.5 < k \le 1$, $z = 0$, $\nu = +0.05$ onset, s8). The 256 Mpc/$h$, 1 Mpc/$h$ B2
+entry is given as $E = R - 1$.}\label{tab:ba_spacing}\\
+\toprule spacing (Mpc/$h$) & $N^3$ / box (Mpc/$h$) & B1/A & B2/A & B1p/A \\ \midrule\endfirsthead
+\toprule spacing (Mpc/$h$) & $N^3$ / box (Mpc/$h$) & B1/A & B2/A & B1p/A \\ \midrule\endhead
+2 & 256$^3$ / 512 & 1.0280 $\pm$ 0.0020 (n 8, seeds 1--4); 1.0312 $\pm$ 0.0011 (n 48, X13) & 1.1141 $\pm$ 0.0027 (n 8); 1.1189 $\pm$ 0.0016 (n 48, X14) & 1.0500 $\pm$ 0.0020 (n 8) \\
+1 & 512$^3$ / 512 & 1.0417 $\pm$ 0.0028 (n 8); 1.0400 $\pm$ 0.0023 (n 12); 1.0411 $\pm$ 0.0019 (n 16) & 1.1334 $\pm$ 0.0032 (n 8) & -- \\
+1 & 256$^3$ / 256 & 1.0401 $\pm$ 0.0020 (n 96) & $E = +13.011 \pm 0.272$ \% (n 96) & -- \\
+1 & 128$^3$ / 128 & 1.0396 $\pm$ 0.0037 (n 192) & 1.1268 $\pm$ 0.0050 (n 192) & 1.0424 $\pm$ 0.0037 (n 192) \\
+0.5 & 512$^3$ / 256 & 1.0375 $\pm$ 0.0071 (n 8, seeds 1--4); 1.0315 $\pm$ 0.0041 (n 18, seeds 1--9) & -- (cut, round 4) & -- \\
+0.5 & 256$^3$ / 128 & 1.0339 $\pm$ 0.0025 (n 400) & 1.1247 $\pm$ 0.0034 (n 400) & 1.0365 $\pm$ 0.0025 (n 400) \\
+\bottomrule
+\end{longtable}
+
+%----------------------------------------------------------------------
+\subsection{Dependence on \texorpdfstring{$\nu$}{nu} and its sign}\label{sec:nu}
+
+\paragraph{Round 7.} Registered before any round-7 run. Its question: ``does the small-scale effect scale with the
+coupling, and flip sign with it?'' All runs 256$^3$ in a 256 Mpc/$h$ box (1 Mpc/$h$), onset, s8, A, B1, B2, seeds
+101--148 $\times$ 2 phases (n 96); $E(\nu) = R - 1$, $R = B/A$ over $0.5 < k \le 1$ at $z = 0$. Item 1: $\nu = +0.02$,
+``linear in nu'' iff the 2-SE interval of $\rho = E(0.02)/E(0.05)$ lies inside [0.25, 0.55]; item 2: $\nu = -0.05$,
+after a gate, ``sign flips'' iff $E(-0.05) + 2\,{\rm SE} < 0$, with $\rho(-0.05)$ reported and no mark; item 3:
+$\nu = +0.01$, against [0.1, 0.3]. Measured (n 96): $\rho(+0.02) = 0.454 \pm 0.016$ (B1) and $0.406 \pm 0.008$ (B2);
+$\rho(+0.01) = 0.233 \pm 0.010$ (B1) and $0.203 \pm 0.005$ (B2). Items 1 and 3 read \textbf{``linear in nu''} for B1
+and for B2; item 2 reads \textbf{``sign flips''} for B1 and for B2, with $E(-0.05) = -5.80 \pm 0.15$ \% (n 96),
+bitwise the same for B1 and B2.
+
+\paragraph{Round 8.} Its question: ``is the response linear on the negative side, and how curved is it on the
+positive side?'' Item 1: $\nu = -0.02$ and $-0.01$, A and B1, after a gate and a B1 = B2 check;
+$\rho(\nu) = E(\nu)/E(-0.05)$; ``linear in nu (negative side)'' iff $\rho(-0.02) \pm 2$ SE lies inside [0.25, 0.55]
+and $\rho(-0.01) \pm 2$ SE inside [0.1, 0.3]. Measured: $\rho(-0.02) = 0.366 \pm 0.010$, $\rho(-0.01) = 0.180 \pm
+0.006$ (n 96). Item 1 reads \textbf{``linear in nu (negative side)''}: both ratios inside their windows. Item 2:
+$\nu = +0.035$, A, B1, B2, no mark: $E(+0.035)$ and the fit $E = a\nu + b\nu^2$ (no intercept) through $\nu = +0.01,
++0.02, +0.035, +0.05$ by ordinary least squares on the four mean $E$ values, SEs from a paired bootstrap over the 96
+realisations. The registered fit gives, for B1, $a = 0.9838 \pm 0.0597$, $b = -3.612 \pm 0.988$, corr$(a, b) = -0.74$,
+and for B2, $a = 2.6564 \pm 0.0879$, $b = -1.085 \pm 1.668$, corr$(a, b) = -0.79$.
+
+\paragraph{Fit over all $\nu$ (post hoc, not registered).} $E(\nu) = a\nu + b\nu^2$ (no intercept) fitted per variant
+to all seven $\nu$ rows of Table~\ref{tab:r7E} by weighted least squares, weights $1/{\rm SE}^2$, $E$ as a fraction.
+B2's points at $\nu < 0$ are B1's (bitwise equal). The seven means share realisations and are treated as independent.
+B1: $a = 0.9846 \pm 0.0155$, $b = -3.599 \pm 0.427$, $\chi^2$/dof $= 0.35/5$; B2: $a = 1.8322 \pm 0.0186$,
+$b = +17.305 \pm 0.502$, $\chi^2$/dof $= 469.91/5$.
+
+\begin{longtable}{lllll}
+\caption{Rounds 7 and 8: $E(\nu) = R - 1$, $R = B/A$ over $0.5 < k \le 1$, $z = 0$, s8, 256$^3$/256 Mpc/$h$, mean
+$\pm$ SE, seeds 101--148 $\times$ 2 (the same realisations at every $\nu$). At $\nu < 0$ B2 = B1: bitwise equal
+$P(k)$.}\label{tab:r7E}\\
+\toprule $\nu$ & $E$(B1) & $E$(B2) & n & round, item \\ \midrule\endfirsthead
+\toprule $\nu$ & $E$(B1) & $E$(B2) & n & round, item \\ \midrule\endhead
+$+0.05$ & $+4.012 \pm 0.201$ \% & $+13.011 \pm 0.272$ \% & 96 & round 7 (reference) \\
+$+0.035$ & $+3.009 \pm 0.154$ \% & $+9.162 \pm 0.206$ \% & 96 & round 8 item 2 \\
+$+0.02$ & $+1.823 \pm 0.093$ \% & $+5.279 \pm 0.131$ \% & 96 & round 7 item 1 \\
+$+0.01$ & $+0.936 \pm 0.046$ \% & $+2.635 \pm 0.064$ \% & 96 & round 7 item 3 \\
+$-0.01$ & $-1.043 \pm 0.046$ \% & as B1 (bitwise) & 96 & round 8 item 1 \\
+$-0.02$ & $-2.122 \pm 0.090$ \% & as B1 (bitwise) & 96 & round 8 item 1 \\
+$-0.05$ & $-5.799 \pm 0.148$ \% & $-5.799 \pm 0.148$ \% & 96 & round 7 item 2 \\
+\bottomrule
+\end{longtable}
+
+%----------------------------------------------------------------------
+\subsection{The two particle schemes}\label{sec:b1p}
+
+B1p has B1's linear theory but puts the created mass on the existing particles at the force-mesh resolution instead
+of on new particles (Section~\ref{sec:readings}). It was registered in its own file before its code, with unit tests,
+a gate (G1--G3) and readings 1c (B1p against B1 at fixed amplitude) and 1d (the $\sigma_8$-normalised large-scale
+offset, number only). Unit tests and gate: all PASS.
+
+\paragraph{1c: B1p against B1 at 2 Mpc/$h$ (fixed amplitude).} At 256$^3$ in the 512 Mpc/$h$ box (mesh spacing
+2 Mpc/$h$), fa, seeds 1--2 (n 4), $z = 0$: $P_{\rm B1p}/P_{\rm B1} = 1.00035 \pm 0.00000$ over $k \le 0.05$ (inside
+0.5 \%) and $1.03096 \pm 0.00028$ over $0.5 < k \le 1$. The second value's mean $\pm$ 2 SE, [1.03041, 1.03152], lies
+outside [0.995, 1.005]: the registered reading is \textbf{``discretisation-dependent''}.
+
+\paragraph{Round 6: $g$ at three mesh spacings (fixed $\sigma_8$).} The round-6 addendum registered
+$g = P_{\rm B1p}/P_{\rm B1} - 1$ over $0.5 < k \le 1$ at $z = 0$, paired per realisation, s8, at mesh spacings 2, 1
+and 0.5 Mpc/$h$, with a reading at 0.5 Mpc/$h$ only: ``numerical'' if $|g| + 2\,{\rm SE} \le 1.0$ \%, ``persists'' if
+$g - 2\,{\rm SE} \ge 1.5$ \%, otherwise ``unclear''; no reading from the trend.
+Measured (Table~\ref{tab:r6g}): $g = +2.137 \pm 0.012$ \% (n 8) at 2 Mpc/$h$
+(256$^3$/512 Mpc/$h$), $+0.274 \pm 0.003$ \% (n 192) at 1 Mpc/$h$ (128$^3$/128 Mpc/$h$) and $+0.252 \pm 0.001$ \%
+(n 400) at 0.5 Mpc/$h$ (256$^3$/128 Mpc/$h$). At 0.5 Mpc/$h$, $|g| + 2\,{\rm SE} = 0.25$ \% $\le 1.0$ \%: the
+reading is \textbf{``numerical''}.
+Two values of B1p against B1 at 2 Mpc/$h$ (256$^3$/512 Mpc/$h$, $0.5 < k \le 1$, $z = 0$) are on file:
+1c, fa, seeds 1--2 (n 4): $P_{\rm B1p}/P_{\rm B1} = 1.03096 \pm 0.00028$;
+round 6, s8, seeds 1--4 (n 8): $g = +2.137 \pm 0.012$ \%. The difference between them is not resolved.
+
+\begin{longtable}{lllll}
+\caption{B1p: $g = P_{\rm B1p}/P_{\rm B1} - 1$ over $0.5 < k \le 1$, $z = 0$, at three mesh spacings;
+reading at 0.5 Mpc/$h$ only.}\label{tab:r6g}\\
+\toprule spacing (Mpc/$h$) & $g$ & B1p/A & B1/A & n \\ \midrule\endfirsthead
+\toprule spacing (Mpc/$h$) & $g$ & B1p/A & B1/A & n \\ \midrule\endhead
+2 (256$^{3}$/512 Mpc/h) & +2.137 $\pm$ 0.012 \% & 1.0500 $\pm$ 0.0020 & 1.0280 $\pm$ 0.0020 & 8 \\
+1 (128$^{3}$/128 Mpc/h) & +0.274 $\pm$ 0.003 \% & 1.0424 $\pm$ 0.0037 & 1.0396 $\pm$ 0.0037 & 192 \\
+0.5 (256$^{3}$/128 Mpc/h) & +0.252 $\pm$ 0.001 \% & 1.0365 $\pm$ 0.0025 & 1.0339 $\pm$ 0.0025 & 400 \\
+\bottomrule
+\end{longtable}
+
+%----------------------------------------------------------------------
+\subsection{Box size and mesh spacing}\label{sec:mesh}
+
+Table~\ref{tab:meshbox} lists every registered or reported comparison between configurations, with its rule and
+reading. Round 4 item 2 and round 6 item 3 change box and mesh spacing together (512$^3$ in 512 Mpc/$h$ against
+512$^3$ in 256 Mpc/$h$, 1 against 0.5 Mpc/$h$). Round 5 item 3 (256$^3$ in 256 Mpc/$h$ against 512$^3$ in
+512 Mpc/$h$, both 1 Mpc/$h$) is the test that isolates the box.
+
+\paragraph{From 2 to 1 Mpc/$h$.} At 2 Mpc/$h$ (256$^3$ in the 512 Mpc/$h$ box, the production setting of rounds 1--3)
+$B/A$ is lower than at 1 Mpc/$h$: B1/A rises by $+0.96 \pm 0.31$ \% (n 12, paired) and B2/A by $+1.74 \pm 0.43$ \%
+(n 8, paired). These comparisons carry no mark.
+
+\paragraph{Box size at 1 Mpc/$h$.} At the same mesh spacing, the 256 and 512 Mpc/$h$ boxes give the same B1/A:
+$R/R_{\rm ref} - 1 = +0.01 \pm 0.30$ \% (n 96 vs 12), ``box-converged at 1 \%''. The 128 Mpc/$h$ box against the
+256 Mpc/$h$ box: $-0.05 \pm 0.41$ \% (n 192 vs 96), ``128 box usable''. There is no box test for B2/A.
+
+\paragraph{From 1 to 0.5 Mpc/$h$.} In the 128 Mpc/$h$ box (paired, n 192) B1 and B1p read ``mesh-converged at 1 \%''
+($c = -0.054 \pm 0.459$ \% and $-0.077 \pm 0.458$ \%, $|c| + 2\,{\rm SE} = 0.97$ and 0.99 \%) and B2 reads ``not
+converged'' ($c = +0.569 \pm 0.619$ \%, 1.81 \%; unpaired $-0.191 \pm 0.532$ \%).
+In the 256 Mpc/$h$ box (512$^3$, against 512$^3$/512 Mpc/$h$, unpaired; box and spacing change together)
+B1 reads ``not converged'':
+$c_3 = -0.922 \pm 0.430$ \%, $|c_3| + 2\,{\rm SE} = 1.78$ \%. The round-4 box study (same two configurations, seeds
+1--4, n 8 vs 8) read ``not converged'' at its 0.5 \% mark, with change $-0.40 \pm 0.73$ \%. Items 2 and 3 of round 6
+differ by $c_2 - c_3 = +0.869 \pm 0.629$ \%, within 2 SE; no combined verdict, as registered.
+
+\paragraph{Spacing in the 256 Mpc/$h$ box (round 9 item B).} B1 and A at $\nu = +0.05$ onset, s8, seeds 41--42
+$\times$ 2 phases (n 4), each at 512$^3$/256 Mpc/$h$ ($h = 0.5$) and 256$^3$/256 Mpc/$h$ ($h = 1$);
+$c_i = R_i(h = 0.5)/R_i(h = 1) - 1$ per realisation; ``spacing-converged in the 256 box'' iff mean $\pm 1.96$ SE lies
+within $\pm 1$ \%. \textbf{Item B fails (inconclusive, n 4)} (author's ruling): $c = +2.099 \pm 1.231$ \% (n 4,
+paired), 95 \% interval $[-0.31, +4.51]$ \%, not within $\pm 1$ \%. No mark: pooled $R(h = 0.5)$ in the 256 Mpc/$h$
+box, seeds 1--9 and 41--42, $= 1.0375 \pm 0.0043$ (n 22); against the same-box $h = 1$ value (256$^3$/256 Mpc/$h$,
+seeds 101--148, $1.0401 \pm 0.0020$, n 96), unpaired: \textbf{$-0.25 \pm 0.46$ \%}; against round 6's reference
+($h = 1$, 512$^3$/512 Mpc/$h$, seeds 1--8, $1.0411 \pm 0.0019$, n 16), unpaired: $-0.35 \pm 0.45$ \%.
+
+\noindent No combined systematic is formed from these numbers. A continuum extrapolation of $B/A$ in $k \times$
+spacing is given in Appendix~\ref{sec:continuum}; it is not used as a correction.
+
+\begin{longtable}{P{1.7cm}P{1.0cm}P{3.6cm}P{4.0cm}P{2.6cm}P{3.4cm}}
+\caption{Every mesh-spacing and box-size comparison of $B/A$. ``Paired'' = same seeds and phases in both
+configurations; otherwise SEs in quadrature. The last two rows were not registered.}\label{tab:meshbox}\\
+\toprule round / item & variant & from $\to$ to & value $\pm$ SE (n) & rule & reading \\ \midrule\endfirsthead
+\toprule round / item & variant & from $\to$ to & value $\pm$ SE (n) & rule & reading \\ \midrule\endhead
+R2 3a (fa) & A, B1, B2 & 2 $\to$ 1 Mpc/$h$, box 512; statistic $P/P_{\rm twin}$, 512$^3$/256$^3$ $-$ 1 & A $-0.28 \pm 0.05$ \%, B1 $-0.01 \pm 0.21$ \%, B2 $-0.53 \pm 0.23$ \% (n 4, paired) & no mark & reported \\
+R3 (b), X1, X9 & B1 & 2 $\to$ 1 Mpc/$h$, box 512 & $+1.88 \pm 0.41$ \% (n 4); $+1.33 \pm 0.37$ \% (n 8); pooled $+0.96 \pm 0.31$ \% (n 12), paired & no mark & ``grows with resolution'' \\
+R5 item 1 & B2 & 2 $\to$ 1 Mpc/$h$, box 512 & $+1.74 \pm 0.43$ \% (n 8, paired) & no mark & -- \\
+R4 item 2 & B1 & box 512, 1 Mpc/$h$ $\to$ box 256, 0.5 Mpc/$h$ & $-0.40 \pm 0.73$ \% (n 8 vs 8) & $|\cdot| + 2$ SE $\le 0.5$ \% & \textbf{not converged} \\
+R5 item 3 & B1 & box 512 $\to$ 256 at 1 Mpc/$h$ & $+0.01 \pm 0.30$ \% (n 96 vs 12) & $|\cdot| + 2$ SE $\le 1$ \% & \textbf{box-converged at 1 \%} \\
+R6 item 1 & B1 & box 256 $\to$ 128 at 1 Mpc/$h$ & $-0.05 \pm 0.41$ \% (n 192 vs 96) & $|\cdot| + 2$ SE $\le 1$ \% & \textbf{128 box usable} \\
+R6 item 2 & B1 & 1 $\to$ 0.5 Mpc/$h$, box 128 & $c = -0.054 \pm 0.459$ \% (n 192, paired) & $|c| + 2$ SE $\le 1$ \% & \textbf{mesh-converged at 1 \%} \\
+R6 item 2 & B2 & same & $c = +0.569 \pm 0.619$ \% (n 192, paired) & same & \textbf{not converged} \\
+R6 item 2 & B1p & same & $c = -0.077 \pm 0.458$ \% (n 192, paired) & same & \textbf{mesh-converged at 1 \%} \\
+R6 item 3 & B1 & box 512, 1 Mpc/$h$ $\to$ box 256, 0.5 Mpc/$h$ & $c_3 = -0.922 \pm 0.430$ \% (n 18 vs 16) & $|c_3| + 2$ SE $\le 1$ \% & \textbf{not converged} \\
+R6 2 vs 3 & B1 & $c_2 - c_3$ & $+0.869 \pm 0.629$ \% & state if $> 2$ SE & consistent within 2 SE (no combined verdict) \\
+R9 item B & B1 & 1 $\to$ 0.5 Mpc/$h$, box 256 & $c = +2.099 \pm 1.231$ \% (n 4, paired) & mean $\pm$ 1.96 SE within $\pm 1$ \% & \textbf{fails (inconclusive, n 4)} \\
+not registered & B1 & 1 $\to$ 0.5 Mpc/$h$, box 256, pooled (n 96 vs 22) & $-0.25 \pm 0.46$ \% & no mark & -- \\
+not registered & B1 & 512$^3$/512 (1 Mpc/$h$) $\to$ box 256, 0.5 Mpc/$h$, pooled (n 16 vs 22) & $-0.35 \pm 0.45$ \% & no mark & -- \\
+\bottomrule
+\end{longtable}
+
+%----------------------------------------------------------------------
+\subsection{The growth-history test}\label{sec:hist}
+
+The growth-history run is an LCDM run on the onset twin's background whose linear $D(a)$ is made equal to B1's
+($\nu = +0.05$ onset, s8) by a scale-independent growth source and a momentum impulse $\times 0.8433$ at onset, from
+B1 s8's initial $\delta$ (same phases); its velocities are LCDM's (Section~\ref{sec:linear}).
+
+\paragraph{Registered test.} Every growth-history validity check of round 3 was \textbf{INVALID}, so no ``history
+explains it'' reading is made in round 3. Round 4 item 3, the growth history re-registered with a new validity check,
+is \textbf{valid} (max offset +0.17 \% at $z = 0$, n 16) and the prediction \textbf{holds}: $q = 0.269 \pm 0.017$,
+$q + 2\,{\rm SE} = 0.302 < 0.5$, ``history does not explain it''. The matched linear growth history reproduces about a
+quarter of B1's small-scale excess over A ($E_H = +0.72$ \% against $E_{B1} = +2.88$ \%).
+
+\paragraph{Fraction at $z > 0$ (not registered).} Two sets, both 256$^3$ in 512 Mpc/$h$, each with A and B1 of the
+same seeds and phases: R4 (round 4 item 3, seeds 25--32) and R3 (round 3 (c)-v2 + X2-v2, seeds 1--8); n 16 each,
+phases p and m; not pooled. $E_{{\rm nl},X} = [P_X/P_A]/L_X(z) - 1$, with $[\cdot]$ the mode-weighted band ratio over
+$0.5 < k \le 1\,h$/Mpc and $L_X(z) = [(D_X(z)/D_X(0))/(D_A(z)/D_A(0))]^2$, $L_X(0) = 1$;
+$L_{\rm hist}(z)$ from the history run's own linear $D(a)$ (B1's), equal to $L_{B1}(z)$ to the printed digits
+(1.26338, 1.15471, 1.08827, 1 at $z = 2, 1, 0.5, 0$). $F = \overline{E_{\rm nl,hist}}/\overline{E_{\rm nl,B1}}$
+(ratio of means; SE by the paired delta method); the mean $\pm$ SE of the per-realisation ratio is given beside it
+(Table~\ref{tab:histfrac}). Rule written before computing.
+
+\begin{longtable}{P{0.6cm}P{0.4cm}P{0.4cm}P{2.6cm}P{2.6cm}P{2.6cm}P{2.6cm}}
+\caption{Not final. Growth-history runs, $0.5 < k \le 1\,h$/Mpc: $E_{\rm nl,B1}$ and $E_{\rm nl,hist}$ (\%), $F =
+\overline{E_{\rm nl,hist}}/\overline{E_{\rm nl,B1}}$, and the mean of the per-realisation ratio; mean $\pm$ SE.
+Not registered; no mark.}\label{tab:histfrac}\\
+\toprule set & $z$ & n & $E_{\rm nl,B1}$ (\%) & $E_{\rm nl,hist}$ (\%) & $F$ & mean of per-real.\ ratio \\ \midrule\endfirsthead
+\toprule set & $z$ & n & $E_{\rm nl,B1}$ (\%) & $E_{\rm nl,hist}$ (\%) & $F$ & mean of per-real.\ ratio \\ \midrule\endhead
+R4 & 2 & 16 & $+12.780 \pm 0.053$ & $+10.481 \pm 0.039$ & $0.8201 \pm 0.0004$ & $0.8201 \pm 0.0004$ \\
+R4 & 1 & 16 & $+10.633 \pm 0.101$ & $+8.303 \pm 0.049$ & $0.7809 \pm 0.0033$ & $0.7813 \pm 0.0034$ \\
+R4 & 0.5 & 16 & $+8.021 \pm 0.148$ & $+6.290 \pm 0.064$ & $0.7842 \pm 0.0096$ & $0.7865 \pm 0.0097$ \\
+R4 & 0 & 16 & $+2.878 \pm 0.209$ & $+0.725 \pm 0.019$ & $0.2519 \pm 0.0165$ & $0.2687 \pm 0.0169$ \\
+R3 & 2 & 16 & $+12.827 \pm 0.040$ & $+10.533 \pm 0.030$ & $0.8212 \pm 0.0005$ & $0.8212 \pm 0.0005$ \\
+R3 & 1 & 16 & $+10.617 \pm 0.076$ & $+8.288 \pm 0.040$ & $0.7807 \pm 0.0024$ & $0.7809 \pm 0.0024$ \\
+R3 & 0.5 & 16 & $+8.058 \pm 0.150$ & $+6.277 \pm 0.046$ & $0.7790 \pm 0.0100$ & $0.7815 \pm 0.0094$ \\
+R3 & 0 & 16 & $+2.894 \pm 0.163$ & $+0.725 \pm 0.015$ & $0.2505 \pm 0.0131$ & $0.2623 \pm 0.0155$ \\
+\bottomrule
+\end{longtable}
+
+\noindent\slot{Round 10: to be added}
+
+%----------------------------------------------------------------------
+\subsection{The large-scale offset at fixed \texorpdfstring{$\sigma_8$}{sigma8}}\label{sec:offset}
+
+The statistic is P1's deviation, ${\rm dev} = [P/P_{\rm twin}$ over $k \le 0.05$ at $z = 0] / {\rm ODE} - 1$, with the
+ODE expectation scaled by extra\_scale$^2$ for s8 runs (Section~\ref{sec:stats}).
+
+\paragraph{Size at fixed amplitude and at fixed $\sigma_8$.} At 256$^3$ in the 512 Mpc/$h$ box, at fixed amplitude
+the offsets are small: B1 $-0.2009 \pm 0.0233$ \%, B2 $+0.0870 \pm 0.0207$ \% at 1$\times$ the amplitude (n 8), and
+at most 0.31 \% in size over 0.5$\times$, 1$\times$ and 1.5$\times$. The s8 runs (round 1, seeds 1--4, n 8) have B1
+$-0.9890 \pm 0.0426$ \% and B2 $-0.9125 \pm 0.0655$ \%. B1p at s8 (seed 1, n 2): $-1.04$ \%, against B1 $-1.08$ \%
+(n 2).
+
+\paragraph{Round 4: not the fixed-amplitude offset at a higher amplitude.} Round 4 item 1 registered
+$r = {\rm dev}(1.5\times)/{\rm dev}(0.5\times)$ (``second order'' if the 2-SE interval is inside [6, 12],
+``amplitude-independent'' if inside [0.7, 1.4]) and a test of whether the s8 runs lie on the fixed-amplitude curve
+interpolated at their amplitude (extra\_scale $\times$ fa). Both variants read \textbf{``unclear''} ($r = 0.511 \pm
+0.133$ for B1, $-3.867 \pm 0.657$ for B2) and the s8 runs \textbf{``does not fit''} (B1 $-0.9890 \pm 0.0426$ \% against
+the curve's $-0.1668 \pm 0.0216$ \%; B2 $-0.9125 \pm 0.0655$ \% against $+0.1782 \pm 0.0210$ \%).
+
+\paragraph{Round 5: second order in the model's own amplitude.} Round 5 item 2 (seeds 5--8, n 8) measured, per
+realisation over $k \le 0.05$ at $z = 0$, each model's second-order coefficient from its fixed-amplitude 1.5$\times$/1$\times$
+pair, $m = [P(1.5\times)/(2.25\,P(1\times)) - 1]/1.25$, and predicted $P_{\rm s8}/P_{\rm fa}(1\times) =
+A^2 (1 + m A^2)/(1 + m)$, $A$ = extra\_scale; $x$ = measured/predicted $- 1$; ``second order in the model's
+amplitude'' iff $|x| + 2\,{\rm SE} \le 0.3$ \%.
+Measured: B1 $m = -0.01633 \pm 0.00108$, $x = -0.026 \pm 0.004$ \% ($|x| + 2\,{\rm SE} = 0.034$ \%); B2
+$m = -0.01516 \pm 0.00109$, $x = -0.022 \pm 0.004$ \% (0.030 \%), n 8 each: both read \textbf{``second order in the
+model's amplitude''}. This is the standing reading of the fixed-$\sigma_8$ offset. Per $k$ bin (no mark), the offset
+grows from about $-0.2$ \% at the fundamental to about $-1$ \% at $k = 0.05$--0.09.
+
+\paragraph{Round 7: the offset against $\nu$.} Round 7 reported, with no mark, the large-scale offset from the ODE,
+$[P/P_{\rm twin}$, $k \le 0.05$, $z = 0] / ({\rm extra}^2\,{\rm ODE}) - 1$, at each coupling, at 256$^3$ in the
+256 Mpc/$h$ box (seeds 101--148, n 96) (Table~\ref{tab:r7off}). The round-7 value at $\nu = +0.05$ (B1
+$-0.742 \pm 0.035$ \%, 1 Mpc/$h$, 256 Mpc/$h$ box) and the round-4 value ($-0.9890 \pm 0.0426$ \%, 2 Mpc/$h$,
+512 Mpc/$h$ box) are from different boxes, mesh spacings and seeds.
+
+\begin{longtable}{llll}
+\caption{Round 7: large-scale offset from the ODE, s8, $z = 0$, $k \le 0.05$, 256$^3$/256 Mpc/$h$, mean $\pm$ SE
+(n 96); no mark.}\label{tab:r7off}\\
+\toprule $\nu$ & A & B1 & B2 \\ \midrule\endfirsthead
+\toprule $\nu$ & A & B1 & B2 \\ \midrule\endhead
+$+0.05$ & $+0.035 \pm 0.003$ \% & $-0.742 \pm 0.035$ \% & $-0.682 \pm 0.058$ \% \\
+$+0.02$ & $+0.014 \pm 0.001$ \% & $-0.281 \pm 0.014$ \% & $-0.253 \pm 0.022$ \% \\
+$+0.01$ & $+0.007 \pm 0.001$ \% & $-0.138 \pm 0.007$ \% & $-0.124 \pm 0.011$ \% \\
+$-0.05$ & $-0.034 \pm 0.003$ \% & $+0.487 \pm 0.032$ \% & $+0.487 \pm 0.032$ \% \\
+\bottomrule
+\end{longtable}
+
+%----------------------------------------------------------------------
+\subsection{Failed predictions}\label{sec:failed}
+
+The frozen predictions P1--P6 were scored on the production round (256$^3$/512 Mpc/$h$, seeds 1--4, n 8).
+After the measurement fixes of 2026-12-15 every verdict is unchanged except P3 RSD, which is not re-measurable from
+the snapshots and was re-measured in round 2. The round-1 P1 fails of flipped B were traced to the removal kernel and
+do not occur after its fix in round 3. Table~\ref{tab:frozen} gives each frozen prediction, and the registered
+predictions of later rounds, with its outcome. The complete list of failed registered tests, negative outcomes and
+failed pre-production code tests is in Section~\ref{supp:failed}.
+\supplabel{supp:failed}{4}\supplabel{sec:rounds}{3.9}
+
+\begin{longtable}{P{3.4cm}P{3.0cm}P{5.6cm}P{4.6cm}}
+\caption{Frozen predictions (round 1) and registered predictions of later rounds, with their outcomes. Round-1 values
+at 256$^3$/512 Mpc/$h$, seeds 1--4 (n 8); P4 in the `phys' mass convention.}\label{tab:frozen}\\
+\toprule prediction & mark & outcome (as first scored) & later \\ \midrule\endfirsthead
+\toprule prediction & mark & outcome (as first scored) & later \\ \midrule\endhead
+P1 linear scales & $|$dev$|$ within 1 \% & \textbf{FAIL}: 60/64 pass. All 4 fails are flipped B, about $-1.2$ \% & round 3 (fixed removal): \textbf{PASS 8/8} (n 16) \\
+P2 B1 vs A at fixed sigma8 & B1/A in [0.95, 0.99] ($\nu = +0.05$) & \textbf{FAIL} (all 3 couplings): B1/A 1.015--1.028; $\nu = +0.05$: $1.0280 \pm 0.0020$ & X13: $1.0312 \pm 0.0011$ (n 48): \textbf{FAIL} \\
+P2 B2 below B1 & B2/A $<$ B1/A & \textbf{FAIL} (all 3): B2 is above B1, not below & 512$^3$/512 (round 5 item 1): $d = +0.0917 \pm 0.0009$ (n 8): fails at both resolutions \\
+P3 $f_{\theta\pi} - f_\delta = \psi$ & within 2 \% & \textbf{FAIL}: 25/36 pass & post-freeze $D/\psi = 0.999$--1.005 (no mark) \\
+P3 RSD P2/P0, B1 vs A, $\nu = +0.05$ & +4 to +6 \% & \textbf{FAIL}: $+22.8 \pm 0.2$ \%, later declared invalid & round 2: $+2.62 \pm 0.12$ \% (n 8), X13: $+2.66 \pm 0.06$ \% (n 48): \textbf{FAIL} \\
+P4 sign (deficit for nu $>$ 0) & ratio $< 1$ & \textbf{FAIL}: 10/21 & unchanged after re-scoring \\
+P4 size & within $\times$1.5 & \textbf{FAIL}: 0/25. Every measured deficit is much smaller than the halo-model guess & unchanged \\
+P4 B deeper than A & B1, B2 below A & \textbf{FAIL} (strict): 5/6 & unchanged \\
+P4 fixed sigma8 & within 10 \% & \textbf{FAIL}: 7/12 & unchanged \\
+P5 misplaced mass & $< 1$ \% & PASS: exactly 0 in all 16 flipped-B runs & counter verified live \\
+P6 H1 & within 0.5 \%; ranges & PASS & unchanged \\
+R2 3b flipped-B1 deficit at 512$^3$ & within 2 SE of $-3.82$ \% and grows & $-2.052 \pm 0.022$ \% (n 4): \textbf{NOT explained} (grows, but to about half the predicted size) & -- \\
+R4 item 3 growth history & $q + 2$ SE $< 0.5$ & $q = 0.269 \pm 0.017$ (n 16): prediction holds & -- \\
+R7 items 1, 3 & $\rho \pm 2$ SE in [0.25, 0.55], [0.1, 0.3] & linear in nu (B1 and B2) & -- \\
+R7 item 2 & $E(-0.05) + 2$ SE $< 0$ & sign flips & -- \\
+R8 item 1 & $\rho \pm 2$ SE in [0.25, 0.55], [0.1, 0.3] & linear in nu (negative side) & -- \\
+R9 item A & ``one curve, $b < 0$'' & not made: gate failed at $\nu = \pm 0.07$ & -- \\
+\bottomrule
+\end{longtable}
+
+%======================================================================
+\clearpage
+\input{discussion.tex}
+
+%======================================================================
+\section*{Declarations}\label{sec:declarations}
+\addcontentsline{toc}{section}{Declarations}
+
+\paragraph{Data and code availability.} The simulations use the particle-mesh code of the open-source package
+\texttt{cosmology-sims}. The code, the run drivers and scorers, and the pre-registered test records are in the public
+GitHub repository \url{https://github.com/ecavan/cosmology-sims}. Release used: \textbf{[release DOI: to be added]}.
+
+\paragraph{Use of AI tools.} Large language models (Anthropic's Claude) were used as research assistants throughout
+this work: to write and test the simulation, scoring and analysis code, to draft and check derivations, and to
+draft and edit the text. The author designed the study, directed each step, checked the results, and takes full
+responsibility for the content.
+
+\paragraph{Funding.} None.
+
+\paragraph{Competing interests.} None.
+
+\bibliographystyle{unsrt}
+\bibliography{refs}
+
+%======================================================================
+\appendix
+\section{Continuum-extrapolation test}\label{sec:continuum}
+
+\textbf{Analysis, not registered on pods; not used as a correction.} Computed from committed spectra only (no runs);
+it changes no registered reading. Method, test and verdict rule were written down before any spectrum was loaded; no
+deviation. Data: per realisation and bin $r = P_B/P_A$ ($z = 0$, $\nu = +0.05$
+onset, s8, $k \le 1.5\,h$/Mpc) for every s8 $N^3$/box configuration (B1 6, B1p 3, B2 5 configurations;
+fa excluded), mesh spacing $h = L/N$. Model M1: $R(k, h) = R_0(L, k)\,[1 + a (k h)^p]$, $R_0$ free per (box, bin),
+$a$, $p$ shared; weighted least squares, weights $1/{\rm SE}^2$ per (configuration, bin); SEs from $B = 1000$
+bootstrap resamples of realisations within each configuration. Hold-out test: fit on $h = 2$ and 1, predict the
+$h = 0.5$ band ratio ($0.5 < k \le 1$) per box; passes iff $|{\rm pred} - {\rm meas}| \le 2$ SE (in quadrature).
+Box term: M2, $R_0(k)$ shared across boxes (piecewise linear, 30 nodes), with a factor $[1 + b/L]$ (M2b) against
+$b = 0$ (M2a). The registration lists the box term as a descriptive comparison; by the author's ruling its form is
+\textbf{post hoc}.
+
+\begin{longtable}{P{0.9cm}P{2.4cm}P{1.6cm}P{3.6cm}P{3.6cm}P{2.0cm}P{1.2cm}}
+\caption{M1 fit on all spacings ($\pm$ bootstrap SE), hold-out test (predicted vs measured $h = 0.5$ band ratio,
+measured n 400 in the 128 box and n 18 in the 256 box) and the post hoc box term (M2b $b$ $\pm$ bootstrap SE;
+$\Delta\chi^2 = \chi^2({\rm M2a}) - \chi^2({\rm M2b})$, 1 parameter).}\label{tab:cx}\\
+\toprule variant & M1 $a$; $p$ & M1 $\chi^2$/dof & hold-out, 128 Mpc/$h$ box & hold-out, 256 Mpc/$h$ box & box term $b$ (Mpc/$h$), post hoc & $\Delta\chi^2$ \\ \midrule\endfirsthead
+\toprule variant & M1 $a$; $p$ & M1 $\chi^2$/dof & hold-out, 128 Mpc/$h$ box & hold-out, 256 Mpc/$h$ box & box term $b$ (Mpc/$h$), post hoc & $\Delta\chi^2$ \\ \midrule\endhead
+B1 & $-0.0021 \pm 0.0009$; $3.08 \pm 0.31$ & 1.761 (dof 211) & pred $1.0411 \pm 0.0038$, meas $1.0339 \pm 0.0025$: \textbf{pass} & pred $1.0416 \pm 0.0021$, meas $1.0315 \pm 0.0041$: \textbf{FAIL} & $-0.739 \pm 0.095$ & 421.2 \\
+B1p & $+0.0084 \pm 0.0089$; $2.29 \pm 1.03$ & 1.595 (dof 28) & not possible ($a$, $p$ not identified by the training set) & not possible (no $h = 0.5$) & $-0.542 \pm 0.242$ & 24.5 \\
+B2 & $-0.0027 \pm 0.0014$; $3.13 \pm 0.40$ & 0.798 (dof 150) & pred $1.1285 \pm 0.0052$, meas $1.1247 \pm 0.0034$: \textbf{pass} & not possible (no $h = 0.5$) & $-1.159 \pm 0.164$ & 434.3 \\
+\bottomrule
+\end{longtable}
+\noindent Hold-out: B1 1 pass (128 Mpc/$h$ box; $|$diff$|$ 0.0072 against 2 SE 0.0091) and 1 fail (256 Mpc/$h$ box;
+0.0101 against 0.0092); B2 1 pass (128 Mpc/$h$ box; 0.0038 against 0.0123); B1p not possible. Training fits: B1
+$a = -0.0029 \pm 0.0013$, $p = 2.81 \pm 0.34$; B2 $a = -0.0030 \pm 0.0016$, $p = 3.03 \pm 0.41$. M2a/M2b $\chi^2$/dof:
+B1 2.477/1.354, B1p 2.705/2.550, B2 2.194/0.822.
+
+\end{document}
