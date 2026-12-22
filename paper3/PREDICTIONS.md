@@ -799,3 +799,21 @@ two waves of one B1 per pod (A beside), ~07:40 to ~12:40, inside 14:33; a third 
 Disk: A ~0.1 GB, B ~0.01 GB (no snapshots: seeds are not 1); no scratch (existing ~/p3/r4/cs clone, no bundle, no
 clone), so nothing exceeds 1 GB and nothing is removed. Pools stop starting jobs if the shared home falls below 20 GB.
 Free at registration: 97 GB.
+
+#### Round 9 item B: correction (dated note, 2026-12-22 03:05 UTC, before any item-B run; the text above is unchanged)
+
+- The registered item B compares h = 0.5 (512^3 in the 256 Mpc/h box) with h = 1 **in the 512 Mpc/h box** (1.0411 ±
+  0.0019, n 16). That mixes box size and spacing. **Item B as corrected compares spacings in the same 256 Mpc/h box:**
+  R(h = 0.5) = 512^3 in 256 Mpc/h and R(h = 1) = 256^3 in 256 Mpc/h, on the same fresh seeds, paired per realisation.
+- **Seeds:** the registered seeds 10-11 are NOT fresh: they were used in round 2 (X7, flipped coupling, 256^3/512 Mpc/h)
+  and round 3 extras (X13 and X14: B1, A and B2 at nu = +0.05, s8, 256^3/512 Mpc/h). Seeds 41-100 appear in no earlier
+  output (searched ~/p3 and git). **Corrected seeds: 41-42 x 2 phases (n 4).**
+- **Runs (corrected):** B1 and A at nu = +0.05 onset, s8, seeds 41-42 x 2 phases, both at 512^3/256 Mpc/h (16 threads,
+  one B1 per pod at a time, ~8900 s; A ~2770 s) and at 256^3/256 Mpc/h (4 threads, ~1214 / ~470 s). 16 runs.
+- **Statistic and reading (corrected):** c_i = R_i(h = 0.5)/R_i(h = 1) - 1 per realisation (R by `band`, z = 0),
+  mean ± SE (n 4); "spacing-converged in the 256 box" iff the 95 % interval mean ± 1.96 SE lies within ±1 %.
+  Reported beside it, no mark: the pooled h = 0.5 value with seeds 1-9 (n 22) and, unpaired, the existing same-box
+  h = 1 value (256^3/256 Mpc/h, seeds 101-148, 1.0401 ± 0.0020, n 96).
+- Sizing unchanged in shape: after item A (~07:40 UTC), two waves of one 512^3 B1 per pod (A and the 256^3 runs beside
+  them), ending ~12:40, inside 14:33. Disk ~0.03 GB, no scratch. If not settled before item A ends, item B is not
+  started and is reported as not started.
