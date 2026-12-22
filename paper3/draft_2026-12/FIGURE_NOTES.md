@@ -368,3 +368,28 @@ types in no number except the constants stated here.
   box 512 at h = 2, 122 points; B2 box 256 at h = 1, 61 points); the residual table counts them. The secondary B1p
   training fit (M2a) has p at its lower bound 0.1 (full sample; 61 % of refits).
 - Fig 5, presentation only: the per-configuration n is in the caption, not in the panels (the panel text overflowed).
+
+## Post hoc fit E(nu) = a nu + b nu^2 over all nu points (written 2026-12-22 00:55 UTC, before fitting; not registered)
+
+Author's ruling (round 8 edits): fit E(nu) = a nu + b nu^2 for B1 and B2 over all nu points of the E(nu) table,
+labelled "post hoc (not registered)". STAGE9 reports a registered fit of the same form (item 2), but over the four
+positive points only, by OLS with paired-bootstrap SEs; it is not this fit, so both are reported, each labelled.
+
+- Points, per variant: the mean E (as a fraction) and its SE (n 96) at nu = -0.05, -0.02, -0.01, +0.01, +0.02,
+  +0.035, +0.05, copied from the E(nu) table of main.tex (sources: STAGE8 / out/round7/scores.txt for -0.05, +0.01,
+  +0.02, +0.05; STAGE9 / out/round8/scores.txt for -0.02, -0.01, +0.035). 7 points per variant.
+- B2 at nu < 0: B2's values are B1's (bitwise equal P(k): round 7 at -0.05; round 8 on seed 101 at -0.02 and -0.01,
+  where B2 was run on seed 101 only). They are used as B2's points as the table gives them.
+- Model: no intercept, design columns [nu, nu^2]. Weighted least squares, weights 1/SE^2. a, b from the normal
+  equations; SE(a), SE(b) and corr(a, b) from the unscaled covariance (X^T W X)^-1. chi^2 = sum ((E - model)/SE)^2,
+  dof = 7 - 2 = 5, with its p-value.
+- The seven means share realisations (seeds 101-148 x 2 at every nu), so the points are not independent; the fit
+  treats them as independent (diagonal weights). Stated in the caption, not corrected.
+- Script `fit_enu.py`, output `fit_enu.txt`. No other fit form is tried. Reported in main.tex beside STAGE9's
+  registered fit, with "post hoc (not registered)" in the caption.
+
+### Presentation change (2026-12-22, author's ruling): continuum extrapolation not used as a correction
+
+- The main-text section is replaced by a short appendix note in main.tex (method, M1 a and p, chi^2/dof, the
+  hold-out verdicts, and the box term labelled post hoc by the author's ruling). The numbers are unchanged
+  (`fit_continuum.txt`). Fig 5 is not included in the PDF; the file is kept.

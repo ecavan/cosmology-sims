@@ -1,5 +1,5 @@
 % Paper 3, first draft of methods and registered results. 2026-12-20.
-% Built from committed files on branch paper3-draft (merged with paper3-stage0 at fdf86f2: STAGE8 final). Every
+% Built from committed files on branch paper3-draft (merged with paper3-stage0 at b84f1a18: STAGE9 final). Every
 % number is copied from the file named after it, unless marked "arithmetic in this draft".
 % No introduction, discussion or conclusions by design.
 \documentclass[10pt]{article}
@@ -28,15 +28,17 @@
 \maketitle
 
 \noindent\textbf{Scope of this draft.} Methods and the results of every item registered in
-\path{paper3/PREDICTIONS.md} (rounds 1--7) and \path{paper3/PREDICTIONS_B1PRIME.md}, scored in
-\path{paper3/STAGE2.md}--\path{paper3/STAGE8.md} and \path{paper3/REPORT_B1PRIME.md}. No interpretation is added
+\path{paper3/PREDICTIONS.md} (rounds 1--8) and \path{paper3/PREDICTIONS_B1PRIME.md}, scored in
+\path{paper3/STAGE2.md}--\path{paper3/STAGE9.md} and \path{paper3/REPORT_B1PRIME.md}. No interpretation is added
 beyond what those files state; quoted statements are marked as quotations. Every simulation number is copied from the
 committed file named after it, with the rounding of that file; arithmetic done for this draft on reported numbers is
 labelled ``arithmetic in this draft'' and listed in \path{paper3/draft_2026-12/README.md}. Values computed for this
 draft from committed outputs (Sections~\ref{sec:meshbox} and \ref{sec:extra}) are labelled ``computed in this draft''
 and come from \path{paper3/draft_2026-12/results_extra.py} and \path{paper3/draft_2026-12/ez_checks.py}.
-Section~\ref{sec:continuum} is an analysis of committed spectra, not registered on pods (method registered in
-\path{paper3/draft_2026-12/FIGURE_NOTES.md} before loading, \path{fit_continuum.py}).
+Appendix~\ref{sec:continuum} is an analysis of committed spectra, not registered on pods and not used as a
+correction (method registered in \path{paper3/draft_2026-12/FIGURE_NOTES.md} before loading, \path{fit_continuum.py}).
+The fit of $E(\nu)$ over all $\nu$ in Section~\ref{sec:r8} is post hoc (not registered; rule in
+\path{paper3/draft_2026-12/FIGURE_NOTES.md} before fitting, \path{fit_enu.py}).
 Section~\ref{sec:notfinal} is marked ``Not final'' and holds no result of this draft.
 Uncertainties are the standard error SE = sd/$\sqrt{n}$ over $n$ realisations, as in the sources; "(n N)" gives
 $n$. Linear-theory (ODE) values and pass marks are deterministic and carry no SE. Where a source gives no SE, the
@@ -254,19 +256,20 @@ R6 B1p, 512 box & 256$^3$ & 512 & 2 & 1--4 (n 8) & s8 & merged build \\
 B1p 1b--1d (REPORT\_B1PRIME) & 256$^3$ & 512 & 2 & 1--2 fa (n 4); 1 s8 (n 2); G1 64$^3$/256, 50 steps & fa, s8 & d56e1f2 (branch paper3-\allowbreak b1prime); registration 57e9c9d \\
 R7 (STAGE8), items 1--3, ref.\ B2 & 256$^3$ & 256 & 1 & 101--148 (n 96); $\nu = +0.02, +0.01, -0.05$; B2 at $+0.05$ & s8; split 4 & round-4 build (3a56623 + 950543b); registration bd11532, 5c30b51 \\
 R7 gate, twins & 256$^3$ & 256 & 1 & gate 101 (n 2), $\nu = -0.05$; twins 101--148 (n 96) & fa & as above \\
+R8 (STAGE9), items 1--2 & 256$^3$ & 256 & 1 & 101--148 (n 96); $\nu = -0.02, -0.01$ (A, B1), $+0.035$ (A, B1, B2) & s8 & round-4 build; registration 42404c20 (fix caecd810); drivers 49ac0f2c \\
+R8 gate, B1 = B2 check & 256$^3$ & 256 & 1 & 101 (n 2), $\nu = -0.02, -0.01$ & gate fa; check s8 & as above \\
 \bottomrule
 \end{longtable}
-\src{paper3/STAGE2.md, STAGE3.md, STAGE4.md, STAGE5.md, STAGE6.md, STAGE7.md, STAGE8.md, REPORT_B1PRIME.md, PREDICTIONS.md (each round's header and setup)}
+\src{paper3/STAGE2.md, STAGE3.md, STAGE4.md, STAGE5.md, STAGE6.md, STAGE7.md, STAGE8.md, STAGE9.md, REPORT_B1PRIME.md, PREDICTIONS.md (each round's header and setup)}
 
 %======================================================================
 \section{Results}\label{sec:results}
 
 Rounds are numbered as in \path{paper3/PREDICTIONS.md}: round 1 = the frozen predictions P1--P6 (scored in
-STAGE2), rounds 2--7 = STAGE3--STAGE8. Sections~\ref{sec:b1p}--\ref{sec:r7} collect, across rounds, the results on
+STAGE2), rounds 2--8 = STAGE3--STAGE9. Sections~\ref{sec:b1p}--\ref{sec:r8} collect, across rounds, the results on
 four questions: the second discretisation B1p (\ref{sec:b1p}), mesh spacing and box size of $B/A$ (\ref{sec:mesh},
 with the evidence side by side in \ref{sec:meshbox}), the large-scale offset at fixed $\sigma_8$ (\ref{sec:offset})
-and the scaling of the small-scale excess with the coupling (\ref{sec:r7}). Section~\ref{sec:r8} is the round-8 slot
-(not registered). Section~\ref{sec:extra} gives an unregistered statistic computed for this draft from saved
+and the scaling of the small-scale excess with the coupling (\ref{sec:r7}, round 7, and \ref{sec:r8}, round 8). Section~\ref{sec:extra} gives an unregistered statistic computed for this draft from saved
 outputs (the halo mass function ratio). $E(z)$ is not a result of this draft: it is in Section~\ref{sec:notfinal},
 ``Not final'', with the checks it is pending. Section~\ref{sec:rounds} gives every other registered reading,
 round by round. Each
@@ -747,18 +750,24 @@ code 0. Cuts: none.
 
 \paragraph{$E(\nu)$.} Table~\ref{tab:r7E} and Figure~\ref{fig:E}.
 
-\begin{longtable}{lll}
-\caption{Round 7: $E(\nu) = R - 1$, $R = B/A$ over $0.5 < k \le 1$, $z = 0$, s8, 256$^3$/256 Mpc/$h$, mean $\pm$ SE
-(n 96). The $+0.05$ row is the reference (round 5 item 3's B1 and A; this round's B2).}\label{tab:r7E}\\
-\toprule $\nu$ & $E$(B1) & $E$(B2) \\ \midrule\endfirsthead
-\toprule $\nu$ & $E$(B1) & $E$(B2) \\ \midrule\endhead
-$+0.05$ & $+4.012 \pm 0.201$ \% & $+13.011 \pm 0.272$ \% \\
-$+0.02$ & $+1.823 \pm 0.093$ \% & $+5.279 \pm 0.131$ \% \\
-$+0.01$ & $+0.936 \pm 0.046$ \% & $+2.635 \pm 0.064$ \% \\
-$-0.05$ & $-5.799 \pm 0.148$ \% & $-5.799 \pm 0.148$ \% \\
+\begin{longtable}{lllll}
+\caption{Rounds 7 and 8: $E(\nu) = R - 1$, $R = B/A$ over $0.5 < k \le 1$, $z = 0$, s8, 256$^3$/256 Mpc/$h$, mean
+$\pm$ SE, seeds 101--148 $\times$ 2 (the same realisations at every $\nu$). The $+0.05$ row is round 7's reference
+(round 5 item 3's B1 and A; round 7's B2). Rows marked ``round 8'' are from STAGE9 (Section~\ref{sec:r8}). At
+$\nu < 0$ B2 = B1: bitwise equal $P(k)$ (round 7 on s101p; round 8 on s101p and s101m, where B2 was run on seed
+101 only).}\label{tab:r7E}\\
+\toprule $\nu$ & $E$(B1) & $E$(B2) & n & round, source \\ \midrule\endfirsthead
+\toprule $\nu$ & $E$(B1) & $E$(B2) & n & round, source \\ \midrule\endhead
+$+0.05$ & $+4.012 \pm 0.201$ \% & $+13.011 \pm 0.272$ \% & 96 & round 7 (reference), STAGE8 \\
+$+0.035$ & $+3.009 \pm 0.154$ \% & $+9.162 \pm 0.206$ \% & 96 & \textbf{round 8} item 2, STAGE9 \\
+$+0.02$ & $+1.823 \pm 0.093$ \% & $+5.279 \pm 0.131$ \% & 96 & round 7 item 1, STAGE8 \\
+$+0.01$ & $+0.936 \pm 0.046$ \% & $+2.635 \pm 0.064$ \% & 96 & round 7 item 3, STAGE8 \\
+$-0.01$ & $-1.043 \pm 0.046$ \% & as B1 (bitwise) & 96 & \textbf{round 8} item 1, STAGE9 \\
+$-0.02$ & $-2.122 \pm 0.090$ \% & as B1 (bitwise) & 96 & \textbf{round 8} item 1, STAGE9 \\
+$-0.05$ & $-5.799 \pm 0.148$ \% & $-5.799 \pm 0.148$ \% & 96 & round 7 item 2, STAGE8 \\
 \bottomrule
 \end{longtable}
-\src{paper3/STAGE8.md (E(nu)); paper3/out/round7/scores.txt}
+\src{paper3/STAGE8.md (E(nu)); paper3/out/round7/scores.txt; paper3/STAGE9.md (Items 1 and 2); paper3/out/round8/scores.txt}
 
 \begin{longtable}{P{0.7cm}P{1.0cm}P{1.0cm}P{2.6cm}P{2.6cm}P{3.6cm}P{2.6cm}}
 \caption{Round 7 readings (n 96 for every number; $\rho$'s SE by the registered paired delta method).}\label{tab:r7}\\
@@ -804,17 +813,98 @@ accepted as a recorded deviation.''
 \src{paper3/STAGE8.md (Deviations)}
 
 %----------------------------------------------------------------------
-\subsection{Round 8}\label{sec:r8}
+\subsection{Coupling scaling on the negative side and curvature on the positive side (round 8)}\label{sec:r8}
 
-Not registered; no result. \path{paper3/PREDICTIONS.md} has no round-8 section and there is no STAGE9 file.
+\paragraph{Registration.} Round 8 was registered at 15:31 UTC on 2026-12-21 (commit 42404c20, timestamp fix
+caecd810), before any round-8 run; drivers 49ac0f2c. Its question: ``is the response linear on the negative side,
+and how curved is it on the positive side?'' All runs 256$^3$ in a 256 Mpc/$h$ box, onset, s8 (round 5/7 settings,
+round-4 build), seeds 101--148 $\times$ 2 phases (n 96); $E = R - 1$ by the band estimator over $0.5 < k \le 1$ at
+$z = 0$, B and A of the same seed, phase and $\nu$. Item 1: $\nu = -0.02$ and $-0.01$, A and B1, after a gate and a
+B1 = B2 check; $\rho(\nu) = E(\nu)/E(-0.05)$ with $E(-0.05)$ = round 7 item 2's B1, SE by round 7's paired delta
+method; ``linear in nu (negative side)'' iff $\rho(-0.02) \pm 2$ SE lies inside [0.25, 0.55] and $\rho(-0.01) \pm 2$
+SE inside [0.1, 0.3], otherwise ``not linear''. Item 2: $\nu = +0.035$, A, B1, B2, no mark: $E(+0.035)$ and the fit
+$E = a\nu + b\nu^2$ (no intercept) through $\nu = +0.01, +0.02, +0.035, +0.05$ by ordinary least squares on the four
+mean $E$ values, SEs from a paired bootstrap over the 96 realisations (2000 resamples, \texttt{default\_rng(20261221)}).
+\src{paper3/PREDICTIONS.md (Round 8); paper3/STAGE9.md (header)}
 
-\begin{longtable}{P{1.2cm}P{4.4cm}P{3.6cm}P{1.2cm}P{4.4cm}}
-\caption{Round 8 readings (slot).}\label{tab:r8}\\
-\toprule item & reading / rule & value & n & verdict \\ \midrule\endfirsthead
-\toprule item & reading / rule & value & n & verdict \\ \midrule\endhead
--- & not registered & no result & -- & -- \\
+\paragraph{Gate and B1 = B2 check.} The frozen P1 statistic at fixed amplitude (fa), A and B1 at $\nu = -0.02$ and
+$-0.01$, seed 101 both phases; pass iff $|$mean of the two phases$|$ $< 0.3$ \% at every $z \in \{2, 1, 0.5, 0\}$
+(Table~\ref{tab:r8gate}). Result: \textbf{PASS}; the largest $|$mean dev$|$ is B1 $+0.081$ \% at $\nu = -0.02$,
+$z = 0$. B2 was run on seed 101 both phases at each $\nu$ (s8) and its $P(k)$ is bitwise equal to B1's at every
+saved $z$: \textbf{4/4}. Item 1's production was released at 15:51 UTC.
+\src{paper3/STAGE9.md (Item 1 gate and B1 = B2 check); paper3/out/round8/gate.txt; paper3/round8_gate.py}
+\begin{longtable}{llllll}
+\caption{Round 8, item 1 gate: P1 deviation from the ODE (fa, seed 101 pair s101p/s101m, 256$^3$/256 Mpc/$h$); mark
+$|$mean$|$ $<$ 0.3 \%. The source gives the two per-phase values and their mean, no SE; SE $= |a-b|/2$ (n 2) is
+arithmetic in this draft.}\label{tab:r8gate}\\
+\toprule $\nu$ & reading & $z$ & ODE & mean dev $\pm$ SE & n, inside mark \\ \midrule\endfirsthead
+\toprule $\nu$ & reading & $z$ & ODE & mean dev $\pm$ SE & n, inside mark \\ \midrule\endhead
+$-0.02$ & A & 2.0 & 1.01353 & $-0.003 \pm 0.013$ \% & 2, yes \\
+$-0.02$ & A & 1.0 & 1.02338 & $-0.013 \pm 0.030$ \% & 2, yes \\
+$-0.02$ & A & 0.5 & 1.02518 & $-0.024 \pm 0.036$ \% & 2, yes \\
+$-0.02$ & A & 0.0 & 1.01704 & $-0.035 \pm 0.021$ \% & 2, yes \\
+$-0.02$ & B1 & 2.0 & 1.04506 & $+0.026 \pm 0.017$ \% & 2, yes \\
+$-0.02$ & B1 & 1.0 & 1.09379 & $+0.054 \pm 0.062$ \% & 2, yes \\
+$-0.02$ & B1 & 0.5 & 1.12229 & $+0.070 \pm 0.106$ \% & 2, yes \\
+$-0.02$ & B1 & 0.0 & 1.15292 & $+0.081 \pm 0.163$ \% & 2, yes \\
+$-0.01$ & A & 2.0 & 1.00676 & $-0.002 \pm 0.007$ \% & 2, yes \\
+$-0.01$ & A & 1.0 & 1.01166 & $-0.006 \pm 0.015$ \% & 2, yes \\
+$-0.01$ & A & 0.5 & 1.01257 & $-0.012 \pm 0.018$ \% & 2, yes \\
+$-0.01$ & A & 0.0 & 1.00854 & $-0.017 \pm 0.010$ \% & 2, yes \\
+$-0.01$ & B1 & 2.0 & 1.02231 & $+0.013 \pm 0.009$ \% & 2, yes \\
+$-0.01$ & B1 & 1.0 & 1.04589 & $+0.027 \pm 0.031$ \% & 2, yes \\
+$-0.01$ & B1 & 0.5 & 1.05944 & $+0.035 \pm 0.053$ \% & 2, yes \\
+$-0.01$ & B1 & 0.0 & 1.07371 & $+0.041 \pm 0.081$ \% & 2, yes \\
 \bottomrule
 \end{longtable}
+\noindent Gate: \textbf{PASS} (16/16). B1 = B2 at $\nu = -0.02, -0.01$ on s101p and s101m: bitwise, 4/4.
+\src{paper3/STAGE9.md (Item 1 gate and B1 = B2 check); paper3/out/round8/gate.txt}
+
+\paragraph{Runs.} 688 runs (gate 8, B1 = B2 check 8, item 1 384, item 2 288), all with return code 0; every result
+file loads. Cuts: none. Deviation 1: the B1 = B2 check ran B1 and B2 (8 runs, not the 4 B2-only runs of the sizing),
+so 688 runs in all instead of 684.
+\src{paper3/STAGE9.md (Items 1 and 2; Deviations)}
+
+\paragraph{Readings.} Table~\ref{tab:r8}; the $E(\nu)$ values are also in Table~\ref{tab:r7E} (rows ``round 8'').
+
+\begin{longtable}{P{0.8cm}P{1.1cm}P{1.0cm}P{3.6cm}P{3.4cm}P{0.6cm}P{5.2cm}}
+\caption{Round 8 readings (n 96 for every number; $\rho$'s SE by the registered paired delta method; $a$, $b$ fit $E$ as
+a fraction, SEs by the registered paired bootstrap).}\label{tab:r8}\\
+\toprule item & $\nu$ & variant & value & rule & n & reading \\ \midrule\endfirsthead
+\toprule item & $\nu$ & variant & value & rule & n & reading \\ \midrule\endhead
+1 & $-0.02$ & B1 = B2 & $E = -2.122 \pm 0.090$ \%; $\rho = 0.366 \pm 0.010$, 2-SE [0.345, 0.386] & $\rho \pm 2$ SE inside [0.25, 0.55] & 96 & inside \\
+1 & $-0.01$ & B1 = B2 & $E = -1.043 \pm 0.046$ \%; $\rho = 0.180 \pm 0.006$, 2-SE [0.168, 0.191] & $\rho \pm 2$ SE inside [0.1, 0.3] & 96 & inside \\
+1 & both & B1 = B2 & $E(-0.05) = -5.799 \pm 0.148$ \% (round 7 item 2) & both inside & 96 & \textbf{linear in nu (negative side)} \\
+2 & $+0.035$ & B1 & $E = +3.009 \pm 0.154$ \% & no mark & 96 & -- \\
+2 & $+0.035$ & B2 & $E = +9.162 \pm 0.206$ \% & no mark & 96 & -- \\
+2 & fit & B1 & $a = 0.9838 \pm 0.0597$, $b = -3.612 \pm 0.988$, corr$(a, b) = -0.74$ & no mark & 96 & -- \\
+2 & fit & B2 & $a = 2.6564 \pm 0.0879$, $b = -1.085 \pm 1.668$, corr$(a, b) = -0.79$ & no mark & 96 & -- \\
+\bottomrule
+\end{longtable}
+\src{paper3/STAGE9.md (Readings; Items 1 and 2); paper3/out/round8/scores.txt; script paper3/round8_score.py}
+
+\noindent Item 1 reads \textbf{``linear in nu (negative side)''}: both ratios inside their windows. Item 2 has no
+mark. Round 8 has no failed test and no negative outcome.
+
+\paragraph{Fit over all $\nu$ (post hoc, not registered).} $E(\nu) = a\nu + b\nu^2$ (no intercept) fitted per variant
+to all seven $\nu$ rows of Table~\ref{tab:r7E} by weighted least squares, weights $1/{\rm SE}^2$, $E$ as a fraction;
+$a$, $b$ and their SEs from the unscaled covariance $(X^{\rm T}WX)^{-1}$; $\chi^2$/dof with dof $= 7 - 2 = 5$. B2's
+points at $\nu < 0$ are B1's (bitwise equal). The seven means share realisations and are treated as independent.
+Rule fixed in \path{paper3/draft_2026-12/FIGURE_NOTES.md} before fitting. This is not STAGE9's fit: STAGE9's
+registered item-2 fit uses the four positive points only (Table~\ref{tab:r8}).
+\begin{longtable}{llllll}
+\caption{Post hoc (not registered): $E(\nu) = a\nu + b\nu^2$ over $\nu = -0.05, -0.02, -0.01, +0.01, +0.02, +0.035,
++0.05$ (7 points, each n 96), weights $1/{\rm SE}^2$. Computed in this draft.}\label{tab:enufit}\\
+\toprule variant & $a$ & $b$ & corr$(a, b)$ & $\chi^2$/dof & $p$-value \\ \midrule\endfirsthead
+\toprule variant & $a$ & $b$ & corr$(a, b)$ & $\chi^2$/dof & $p$-value \\ \midrule\endhead
+B1 & $0.9846 \pm 0.0155$ & $-3.599 \pm 0.427$ & $+0.06$ & 0.35/5 = 0.07 & 0.997 \\
+B2 & $1.8322 \pm 0.0186$ & $+17.305 \pm 0.502$ & $+0.32$ & 469.91/5 = 93.98 & $2.5\times10^{-99}$ \\
+\bottomrule
+\end{longtable}
+\noindent Residuals (mean $-$ model)/SE at $\nu = -0.05, -0.02, -0.01, +0.01, +0.02, +0.035, +0.05$: B1 $+0.16$,
+$-0.10$, $-0.49$, $-0.27$, $-0.02$, $+0.02$, $-0.06$; B2 $-6.52$, $+9.45$, $+13.39$, $+9.84$, $+7.04$, $+3.06$,
+$-1.75$.
+\src{paper3/draft_2026-12/fit_enu.py; paper3/draft_2026-12/fit_enu.txt; rule in paper3/draft_2026-12/FIGURE_NOTES.md (Post hoc fit E(nu))}
 
 %----------------------------------------------------------------------
 \subsection{Results computed for this draft from saved outputs (not registered)}\label{sec:extra}
@@ -1523,7 +1613,9 @@ B1p & g at 0.5 Mpc/h: ''numerical'' if $|$g$|$ + 2 SE $\le$ 1 \% & g = +0.252 $\
 
 Part A lists every registered test with a pass/fail mark that failed. Round 7 (STAGE8) has no failed test and no
 negative outcome: its gate passed and all six readings took the positive branch (``linear in nu'' for items 1 and 3,
-``sign flips'' for item 2; \path{paper3/STAGE8.md}, Readings); nothing from round 7 is added below. Round 6 item 0's
+``sign flips'' for item 2; \path{paper3/STAGE8.md}, Readings); nothing from round 7 is added below. Round 8 (STAGE9) has none either: its gate passed (16/16), B1 = B2
+was bitwise (4/4) and item 1 read ``linear in nu (negative side)''; item 2 has no mark (\path{paper3/STAGE9.md},
+Readings). Nothing from round 8 is added below. Round 6 item 0's
 deliberate failure of the rewritten test on a wrong kernel is the registered pass condition, not a failed test
 (\path{paper3/STAGE7.md}, Item 0). Part B lists readings whose registered outcome
 was the negative branch of a two- or three-way rule (``not converged'', ``unclear'', ``does not fit'', ``NOT
@@ -1653,7 +1745,8 @@ S5b\_bc\_v & C\_BC with ic\_f & [1.10, 1.16] & 1.187 (n 1); the earlier S5b\_bc 
 \section{Registered items with no result}
 
 \begin{itemize}
-\item \textbf{Round 8}: not registered; no result (Section~\ref{sec:r8}).
+\item \textbf{Round 8}: none. All 688 runs exited with return code 0 and both items were scored; no cuts
+  (\path{paper3/STAGE9.md}).
 \item \textbf{Added statistics (Section~\ref{sec:extra}), not saved}: the halo mass function at $z = 2$, 1, 0.5
   (\texttt{halo\_mass} is written at $z = 0$ only). A's large-scale check against the ODE at $z > 0$ is not scored in
   any file and not computed here.
@@ -1723,159 +1816,19 @@ Listed, not resolved.
 \item \textbf{Round 7 estimator clarification} (\path{paper3/STAGE8.md}, 22:45 UTC) was written after the readings
   were final. It states the band estimator used since round 1 and gives the ratio-of-sums values beside it; the
   readings are unchanged.
+\item \textbf{Round 8} runs B1 (and B2 on seed 101) at constant $\nu = -0.02$ and $-0.01$, as round 7 did at $-0.05$
+  (note on \path{paper3/STAGE0.md} ruling 1 above). Its B1 = B2 check ran B1 and B2 (8 runs) instead of the 4
+  B2-only runs of the sizing (\path{paper3/STAGE9.md}, deviation 1).
 \item \textbf{Round 5 item 1, frozen P2}: the round-5 registration says the frozen P2 ``FAIL stands''; STAGE6 states it
   ``fails at both resolutions''. Part A lists it beside the round-3 frozen-mark rows (note 7).
 \end{enumerate}
-
-%======================================================================
-\section{Continuum extrapolation (analysis, not registered on pods)}\label{sec:continuum}
-
-\textbf{Analysis, not registered on pods.} Computed in this draft from committed spectra only (no runs); it changes no
-registered reading. The method, including the test and its verdict rule, was written in
-\path{paper3/draft_2026-12/FIGURE_NOTES.md} (``Continuum extrapolation: registered method'') and committed and pushed
-as 17b07550 before any spectrum was loaded; no deviation from it was needed. Script
-\path{paper3/draft_2026-12/fit_continuum.py}, output \path{fit_continuum.txt}.
-
-\paragraph{Method.} Ratio per realisation per bin $r = P_B/P_A$ ($z = 0$, $\nu = +0.05$ onset, s8; B and A from the
-same seed and phase), on each configuration's own bins (shells one fundamental wide) with centre $k \le 1.5\,h$/Mpc.
-Per (configuration, bin): $\bar R$ = mean over realisations, SE = sd$/\sqrt{n}$ (ddof 1), weight $1/{\rm SE}^2$; bins
-treated as independent. Configurations: every $N^3$/box row of Tables~\ref{tab:ba_spacing} and \ref{tab:b1a_conf}
-(s8), each with the union of its listed seed sets (Table~\ref{tab:cx_conf}); fa rows excluded. Mesh spacing
-$h = L/N$. Model M1 (primary): $R(k, h) = R_0(L, k)\,[1 + a (k h)^p]$, $R_0$ free per (box, bin) and $a, p$ shared.
-Weighted least squares with $R_0$ solved in closed form for given $(a, p)$ (variable projection), $p \in [0.1, 8]$,
-$a \in [-10, 10]$, 12 starting points. ``$R_0$ band'' = band estimator ($0.5 < k \le 1$, mode weights) applied to
-$R_0$ on the box's bins. SEs from 1000 bootstrap resamples of realisations within each configuration (weights fixed),
-each refitted; SE = sd of the bootstrap values. M2 (for the box term and the secondary test): $R_0(k)$ shared across
-boxes, piecewise linear on 30 nodes $k_j = 2\pi j/128$ (bins outside $[k_1, k_{30}]$ dropped), M2a with $b = 0$,
-M2b with a factor $[1 + b/L]$.
-
-\paragraph{Test (fixed before fitting).} Fit on the $h = 2$ and $h = 1$ configurations only; predict the band ratio
-($0.5 < k \le 1$) of the $h = 0.5$ configuration per box, with $R_0$ from the training fit's same box (from its
-$h = 1$ configuration). Verdict ``model predicts the fine mesh'' iff $|{\rm pred} - {\rm meas}| \le 2\sqrt{{\rm
-SE}_{\rm pred}^2 + {\rm SE}_{\rm meas}^2}$, else ``does not predict'' (FAIL). ``Not possible'' when there is no
-$h = 0.5$ measurement in that box or $a, p$ are not identified by the training set (no box with two spacings).
-Primary verdict: M1; M2a reported beside it as secondary.
-
-\begin{longtable}{P{1.3cm}P{2.0cm}P{1.0cm}P{6.2cm}P{4.6cm}}
-\caption{Configurations used (z = 0, $\nu = +0.05$ onset, s8), with the measured band ratio $B/A$ over
-$0.5 < k \le 1$ (mean $\pm$ SE).}\label{tab:cx_conf}\\
-\toprule variant & $N^3$/$L$ (Mpc/$h$) & $h$ & seeds (n) & $B/A$ \\ \midrule\endfirsthead
-\toprule variant & $N^3$/$L$ (Mpc/$h$) & $h$ & seeds (n) & $B/A$ \\ \midrule\endhead
-B1 & 256$^3$/512 & 2 & 1--32 (n 64) & 1.0306 $\pm$ 0.0010 \\
-B1 & 512$^3$/512 & 1 & 1--8 (n 16) & 1.0411 $\pm$ 0.0019 \\
-B1 & 256$^3$/256 & 1 & 101--148 (n 96) & 1.0401 $\pm$ 0.0020 \\
-B1 & 128$^3$/128 & 1 & 201--296 (n 192) & 1.0396 $\pm$ 0.0037 \\
-B1 & 512$^3$/256 & 0.5 & 1--9 (n 18) & 1.0315 $\pm$ 0.0041 \\
-B1 & 256$^3$/128 & 0.5 & 201--400 (n 400) & 1.0339 $\pm$ 0.0025 \\
-B1p & 256$^3$/512 & 2 & 1--4 (n 8) & 1.0500 $\pm$ 0.0020 \\
-B1p & 128$^3$/128 & 1 & 201--296 (n 192) & 1.0424 $\pm$ 0.0037 \\
-B1p & 256$^3$/128 & 0.5 & 201--400 (n 400) & 1.0365 $\pm$ 0.0025 \\
-B1p & 512$^3$/512, 256$^3$/256, 512$^3$/256 & & not available, excluded & \\
-B2 & 256$^3$/512 & 2 & 1--24 (n 48) & 1.1189 $\pm$ 0.0016 \\
-B2 & 512$^3$/512 & 1 & 1--4 (n 8) & 1.1334 $\pm$ 0.0032 \\
-B2 & 256$^3$/256 & 1 & 101--148 (n 96) & 1.1301 $\pm$ 0.0027 \\
-B2 & 128$^3$/128 & 1 & 201--296 (n 192) & 1.1268 $\pm$ 0.0050 \\
-B2 & 256$^3$/128 & 0.5 & 201--400 (n 400) & 1.1247 $\pm$ 0.0034 \\
-B2 & 512$^3$/256 & 0.5 & not available (cut, round 4), excluded & \\
-\bottomrule
-\end{longtable}
-\src{paper3/draft_2026-12/fit_continuum.txt (Configurations used)}
-
-\begin{longtable}{P{1.0cm}P{1.3cm}P{1.0cm}P{1.8cm}P{1.6cm}P{2.0cm}P{2.0cm}P{2.0cm}P{2.6cm}}
-\caption{M1 fit on all spacings: $a$, $p$ and the $R_0$ band per box ($\pm$ bootstrap SE, 1000 resamples; no refit
-failed). $\chi^2$/dof with its $p$-value.}\label{tab:cx_fit}\\
-\toprule variant & points & dof & $a$ & $p$ & $R_0$ band, box 128 & $R_0$ band, box 256 & $R_0$ band, box 512 & $\chi^2$/dof ($p$-value) \\ \midrule\endfirsthead
-\toprule variant & points & dof & $a$ & $p$ & $R_0$ band, box 128 & $R_0$ band, box 256 & $R_0$ band, box 512 & $\chi^2$/dof ($p$-value) \\ \midrule\endhead
-B1 & 426 & 211 & $-0.0021 \pm 0.0009$ & $3.08 \pm 0.31$ & 1.0362 $\pm$ 0.0020 & 1.0395 $\pm$ 0.0019 & 1.0413 $\pm$ 0.0021 & 1.761 ($5.6\times10^{-11}$) \\
-B1p & 182 & 28 & $+0.0084 \pm 0.0089$ & $2.29 \pm 1.03$ & 1.0358 $\pm$ 0.0068 & -- (no data) & 1.0237 $\pm$ 0.0148 & 1.595 (0.024) \\
-B2 & 365 & 150 & $-0.0027 \pm 0.0014$ & $3.13 \pm 0.40$ & 1.1260 $\pm$ 0.0029 & 1.1317 $\pm$ 0.0028 & 1.1336 $\pm$ 0.0036 & 0.798 (0.97) \\
-\bottomrule
-\end{longtable}
-\noindent Fraction of bootstrap refits with $p$ at a bound: B1 0.000, B1p 0.014, B2 0.000. The B1p box-512 $R_0$ is
-from $h = 2$ only (one spacing in that box).
-\src{paper3/draft_2026-12/fit_continuum.txt (M1 full fit)}
-
-\begin{longtable}{P{1.0cm}P{1.6cm}P{3.6cm}P{2.1cm}P{2.3cm}P{1.3cm}P{1.5cm}P{2.6cm}}
-\caption{Test: fit on $h = 2$ and 1, predict the $h = 0.5$ band ratio ($0.5 < k \le 1$) per box. Training fits
-(primary M1): B1 $a = -0.0029 \pm 0.0013$, $p = 2.81 \pm 0.34$; B2 $a = -0.0030 \pm 0.0016$, $p = 3.03 \pm 0.41$;
-B1p not identified. Secondary M2a: B1 $a = -0.0026 \pm 0.0009$, $p = 2.90 \pm 0.28$; B1p $a = +0.104 \pm 0.020$,
-$p = 0.100 \pm 0.062$ (at the lower bound, full sample; 61 \% of refits); B2 $a = -0.0023 \pm 0.0009$,
-$p = 3.25 \pm 0.33$. No refit failed.}\label{tab:cx_test}\\
-\toprule variant & box (Mpc/$h$) & model & predicted & measured (n) & $|$diff$|$ & 2 SE (quadr.) & verdict \\ \midrule\endfirsthead
-\toprule variant & box (Mpc/$h$) & model & predicted & measured (n) & $|$diff$|$ & 2 SE (quadr.) & verdict \\ \midrule\endhead
-B1 & 128 & M1 (primary) & 1.0411 $\pm$ 0.0038 & 1.0339 $\pm$ 0.0025 (n 400) & 0.0072 & 0.0091 & model predicts the fine mesh \\
-B1 & 256 & M1 (primary) & 1.0416 $\pm$ 0.0021 & 1.0315 $\pm$ 0.0041 (n 18) & 0.0101 & 0.0092 & \textbf{does not predict (FAIL)} \\
-B1 & 128 & M2a (secondary) & 1.0415 $\pm$ 0.0017 & 1.0339 $\pm$ 0.0025 (n 400) & 0.0076 & 0.0061 & \textbf{does not predict (FAIL)} \\
-B1 & 256 & M2a (secondary) & 1.0421 $\pm$ 0.0017 & 1.0315 $\pm$ 0.0041 (n 18) & 0.0106 & 0.0088 & \textbf{does not predict (FAIL)} \\
-B1p & 128 & M1 (primary) & -- & 1.0365 $\pm$ 0.0025 (n 400) & & & not possible ($a, p$ not identified by the training set) \\
-B1p & 256 & both & -- & not available & & & not possible (no $h = 0.5$ measurement) \\
-B1p & 128 & M2a (secondary) & 1.0359 $\pm$ 0.0036 & 1.0365 $\pm$ 0.0025 (n 400) & 0.0006 & 0.0088 & model predicts the fine mesh \\
-B2 & 128 & M1 (primary) & 1.1285 $\pm$ 0.0052 & 1.1247 $\pm$ 0.0034 (n 400) & 0.0038 & 0.0123 & model predicts the fine mesh \\
-B2 & 256 & both & -- & not available & & & not possible (no $h = 0.5$ measurement) \\
-B2 & 128 & M2a (secondary) & 1.1323 $\pm$ 0.0022 & 1.1247 $\pm$ 0.0034 (n 400) & 0.0077 & 0.0081 & model predicts the fine mesh \\
-\bottomrule
-\end{longtable}
-\src{paper3/draft_2026-12/fit_continuum.txt (Test)}
-
-\paragraph{Residuals against $k h$.} Residual = $(\bar R - {\rm model})/{\rm SE}$ from the M1 fit on all spacings
-(Figure~\ref{fig:cx_resid}, Table~\ref{tab:cx_resid}). Statement rule (registered, descriptive): spacings with
-$p \ge 0.05$ are ``consistent with one curve''. B1: the full fit ($p = 5.6\times10^{-11}$) and $h = 0.5$
-($p = 2.2\times10^{-7}$) have $p < 0.05$; the mean residual per $k h$ bin of width 0.25 is negative at $h = 2$
-($-0.16$ to $-0.48$ for $k h \le 1.5$), positive at $h = 1$ ($+0.24$ to $+0.72$) and negative at $h = 0.5$ ($-0.11$,
-$-1.25$, $-1.79$). B1p: the full fit has $p = 0.024 < 0.05$; each spacing has $p \ge 0.05$ (the 122 $h = 2$ points
-are fitted exactly). B2: all spacings are consistent with one curve in $k h$ at the 5 \% level (full fit
-$p = 0.97$; 61 $h = 1$ points, box 256, are fitted exactly).
-
-\begin{longtable}{P{1.0cm}P{0.8cm}P{1.2cm}P{1.8cm}P{2.0cm}P{6.0cm}P{2.0cm}}
-\caption{M1 residuals by spacing: $\chi^2$ per point and its $p$-value ($\chi^2$ with that many points). Points in a
-box fitted at one spacing only have residual 0 by construction (last column).}\label{tab:cx_resid}\\
-\toprule variant & $h$ & points & $\chi^2$/points & $p$-value & configurations (n) & fitted exactly \\ \midrule\endfirsthead
-\toprule variant & $h$ & points & $\chi^2$/points & $p$-value & configurations (n) & fitted exactly \\ \midrule\endhead
-B1 & 2 & 122 & 0.182 & 1 & 256$^3$/512 (n 64) & 0 \\
-B1 & 1 & 213 & 0.813 & 0.979 & 512$^3$/512 (n 16), 256$^3$/256 (n 96), 128$^3$/128 (n 192) & 0 \\
-B1 & 0.5 & 91 & 1.936 & $2.2\times10^{-7}$ & 512$^3$/256 (n 18), 256$^3$/128 (n 400) & 0 \\
-B1p & 2 & 122 & 0.000 & 1 & 256$^3$/512 (n 8) & 122 \\
-B1p & 1 & 30 & 1.011 & 0.45 & 128$^3$/128 (n 192) & 0 \\
-B1p & 0.5 & 30 & 0.478 & 0.993 & 256$^3$/128 (n 400) & 0 \\
-B2 & 2 & 122 & 0.157 & 1 & 256$^3$/512 (n 48) & 0 \\
-B2 & 1 & 213 & 0.414 & 1 & 512$^3$/512 (n 8), 256$^3$/256 (n 96), 128$^3$/128 (n 192) & 61 \\
-B2 & 0.5 & 30 & 0.410 & 0.998 & 256$^3$/128 (n 400) & 0 \\
-\bottomrule
-\end{longtable}
-\src{paper3/draft_2026-12/fit_continuum.txt (Residuals; mean residual per k h bin)}
-
-\begin{figure}[htbp]\centering
-\IfFileExists{figures/fig5_continuum_resid.pdf}{\includegraphics[width=0.62\textwidth]{figures/fig5_continuum_resid.pdf}}%
-{\fbox{\parbox{0.6\textwidth}{\centering\small figures/fig5\_continuum\_resid.pdf not present at compile time.}}}
-\caption{M1 residuals $(\bar R - {\rm model})/{\rm SE}$ per (configuration, bin) against $k h$, $z = 0$, fit on all
-spacings. Open markers $h = 2$, filled $h = 1$, $+$ $h = 0.5$ Mpc/$h$. Dotted: $\pm 2$. n per configuration: B1
-256$^3$/512 64, 512$^3$/512 16, 256$^3$/256 96, 128$^3$/128 192, 512$^3$/256 18, 256$^3$/128 400; B1p 256$^3$/512 8,
-128$^3$/128 192, 256$^3$/128 400; B2 256$^3$/512 48, 512$^3$/512 8, 256$^3$/256 96, 128$^3$/128 192, 256$^3$/128 400.
-Rules in \protect\path{paper3/draft_2026-12/FIGURE_NOTES.md}.}\label{fig:cx_resid}
-\end{figure}
-
-\paragraph{Box term.} M2 on all spacings, without (M2a) and with (M2b) the factor $[1 + b/L]$ (Table~\ref{tab:cx_box};
-descriptive, no mark).
-
-\begin{longtable}{P{1.0cm}P{1.3cm}P{2.6cm}P{2.6cm}P{2.6cm}P{2.0cm}P{1.9cm}P{1.9cm}}
-\caption{Box term: M2a ($b = 0$) and M2b ($b$ free), $R_0(k)$ shared across boxes; $\pm$ bootstrap SE (1000; no
-refit failed). $\Delta\chi^2 = \chi^2({\rm M2a}) - \chi^2({\rm M2b})$, one parameter.}\label{tab:cx_box}\\
-\toprule variant & points & M2a: $a$; $p$ & M2b: $a$; $p$ & $b$ (Mpc/$h$) & $\chi^2$/dof M2a; M2b & $\Delta\chi^2$ & $p$-value ($\chi^2_1$) \\ \midrule\endfirsthead
-\toprule variant & points & M2a: $a$; $p$ & M2b: $a$; $p$ & $b$ (Mpc/$h$) & $\chi^2$/dof M2a; M2b & $\Delta\chi^2$ & $p$-value ($\chi^2_1$) \\ \midrule\endhead
-B1 & 406 & $-0.0015 \pm 0.0005$; $3.42 \pm 0.25$ & $-0.0021 \pm 0.0006$; $3.11 \pm 0.25$ & $-0.739 \pm 0.095$ & 2.477; 1.354 & 421.2 & $1.3\times10^{-93}$ \\
-B1p & 174 & $+0.0186 \pm 0.0023$; $0.44 \pm 0.09$ & $+0.0086 \pm 0.0062$; $0.58 \pm 0.85$ & $-0.542 \pm 0.242$ & 2.705; 2.550 & 24.5 & $7.3\times10^{-7}$ \\
-B2 & 348 & $-0.0017 \pm 0.0006$; $3.53 \pm 0.29$ & $-0.0029 \pm 0.0010$; $3.07 \pm 0.28$ & $-1.159 \pm 0.164$ & 2.194; 0.822 & 434.3 & $1.9\times10^{-96}$ \\
-\bottomrule
-\end{longtable}
-\noindent Fraction of bootstrap refits with $p$ at a bound: B1p M2b 0.012, all others 0.000.
-\src{paper3/draft_2026-12/fit_continuum.txt (Box term)}
 
 %======================================================================
 \section{Not final: \texorpdfstring{$E(z)$}{E(z)} pending linear and shot-noise checks}\label{sec:notfinal}
 
 \textbf{Not final. Nothing in this section is a result of the draft} (ruling D1: the $E(z)$ table stays out of the
 results until both checks are done). The linear check is done (Tables~\ref{tab:Lz}--\ref{tab:xcheck}); the
-shot-noise check is not: its gate failed (Table~\ref{tab:shotgate}), so no shot-noise value is used. Rules and the gate
+shot-noise check is not: its gate failed (Table~\ref{tab:shotgate}), so no shot-noise value is used. The pods will rerun the shot-noise realisations with build 3a56623, and their numbers will be folded in when pushed. Rules and the gate
 were written before computing (\path{paper3/draft_2026-12/FIGURE_NOTES.md}, ``Rulings D1, D2 and the $E(z)$
 checks''). One realisation set throughout: $\nu = +0.05$ onset, s8, 256$^3$ in 256 Mpc/$h$, seeds 101--148
 $\times$ 2 phases (n 96); A and B1 from \path{out/round5/item3/}, B2 from \path{out/round7/ref/}. Paired per
@@ -1977,5 +1930,41 @@ subtraction.}\label{tab:shot}\\
 \bottomrule
 \end{longtable}
 \src{paper3/draft_2026-12/FIGURE_NOTES.md (Rulings D1, D2 and the E(z) checks: gate rule); paper3/draft_2026-12/ez_checks.txt (section d)}
+
+%======================================================================
+\appendix
+\section{Continuum extrapolation (analysis, not registered on pods)}\label{sec:continuum}
+
+\textbf{Analysis, not registered on pods; not used as a correction.} Computed from committed spectra only (no runs);
+it changes no registered reading. Method, test and verdict rule written in
+\path{paper3/draft_2026-12/FIGURE_NOTES.md} (``Continuum extrapolation: registered method'') and pushed as 17b07550
+before any spectrum was loaded; no deviation. Data: per realisation and bin $r = P_B/P_A$ ($z = 0$, $\nu = +0.05$
+onset, s8, $k \le 1.5\,h$/Mpc) for every s8 $N^3$/box configuration in git (B1 6, B1p 3, B2 5 configurations;
+fa excluded), mesh spacing $h = L/N$. Model M1: $R(k, h) = R_0(L, k)\,[1 + a (k h)^p]$, $R_0$ free per (box, bin),
+$a$, $p$ shared; weighted least squares, weights $1/{\rm SE}^2$ per (configuration, bin); SEs from $B = 1000$
+bootstrap resamples of realisations within each configuration. Hold-out test: fit on $h = 2$ and 1, predict the
+$h = 0.5$ band ratio ($0.5 < k \le 1$) per box; passes iff $|{\rm pred} - {\rm meas}| \le 2$ SE (in quadrature).
+Box term: M2, $R_0(k)$ shared across boxes (piecewise linear, 30 nodes), with a factor $[1 + b/L]$ (M2b) against
+$b = 0$ (M2a). The registration lists the box term as a descriptive comparison; by the author's ruling its form is
+\textbf{post hoc}.
+
+\begin{longtable}{P{0.9cm}P{2.4cm}P{1.6cm}P{3.6cm}P{3.6cm}P{2.0cm}P{1.2cm}}
+\caption{M1 fit on all spacings ($\pm$ bootstrap SE), hold-out test (predicted vs measured $h = 0.5$ band ratio,
+measured n 400 in the 128 box and n 18 in the 256 box) and the post hoc box term (M2b $b$ $\pm$ bootstrap SE;
+$\Delta\chi^2 = \chi^2({\rm M2a}) - \chi^2({\rm M2b})$, 1 parameter).}\label{tab:cx}\\
+\toprule variant & M1 $a$; $p$ & M1 $\chi^2$/dof & hold-out, 128 Mpc/$h$ box & hold-out, 256 Mpc/$h$ box & box term $b$ (Mpc/$h$), post hoc & $\Delta\chi^2$ \\ \midrule\endfirsthead
+\toprule variant & M1 $a$; $p$ & M1 $\chi^2$/dof & hold-out, 128 Mpc/$h$ box & hold-out, 256 Mpc/$h$ box & box term $b$ (Mpc/$h$), post hoc & $\Delta\chi^2$ \\ \midrule\endhead
+B1 & $-0.0021 \pm 0.0009$; $3.08 \pm 0.31$ & 1.761 (dof 211) & pred $1.0411 \pm 0.0038$, meas $1.0339 \pm 0.0025$: \textbf{pass} & pred $1.0416 \pm 0.0021$, meas $1.0315 \pm 0.0041$: \textbf{FAIL} & $-0.739 \pm 0.095$ & 421.2 \\
+B1p & $+0.0084 \pm 0.0089$; $2.29 \pm 1.03$ & 1.595 (dof 28) & not possible ($a$, $p$ not identified by the training set) & not possible (no $h = 0.5$) & $-0.542 \pm 0.242$ & 24.5 \\
+B2 & $-0.0027 \pm 0.0014$; $3.13 \pm 0.40$ & 0.798 (dof 150) & pred $1.1285 \pm 0.0052$, meas $1.1247 \pm 0.0034$: \textbf{pass} & not possible (no $h = 0.5$) & $-1.159 \pm 0.164$ & 434.3 \\
+\bottomrule
+\end{longtable}
+\noindent Hold-out: B1 1 pass (128 Mpc/$h$ box; $|$diff$|$ 0.0072 against 2 SE 0.0091) and 1 fail (256 Mpc/$h$ box;
+0.0101 against 0.0092); B2 1 pass (128 Mpc/$h$ box; 0.0038 against 0.0123); B1p not possible. Training fits: B1
+$a = -0.0029 \pm 0.0013$, $p = 2.81 \pm 0.34$; B2 $a = -0.0030 \pm 0.0016$, $p = 3.03 \pm 0.41$. M2a/M2b $\chi^2$/dof:
+B1 2.477/1.354, B1p 2.705/2.550, B2 2.194/0.822. Residuals, per-configuration inputs, the secondary model M2a's test
+and figure~5 (\path{figures/fig5_continuum_resid.pdf}) are in \path{fit_continuum.txt} and
+\path{FIGURE_NOTES.md}.
+\src{paper3/draft_2026-12/fit_continuum.py; paper3/draft_2026-12/fit_continuum.txt (M1 full fit; Test; Box term)}
 
 \end{document}
