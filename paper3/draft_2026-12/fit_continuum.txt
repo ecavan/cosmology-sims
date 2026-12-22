@@ -1,0 +1,195 @@
+# Continuum extrapolation of P_B/P_A(k), z = 0, nu = +0.05, s8 (analysis, not registered on pods)
+# Method: FIGURE_NOTES.md (registration commit 17b07550). B = 1000 bootstrap resamples, rng seed 20261221.
+
+## Configurations used (bins with centre k <= 1.5)
+
+| variant | N^3/L | h | n | bins | band B/A, 0.5 < k <= 1 (mean ± SE) |
+|---|---|---|---|---|---|
+| B1 | 256^3/512 | 2 | 64 | 122 | 1.0306 ± 0.0010 (n 64) |
+| B1 | 512^3/512 | 1 | 16 | 122 | 1.0411 ± 0.0019 (n 16) |
+| B1 | 256^3/256 | 1 | 96 | 61 | 1.0401 ± 0.0020 (n 96) |
+| B1 | 128^3/128 | 1 | 192 | 30 | 1.0396 ± 0.0037 (n 192) |
+| B1 | 512^3/256 | 0.5 | 18 | 61 | 1.0315 ± 0.0041 (n 18) |
+| B1 | 256^3/128 | 0.5 | 400 | 30 | 1.0339 ± 0.0025 (n 400) |
+| B1p | 256^3/512 | 2 | 8 | 122 | 1.0500 ± 0.0020 (n 8) |
+| B1p | 128^3/128 | 1 | 192 | 30 | 1.0424 ± 0.0037 (n 192) |
+| B1p | 256^3/128 | 0.5 | 400 | 30 | 1.0365 ± 0.0025 (n 400) |
+| B1p | 512^3/512 (h 1) | | not available, excluded | | |
+| B1p | 256^3/256 (h 1) | | not available, excluded | | |
+| B1p | 512^3/256 (h 0.5) | | not available, excluded | | |
+| B2 | 256^3/512 | 2 | 48 | 122 | 1.1189 ± 0.0016 (n 48) |
+| B2 | 512^3/512 | 1 | 8 | 122 | 1.1334 ± 0.0032 (n 8) |
+| B2 | 256^3/256 | 1 | 96 | 61 | 1.1301 ± 0.0027 (n 96) |
+| B2 | 128^3/128 | 1 | 192 | 30 | 1.1268 ± 0.0050 (n 192) |
+| B2 | 256^3/128 | 0.5 | 400 | 30 | 1.1247 ± 0.0034 (n 400) |
+| B2 | 512^3/256 (h 0.5) | | not available, excluded | | |
+
+Mode counts per shell agree between configurations of the same box (checked, all variants).
+
+# B1
+
+## M1 full fit (all spacings): points 426, R0 parameters 213, dof 211
+a = -0.0021 ± 0.0009, p = 3.083 ± 0.313 (bootstrap SE; 1000 of 1000 refits converged, failed fraction 0.000, at p bound 0.000; full-sample p at bound: False)
+chi^2 = 371.6, chi^2/dof = 1.761 (dof 211), p-value 5.64e-11
+R0 band, box 128 (bins/modes of 256^3/128): 1.0362 ± 0.0020
+R0 band, box 256 (bins/modes of 256^3/256): 1.0395 ± 0.0019
+R0 band, box 512 (bins/modes of 256^3/512): 1.0413 ± 0.0021
+
+Residuals (Rbar - model)/SE by spacing. Points in a box fitted at one spacing only have residual 0 by construction (R0 per (box, bin) fits them exactly); they are counted in the last column.
+
+| h | points | chi^2/points | p-value | configurations (n) | points fitted exactly |
+|---|---|---|---|---|---|
+| 2 | 122 | 0.182 | 1 | 256^3/512 (n 64) | 0 |
+| 1 | 213 | 0.813 | 0.979 | 512^3/512 (n 16), 256^3/256 (n 96), 128^3/128 (n 192) | 0 |
+| 0.5 | 91 | 1.936 | 2.19e-07 | 512^3/256 (n 18), 256^3/128 (n 400) | 0 |
+
+Mean residual per spacing in k h bins of width 0.25 (mean ± sd/sqrt(m) over the m points; m):
+
+| k h | h 2 | h 1 | h 0.5 |
+|---|---|---|---|
+| (0.00, 0.25] | -0.16 ± 0.11 (10) | +0.24 ± 0.12 (34) | -0.11 ± 0.14 (30) |
+| (0.25, 0.50] | -0.38 ± 0.17 (10) | +0.55 ± 0.13 (36) | -1.25 ± 0.09 (30) |
+| (0.50, 0.75] | -0.40 ± 0.12 (10) | +0.72 ± 0.07 (36) | -1.79 ± 0.08 (31) |
+| (0.75, 1.00] | -0.48 ± 0.10 (10) | +0.61 ± 0.09 (35) |  |
+| (1.00, 1.25] | -0.29 ± 0.08 (10) | +0.54 ± 0.14 (35) |  |
+| (1.25, 1.50] | -0.37 ± 0.08 (11) | +0.58 ± 0.15 (37) |  |
+| (1.50, 1.75] | -0.28 ± 0.07 (10) |  |  |
+| (1.75, 2.00] | -0.07 ± 0.06 (10) |  |  |
+| (2.00, 2.25] | +0.01 ± 0.11 (10) |  |  |
+| (2.25, 2.50] | +0.00 ± 0.13 (10) |  |  |
+| (2.50, 2.75] | -0.00 ± 0.12 (11) |  |  |
+| (2.75, 3.00] | -0.00 ± 0.12 (10) |  |  |
+
+## Test: fit on h = 2 and h = 1 only, predict the h = 0.5 band ratio per box
+
+### primary (M1): training 256^3/512 (h 2, n 64), 512^3/512 (h 1, n 16), 256^3/256 (h 1, n 96), 128^3/128 (h 1, n 192)
+points 335, R0 parameters 213, dof 120; a = -0.0029 ± 0.0013, p = 2.805 ± 0.339; chi^2/dof = 0.687; refits converged 1000 of 1000 (failed fraction 0.000, at p bound 0.000); full-sample p at bound: False
+
+| box | h = 0.5 configuration | predicted | measured (n) | |pred - meas| | 2 sqrt(SE_p^2 + SE_m^2) | verdict |
+|---|---|---|---|---|---|---|
+| 128 | 256^3/128 | 1.0411 ± 0.0038 | 1.0339 ± 0.0025 (n 400) | 0.0072 | 0.0091 | model predicts the fine mesh |
+| 256 | 512^3/256 | 1.0416 ± 0.0021 | 1.0315 ± 0.0041 (n 18) | 0.0101 | 0.0092 | does not predict (FAIL) |
+
+### secondary (M2a, R0 shared across boxes): training 256^3/512 (h 2, n 64), 512^3/512 (h 1, n 16), 256^3/256 (h 1, n 96), 128^3/128 (h 1, n 192)
+points 319, R0 parameters 30, dof 287; a = -0.0026 ± 0.0009, p = 2.900 ± 0.279; chi^2/dof = 1.131; refits converged 1000 of 1000 (failed fraction 0.000, at p bound 0.000); full-sample p at bound: False
+
+| box | h = 0.5 configuration | predicted | measured (n) | |pred - meas| | 2 sqrt(SE_p^2 + SE_m^2) | verdict |
+|---|---|---|---|---|---|---|
+| 128 | 256^3/128 | 1.0415 ± 0.0017 | 1.0339 ± 0.0025 (n 400) | 0.0076 | 0.0061 | does not predict (FAIL) |
+| 256 | 512^3/256 | 1.0421 ± 0.0017 | 1.0315 ± 0.0041 (n 18) | 0.0106 | 0.0088 | does not predict (FAIL) |
+
+## Box term: M2 (R0(k) shared across boxes, piecewise linear on 30 nodes), all spacings
+
+M2a (b = 0): points 406 (of 426), dof 374; a = -0.0015 ± 0.0005, p = 3.415 ± 0.249; chi^2 = 926.4, chi^2/dof = 2.477; refits converged 1000 of 1000 (failed fraction 0.000, at p bound 0.000); full-sample p at bound: False
+M2b (b free): points 406 (of 426), dof 373; a = -0.0021 ± 0.0006, p = 3.105 ± 0.250, b = -0.739 ± 0.095 Mpc/h; chi^2 = 505.2, chi^2/dof = 1.354; refits converged 1000 of 1000 (failed fraction 0.000, at p bound 0.000); full-sample p at bound: False
+Delta chi^2 = chi^2(M2a) - chi^2(M2b) = 421.20 (1 parameter), chi^2_1 p-value 1.34e-93
+
+# B1p
+
+## M1 full fit (all spacings): points 182, R0 parameters 152, dof 28
+a = +0.0084 ± 0.0089, p = 2.292 ± 1.026 (bootstrap SE; 1000 of 1000 refits converged, failed fraction 0.000, at p bound 0.014; full-sample p at bound: False)
+chi^2 = 44.7, chi^2/dof = 1.595 (dof 28), p-value 0.0238
+R0 band, box 128 (bins/modes of 256^3/128): 1.0358 ± 0.0068
+R0 band, box 512 (bins/modes of 256^3/512): 1.0237 ± 0.0148
+
+Residuals (Rbar - model)/SE by spacing. Points in a box fitted at one spacing only have residual 0 by construction (R0 per (box, bin) fits them exactly); they are counted in the last column.
+
+| h | points | chi^2/points | p-value | configurations (n) | points fitted exactly |
+|---|---|---|---|---|---|
+| 2 | 122 | 0.000 | 1 | 256^3/512 (n 8) | 122 |
+| 1 | 30 | 1.011 | 0.45 | 128^3/128 (n 192) | 0 |
+| 0.5 | 30 | 0.478 | 0.993 | 256^3/128 (n 400) | 0 |
+
+Mean residual per spacing in k h bins of width 0.25 (mean ± sd/sqrt(m) over the m points; m):
+
+| k h | h 2 | h 1 | h 0.5 |
+|---|---|---|---|
+| (0.00, 0.25] | +0.00 ± 0.00 (10) | -1.75 ± 0.56 (4) | +0.80 ± 0.26 (10) |
+| (0.25, 0.50] | +0.00 ± 0.00 (10) | -0.79 ± 0.48 (6) | -0.15 ± 0.07 (10) |
+| (0.50, 0.75] | -0.00 ± 0.00 (10) | +0.04 ± 0.12 (5) | -0.05 ± 0.10 (10) |
+| (0.75, 1.00] | +0.00 ± 0.00 (10) | +0.41 ± 0.14 (5) |  |
+| (1.00, 1.25] | -0.00 ± 0.00 (10) | +0.42 ± 0.12 (5) |  |
+| (1.25, 1.50] | -0.00 ± 0.00 (11) | -0.27 ± 0.17 (5) |  |
+| (1.50, 1.75] | +0.00 ± 0.00 (10) |  |  |
+| (1.75, 2.00] | -0.00 ± 0.00 (10) |  |  |
+| (2.00, 2.25] | -0.00 ± 0.00 (10) |  |  |
+| (2.25, 2.50] | -0.00 ± 0.00 (10) |  |  |
+| (2.50, 2.75] | +0.00 ± 0.00 (11) |  |  |
+| (2.75, 3.00] | +0.00 ± 0.00 (10) |  |  |
+
+## Test: fit on h = 2 and h = 1 only, predict the h = 0.5 band ratio per box
+
+### primary (M1): training 256^3/512 (h 2, n 8), 128^3/128 (h 1, n 192)
+a, p not identified by the training set (no box with both h = 2 and h = 1): prediction NOT POSSIBLE under M1.
+
+### secondary (M2a, R0 shared across boxes): training 256^3/512 (h 2, n 8), 128^3/128 (h 1, n 192)
+points 145, R0 parameters 30, dof 113; a = +0.1042 ± 0.0199, p = 0.100 ± 0.062; chi^2/dof = 1.824; refits converged 1000 of 1000 (failed fraction 0.000, at p bound 0.612); full-sample p at bound: True
+
+| box | h = 0.5 configuration | predicted | measured (n) | |pred - meas| | 2 sqrt(SE_p^2 + SE_m^2) | verdict |
+|---|---|---|---|---|---|---|
+| 128 | 256^3/128 | 1.0359 ± 0.0036 | 1.0365 ± 0.0025 (n 400) | 0.0006 | 0.0088 | model predicts the fine mesh |
+| 256 | 512^3/256 | -- | not available | | | NOT POSSIBLE (no h = 0.5 measurement for B1p in this box) |
+
+## Box term: M2 (R0(k) shared across boxes, piecewise linear on 30 nodes), all spacings
+
+M2a (b = 0): points 174 (of 182), dof 142; a = +0.0186 ± 0.0023, p = 0.443 ± 0.090; chi^2 = 384.1, chi^2/dof = 2.705; refits converged 1000 of 1000 (failed fraction 0.000, at p bound 0.000); full-sample p at bound: False
+M2b (b free): points 174 (of 182), dof 141; a = +0.0086 ± 0.0062, p = 0.577 ± 0.848, b = -0.542 ± 0.242 Mpc/h; chi^2 = 359.6, chi^2/dof = 2.550; refits converged 1000 of 1000 (failed fraction 0.000, at p bound 0.012); full-sample p at bound: False
+Delta chi^2 = chi^2(M2a) - chi^2(M2b) = 24.53 (1 parameter), chi^2_1 p-value 7.32e-07
+
+# B2
+
+## M1 full fit (all spacings): points 365, R0 parameters 213, dof 150
+a = -0.0027 ± 0.0014, p = 3.125 ± 0.404 (bootstrap SE; 1000 of 1000 refits converged, failed fraction 0.000, at p bound 0.000; full-sample p at bound: False)
+chi^2 = 119.7, chi^2/dof = 0.798 (dof 150), p-value 0.968
+R0 band, box 128 (bins/modes of 256^3/128): 1.1260 ± 0.0029
+R0 band, box 256 (bins/modes of 256^3/256): 1.1317 ± 0.0028
+R0 band, box 512 (bins/modes of 256^3/512): 1.1336 ± 0.0036
+
+Residuals (Rbar - model)/SE by spacing. Points in a box fitted at one spacing only have residual 0 by construction (R0 per (box, bin) fits them exactly); they are counted in the last column.
+
+| h | points | chi^2/points | p-value | configurations (n) | points fitted exactly |
+|---|---|---|---|---|---|
+| 2 | 122 | 0.157 | 1 | 256^3/512 (n 48) | 0 |
+| 1 | 213 | 0.414 | 1 | 512^3/512 (n 8), 256^3/256 (n 96), 128^3/128 (n 192) | 61 |
+| 0.5 | 30 | 0.410 | 0.998 | 256^3/128 (n 400) | 0 |
+
+Mean residual per spacing in k h bins of width 0.25 (mean ± sd/sqrt(m) over the m points; m):
+
+| k h | h 2 | h 1 | h 0.5 |
+|---|---|---|---|
+| (0.00, 0.25] | +0.09 ± 0.11 (10) | +0.07 ± 0.12 (34) | +0.20 ± 0.18 (10) |
+| (0.25, 0.50] | -0.28 ± 0.19 (10) | +0.09 ± 0.13 (36) | -0.27 ± 0.08 (10) |
+| (0.50, 0.75] | -0.06 ± 0.15 (10) | +0.26 ± 0.07 (36) | -0.86 ± 0.05 (10) |
+| (0.75, 1.00] | -0.19 ± 0.12 (10) | +0.26 ± 0.08 (35) |  |
+| (1.00, 1.25] | -0.09 ± 0.10 (10) | -0.05 ± 0.12 (35) |  |
+| (1.25, 1.50] | -0.32 ± 0.08 (11) | +0.23 ± 0.10 (37) |  |
+| (1.50, 1.75] | -0.27 ± 0.07 (10) |  |  |
+| (1.75, 2.00] | +0.02 ± 0.07 (10) |  |  |
+| (2.00, 2.25] | +0.20 ± 0.07 (10) |  |  |
+| (2.25, 2.50] | +0.19 ± 0.12 (10) |  |  |
+| (2.50, 2.75] | -0.08 ± 0.13 (11) |  |  |
+| (2.75, 3.00] | -0.08 ± 0.11 (10) |  |  |
+
+## Test: fit on h = 2 and h = 1 only, predict the h = 0.5 band ratio per box
+
+### primary (M1): training 256^3/512 (h 2, n 48), 512^3/512 (h 1, n 8), 256^3/256 (h 1, n 96), 128^3/128 (h 1, n 192)
+points 335, R0 parameters 213, dof 120; a = -0.0030 ± 0.0016, p = 3.029 ± 0.414; chi^2/dof = 0.655; refits converged 1000 of 1000 (failed fraction 0.000, at p bound 0.000); full-sample p at bound: False
+
+| box | h = 0.5 configuration | predicted | measured (n) | |pred - meas| | 2 sqrt(SE_p^2 + SE_m^2) | verdict |
+|---|---|---|---|---|---|---|
+| 128 | 256^3/128 | 1.1285 ± 0.0052 | 1.1247 ± 0.0034 (n 400) | 0.0038 | 0.0123 | model predicts the fine mesh |
+| 256 | 512^3/256 | -- | not available | | | NOT POSSIBLE (no h = 0.5 measurement for B2 in this box) |
+
+### secondary (M2a, R0 shared across boxes): training 256^3/512 (h 2, n 48), 512^3/512 (h 1, n 8), 256^3/256 (h 1, n 96), 128^3/128 (h 1, n 192)
+points 319, R0 parameters 30, dof 287; a = -0.0023 ± 0.0009, p = 3.247 ± 0.331; chi^2/dof = 1.218; refits converged 1000 of 1000 (failed fraction 0.000, at p bound 0.000); full-sample p at bound: False
+
+| box | h = 0.5 configuration | predicted | measured (n) | |pred - meas| | 2 sqrt(SE_p^2 + SE_m^2) | verdict |
+|---|---|---|---|---|---|---|
+| 128 | 256^3/128 | 1.1323 ± 0.0022 | 1.1247 ± 0.0034 (n 400) | 0.0077 | 0.0081 | model predicts the fine mesh |
+| 256 | 512^3/256 | -- | not available | | | NOT POSSIBLE (no h = 0.5 measurement for B2 in this box) |
+
+## Box term: M2 (R0(k) shared across boxes, piecewise linear on 30 nodes), all spacings
+
+M2a (b = 0): points 348 (of 365), dof 316; a = -0.0017 ± 0.0006, p = 3.529 ± 0.292; chi^2 = 693.4, chi^2/dof = 2.194; refits converged 1000 of 1000 (failed fraction 0.000, at p bound 0.000); full-sample p at bound: False
+M2b (b free): points 348 (of 365), dof 315; a = -0.0029 ± 0.0010, p = 3.070 ± 0.280, b = -1.159 ± 0.164 Mpc/h; chi^2 = 259.1, chi^2/dof = 0.822; refits converged 1000 of 1000 (failed fraction 0.000, at p bound 0.000); full-sample p at bound: False
+Delta chi^2 = chi^2(M2a) - chi^2(M2b) = 434.34 (1 parameter), chi^2_1 p-value 1.85e-96

@@ -12,8 +12,10 @@ from dataclasses import dataclass
 import numpy as np
 
 
-def _cic(pos, box, n):
+def _cic(pos, box, n, w=None):
+    """1 + delta - 1 by CIC; w: particle weights (mass in units of an initial particle; None = all 1)."""
     g = np.zeros((n, n, n))
+    w = np.ones(len(pos)) if w is None else np.asarray(w, float)
     u = pos / box * n
     i0 = np.floor(u).astype(np.int64)
     d = u - i0
@@ -23,7 +25,7 @@ def _cic(pos, box, n):
             wy = d[:, 1] if oy else 1 - d[:, 1]
             for oz in (0, 1):
                 wz = d[:, 2] if oz else 1 - d[:, 2]
-                np.add.at(g, ((i0[:, 0] + ox) % n, (i0[:, 1] + oy) % n, (i0[:, 2] + oz) % n), wx * wy * wz)
+                np.add.at(g, ((i0[:, 0] + ox) % n, (i0[:, 1] + oy) % n, (i0[:, 2] + oz) % n), w * wx * wy * wz)
     return g / g.mean() - 1
 
 
@@ -58,11 +60,12 @@ def rsd_multipoles(sim, los: int = 2, n: int | None = None, k_max: float | None 
     pm = sim.pm
     x = np.asarray(pm.positions(), float)
     p = np.asarray(pm.momenta(), float)
+    w = np.asarray(pm.weights(), float) if hasattr(pm, "weights") else None   # mass-weighted (reading B's created particles)
     a = pm.a
     hub = (1 / 2997.92458) * _E(sim, a)
     s = x.copy()
     s[:, los] = (s[:, los] + p[:, los] / (a * a * hub)) % box
-    dr, ds = _cic(x, box, n), _cic(s, box, n)
+    dr, ds = _cic(x, box, n, w), _cic(s, box, n, w)
     kf = 2 * np.pi / box
     fq = np.fft.fftfreq(n, 1 / n)
     kx, ky, kz = np.meshgrid(fq, fq, fq, indexing="ij")

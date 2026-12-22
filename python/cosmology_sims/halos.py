@@ -28,14 +28,23 @@ class Halos:
         return c / v / dln, np.sqrt(c) / v / dln, c
 
 
-def find_halos(positions, box: float, b: float = 0.2, min_members: int = 20, omega_m: float = 0.315) -> Halos:
-    """FoF with linking length b x mean interparticle spacing."""
+def find_halos(positions, box: float, b: float = 0.2, min_members: int = 20, omega_m: float = 0.315,
+               weights=None, n_lattice: int | None = None) -> Halos:
+    """FoF with linking length b x mean interparticle spacing of the initial lattice (n_lattice^3 particles; default:
+    the current count). min_members counts particles. With `weights` (mass in units of an initial particle), a group's
+    mass is omega_m rho_crit box^3 x (group weight / total weight); without, sizes x box^3 omega_m rho_crit / n."""
     x = np.ascontiguousarray(positions, dtype=np.float32)
     n = len(x)
-    labels, sizes = _core.fof(x, float(box), b * box / n ** (1 / 3))
-    sizes = np.asarray(sizes)
+    nl = n ** (1 / 3) if n_lattice is None else float(n_lattice)
+    labels, sizes = _core.fof(x, float(box), b * box / nl)
+    labels, sizes = np.asarray(labels), np.asarray(sizes)
     keep = np.flatnonzero(sizes >= min_members)
-    mp = omega_m * RHO_CRIT * box**3 / n
+    if weights is None:
+        gw, tot = sizes.astype(float), float(n)
+    else:
+        w = np.asarray(weights, float)
+        gw, tot = np.bincount(labels, w, len(sizes)), float(w.sum())
+    mp = omega_m * RHO_CRIT * box**3 / tot           # mass per unit weight
     # periodic centre of mass: mean of the offsets from the group's first particle, wrapped
     first = np.full(len(sizes), -1)
     idx = np.arange(n)
@@ -43,7 +52,7 @@ def find_halos(positions, box: float, b: float = 0.2, min_members: int = 20, ome
     off = x - x[first[labels]]
     off -= box * np.round(off / box)
     cen = (x[first] + np.stack([np.bincount(labels, off[:, k], len(sizes)) for k in range(3)], 1) / sizes[:, None]) % box
-    return Halos(sizes[keep], sizes[keep] * mp, cen[keep], mp, float(box), labels)
+    return Halos(sizes[keep], gw[keep] * mp, cen[keep], mp, float(box), labels)
 
 
 # Sheth & Tormen 1999 (MNRAS 308, 119), eq. (10): nu f(nu) = A (1 + nu'^-p) (nu'/2)^(1/2) e^(-nu'/2) / sqrt(pi),

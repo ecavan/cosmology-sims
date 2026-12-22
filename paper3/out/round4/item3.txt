@@ -1,0 +1,10 @@
+| z | linear expectation | P_hist/P_twin / expectation - 1 | within 0.5 % |
+|---|---|---|---|
+| 2.0 | 1.27616 | -0.051 ± 0.022 % (n 16) | True |
+| 1.0 | 1.13801 | -0.009 ± 0.017 % (n 16) | True |
+| 0.5 | 1.06673 | +0.050 ± 0.012 % (n 16) | True |
+| 0.0 | 1.00000 | +0.168 ± 0.004 % (n 16) | True |
+
+E_B1 = +0.0288 ± 0.0021; E_H = +0.0072 ± 0.0002 (n 16)
+q = 0.269 ± 0.017 (n 16); mean + 2 SE = 0.302
+verdict: history does not explain it (q + 2 SE < 0.5): prediction holds

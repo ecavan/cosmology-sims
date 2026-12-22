@@ -1,0 +1,20 @@
+G1 (nu = 0 bitwise null): PASS
+
+## G2: mass schedule (mark <= 1e-6 at every saved epoch)
+
+| job | max \|M/M_target - 1\| | epochs | misplaced at z = 0 (rho_m0 V) | / created mass | pass |
+|---|---|---|---|---|---|
+| B1p_nu+0.05_fa_s1p | 1.55e-06 | 8 | 1.910e-06 | 1.02e-05 | False |
+| B1p_nu+0.05_fa_s1m | 1.56e-06 | 8 | 2.176e-06 | 1.16e-05 | False |
+
+## G3: P_B1p/P_twin (k <= 0.05) / ODE - 1, fa, seed 1 (mark |mean| < 0.003 at every z)
+
+| z | ODE | B1p s1p, s1m | B1p mean | pass | B1 round 1 (reference) mean |
+|---|---|---|---|---|---|
+| 2.0 | 0.89486 | -0.00035, -0.00060 | -0.00047 | True | -0.00060 |
+| 1.0 | 0.79799 | -0.00051, -0.00132 | -0.00092 | True | -0.00118 |
+| 0.5 | 0.74801 | -0.00044, -0.00175 | -0.00109 | True | -0.00140 |
+| 0.0 | 0.70122 | -0.00049, -0.00231 | -0.00140 | True | -0.00174 |
+
+G2 FAIL, G3 PASS
+GATE FAIL (G1 True, G2 False, G3 True)

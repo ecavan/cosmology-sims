@@ -4,7 +4,7 @@ members = ["crates/background", "crates/gravity", "crates/analysis", "crates/fie
 default-members = ["crates/background", "crates/gravity", "crates/analysis", "crates/fields", "crates/cli"]
 
 [workspace.package]
-version = "2.1.4"
+version = "2.3.0"
 edition = "2021"
 license = "MIT"
 authors = ["Elijah Cavan"]

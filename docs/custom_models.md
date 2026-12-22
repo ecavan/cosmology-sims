@@ -61,7 +61,8 @@ Built-in models reach the simulation the same way: `Cosmology(model="cpl", w0=..
   In the matter era this gives D ∝ a^(1−3ν). The local equation is still available as `rvm_growth="local"` in
   `cs.growth` and `L.fit`; it was the only option up to 2.1.3.
 
-So for ν ≠ 0 a simulation's large-scale growth follows the local equation, not the `cs.growth` default.
+So for ν ≠ 0 a simulation's large-scale growth follows the local equation, not the `cs.growth` default. To simulate
+homogeneous transfer instead, see [Vacuum-matter energy exchange](exchange.md) (2.3.0).
 
 Tests: w0wa (w0 = −0.75, wa = −0.8) at σ8/10 follows its growth ODE to 0.003 % (mark 0.5 %, C1b). ΛCDM written as a
 function is **not bitwise** ΛCDM (recorded FAIL, C1b(i)): your E(a) takes its growth from the ODE, which agrees with

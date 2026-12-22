@@ -2,6 +2,22 @@
 
 Earlier versions: [docs/history.md](docs/history.md) and the GitHub releases. Test records: [STATUS.md](STATUS.md).
 
+## 2.3.0 (unreleased)
+
+Homogeneous energy exchange between the vacuum and matter in the N-body code (paper three, `paper3/`).
+
+- **`Gravity.pm.set_exchange(mode, target)`** (plain PM only). Matter appears or disappears uniformly in space, so that the
+  comoving matter mass follows `target(a)`: mode 1, created with the local flow; mode 2, created at rest; mode 3, the rule of
+  mode 1 with the mass given to existing particles. Before, a simulated running vacuum could only rescale every particle
+  mass (local exchange), which stays the default. `pm.weights()`, `pm.exchange_stats()` and `pm.scale_momenta(s)` are new.
+  See [docs/exchange.md](docs/exchange.md). STATUS X1-X6.
+- **Particle weights in the analysis.** `find_halos` takes `weights` and `n_lattice`; `rsd_multipoles` uses the
+  simulation's weights. Without weights the results are unchanged.
+- **Paper three:** `paper3/` holds the registrations, the records of every round and the scripts. The spectra (1.0 GB) are not
+  included; they are available on request.
+- **Default realisations are unchanged:** a seed gives the same start as in 2.1.4.
+- There is no 2.2.0 release. That number was used by an unreleased development branch.
+
 ## 2.1.4 (2026-12-12)
 
 Linear growth with energy exchange between the vacuum and matter (paper one's growth test,

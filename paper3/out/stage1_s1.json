@@ -1,0 +1,21 @@
+{
+ "S1a": {
+  "pass_": true,
+  "max_dx": 0.0
+ },
+ "S1b": {
+  "pass_": true,
+  "max_dx": 0.0,
+  "g_max_dev": 0.0
+ },
+ "S1c_B1": {
+  "pass_": true,
+  "max_rel_dP": 0.0,
+  "bitwise_positions": true
+ },
+ "S1c_B2": {
+  "pass_": true,
+  "max_rel_dP": 0.0,
+  "bitwise_positions": true
+ }
+}
