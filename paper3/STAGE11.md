@@ -41,6 +41,12 @@ GATE -0.07: FAIL
 - As registered, a gate fail stops that nu's production: **item A's production (nu = +0.07 and -0.07) was not run**, so
   the reading "one curve, b < 0" and both one-sided readings are **not made (gate FAIL)**. No production jobs started.
 
+## Disk
+
+- Shared home free: 96 GB at the start (02:57 UTC); 406 GB at 03:33 UTC. The rise is paper 2's Eli-approved deletion
+  at 03:08 UTC (cosmology-research 384fce3 / aed6206), not paper 3 and not other users. Round 9 itself has written
+  < 0.1 GB (~/p3/r9b).
+
 ## Deviations
 
 1. **Item B start:** item B was approved to start "only after A's last job has started". Item A's gate jobs were its
