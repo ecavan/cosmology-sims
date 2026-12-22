@@ -800,7 +800,7 @@ Disk: A ~0.1 GB, B ~0.01 GB (no snapshots: seeds are not 1); no scratch (existin
 clone), so nothing exceeds 1 GB and nothing is removed. Pools stop starting jobs if the shared home falls below 20 GB.
 Free at registration: 97 GB.
 
-#### Round 9 item B: correction (dated note, 2026-12-22 03:05 UTC, before any item-B run; the text above is unchanged)
+#### Round 9 item B: correction (dated note, 2026-12-22 03:01 UTC, before any item-B run; the text above is unchanged)
 
 - The registered item B compares h = 0.5 (512^3 in the 256 Mpc/h box) with h = 1 **in the 512 Mpc/h box** (1.0411 ±
   0.0019, n 16). That mixes box size and spacing. **Item B as corrected compares spacings in the same 256 Mpc/h box:**
