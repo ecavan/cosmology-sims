@@ -431,3 +431,60 @@ runs). Before writing this rule I read only the k row (bin centres) of `pk_0.000
   band(P_B/P_A) - 1 by `round9_shot.py` (no division by L_X), i.e. this draft's E for s101p, not this draft's E_nl;
   it is quoted under STAGE10's label with that statement. STAGE10's gate compares the pk_0.0000 rows over
   0.5 < k <= 1 (not the whole array, and not the band power as a float as in this draft's local gate).
+
+## E_nl(k) for B1 by configuration (written 2026-12-22 ~13:49 UTC, before any ratio of these configurations was computed or plotted; not registered)
+
+Author's ruling (round 9 edits, item 2): E_nl check across configurations, existing spectra only (no runs). Before
+writing this rule I read only file presence (A and B1 at every seed and phase), the `pk_*` key list of one B1 file
+per configuration, and the k row (bin centres) of `pk_2.0000` of one A file per configuration; no ratio was formed.
+
+- Definition: E_nl(k, z) for B1 = [P_B1(k, z) / P_A(k, z)] / L_B1(z) - 1, at z = 2 (`pk_2.0000`) and z = 0
+  (`pk_0.0000`). B1 and A from the same seed and phase in the same configuration; ratio per realisation per bin, then
+  mean and SE = sd / sqrt(n) (ddof 1) over the configuration's n realisations. No smoothing, no rebinning, no mode
+  weighting across bins.
+- L_B1(z) exactly as `ez_checks.py` section (a) / `ez_k.py`: L_B1(z) = [(D_B1(z)/D_B1(0)) / (D_A(z)/D_A(0))]^2 from
+  `linear.solve(bg, r, [2, 1, 0.5, 0, 49], start=(1/50, f_core))`, bg = `production._onset_bg(L, 0.05)`, base =
+  `cs.Cosmology(omega_m = twin's Omega_m, sigma8 = 0.811)`, f_core = `cs.Gravity(sim.cosmo_for(bg, r, base), n=16,
+  box=box, a_init=1/50, steps=200).pm.growth(1/50)[1]`. Scale-independent (linear.py has no k), the same L_B1(z) at
+  every k. How N and box enter: N does not enter (f_core always uses an n = 16 mesh; linear.py has no N). The box
+  enters only through f_core's `box=` argument (= production.BOX, i.e. P3_BOX, in s8_scale); each configuration's L
+  is computed with its own box (512, 512, 256, 128). L_B1(0) = 1 by construction. The script also recomputes
+  `production.s8_scale` with each box and compares it with the committed `extra_scale` of the first B1 file, as
+  `ez_checks.py` does.
+- Configurations (s8, nu = +0.05 onset, A and B1). Every one saved `pk_2.0000` and `pk_0.0000` (key list checked),
+  and has A and B1 at every seed and phase listed. Seed sets = the union used by the continuum rule above (every
+  realisation in git for that N^3/box):
+
+| N^3 / box (Mpc/h) | seeds x phases p, m (n) | dirs (out/) | bins with centre <= 1 h/Mpc |
+|---|---|---|---|
+| 256^3 / 512 | 1-32 (n 64) | production 1-4, round3/x2_s8 5-8, round3/x13_s8 9-24, round4/item3 25-32 | 81, k = 0.0157-0.9941 |
+| 512^3 / 512 | 1-8 (n 16) | round3/b_512 1-6, round5/item4 7-8 | 81, k = 0.0157-0.9941 |
+| 256^3 / 256 | 101-148 (n 96) | round5/item3 | 40, k = 0.0313-0.9819 |
+| 128^3 / 128 | 201-296 (n 192) | round6/item1 | 20, k = 0.0626-0.9827 |
+
+  Files: `<dir>/B1_nu+0.05_s8_s<seed><p|m>/result.npz` and `<dir>/A_nu+0.05_s8_s<seed><p|m>/result.npz`. Not used:
+  round9b/b256 (256^3/256, seeds 41-42, n 4) and round9/shot (s101p rerun), which are not in the continuum rule's
+  union; round2_step2 (no A). None of the four configurations is "not saved".
+- Bins: each configuration's own bins (one fundamental k_f = 2 pi / L wide), centre <= 1 h/Mpc; they differ by box
+  (k_f = 0.0123, 0.0245, 0.0491 h/Mpc for L = 512, 256, 128). The script asserts the k row and mode counts are
+  identical across A, B1, realisations and z within a configuration.
+- Table in main.tex ("Not final" section, next to E_nl(k)): per configuration, the bins nearest k = 0.1, 0.2, 0.5,
+  1.0 h/Mpc (chosen from the k rows above before computing: L = 512: 0.0985, 0.1964, 0.5033, 0.9941; L = 256:
+  0.0997, 0.1970, 0.4913, 0.9819; L = 128: 0.1095, 0.1993, 0.4955, 0.9827), z = 2 and 0, mean ± SE (%), n.
+- Full values (every bin, both z, every configuration: k, modes, mean, SE, n, plus L_B1(z) per configuration) to
+  `ez_configs.txt` by `ez_configs.py`; the figure script reads `ez_configs.txt` (no number typed in).
+- Figure `figures/fig7_enl_configs.pdf` / `.png`, style from `figures/style.py`: two stacked panels sharing x,
+  (a) z = 2, (b) z = 0. One colour and marker per configuration (Okabe-Ito, not the variant colours, since all points
+  are B1): 256^3/512 `#D55E00` square; 512^3/512 `#0072B2` circle; 256^3/256 `#CC79A7` diamond; 128^3/128 `#56B4E9`
+  triangle; thin solid line per configuration, filled markers. Error bars ±1 SE. x: log k (h/Mpc), 0.014 to 1.1;
+  y: linear, E_nl in %. Grey line at 0. No offsets, no fit, no reference curve. Caption describes what is plotted only.
+
+### After computing (2026-12-22 ~13:55 UTC): no deviation from the rule above
+
+- `ez_configs.py` ran on the committed spectra (n, box of A and B1 asserted equal per realisation; k row and mode
+  counts identical across A, B1, realisations and z within each configuration: asserted). f_core = 0.9999768809506907
+  for A and B1 in all three boxes, so L_B1(2) = 1.26338 and L_B1(0) = 1 in every configuration (the box argument does
+  not change f_core at the printed precision). s8_scale(B1) recomputed per box: relative -4.1e-15 from the committed
+  extra_scale (not bitwise; as ez_checks.py).
+- Check: the 256^3/256 rows equal `ez_k.txt` (B1, z = 2 and 0) in every bin, to the printed digits.
+- Fig 7 as specified (`figures/make_fig7_enl_configs.py`, reads `ez_configs.txt`).

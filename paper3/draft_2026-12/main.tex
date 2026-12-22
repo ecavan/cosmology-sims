@@ -28,8 +28,8 @@
 \maketitle
 
 \noindent\textbf{Scope of this draft.} Methods and the results of every item registered in
-\path{paper3/PREDICTIONS.md} (rounds 1--8) and \path{paper3/PREDICTIONS_B1PRIME.md}, scored in
-\path{paper3/STAGE2.md}--\path{paper3/STAGE9.md} and \path{paper3/REPORT_B1PRIME.md}. No interpretation is added
+\path{paper3/PREDICTIONS.md} (rounds 1--9) and \path{paper3/PREDICTIONS_B1PRIME.md}, scored in
+\path{paper3/STAGE2.md}--\path{paper3/STAGE9.md}, \path{paper3/STAGE11.md} and \path{paper3/REPORT_B1PRIME.md}. No interpretation is added
 beyond what those files state; quoted statements are marked as quotations. Every simulation number is copied from the
 committed file named after it, with the rounding of that file; arithmetic done for this draft on reported numbers is
 labelled ``arithmetic in this draft'' and listed in \path{paper3/draft_2026-12/README.md}. Values computed for this
@@ -258,18 +258,20 @@ R7 (STAGE8), items 1--3, ref.\ B2 & 256$^3$ & 256 & 1 & 101--148 (n 96); $\nu = 
 R7 gate, twins & 256$^3$ & 256 & 1 & gate 101 (n 2), $\nu = -0.05$; twins 101--148 (n 96) & fa & as above \\
 R8 (STAGE9), items 1--2 & 256$^3$ & 256 & 1 & 101--148 (n 96); $\nu = -0.02, -0.01$ (A, B1), $+0.035$ (A, B1, B2) & s8 & round-4 build; registration 42404c20 (fix caecd810); drivers 49ac0f2c \\
 R8 gate, B1 = B2 check & 256$^3$ & 256 & 1 & 101 (n 2), $\nu = -0.02, -0.01$ & gate fa; check s8 & as above \\
+R9 (STAGE11) item A gate, B1 = B2 check & 256$^3$ & 256 & 1 & 101 (n 2); $\nu = +0.07$ (A, B1, B2), $-0.07$ (A, B1); production not run & gate fa; check s8 & round-4 build; registration 9561c7f3 (timestamp bce4d0a2) \\
+R9 item B & 512$^3$; 256$^3$ & 256 & 0.5; 1 & 41--42 (n 4), $\nu = +0.05$, A and B1 & s8 & as above; item-B correction 09bcbc86/0db906f7 \\
 \bottomrule
 \end{longtable}
-\src{paper3/STAGE2.md, STAGE3.md, STAGE4.md, STAGE5.md, STAGE6.md, STAGE7.md, STAGE8.md, STAGE9.md, REPORT_B1PRIME.md, PREDICTIONS.md (each round's header and setup)}
+\src{paper3/STAGE2.md, STAGE3.md, STAGE4.md, STAGE5.md, STAGE6.md, STAGE7.md, STAGE8.md, STAGE9.md, STAGE11.md, REPORT_B1PRIME.md, PREDICTIONS.md (each round's header and setup)}
 
 %======================================================================
 \section{Results}\label{sec:results}
 
 Rounds are numbered as in \path{paper3/PREDICTIONS.md}: round 1 = the frozen predictions P1--P6 (scored in
-STAGE2), rounds 2--8 = STAGE3--STAGE9. Sections~\ref{sec:b1p}--\ref{sec:r8} collect, across rounds, the results on
+STAGE2), rounds 2--8 = STAGE3--STAGE9, round 9 = STAGE11. Sections~\ref{sec:b1p}--\ref{sec:r9} collect, across rounds, the results on
 four questions: the second discretisation B1p (\ref{sec:b1p}), mesh spacing and box size of $B/A$ (\ref{sec:mesh},
 with the evidence side by side in \ref{sec:meshbox}), the large-scale offset at fixed $\sigma_8$ (\ref{sec:offset})
-and the scaling of the small-scale excess with the coupling (\ref{sec:r7}, round 7, and \ref{sec:r8}, round 8). Section~\ref{sec:extra} gives an unregistered statistic computed for this draft from saved
+and the scaling of the small-scale excess with the coupling (\ref{sec:r7}, round 7, and \ref{sec:r8}, round 8); Section~\ref{sec:r9} gives round 9 ($|\nu| = 0.07$ gate and mesh spacing in the 256 Mpc/$h$ box). Section~\ref{sec:extra} gives an unregistered statistic computed for this draft from saved
 outputs (the halo mass function ratio). $E(z)$ is not a result of this draft: it is in Section~\ref{sec:notfinal},
 ``Not final'', with the checks it is pending. Section~\ref{sec:rounds} gives every other registered reading,
 round by round. Each
@@ -905,6 +907,91 @@ B2 & $1.8322 \pm 0.0186$ & $+17.305 \pm 0.502$ & $+0.32$ & 469.91/5 = 93.98 & $2
 $-0.10$, $-0.49$, $-0.27$, $-0.02$, $+0.02$, $-0.06$; B2 $-6.52$, $+9.45$, $+13.39$, $+9.84$, $+7.04$, $+3.06$,
 $-1.75$.
 \src{paper3/draft_2026-12/fit_enu.py; paper3/draft_2026-12/fit_enu.txt; rule in paper3/draft_2026-12/FIGURE_NOTES.md (Post hoc fit E(nu))}
+
+%----------------------------------------------------------------------
+\subsection{Coupling $|\nu| = 0.07$ and mesh spacing in the 256 Mpc/$h$ box (round 9)}\label{sec:r9}
+
+\paragraph{Registration.} Round 9 was registered at 02:57 UTC on 2026-12-22 (commit 9561c7f3, timestamp bce4d0a2),
+before any round-9 run; item B was corrected at 03:01 UTC (09bcbc86/0db906f7, approved by the coordinator), before
+any item-B run. Item A: $\nu = +0.07$ (A, B1, B2) and $\nu = -0.07$ (A, B1; B1 = B2 at $\nu < 0$), 256$^3$ in a
+256 Mpc/$h$ box, onset, s8, round-4 build, seeds 101--148 $\times$ 2 phases (n 96), after a gate on every production
+variant (the frozen P1 statistic at fixed amplitude, seed 101 both phases; pass iff $|$mean dev$|$ $< 0.3$ \% at every
+$z \in \{2, 1, 0.5, 0\}$; a gate fail stops that $\nu$'s production). Reading: ``one curve, $b < 0$'' iff the 95 \%
+interval of $\rho_+ = E(+0.07)/E(+0.05)$ (B1) lies below 1.4 and that of $\rho_- = E(-0.07)/E(-0.05)$ lies above
+1.4, with one-sided readings per side. Item B (as corrected): B1 and A at $\nu = +0.05$ onset, s8, seeds 41--42
+$\times$ 2 phases (n 4), each at 512$^3$/256 Mpc/$h$ ($h = 0.5$) and 256$^3$/256 Mpc/$h$ ($h = 1$);
+$c_i = R_i(h = 0.5)/R_i(h = 1) - 1$ per realisation ($R$ by the band estimator, $z = 0$), mean $\pm$ SE (n 4);
+``spacing-converged in the 256 box'' iff mean $\pm 1.96$ SE lies within $\pm 1$ \%. The registered seeds 10--11 were
+replaced by 41--42 in the correction because 10--11 had been used in rounds 2 and 3.
+\src{paper3/PREDICTIONS.md (Round 9; Round 9 item B: correction); paper3/STAGE11.md (header)}
+
+\paragraph{Item A: gate and B1 = B2 check.} B2 at $\nu = -0.07$ was run on s101p and s101m; its $P(k)$ is bitwise
+equal to B1's: \textbf{2/2}. Gate (Table~\ref{tab:r9gate}): \textbf{FAIL at $\nu = +0.07$} (B1, $z = 0$: mean dev
+$-0.334$ \%; s101p $-0.878$ \%, s101m $+0.210$ \%) and \textbf{FAIL at $\nu = -0.07$} (B1, $z = 0$: mean dev
+$-1.633$ \%; s101p $-0.929$ \%, s101m $-2.337$ \%); A and B2 pass at every $z$. As registered, a gate fail stops
+that $\nu$'s production: item A's production at $\nu = +0.07$ and $-0.07$ was \textbf{not run}, so the reading ``one
+curve, $b < 0$'', both one-sided readings, $E(\pm 0.07)$ and the refit with $\nu = +0.07$ are not made. The gate is
+listed as a failed registered test (Table~\ref{tab:failA}).
+\src{paper3/STAGE11.md (Readings; Item A); paper3/out/round9b/gate.txt; script paper3/round9_gate.py}
+\begin{longtable}{llllll}
+\caption{Round 9, item A gate: P1 deviation from the ODE (fa, seed 101 pair s101p/s101m, 256$^3$/256 Mpc/$h$); mark
+$|$mean$|$ $<$ 0.3 \%. The source gives the two per-phase values and their mean, no SE; SE $= |a-b|/2$ (n 2) is
+arithmetic in this draft.}\label{tab:r9gate}\\
+\toprule $\nu$ & reading & $z$ & ODE & mean dev $\pm$ SE & n, inside mark \\ \midrule\endfirsthead
+\toprule $\nu$ & reading & $z$ & ODE & mean dev $\pm$ SE & n, inside mark \\ \midrule\endhead
+$+0.07$ & A & 2.0 & 0.95294 & $+0.011 \pm 0.048$ \% & 2, yes \\
+$+0.07$ & A & 1.0 & 0.92049 & $+0.043 \pm 0.106$ \% & 2, yes \\
+$+0.07$ & A & 0.5 & 0.91317 & $+0.081 \pm 0.133$ \% & 2, yes \\
+$+0.07$ & A & 0.0 & 0.93907 & $+0.119 \pm 0.080$ \% & 2, yes \\
+$+0.07$ & B1 & 2.0 & 0.85566 & $-0.091 \pm 0.061$ \% & 2, yes \\
+$+0.07$ & B1 & 1.0 & 0.72866 & $-0.193 \pm 0.207$ \% & 2, yes \\
+$+0.07$ & B1 & 0.5 & 0.66547 & $-0.253 \pm 0.355$ \% & 2, yes \\
+$+0.07$ & B1 & 0.0 & 0.60857 & $-0.334 \pm 0.544$ \% & 2, \textbf{no} \\
+$+0.07$ & B2 & 2.0 & 0.84448 & $-0.007 \pm 0.051$ \% & 2, yes \\
+$+0.07$ & B2 & 1.0 & 0.68800 & $-0.034 \pm 0.151$ \% & 2, yes \\
+$+0.07$ & B2 & 0.5 & 0.60484 & $-0.039 \pm 0.256$ \% & 2, yes \\
+$+0.07$ & B2 & 0.0 & 0.52461 & $-0.031 \pm 0.385$ \% & 2, yes \\
+$-0.07$ & A & 2.0 & 1.04751 & $-0.011 \pm 0.047$ \% & 2, yes \\
+$-0.07$ & A & 1.0 & 1.08305 & $-0.047 \pm 0.104$ \% & 2, yes \\
+$-0.07$ & A & 0.5 & 1.08862 & $-0.086 \pm 0.124$ \% & 2, yes \\
+$-0.07$ & A & 0.0 & 1.05885 & $-0.122 \pm 0.066$ \% & 2, yes \\
+$-0.07$ & B1 & 2.0 & 1.16581 & $+0.094 \pm 0.062$ \% & 2, yes \\
+$-0.07$ & B1 & 1.0 & 1.36652 & $+0.190 \pm 0.223$ \% & 2, yes \\
+$-0.07$ & B1 & 0.5 & 1.49482 & $+0.128 \pm 0.396$ \% & 2, yes \\
+$-0.07$ & B1 & 0.0 & 1.64700 & $-1.633 \pm 0.704$ \% & 2, \textbf{no} \\
+\bottomrule
+\end{longtable}
+\noindent Gate $+0.07$: \textbf{FAIL} (11/12 inside). Gate $-0.07$: \textbf{FAIL} (7/8 inside). B1 = B2 at
+$\nu = -0.07$ on s101p and s101m: bitwise, 2/2.
+\src{paper3/STAGE11.md (Item A); paper3/out/round9b/gate.txt}
+
+\paragraph{Item B: spacing in the 256 Mpc/$h$ box.} 16 runs (B1 and A at 512$^3$/256 and at 256$^3$/256 Mpc/$h$,
+seeds 41--42 $\times$ 2 phases); every \texttt{result.json} has status ``done'' and loads.
+\textbf{Item B fails (inconclusive, n 4)} (author's ruling; STAGE11's registered wording: ``not spacing-converged in
+the 256 box''): $c = +2.099 \pm 1.231$ \% (n 4, paired), 95 \% interval $[-0.31, +4.51]$ \%, not within $\pm 1$ \%.
+Per realisation ($R(h = 0.5)$, $R(h = 1)$, $c$): s41p 1.0703, 1.0207, $+4.85$ \%; s41m 1.0576, 1.0695, $-1.12$ \%;
+s42p 1.0637, 1.0365, $+2.62$ \%; s42m 1.0655, 1.0442, $+2.04$ \%. $R(h = 0.5) = 1.0642 \pm 0.0026$ (n 4);
+$R(h = 1) = 1.0427 \pm 0.0102$ (n 4). The same-box pairing is the coordinator's reading of ``in the 256 box'',
+approved before any item-B run (STAGE11).
+\src{paper3/STAGE11.md (Readings; Item B); paper3/out/round9b/item_b.txt; script paper3/round9_score_b.py}
+
+\noindent No mark: pooled $R(h = 0.5)$ in the 256 Mpc/$h$ box, seeds 1--9 and 41--42, $= 1.0375 \pm 0.0043$ (n 22);
+against the same-box $h = 1$ value (256$^3$/256 Mpc/$h$, seeds 101--148, $1.0401 \pm 0.0020$, n 96), unpaired:
+\textbf{$-0.25 \pm 0.46$ \%} ($-0.254 \pm 0.459$ \% in the source); against round 6's reference ($h = 1$,
+512$^3$/512 Mpc/$h$, seeds 1--8, $1.0411 \pm 0.0019$, n 16), unpaired: $-0.35 \pm 0.45$ \%.
+\src{paper3/STAGE11.md (Item B, No mark); paper3/out/round9b/item_b.txt}
+
+\paragraph{Validity range.} By the author's ruling (2026-12-22), the range covered by passing gates and readings is
+$|\nu| \le 0.05$; the gate at $|\nu| = 0.07$ failed on both sides (Table~\ref{tab:r9gate}).
+
+\paragraph{Runs and deviations.} Item A: 14 gate and B1 = B2 jobs, all return code 0 (13 on one pod, 1 on the
+other; STAGE11 deviation 3 as corrected). Item B: 16 runs; 4 re-queued 512$^3$ runs return code 0 in their pool
+logs, the other 12 have no logged return code (their pool controllers were stopped) and are taken as complete from
+\texttt{result.json}. Deviation 1: item B started at 03:30 UTC, about 4 h earlier than planned, because item A's
+production was stopped by the gate. Deviation 2: at item B's start the pod-wide accounting counted 512$^3$ jobs as
+their 256$^3$ namesakes; the excess 512$^3$ jobs were killed within 2 minutes of their start, had written nothing,
+and were rerun from scratch. Cuts: none.
+\src{paper3/STAGE11.md (Item B; Deviations)}
 
 %----------------------------------------------------------------------
 \subsection{Results computed for this draft from saved outputs (not registered)}\label{sec:extra}
@@ -1615,7 +1702,9 @@ Part A lists every registered test with a pass/fail mark that failed. Round 7 (S
 negative outcome: its gate passed and all six readings took the positive branch (``linear in nu'' for items 1 and 3,
 ``sign flips'' for item 2; \path{paper3/STAGE8.md}, Readings); nothing from round 7 is added below. Round 8 (STAGE9) has none either: its gate passed (16/16), B1 = B2
 was bitwise (4/4) and item 1 read ``linear in nu (negative side)''; item 2 has no mark (\path{paper3/STAGE9.md},
-Readings). Nothing from round 8 is added below. Round 6 item 0's
+Readings). Nothing from round 8 is added below. Round 9 (STAGE11) adds two rows to Part A (the item-A gate at
+$\nu = +0.07$ and at $-0.07$, after which item A's production was not run) and one row to Part B (item B, ``fails
+(inconclusive, n 4)'' by the author's ruling). Round 6 item 0's
 deliberate failure of the rewritten test on a wrong kernel is the registered pass condition, not a failed test
 (\path{paper3/STAGE7.md}, Item 0). Part B lists readings whose registered outcome
 was the negative branch of a two- or three-way rule (``not converged'', ``unclear'', ``does not fit'', ``NOT
@@ -1700,6 +1789,8 @@ X13 P2 (frozen mark) & B1/A, nu+0.05, s8 & 0.95--0.99 & 1.0312 $\pm$ 0.0011 (n 4
 X13 P3 RSD (frozen mark) & nu+0.05, $k \le 0.1$, $z = 0.5$ & +4 to +6 \% & +2.66 $\pm$ 0.06 \% (n 48) & \path{paper3/out/round3/x13_x14.txt} \\
 X14 P2 (frozen mark) & B2 below B1, nu+0.05, s8 & B2/A $<$ B1/A & B2/A 1.1189 $\pm$ 0.0016 (n 48) vs B1/A 1.0312 $\pm$ 0.0011 (n 48) & \path{paper3/out/round3/x13_x14.txt} \\
 P2 (round 5 item 1, frozen expectation) & B2 below B1, nu+0.05, s8, 512$^3$/512 Mpc/$h$ & B2/A $<$ B1/A & B2/A 1.1334 $\pm$ 0.0032 vs B1/A 1.0417 $\pm$ 0.0028 (n 8); d = +0.0917 $\pm$ 0.0009 (n 8). STAGE6: ``fails at both resolutions''; registration: ``that FAIL stands'' & \path{paper3/STAGE6.md} (Item 1); \path{paper3/out/round5/item1_4.txt} \\
+R9 item A gate & $\nu = +0.07$, B1, $z = 0$ (fa, s101p/s101m, 256$^3$/256 Mpc/$h$) & $|$mean dev$|$ $<$ 0.3 \% at every $z$ (ODE 0.60857) & $-0.334 \pm 0.544$ \% (n 2; s101p $-0.878$, s101m $+0.210$ \%); A, B2 and B1 at $z > 0$ pass. Production at $+0.07$ not run & \path{paper3/STAGE11.md} (Item A); \path{paper3/out/round9b/gate.txt} \\
+R9 item A gate & $\nu = -0.07$, B1, $z = 0$ (fa, s101p/s101m, 256$^3$/256 Mpc/$h$) & $|$mean dev$|$ $<$ 0.3 \% at every $z$ (ODE 1.64700) & $-1.633 \pm 0.704$ \% (n 2; s101p $-0.929$, s101m $-2.337$ \%); A and B1 at $z > 0$ pass. Production at $-0.07$ not run & \path{paper3/STAGE11.md} (Item A); \path{paper3/out/round9b/gate.txt} \\
 \bottomrule
 \end{longtable}
 
@@ -1722,6 +1813,7 @@ R4 item 2 & B1/A, 256 vs 512 Mpc/$h$ box & $|$change$|$ + 2 SE $\le$ 0.5 \% & -0
 R6 item 2 & B2, $c$ paired & $|c|$ + 2 SE $\le$ 1 \% & +0.569 $\pm$ 0.619 \% (n 192): not converged & \path{paper3/out/round6/item2_3.txt} \\
 R6 item 3 & B1, $c_3$ & $|c_3|$ + 2 SE $\le$ 1 \% & -0.922 $\pm$ 0.430 \% (n 18 vs 16): not converged & \path{paper3/out/round6/item2_3.txt} \\
 B1p 1c & $P_{\rm B1p}/P_{\rm B1}$, $0.5 < k \le 1$ & mean $\pm$ 2 SE inside [0.995, 1.005] & 1.03096 $\pm$ 0.00028 (n 4): discretisation-dependent & \path{paper3/out/b1prime/score_all.txt} \\
+R9 item B & B1, $c = R(h\,0.5)/R(h\,1) - 1$, 256 Mpc/$h$ box, paired & mean $\pm$ 1.96 SE within $\pm 1$ \% & $+2.099 \pm 1.231$ \% (n 4), 95 \% $[-0.31, +4.51]$ \%: fails (inconclusive, n 4) (author's ruling; STAGE11: ``not spacing-converged in the 256 box'') & \path{paper3/STAGE11.md} (Item B); \path{paper3/out/round9b/item_b.txt} \\
 \bottomrule
 \end{longtable}
 
@@ -1745,6 +1837,9 @@ S5b\_bc\_v & C\_BC with ic\_f & [1.10, 1.16] & 1.187 (n 1); the earlier S5b\_bc 
 \section{Registered items with no result}
 
 \begin{itemize}
+\item \textbf{Round 9 item A, production at $\nu = +0.07$ and $-0.07$}: not run (gate failed; Table~\ref{tab:r9gate}).
+  The reading ``one curve, $b < 0$'', both one-sided readings, $E(\pm 0.07)$, $\rho_\pm$ and the refit of
+  $E = a\nu + b\nu^2$ with $\nu = +0.07$ are not made (\path{paper3/STAGE11.md}, Readings).
 \item \textbf{Round 8}: none. All 688 runs exited with return code 0 and both items were scored; no cuts
   (\path{paper3/STAGE9.md}).
 \item \textbf{Added statistics (Section~\ref{sec:extra}), not saved}: the halo mass function at $z = 2$, 1, 0.5
@@ -1831,7 +1926,8 @@ results until both checks are done). The linear check is done (Tables~\ref{tab:L
 shot-noise rerun failed its gate (Table~\ref{tab:shotgate}), so none of its values is used; the shot-noise numbers
 given here are from the pod rerun with build 3a56623 (STAGE10), an unregistered diagnostic with n 1
 (Tables~\ref{tab:shot}--\ref{tab:shotenl}). $E_{\rm nl}$ per $k$ bin is in Table~\ref{tab:enlk} and
-Fig.~\ref{fig:enlk}. Rules and the gate were written before computing (\path{paper3/draft_2026-12/FIGURE_NOTES.md}, ``Rulings D1, D2 and the $E(z)$
+Fig.~\ref{fig:enlk}; for B1 by configuration (four $N^3$/box, $z = 2$ and 0) in Table~\ref{tab:enlconf} and
+Fig.~\ref{fig:enlconf}. Rules and the gate were written before computing (\path{paper3/draft_2026-12/FIGURE_NOTES.md}, ``Rulings D1, D2 and the $E(z)$
 checks''). One realisation set throughout: $\nu = +0.05$ onset, s8, 256$^3$ in 256 Mpc/$h$, seeds 101--148
 $\times$ 2 phases (n 96); A and B1 from \path{out/round5/item3/}, B2 from \path{out/round7/ref/}. Paired per
 realisation, mean $\pm$ SE (ddof 1).
@@ -2010,6 +2106,53 @@ B2 & 0 & $-0.925 \pm 0.098$ & $+2.770 \pm 0.169$ & $+12.250 \pm 0.263$ & $+11.67
 2, 1, 0.5, 0$; (a) B1, (b) B2. $\nu = +0.05$ onset, s8, 256$^3$ in 256 Mpc/$h$, n 96 per point. Bars $\pm 1$ SE
 (mostly smaller than the markers). Log $k$ axis. Values in \protect\path{paper3/draft_2026-12/ez_k.txt}; style in
 \protect\path{paper3/draft_2026-12/FIGURE_NOTES.md}.}\label{fig:enlk}
+\end{figure}
+
+\begin{sloppypar}\noindent\textbf{$E_{\rm nl}$ per $k$ bin for B1, by configuration.} Existing spectra only, no runs. $E_{\rm nl}(k, z) =
+[P_{B1}(k, z)/P_A(k, z)]/L_{B1}(z) - 1$ at $z = 2$ and 0, B1 and A of the same seed and phase, per realisation, then
+mean $\pm$ SE (ddof 1) over the configuration's n; $\nu = +0.05$ onset, s8. $L_{B1}(z)$ is computed as for
+Table~\ref{tab:Lz}, with each configuration's own box in $f_{\rm core}$ (\texttt{cs.Gravity(..., n=16, box=box,
+...)}); $N$ does not enter (\texttt{linear.py} has no $N$). $f_{\rm core} = 0.9999768809506907$ for A and B1 in all
+three boxes (512, 256, 128 Mpc/$h$), so $L_{B1}(2) = 1.26338$ and $L_{B1}(0) = 1$ in every configuration;
+\texttt{production.s8\_scale} recomputed with each box gives the committed \texttt{extra\_scale} to a relative
+$4 \times 10^{-15}$. Configurations and realisations (every one saved $z = 2$ and has A and B1 at every seed and
+phase): 256$^3$/512, seeds 1--32 (n 64: \path{out/production} 1--4, \path{round3/x2_s8} 5--8,
+\path{round3/x13_s8} 9--24, \path{round4/item3} 25--32); 512$^3$/512, seeds 1--8 (n 16: \path{round3/b_512} 1--6,
+\path{round5/item4} 7--8); 256$^3$/256, seeds 101--148 (n 96: \path{round5/item3}); 128$^3$/128, seeds 201--296
+(n 192: \path{round6/item1}); phases p and m throughout. Bins: each configuration's own (one $k_f = 2\pi/L$ wide),
+centre $\le 1\,h$/Mpc: 81 bins ($k = 0.0157$--$0.9941$) in the 512 Mpc/$h$ box, 40 ($0.0313$--$0.9819$) in the 256,
+20 ($0.0626$--$0.9827$) in the 128; they differ by box. Rule written before computing
+(\path{paper3/draft_2026-12/FIGURE_NOTES.md}, ``E\_nl(k) for B1 by configuration''). Table~\ref{tab:enlconf} gives the
+bins nearest $k = 0.1, 0.2, 0.5, 1.0$ (chosen before computing); every bin is in
+\path{paper3/draft_2026-12/ez_configs.txt} and Fig.~\ref{fig:enlconf}. The 256$^3$/256 values equal those of
+\path{ez_k.txt} (B1, $z = 2$ and 0) in every bin.\end{sloppypar}
+
+\begin{longtable}{P{1.5cm}P{0.4cm}P{0.6cm}P{3.1cm}P{3.1cm}P{3.1cm}P{3.1cm}}
+\caption{Not final. $E_{\rm nl}(k, z)$ for B1 $= [P_{B1}/P_A]/L_{B1}(z) - 1$ (\%) by configuration at the four bins
+nearest $k = 0.1, 0.2, 0.5, 1.0$ (bin centre in $h$/Mpc, mode count in brackets), mean $\pm$ SE. Computed in this
+draft; not registered; no mark.}\label{tab:enlconf}\\
+\toprule $N^3$/box & $z$ & n & $k \approx 0.1$ & $k \approx 0.2$ & $k \approx 0.5$ & $k \approx 1.0$ \\ \midrule\endfirsthead
+\toprule $N^3$/box & $z$ & n & $k \approx 0.1$ & $k \approx 0.2$ & $k \approx 0.5$ & $k \approx 1.0$ \\ \midrule\endhead
+256$^3$/512 & 2 & 64 & 0.0985 (762): $-0.181 \pm 0.027$ & 0.1964 (3338): $+1.016 \pm 0.032$ & 0.5033 (21450): $+7.373 \pm 0.044$ & 0.9941 (83186): $+15.728 \pm 0.056$ \\
+256$^3$/512 & 0 & 64 & 0.0985 (762): $-1.580 \pm 0.045$ & 0.1964 (3338): $-0.001 \pm 0.066$ & 0.5033 (21450): $+4.346 \pm 0.099$ & 0.9941 (83186): $+0.988 \pm 0.145$ \\
+512$^3$/512 & 2 & 16 & 0.0985 (762): $-0.137 \pm 0.047$ & 0.1964 (3338): $+0.962 \pm 0.050$ & 0.5033 (21450): $+7.306 \pm 0.055$ & 0.9941 (83186): $+15.582 \pm 0.093$ \\
+512$^3$/512 & 0 & 16 & 0.0985 (762): $-1.428 \pm 0.074$ & 0.1964 (3338): $+0.249 \pm 0.144$ & 0.5033 (21450): $+4.608 \pm 0.221$ & 0.9941 (83186): $+2.670 \pm 0.190$ \\
+256$^3$/256 & 2 & 96 & 0.0997 (210): $-0.190 \pm 0.038$ & 0.1970 (762): $+0.809 \pm 0.046$ & 0.4913 (5034): $+6.992 \pm 0.067$ & 0.9819 (20234): $+15.615 \pm 0.094$ \\
+256$^3$/256 & 0 & 96 & 0.0997 (210): $-1.578 \pm 0.064$ & 0.1970 (762): $-0.024 \pm 0.112$ & 0.4913 (5034): $+4.500 \pm 0.181$ & 0.9819 (20234): $+2.582 \pm 0.255$ \\
+128$^3$/128 & 2 & 192 & 0.1095 (62): $-0.269 \pm 0.056$ & 0.1993 (210): $+0.827 \pm 0.065$ & 0.4955 (1250): $+6.831 \pm 0.111$ & 0.9827 (5034): $+15.187 \pm 0.155$ \\
+128$^3$/128 & 0 & 192 & 0.1095 (62): $-1.986 \pm 0.083$ & 0.1993 (210): $-0.448 \pm 0.152$ & 0.4955 (1250): $+4.320 \pm 0.288$ & 0.9827 (5034): $+2.988 \pm 0.448$ \\
+\bottomrule
+\end{longtable}
+\src{paper3/draft_2026-12/ez_configs.py; paper3/draft_2026-12/ez_configs.txt; inputs out/production/, out/round3/x2_s8/, out/round3/x13_s8/, out/round4/item3/, out/round3/b_512/, out/round5/item4/, out/round5/item3/, out/round6/item1/}
+
+\begin{figure}[htbp]\centering
+\IfFileExists{figures/fig7_enl_configs.pdf}{\includegraphics[width=0.62\textwidth]{figures/fig7_enl_configs.pdf}}%
+{\fbox{\parbox{0.6\textwidth}{\centering\small figures/fig7\_enl\_configs.pdf not present at compile time.}}}
+\caption{Not final. $E_{\rm nl}(k, z)$ for B1 $= [P_{B1}/P_A]/L_{B1}(z) - 1$ per $k$ bin (each configuration's own
+bins, centre $\le 1\,h$/Mpc) at (a) $z = 2$ and (b) $z = 0$; one colour and marker per configuration: 256$^3$/512
+(n 64), 512$^3$/512 (n 16), 256$^3$/256 (n 96), 128$^3$/128 Mpc/$h$ (n 192). $\nu = +0.05$ onset, s8. Bars $\pm 1$
+SE. Log $k$ axis. Values in \protect\path{paper3/draft_2026-12/ez_configs.txt}; style in
+\protect\path{paper3/draft_2026-12/FIGURE_NOTES.md}.}\label{fig:enlconf}
 \end{figure}
 
 %======================================================================

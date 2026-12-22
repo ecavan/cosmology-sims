@@ -38,6 +38,10 @@ Contents:
    E_nl per k bin (40 bins with centre k <= 1, z = 2, 1, 0.5, 0, n 96): `ez_k.py`, output `ez_k.txt`, table at four
    bins and fig 6 (`figures/make_fig6_enl_k.py`); rule in FIGURE_NOTES.md, "E_nl as a function of k", written before
    computing. Run: `nice -n 15 python ez_k.py > ez_k.txt`, then `python figures/make_fig6_enl_k.py` from `figures/`.
+   E_nl per k bin for B1 by configuration (256^3/512 n 64, 512^3/512 n 16, 256^3/256 n 96, 128^3/128 n 192; z = 2, 0):
+   `ez_configs.py`, output `ez_configs.txt`, table at four bins and fig 7 (`figures/make_fig7_enl_configs.py`); rule in
+   FIGURE_NOTES.md, "E_nl(k) for B1 by configuration", written before computing. Run: `nice -n 15 python ez_configs.py >
+   ez_configs.txt`, then `python figures/make_fig7_enl_configs.py` from `figures/`.
 Appendix A. Continuum extrapolation (analysis, not registered on pods; not used as a correction; short note):
    B/A(k, h) = R0(L, k)[1 + a (k h)^p] fitted to the committed spectra, hold-out test predicting h = 0.5 from h = 2
    and 1, box term [1 + b/L] labelled post hoc (author's ruling). Fig 5 is not in the PDF (file kept). Method
@@ -45,7 +49,7 @@ Appendix A. Continuum extrapolation (analysis, not registered on pods; not used 
    `fit_continuum.txt`, `fit_continuum.npz` for fig 5), run `OMP_NUM_THREADS=4 nice -n 15 python fit_continuum.py >
    fit_continuum.txt` (~6 min).
 
-Figures (made separately; see FIGURE_NOTES.md): fig1_ba_spacing, fig2_excess_nu, fig3_g_spacing, fig4_offset_k, fig5_continuum_resid (not in the PDF), fig6_enl_k (Not final section).
+Figures (made separately; see FIGURE_NOTES.md): fig1_ba_spacing, fig2_excess_nu, fig3_g_spacing, fig4_offset_k, fig5_continuum_resid (not in the PDF), fig6_enl_k, fig7_enl_configs (Not final section).
 
 ## Arithmetic in this draft (inputs from the files named)
 
