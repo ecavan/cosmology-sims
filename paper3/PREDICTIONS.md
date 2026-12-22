@@ -820,7 +820,7 @@ Free at registration: 97 GB.
 
 ## Round 10 (2026-12-22, pod 5d7cc84d86-r8zzg from ~15:13 UTC)
 
-Registered 2026-12-22 15:18 UTC, before any round-10 run. Nothing above is changed. Eli's instruction supersedes "stop
+Registered 2026-12-22 15:17 UTC, before any round-10 run. Nothing above is changed. Eli's instruction supersedes "stop
 at Round 9" for this item only. 5bq79 is paper 2's. Pod ends ~03:13 UTC Dec 23: nothing starts that cannot finish by
 02:53 UTC. Results to ~/p3/r10/out (small files to git), STAGE12.md. Stricter readings marked (J). Nothing is deleted.
 
