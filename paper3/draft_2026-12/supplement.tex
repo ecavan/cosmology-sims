@@ -28,8 +28,8 @@
 \maketitle
 
 \noindent\textbf{Scope of this draft.} Methods and the results of every item registered in
-\path{paper3/PREDICTIONS.md} (rounds 1--9) and \path{paper3/PREDICTIONS_B1PRIME.md}, scored in
-\path{paper3/STAGE2.md}--\path{paper3/STAGE9.md}, \path{paper3/STAGE11.md} and \path{paper3/REPORT_B1PRIME.md}. No interpretation is added
+\path{paper3/PREDICTIONS.md} (rounds 1--10) and \path{paper3/PREDICTIONS_B1PRIME.md}, scored in
+\path{paper3/STAGE2.md}--\path{paper3/STAGE9.md}, \path{paper3/STAGE11.md}, \path{paper3/STAGE12.md} and \path{paper3/REPORT_B1PRIME.md}. No interpretation is added
 beyond what those files state; quoted statements are marked as quotations. Every simulation number is copied from the
 committed file named after it, with the rounding of that file; arithmetic done for this draft on reported numbers is
 labelled ``arithmetic in this draft'' and listed in \path{paper3/draft_2026-12/README.md}. Values computed for this
@@ -262,6 +262,7 @@ R8 (STAGE9), items 1--2 & 256$^3$ & 256 & 1 & 101--148 (n 96); $\nu = -0.02, -0.
 R8 gate, B1 = B2 check & 256$^3$ & 256 & 1 & 101 (n 2), $\nu = -0.02, -0.01$ & gate fa; check s8 & as above \\
 R9 (STAGE11) item A gate, B1 = B2 check & 256$^3$ & 256 & 1 & 101 (n 2); $\nu = +0.07$ (A, B1, B2), $-0.07$ (A, B1); production not run & gate fa; check s8 & round-4 build; registration 9561c7f3 (timestamp bce4d0a2) \\
 R9 item B & 512$^3$; 256$^3$ & 256 & 0.5; 1 & 41--42 (n 4), $\nu = +0.05$, A and B1 & s8 & as above; item-B correction 09bcbc86/0db906f7 \\
+R10 (STAGE12), growth history & 256$^3$ & 256 & 1 & 101--148 (n 96), B1's and B2's linear $D(a)$; gate 101 phase p (n 1) & s8 & round-4 build; registration c4b8d61e (timestamp 2705896a) \\
 \bottomrule
 \end{longtable}
 \src{paper3/STAGE2.md, STAGE3.md, STAGE4.md, STAGE5.md, STAGE6.md, STAGE7.md, STAGE8.md, STAGE9.md, STAGE11.md, REPORT_B1PRIME.md, PREDICTIONS.md (each round's header and setup)}
@@ -994,6 +995,119 @@ production was stopped by the gate. Deviation 2: at item B's start the pod-wide 
 their 256$^3$ namesakes; the excess 512$^3$ jobs were killed within 2 minutes of their start, had written nothing,
 and were rerun from scratch. Cuts: none.
 \src{paper3/STAGE11.md (Item B; Deviations)}
+
+%----------------------------------------------------------------------
+\subsection{Growth history at the production configuration (round 10)}\label{sec:r10}
+
+\paragraph{Registration.} Round 10 was registered at 15:17 UTC on 2026-12-22 (commit c4b8d61e, timestamp 2705896a),
+before any round-10 run. It repeats round 4 item 3's growth-history test (Section~\ref{sec:r4hist}) at 256$^3$ in a
+256 Mpc/$h$ box, $\nu = +0.05$ onset, s8, seeds 101--148 $\times$ 2 phases (n 96), for B1's and for B2's linear $D(a)$.
+New runs: the 192 history runs and one gate rerun. A and B1 are round 5 item 3's runs, B2 is round 7's reference and the
+twins are round 7's; none was rerun. Gate: a rerun of B2, seed 101 phase p, bitwise equal to the committed run in every
+saved $P(k)$. Statistic: $q = E_H/E_B$, $E = P/P_A - 1$ over $0.5 < k \le 1$ at $z = 0$ (band estimator), per realisation.
+Validity, per variant: $P_{\rm hist}/P_{\rm twin}$ over $k \le 0.05$ divided by that variant's linear expectation, minus 1,
+within 0.5 \% at every $z \in \{2, 1, 0.5, 0\}$. Reading, per variant: ``history does not explain it'' iff mean$(q) +
+2\,{\rm SE} < 0.5$. No mark: $q$ in the band at $z = 2$, 1, 0.5, and $q(k)$ at $z = 0$ and 2.
+\src{paper3/PREDICTIONS.md (Round 10); paper3/STAGE12.md (header)}
+
+\paragraph{Gate and validity.} Gate: 8 of 8 $P(k)$ arrays bitwise equal, \textbf{PASS}. Validity
+(Table~\ref{tab:r10val}): both variants \textbf{valid}.
+\begin{longtable}{llll}
+\caption{Round 10, validity: $P_{\rm hist}/P_{\rm twin}$ ($k \le 0.05$) over the linear expectation, minus 1; mark 0.5 \%;
+mean $\pm$ SE (n 96).}\label{tab:r10val}\\
+\toprule history & $z$ & linear expectation & offset \\ \midrule\endfirsthead
+\toprule history & $z$ & linear expectation & offset \\ \midrule\endhead
+B1 & 2 & 1.27616 & $-0.031 \pm 0.016$ \% \\
+B1 & 1 & 1.13801 & $+0.003 \pm 0.013$ \% \\
+B1 & 0.5 & 1.06673 & $+0.043 \pm 0.009$ \% \\
+B1 & 0 & 1.00000 & $+0.125 \pm 0.004$ \% \\
+B2 & 2 & 1.40445 & $-0.042 \pm 0.023$ \% \\
+B2 & 1 & 1.21333 & $-0.007 \pm 0.018$ \% \\
+B2 & 0.5 & 1.10700 & $+0.041 \pm 0.012$ \% \\
+B2 & 0 & 1.00000 & $+0.153 \pm 0.001$ \% \\
+\bottomrule
+\end{longtable}
+\src{paper3/STAGE12.md; paper3/out/round10/logs/gate.txt; paper3/out/round10/score.txt; script paper3/round10_score.py}
+
+\paragraph{Readings.} B1: $q = 0.119 \pm 0.050$, mean $+ 2$ SE $= 0.219$; B2: $q = -0.173 \pm 0.005$, mean $+ 2$ SE $=
+-0.164$ (n 96 each). Both read \textbf{``history does not explain it''}: the \textbf{prediction holds} for both variants.
+\begin{longtable}{lllll}
+\caption{Round 10: $E_B$, $E_H$ and $q$ over $0.5 < k \le 1$, mean $\pm$ SE (n 96). $z = 0$ is the registered reading; $z >
+0$ carries no mark. $E = P/P_A - 1$ is not divided by the linear growth ratio. An SE of 0.000 is the source's
+rounding.}\label{tab:r10q}\\
+\toprule variant & $z$ & $E_B$ & $E_H$ & $q$ \\ \midrule\endfirsthead
+\toprule variant & $z$ & $E_B$ & $E_H$ & $q$ \\ \midrule\endhead
+B1 & 0 & $+0.0401 \pm 0.0020$ & $+0.0023 \pm 0.0002$ & $\mathbf{0.119 \pm 0.050}$ \\
+B1 & 2 & $+0.4233 \pm 0.0007$ & $+0.3920 \pm 0.0005$ & $0.926 \pm 0.000$ \\
+B1 & 1 & $+0.3062 \pm 0.0010$ & $+0.2562 \pm 0.0005$ & $0.837 \pm 0.001$ \\
+B1 & 0.5 & $+0.2015 \pm 0.0016$ & $+0.1609 \pm 0.0006$ & $0.801 \pm 0.004$ \\
+B2 & 0 & $+0.1301 \pm 0.0027$ & $-0.0215 \pm 0.0002$ & $\mathbf{-0.173 \pm 0.005}$ \\
+B2 & 2 & $+0.6469 \pm 0.0012$ & $+0.5837 \pm 0.0009$ & $0.902 \pm 0.000$ \\
+B2 & 1 & $+0.4930 \pm 0.0017$ & $+0.3689 \pm 0.0008$ & $0.749 \pm 0.002$ \\
+B2 & 0.5 & $+0.3470 \pm 0.0023$ & $+0.2150 \pm 0.0008$ & $0.621 \pm 0.003$ \\
+\bottomrule
+\end{longtable}
+\src{paper3/STAGE12.md (Readings; No mark); paper3/out/round10/score.txt}
+\noindent Unregistered remark in the source: B1's per-realisation $q$ at $z = 0$ is heavy-tailed (median 0.061, range
+$-0.47$ to $+4.50$; the two largest are 1.69 and 4.50), and the ratio of the means is $0.0023/0.0401 = 0.06$. Arithmetic
+in this draft, from the committed spectra (ratio of means, n 96, SE by the paired delta method), with the linear growth
+divided out ($E_{\rm nl}$ of Section~\ref{sec:notfinal}): the history runs reproduce $0.804$, $0.670 \pm 0.002$,
+$0.642 \pm 0.006$ and $0.057 \pm 0.004$ of B1's $E_{\rm nl}$, and $0.754$, $0.526 \pm 0.002$, $0.393 \pm 0.004$ and
+$-0.165 \pm 0.004$ of B2's, at $z = 2$, 1, 0.5, 0 (SE $< 0.001$ at $z = 2$).
+\src{paper3/STAGE12.md (Unregistered remark); paper3/draft_2026-12/r10_enl_fraction.py, r10_enl_fraction.txt}
+
+\begin{longtable}{lllll}
+\caption{Round 10, no mark: $q(k) = (P_H/P_A - 1)_k/(P_B/P_A - 1)_k$ per realisation, mean $\pm$ SE (n 96), every bin up to
+$k = 1\,h$/Mpc. Large SEs are bins where $E_B(k)$ is near zero. An SE of 0.000 is the source's rounding.}\label{tab:r10qk}\\
+\toprule $k$ & B1, $z = 0$ & B2, $z = 0$ & B1, $z = 2$ & B2, $z = 2$ \\ \midrule\endfirsthead
+\toprule $k$ & B1, $z = 0$ & B2, $z = 0$ & B1, $z = 2$ & B2, $z = 2$ \\ \midrule\endhead
+0.031 & $-0.175 \pm 0.038$ & $-0.164 \pm 0.056$ & $+1.007 \pm 0.000$ & $+1.004 \pm 0.000$ \\
+0.055 & $-0.117 \pm 0.011$ & $-0.040 \pm 0.052$ & $+1.008 \pm 0.000$ & $+1.004 \pm 0.000$ \\
+0.077 & $-0.109 \pm 0.015$ & $-0.070 \pm 0.019$ & $+1.009 \pm 0.001$ & $+1.005 \pm 0.001$ \\
+0.100 & $-0.104 \pm 0.021$ & $-0.008 \pm 0.014$ & $+1.008 \pm 0.000$ & $+1.003 \pm 0.000$ \\
+0.125 & $+0.003 \pm 0.178$ & $-0.001 \pm 0.049$ & $+1.006 \pm 0.001$ & $+1.000 \pm 0.000$ \\
+0.150 & $+0.565 \pm 1.013$ & $-0.085 \pm 0.074$ & $+1.003 \pm 0.001$ & $+0.996 \pm 0.001$ \\
+0.174 & $-0.201 \pm 0.145$ & $-0.099 \pm 0.029$ & $+0.999 \pm 0.001$ & $+0.992 \pm 0.000$ \\
+0.197 & $-0.152 \pm 0.110$ & $-0.062 \pm 0.018$ & $+0.997 \pm 0.001$ & $+0.990 \pm 0.000$ \\
+0.222 & $+0.051 \pm 0.159$ & $-0.061 \pm 0.003$ & $+0.990 \pm 0.000$ & $+0.983 \pm 0.000$ \\
+0.248 & $+0.366 \pm 0.253$ & $-0.094 \pm 0.038$ & $+0.987 \pm 0.001$ & $+0.979 \pm 0.000$ \\
+0.271 & $-5.199 \pm 4.143$ & $-0.059 \pm 0.004$ & $+0.982 \pm 0.000$ & $+0.974 \pm 0.000$ \\
+0.295 & $+0.297 \pm 0.135$ & $-0.058 \pm 0.002$ & $+0.977 \pm 0.001$ & $+0.968 \pm 0.001$ \\
+0.320 & $+0.237 \pm 0.016$ & $-0.056 \pm 0.001$ & $+0.973 \pm 0.000$ & $+0.964 \pm 0.000$ \\
+0.345 & $+0.661 \pm 0.306$ & $-0.061 \pm 0.002$ & $+0.969 \pm 0.000$ & $+0.959 \pm 0.000$ \\
+0.369 & $+0.185 \pm 0.011$ & $-0.061 \pm 0.001$ & $+0.965 \pm 0.000$ & $+0.955 \pm 0.000$ \\
+0.393 & $+0.176 \pm 0.010$ & $-0.065 \pm 0.002$ & $+0.961 \pm 0.001$ & $+0.950 \pm 0.000$ \\
+0.418 & $+0.153 \pm 0.007$ & $-0.067 \pm 0.001$ & $+0.958 \pm 0.000$ & $+0.946 \pm 0.000$ \\
+0.443 & $+0.143 \pm 0.005$ & $-0.070 \pm 0.001$ & $+0.954 \pm 0.001$ & $+0.942 \pm 0.001$ \\
+0.467 & $+0.160 \pm 0.020$ & $-0.075 \pm 0.002$ & $+0.950 \pm 0.001$ & $+0.938 \pm 0.000$ \\
+0.491 & $+0.137 \pm 0.006$ & $-0.080 \pm 0.002$ & $+0.947 \pm 0.001$ & $+0.934 \pm 0.000$ \\
+0.516 & $+0.136 \pm 0.009$ & $-0.084 \pm 0.002$ & $+0.945 \pm 0.000$ & $+0.931 \pm 0.000$ \\
+0.541 & $+0.161 \pm 0.025$ & $-0.091 \pm 0.003$ & $+0.942 \pm 0.001$ & $+0.927 \pm 0.000$ \\
+0.565 & $+0.091 \pm 0.026$ & $-0.094 \pm 0.003$ & $+0.940 \pm 0.001$ & $+0.925 \pm 0.000$ \\
+0.589 & $+0.114 \pm 0.007$ & $-0.098 \pm 0.003$ & $+0.938 \pm 0.001$ & $+0.922 \pm 0.000$ \\
+0.614 & $+0.111 \pm 0.006$ & $-0.104 \pm 0.003$ & $+0.935 \pm 0.000$ & $+0.919 \pm 0.000$ \\
+0.639 & $+0.118 \pm 0.009$ & $-0.114 \pm 0.003$ & $+0.933 \pm 0.001$ & $+0.916 \pm 0.000$ \\
+0.663 & $+0.061 \pm 0.029$ & $-0.119 \pm 0.003$ & $+0.932 \pm 0.000$ & $+0.914 \pm 0.000$ \\
+0.688 & $+0.106 \pm 0.008$ & $-0.128 \pm 0.003$ & $+0.930 \pm 0.000$ & $+0.911 \pm 0.000$ \\
+0.712 & $+0.041 \pm 0.058$ & $-0.138 \pm 0.004$ & $+0.929 \pm 0.001$ & $+0.909 \pm 0.000$ \\
+0.737 & $+0.022 \pm 0.042$ & $-0.145 \pm 0.005$ & $+0.927 \pm 0.000$ & $+0.907 \pm 0.000$ \\
+0.761 & $+0.065 \pm 0.013$ & $-0.150 \pm 0.004$ & $+0.926 \pm 0.001$ & $+0.905 \pm 0.000$ \\
+0.786 & $+0.017 \pm 0.057$ & $-0.163 \pm 0.005$ & $+0.925 \pm 0.000$ & $+0.903 \pm 0.000$ \\
+0.810 & $+0.061 \pm 0.009$ & $-0.171 \pm 0.005$ & $+0.924 \pm 0.001$ & $+0.901 \pm 0.000$ \\
+0.835 & $+0.957 \pm 0.760$ & $-0.182 \pm 0.006$ & $+0.924 \pm 0.001$ & $+0.900 \pm 0.000$ \\
+0.860 & $+0.053 \pm 0.016$ & $-0.200 \pm 0.008$ & $+0.923 \pm 0.001$ & $+0.897 \pm 0.000$ \\
+0.884 & $+0.035 \pm 0.009$ & $-0.204 \pm 0.006$ & $+0.922 \pm 0.000$ & $+0.896 \pm 0.000$ \\
+0.909 & $+0.040 \pm 0.015$ & $-0.224 \pm 0.007$ & $+0.921 \pm 0.000$ & $+0.894 \pm 0.000$ \\
+0.933 & $+0.829 \pm 0.761$ & $-0.244 \pm 0.010$ & $+0.922 \pm 0.000$ & $+0.893 \pm 0.000$ \\
+0.958 & $-0.021 \pm 0.036$ & $-0.260 \pm 0.012$ & $+0.922 \pm 0.000$ & $+0.893 \pm 0.000$ \\
+0.982 & $+0.152 \pm 0.187$ & $-0.280 \pm 0.013$ & $+0.920 \pm 0.001$ & $+0.890 \pm 0.001$ \\
+\bottomrule
+\end{longtable}
+\src{paper3/STAGE12.md (Full scorer output); paper3/out/round10/score.txt}
+
+\paragraph{Runs and deviations.} 192 history runs and the gate rerun, all return code 0. Cuts: none. No deviation is
+recorded in the source.
+\src{paper3/STAGE12.md (Runs)}
 
 %----------------------------------------------------------------------
 \subsection{Results computed for this draft from saved outputs (not registered)}\label{sec:extra}
@@ -1842,6 +1956,8 @@ S5b\_bc\_v & C\_BC with ic\_f & [1.10, 1.16] & 1.187 (n 1); the earlier S5b\_bc 
 \item \textbf{Round 9 item A, production at $\nu = +0.07$ and $-0.07$}: not run (gate failed; Table~\ref{tab:r9gate}).
   The reading ``one curve, $b < 0$'', both one-sided readings, $E(\pm 0.07)$, $\rho_\pm$ and the refit of
   $E = a\nu + b\nu^2$ with $\nu = +0.07$ are not made (\path{paper3/STAGE11.md}, Readings).
+\item \textbf{Round 10}: none. All 192 history runs and the gate rerun exited with return code 0; both readings were scored; no
+  cuts (\path{paper3/STAGE12.md}).
 \item \textbf{Round 8}: none. All 688 runs exited with return code 0 and both items were scored; no cuts
   (\path{paper3/STAGE9.md}).
 \item \textbf{Added statistics (Section~\ref{sec:extra}), not saved}: the halo mass function at $z = 2$, 1, 0.5

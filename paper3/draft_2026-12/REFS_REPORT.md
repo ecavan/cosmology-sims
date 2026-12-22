@@ -265,3 +265,22 @@ perturbations, same background; linear growth, no simulation. Its second case is
 homogeneous or geodesic interacting vacuum, by Kaeonikhom, Assadullahi, Wands, Schewtschenko, Borges, Wolney, Sampaio,
 Baranov or von Marttens, or in topic searches. Nearby: 2606.11368 (Zhai et al., already cited: time-dependent particle
 mass) and 2607.13362 (Luo et al.: voids, momentum-coupled Type 3 dark energy). Abstract-level only; not exhaustive.
+
+# Revision 5 (2026-12-22): abstract trace and BorgesPigozzo2023 read in full
+
+**Abstract.** Every number matches its source: 4.0 +- 0.2, 13.0 +- 0.3 (STAGE8), nu range (STAGE8, STAGE9), 0.3 % (STAGE7),
+1-2 % (STAGE7), growth history at z = 2 and today (STAGE12). Three statements are broader than the sources:
+1. "agree to 0.3 %" holds at spacings of 1 Mpc/h and finer; at 2 Mpc/h the schemes differ by 2.1 %.
+2. "dependence on mesh spacing is bounded at 1-2 %": the discussion adds "less well in the 256 box", which is the box of the
+   headline numbers (95 % interval up to +4.51 %, STAGE11).
+3. "Each registered test had its pass mark fixed": some registered items had no mark (e.g. round 8 item 2).
+
+**BorgesPigozzo2023** (arXiv:2303.04793v1, all sections). Linear perturbation theory only: Sec. 3, "linear perturbations";
+no non-linear calculation and no simulation. Two cases at one background (a decomposed generalised Chaplygin gas):
+(i) geodesic, homogeneous vacuum, no momentum transfer (Sec. 3.1, eq. 3.12), our homogeneous rule; (ii) non-geodesic: a
+covariant ansatz ties the vacuum density to the expansion scalar (eqs. 2.7, 3.13), with energy and momentum transfer
+(Sec. 3.2, eq. 3.20). Case (ii) is not our local rule. The equations are derived analytically and solved numerically, and
+compared with CMB, supernova and redshift-space data (CLASS). "Analytically" is therefore not the right word. Proposed:
+"Homogeneous transfer has been compared with one form of inhomogeneous transfer at the same background in linear
+perturbation theory \cite{BorgesPigozzo2023}, and has been treated in one-loop perturbation theory
+\cite{SPTInteractingDarkSector}." The "abstract read only" comment in intro.tex can go.

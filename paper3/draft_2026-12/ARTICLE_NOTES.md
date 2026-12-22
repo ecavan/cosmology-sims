@@ -302,3 +302,15 @@ This section supersedes the page counts, the "Not done" note on names, source-ma
 
 Not placed: round 10 is in the article, while main.tex (and so supplement.tex) has no round 10 section,
 so the Supplement is not yet the full record. STAGE12's q(k) tables are in neither.
+
+## Round 14 update (2026-12-22): revision 5, abstract, round 10 in the Supplement
+
+- article.pdf 15 pages (main text ends at the top of p. 14, references p. 14, Appendix A p. 15); supplement.pdf 52 pages.
+- intro.tex, discussion.tex and abstract.tex are byte-identical to the coordinator's revision 5.
+- 3.5: 0.80, 0.75, 0.06 and -0.17 added, labelled arithmetic (r10_enl_fraction.py/.txt; one new sentence).
+- main.tex: new Section 3.8 "Growth history at the production configuration (round 10)" with the validity, q and q(k)
+  tables (q(k) read from out/round10/score.txt by script), a settings row, a "no result" entry and the scope line.
+  supplement.tex re-copied (title only differs). "Other registered readings, by round" is now 3.10; the article's pointer
+  is updated. The "Not placed" entry of round 13 is closed.
+- Article tables are ordinary floats now (were longtable): with floats nearby, longtable pushed text off the page in a
+  first build of this round. The committed round 13 article did not have the fault. No table content changed.
