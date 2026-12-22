@@ -1,0 +1,1043 @@
+2026-12-21T15:34:10+00:00 pool start: 688 jobs, cores 80, memory budget 163 GB, last start 2026-12-22T01:58:00+00:00
+2026-12-21T15:34:10+00:00 claimed by another pod: A_nu-0.02_fa_s101p
+2026-12-21T15:34:10+00:00 claimed by another pod: B1_nu-0.02_fa_s101p
+2026-12-21T15:34:10+00:00 claimed by another pod: A_nu-0.02_fa_s101m
+2026-12-21T15:34:10+00:00 claimed by another pod: B1_nu-0.02_fa_s101m
+2026-12-21T15:34:10+00:00 claimed by another pod: B1_nu-0.02_s8_s101p
+2026-12-21T15:34:10+00:00 claimed by another pod: B2_nu-0.02_s8_s101p
+2026-12-21T15:34:10+00:00 claimed by another pod: B1_nu-0.02_s8_s101m
+2026-12-21T15:34:10+00:00 claimed by another pod: B2_nu-0.02_s8_s101m
+2026-12-21T15:34:10+00:00 claimed by another pod: A_nu-0.01_fa_s101p
+2026-12-21T15:34:10+00:00 claimed by another pod: B1_nu-0.01_fa_s101p
+2026-12-21T15:34:10+00:00 claimed by another pod: A_nu-0.01_fa_s101m
+2026-12-21T15:34:10+00:00 claimed by another pod: B1_nu-0.01_fa_s101m
+2026-12-21T15:34:10+00:00 claimed by another pod: B1_nu-0.01_s8_s101p
+2026-12-21T15:34:10+00:00 claimed by another pod: B2_nu-0.01_s8_s101p
+2026-12-21T15:34:10+00:00 claimed by another pod: B1_nu-0.01_s8_s101m
+2026-12-21T15:34:10+00:00 claimed by another pod: B2_nu-0.01_s8_s101m
+2026-12-21T15:34:10+00:00 claimed by another pod: B1_nu+0.035_s8_s101p
+2026-12-21T15:34:10+00:00 claimed by another pod: B2_nu+0.035_s8_s101p
+2026-12-21T15:34:10+00:00 claimed by another pod: A_nu+0.035_s8_s101p
+2026-12-21T15:34:10+00:00 start B1_nu+0.035_s8_s101m threads 4 mem_est 12.7 GB
+2026-12-21T15:34:10+00:00 start B2_nu+0.035_s8_s101m threads 4 mem_est 12.7 GB
+2026-12-21T15:34:10+00:00 claimed by another pod: A_nu+0.035_s8_s101m
+2026-12-21T15:34:10+00:00 start B1_nu+0.035_s8_s102p threads 4 mem_est 12.7 GB
+2026-12-21T15:34:10+00:00 start B2_nu+0.035_s8_s102p threads 4 mem_est 12.7 GB
+2026-12-21T15:34:10+00:00 start A_nu+0.035_s8_s102p threads 4 mem_est 7.6 GB
+2026-12-21T15:34:10+00:00 start B1_nu+0.035_s8_s102m threads 4 mem_est 12.7 GB
+2026-12-21T15:34:10+00:00 start B2_nu+0.035_s8_s102m threads 4 mem_est 12.7 GB
+2026-12-21T15:34:10+00:00 start A_nu+0.035_s8_s102m threads 4 mem_est 7.6 GB
+2026-12-21T15:34:10+00:00 start B1_nu+0.035_s8_s103p threads 4 mem_est 12.7 GB
+2026-12-21T15:34:10+00:00 start B2_nu+0.035_s8_s103p threads 4 mem_est 12.7 GB
+2026-12-21T15:34:10+00:00 start A_nu+0.035_s8_s103p threads 4 mem_est 7.6 GB
+2026-12-21T15:34:10+00:00 start B1_nu+0.035_s8_s103m threads 4 mem_est 12.7 GB
+2026-12-21T15:34:10+00:00 start B2_nu+0.035_s8_s103m threads 4 mem_est 12.7 GB
+2026-12-21T15:34:10+00:00 start A_nu+0.035_s8_s103m threads 4 mem_est 7.6 GB
+2026-12-21T15:42:13+00:00 end A_nu+0.035_s8_s102p rc=0 wall 483 s
+2026-12-21T15:42:13+00:00 end A_nu+0.035_s8_s102m rc=0 wall 483 s
+2026-12-21T15:42:13+00:00 end A_nu+0.035_s8_s103p rc=0 wall 483 s
+2026-12-21T15:42:13+00:00 end A_nu+0.035_s8_s103m rc=0 wall 483 s
+2026-12-21T15:42:13+00:00 start B1_nu+0.035_s8_s104p threads 4 mem_est 12.7 GB
+2026-12-21T15:42:13+00:00 start B2_nu+0.035_s8_s104p threads 4 mem_est 12.7 GB
+2026-12-21T15:42:13+00:00 start A_nu+0.035_s8_s104p threads 4 mem_est 7.6 GB
+2026-12-21T15:50:21+00:00 end A_nu+0.035_s8_s104p rc=0 wall 487 s
+2026-12-21T15:50:21+00:00 claimed by another pod: A_nu+0.035_s8_s104m
+2026-12-21T15:50:21+00:00 claimed by another pod: A_nu+0.035_s8_s105p
+2026-12-21T15:50:21+00:00 claimed by another pod: A_nu+0.035_s8_s105m
+2026-12-21T15:50:21+00:00 claimed by another pod: A_nu+0.035_s8_s106p
+2026-12-21T15:50:21+00:00 start A_nu+0.035_s8_s106m threads 4 mem_est 7.6 GB
+2026-12-21T15:51:37+00:00 end B2_nu+0.035_s8_s101m rc=0 wall 1047 s
+2026-12-21T15:51:37+00:00 end B2_nu+0.035_s8_s102p rc=0 wall 1047 s
+2026-12-21T15:51:37+00:00 end B2_nu+0.035_s8_s102m rc=0 wall 1047 s
+2026-12-21T15:51:37+00:00 end B2_nu+0.035_s8_s103p rc=0 wall 1047 s
+2026-12-21T15:51:37+00:00 end B2_nu+0.035_s8_s103m rc=0 wall 1047 s
+2026-12-21T15:51:37+00:00 start B1_nu-0.02_s8_s101p threads 4 mem_est 7.6 GB
+2026-12-21T15:51:37+00:00 start A_nu-0.02_s8_s101p threads 4 mem_est 7.6 GB
+2026-12-21T15:51:37+00:00 start B1_nu-0.02_s8_s101m threads 4 mem_est 7.6 GB
+2026-12-21T15:51:37+00:00 start A_nu-0.02_s8_s101m threads 4 mem_est 7.6 GB
+2026-12-21T15:51:37+00:00 start B1_nu-0.02_s8_s102p threads 4 mem_est 7.6 GB
+2026-12-21T15:51:37+00:00 start A_nu-0.02_s8_s102p threads 4 mem_est 7.6 GB
+2026-12-21T15:51:37+00:00 start B1_nu-0.02_s8_s102m threads 4 mem_est 7.6 GB
+2026-12-21T15:51:37+00:00 start A_nu-0.02_s8_s102m threads 4 mem_est 7.6 GB
+2026-12-21T15:56:23+00:00 end B1_nu+0.035_s8_s101m rc=0 wall 1333 s
+2026-12-21T15:56:23+00:00 end B1_nu+0.035_s8_s102p rc=0 wall 1333 s
+2026-12-21T15:56:23+00:00 end B1_nu+0.035_s8_s102m rc=0 wall 1333 s
+2026-12-21T15:56:23+00:00 end B1_nu+0.035_s8_s103p rc=0 wall 1333 s
+2026-12-21T15:56:23+00:00 end B1_nu+0.035_s8_s103m rc=0 wall 1332 s
+2026-12-21T15:56:23+00:00 claimed by another pod: B1_nu-0.02_s8_s103p
+2026-12-21T15:56:23+00:00 claimed by another pod: A_nu-0.02_s8_s103p
+2026-12-21T15:56:23+00:00 claimed by another pod: B1_nu-0.02_s8_s103m
+2026-12-21T15:56:23+00:00 claimed by another pod: A_nu-0.02_s8_s103m
+2026-12-21T15:56:23+00:00 start B1_nu-0.02_s8_s104p threads 4 mem_est 7.6 GB
+2026-12-21T15:56:23+00:00 start A_nu-0.02_s8_s104p threads 4 mem_est 7.6 GB
+2026-12-21T15:56:23+00:00 start B1_nu-0.02_s8_s104m threads 4 mem_est 7.6 GB
+2026-12-21T15:56:23+00:00 start A_nu-0.02_s8_s104m threads 4 mem_est 7.6 GB
+2026-12-21T15:56:23+00:00 start B1_nu-0.02_s8_s105p threads 4 mem_est 7.6 GB
+2026-12-21T15:56:23+00:00 start A_nu-0.02_s8_s105p threads 4 mem_est 7.6 GB
+2026-12-21T15:56:23+00:00 start B1_nu-0.02_s8_s105m threads 4 mem_est 7.6 GB
+2026-12-21T15:56:23+00:00 start A_nu-0.02_s8_s105m threads 4 mem_est 7.6 GB
+2026-12-21T15:56:23+00:00 start B1_nu-0.02_s8_s106p threads 4 mem_est 7.6 GB
+2026-12-21T15:58:39+00:00 end A_nu+0.035_s8_s106m rc=0 wall 498 s
+2026-12-21T15:58:39+00:00 claimed by another pod: A_nu-0.02_s8_s106p
+2026-12-21T15:58:39+00:00 claimed by another pod: B1_nu-0.02_s8_s106m
+2026-12-21T15:58:39+00:00 start A_nu-0.02_s8_s106m threads 4 mem_est 7.6 GB
+2026-12-21T15:59:54+00:00 end A_nu-0.02_s8_s101p rc=0 wall 497 s
+2026-12-21T15:59:54+00:00 end A_nu-0.02_s8_s102p rc=0 wall 497 s
+2026-12-21T15:59:54+00:00 end A_nu-0.02_s8_s102m rc=0 wall 497 s
+2026-12-21T15:59:54+00:00 start B1_nu-0.02_s8_s107p threads 4 mem_est 7.6 GB
+2026-12-21T15:59:54+00:00 start A_nu-0.02_s8_s107p threads 4 mem_est 7.6 GB
+2026-12-21T15:59:54+00:00 start B1_nu-0.02_s8_s107m threads 4 mem_est 7.6 GB
+2026-12-21T16:00:09+00:00 end A_nu-0.02_s8_s101m rc=0 wall 512 s
+2026-12-21T16:00:09+00:00 start A_nu-0.02_s8_s107m threads 4 mem_est 7.6 GB
+2026-12-21T16:00:24+00:00 end B2_nu+0.035_s8_s104p rc=0 wall 1091 s
+2026-12-21T16:00:24+00:00 claimed by another pod: B1_nu-0.02_s8_s108p
+2026-12-21T16:00:24+00:00 claimed by another pod: A_nu-0.02_s8_s108p
+2026-12-21T16:00:24+00:00 start B1_nu-0.02_s8_s108m threads 4 mem_est 7.6 GB
+2026-12-21T16:00:24+00:00 done already B2_nu+0.035_s8_s104m
+2026-12-21T16:04:42+00:00 end B1_nu-0.02_s8_s101p rc=0 wall 785 s
+2026-12-21T16:04:42+00:00 end B1_nu-0.02_s8_s101m rc=0 wall 785 s
+2026-12-21T16:04:42+00:00 end B1_nu-0.02_s8_s102p rc=0 wall 785 s
+2026-12-21T16:04:42+00:00 end B1_nu-0.02_s8_s102m rc=0 wall 785 s
+2026-12-21T16:04:42+00:00 end A_nu-0.02_s8_s104m rc=0 wall 499 s
+2026-12-21T16:04:42+00:00 end A_nu-0.02_s8_s105p rc=0 wall 499 s
+2026-12-21T16:04:42+00:00 claimed by another pod: A_nu-0.02_s8_s108m
+2026-12-21T16:04:42+00:00 claimed by another pod: B1_nu-0.02_s8_s109p
+2026-12-21T16:04:42+00:00 start A_nu-0.02_s8_s109p threads 4 mem_est 7.6 GB
+2026-12-21T16:04:42+00:00 start B1_nu-0.02_s8_s109m threads 4 mem_est 7.6 GB
+2026-12-21T16:04:42+00:00 start A_nu-0.02_s8_s109m threads 4 mem_est 7.6 GB
+2026-12-21T16:04:42+00:00 start B1_nu-0.02_s8_s110p threads 4 mem_est 7.6 GB
+2026-12-21T16:04:42+00:00 start A_nu-0.02_s8_s110p threads 4 mem_est 7.6 GB
+2026-12-21T16:04:42+00:00 start B1_nu-0.02_s8_s110m threads 4 mem_est 7.6 GB
+2026-12-21T16:04:57+00:00 end A_nu-0.02_s8_s104p rc=0 wall 514 s
+2026-12-21T16:04:57+00:00 end A_nu-0.02_s8_s105m rc=0 wall 514 s
+2026-12-21T16:04:57+00:00 claimed by another pod: A_nu-0.02_s8_s110m
+2026-12-21T16:04:57+00:00 start B1_nu-0.02_s8_s111p threads 4 mem_est 7.6 GB
+2026-12-21T16:04:57+00:00 start A_nu-0.02_s8_s111p threads 4 mem_est 7.6 GB
+2026-12-21T16:04:57+00:00 done already B1_nu+0.035_s8_s104m
+2026-12-21T16:05:12+00:00 end B1_nu+0.035_s8_s104p rc=0 wall 1379 s
+2026-12-21T16:05:12+00:00 claimed by another pod: B1_nu-0.02_s8_s111m
+2026-12-21T16:05:12+00:00 claimed by another pod: A_nu-0.02_s8_s111m
+2026-12-21T16:05:12+00:00 start B1_nu-0.02_s8_s112p threads 4 mem_est 7.6 GB
+2026-12-21T16:05:12+00:00 done already B1_nu+0.035_s8_s105p
+2026-12-21T16:05:12+00:00 done already B2_nu+0.035_s8_s105p
+2026-12-21T16:05:12+00:00 done already B2_nu+0.035_s8_s105m
+2026-12-21T16:05:12+00:00 done already B2_nu+0.035_s8_s106p
+2026-12-21T16:06:58+00:00 end A_nu-0.02_s8_s106m rc=0 wall 500 s
+2026-12-21T16:06:58+00:00 claimed by another pod: A_nu-0.02_s8_s112p
+2026-12-21T16:06:58+00:00 claimed by another pod: B1_nu-0.02_s8_s112m
+2026-12-21T16:06:58+00:00 claimed by another pod: A_nu-0.02_s8_s112m
+2026-12-21T16:06:58+00:00 claimed by another pod: B1_nu-0.02_s8_s113p
+2026-12-21T16:06:58+00:00 claimed by another pod: A_nu-0.02_s8_s113p
+2026-12-21T16:06:58+00:00 claimed by another pod: B1_nu-0.02_s8_s113m
+2026-12-21T16:06:58+00:00 claimed by another pod: A_nu-0.02_s8_s113m
+2026-12-21T16:06:58+00:00 start B1_nu-0.02_s8_s114p threads 4 mem_est 7.6 GB
+2026-12-21T16:08:14+00:00 end A_nu-0.02_s8_s107p rc=0 wall 500 s
+2026-12-21T16:08:14+00:00 start A_nu-0.02_s8_s114p threads 4 mem_est 7.6 GB
+2026-12-21T16:08:29+00:00 end A_nu-0.02_s8_s107m rc=0 wall 500 s
+2026-12-21T16:08:29+00:00 start B1_nu-0.02_s8_s114m threads 4 mem_est 7.6 GB
+2026-12-21T16:09:30+00:00 end B1_nu-0.02_s8_s104p rc=0 wall 787 s
+2026-12-21T16:09:30+00:00 end B1_nu-0.02_s8_s104m rc=0 wall 787 s
+2026-12-21T16:09:30+00:00 end B1_nu-0.02_s8_s105p rc=0 wall 787 s
+2026-12-21T16:09:30+00:00 end B1_nu-0.02_s8_s105m rc=0 wall 787 s
+2026-12-21T16:09:30+00:00 end B1_nu-0.02_s8_s106p rc=0 wall 787 s
+2026-12-21T16:09:30+00:00 claimed by another pod: A_nu-0.02_s8_s114m
+2026-12-21T16:09:30+00:00 claimed by another pod: B1_nu-0.02_s8_s115p
+2026-12-21T16:09:30+00:00 start A_nu-0.02_s8_s115p threads 4 mem_est 7.6 GB
+2026-12-21T16:09:30+00:00 start B1_nu-0.02_s8_s115m threads 4 mem_est 7.6 GB
+2026-12-21T16:09:30+00:00 start A_nu-0.02_s8_s115m threads 4 mem_est 7.6 GB
+2026-12-21T16:09:30+00:00 start B1_nu-0.02_s8_s116p threads 4 mem_est 7.6 GB
+2026-12-21T16:09:30+00:00 start A_nu-0.02_s8_s116p threads 4 mem_est 7.6 GB
+2026-12-21T16:10:15+00:00 done already B1_nu+0.035_s8_s105m
+2026-12-21T16:10:15+00:00 done already B1_nu+0.035_s8_s106p
+2026-12-21T16:13:02+00:00 end B1_nu-0.02_s8_s107p rc=0 wall 788 s
+2026-12-21T16:13:02+00:00 end B1_nu-0.02_s8_s107m rc=0 wall 788 s
+2026-12-21T16:13:02+00:00 end A_nu-0.02_s8_s109p rc=0 wall 500 s
+2026-12-21T16:13:02+00:00 end A_nu-0.02_s8_s109m rc=0 wall 500 s
+2026-12-21T16:13:02+00:00 end A_nu-0.02_s8_s110p rc=0 wall 500 s
+2026-12-21T16:13:02+00:00 claimed by another pod: B1_nu-0.02_s8_s116m
+2026-12-21T16:13:02+00:00 claimed by another pod: A_nu-0.02_s8_s116m
+2026-12-21T16:13:02+00:00 claimed by another pod: B1_nu-0.02_s8_s117p
+2026-12-21T16:13:02+00:00 claimed by another pod: A_nu-0.02_s8_s117p
+2026-12-21T16:13:02+00:00 claimed by another pod: B1_nu-0.02_s8_s117m
+2026-12-21T16:13:02+00:00 start A_nu-0.02_s8_s117m threads 4 mem_est 7.6 GB
+2026-12-21T16:13:02+00:00 start B1_nu-0.02_s8_s118p threads 4 mem_est 7.6 GB
+2026-12-21T16:13:02+00:00 start A_nu-0.02_s8_s118p threads 4 mem_est 7.6 GB
+2026-12-21T16:13:02+00:00 start B1_nu-0.02_s8_s118m threads 4 mem_est 7.6 GB
+2026-12-21T16:13:02+00:00 start A_nu-0.02_s8_s118m threads 4 mem_est 7.6 GB
+2026-12-21T16:13:17+00:00 end A_nu-0.02_s8_s111p rc=0 wall 500 s
+2026-12-21T16:13:17+00:00 start B1_nu-0.02_s8_s119p threads 4 mem_est 7.6 GB
+2026-12-21T16:13:32+00:00 end B1_nu-0.02_s8_s108m rc=0 wall 788 s
+2026-12-21T16:13:32+00:00 claimed by another pod: A_nu-0.02_s8_s119p
+2026-12-21T16:13:32+00:00 claimed by another pod: B1_nu-0.02_s8_s119m
+2026-12-21T16:13:32+00:00 start A_nu-0.02_s8_s119m threads 4 mem_est 7.6 GB
+2026-12-21T16:13:47+00:00 done already B1_nu+0.035_s8_s106m
+2026-12-21T16:16:34+00:00 end A_nu-0.02_s8_s114p rc=0 wall 500 s
+2026-12-21T16:16:34+00:00 claimed by another pod: B1_nu-0.02_s8_s120p
+2026-12-21T16:16:34+00:00 claimed by another pod: A_nu-0.02_s8_s120p
+2026-12-21T16:16:34+00:00 claimed by another pod: B1_nu-0.02_s8_s120m
+2026-12-21T16:16:34+00:00 claimed by another pod: A_nu-0.02_s8_s120m
+2026-12-21T16:16:34+00:00 claimed by another pod: B1_nu-0.02_s8_s121p
+2026-12-21T16:16:34+00:00 claimed by another pod: A_nu-0.02_s8_s121p
+2026-12-21T16:16:34+00:00 start B1_nu-0.02_s8_s121m threads 4 mem_est 7.6 GB
+2026-12-21T16:17:49+00:00 end B1_nu-0.02_s8_s109m rc=0 wall 787 s
+2026-12-21T16:17:49+00:00 end B1_nu-0.02_s8_s110p rc=0 wall 787 s
+2026-12-21T16:17:49+00:00 end B1_nu-0.02_s8_s110m rc=0 wall 787 s
+2026-12-21T16:17:49+00:00 end A_nu-0.02_s8_s115p rc=0 wall 499 s
+2026-12-21T16:17:49+00:00 end A_nu-0.02_s8_s115m rc=0 wall 499 s
+2026-12-21T16:17:49+00:00 end A_nu-0.02_s8_s116p rc=0 wall 499 s
+2026-12-21T16:17:49+00:00 claimed by another pod: A_nu-0.02_s8_s121m
+2026-12-21T16:17:49+00:00 claimed by another pod: B1_nu-0.02_s8_s122p
+2026-12-21T16:17:49+00:00 start A_nu-0.02_s8_s122p threads 4 mem_est 7.6 GB
+2026-12-21T16:17:49+00:00 start B1_nu-0.02_s8_s122m threads 4 mem_est 7.6 GB
+2026-12-21T16:17:49+00:00 start A_nu-0.02_s8_s122m threads 4 mem_est 7.6 GB
+2026-12-21T16:17:49+00:00 start B1_nu-0.02_s8_s123p threads 4 mem_est 7.6 GB
+2026-12-21T16:17:49+00:00 start A_nu-0.02_s8_s123p threads 4 mem_est 7.6 GB
+2026-12-21T16:17:49+00:00 start B1_nu-0.02_s8_s123m threads 4 mem_est 7.6 GB
+2026-12-21T16:18:04+00:00 end B1_nu-0.02_s8_s111p rc=0 wall 787 s
+2026-12-21T16:18:04+00:00 start A_nu-0.02_s8_s123m threads 4 mem_est 7.6 GB
+2026-12-21T16:18:19+00:00 end B1_nu-0.02_s8_s112p rc=0 wall 787 s
+2026-12-21T16:18:19+00:00 claimed by another pod: B1_nu-0.02_s8_s124p
+2026-12-21T16:18:19+00:00 start A_nu-0.02_s8_s124p threads 4 mem_est 7.6 GB
+2026-12-21T16:20:05+00:00 end B1_nu-0.02_s8_s114p rc=0 wall 786 s
+2026-12-21T16:20:05+00:00 claimed by another pod: B1_nu-0.02_s8_s124m
+2026-12-21T16:20:05+00:00 claimed by another pod: A_nu-0.02_s8_s124m
+2026-12-21T16:20:05+00:00 claimed by another pod: B1_nu-0.02_s8_s125p
+2026-12-21T16:20:05+00:00 claimed by another pod: A_nu-0.02_s8_s125p
+2026-12-21T16:20:05+00:00 claimed by another pod: B1_nu-0.02_s8_s125m
+2026-12-21T16:20:05+00:00 start A_nu-0.02_s8_s125m threads 4 mem_est 7.6 GB
+2026-12-21T16:21:20+00:00 end A_nu-0.02_s8_s118p rc=0 wall 498 s
+2026-12-21T16:21:20+00:00 end A_nu-0.02_s8_s118m rc=0 wall 498 s
+2026-12-21T16:21:20+00:00 start B1_nu-0.02_s8_s126p threads 4 mem_est 7.6 GB
+2026-12-21T16:21:20+00:00 start A_nu-0.02_s8_s126p threads 4 mem_est 7.6 GB
+2026-12-21T16:21:35+00:00 end B1_nu-0.02_s8_s114m rc=0 wall 786 s
+2026-12-21T16:21:35+00:00 end A_nu-0.02_s8_s117m rc=0 wall 513 s
+2026-12-21T16:21:35+00:00 start B1_nu-0.02_s8_s126m threads 4 mem_est 7.6 GB
+2026-12-21T16:21:35+00:00 start A_nu-0.02_s8_s126m threads 4 mem_est 7.6 GB
+2026-12-21T16:21:50+00:00 end A_nu-0.02_s8_s119m rc=0 wall 498 s
+2026-12-21T16:21:50+00:00 claimed by another pod: B1_nu-0.02_s8_s127p
+2026-12-21T16:21:50+00:00 start A_nu-0.02_s8_s127p threads 4 mem_est 7.6 GB
+2026-12-21T16:22:35+00:00 end B1_nu-0.02_s8_s115m rc=0 wall 786 s
+2026-12-21T16:22:35+00:00 end B1_nu-0.02_s8_s116p rc=0 wall 786 s
+2026-12-21T16:22:35+00:00 claimed by another pod: B1_nu-0.02_s8_s127m
+2026-12-21T16:22:35+00:00 claimed by another pod: A_nu-0.02_s8_s127m
+2026-12-21T16:22:35+00:00 claimed by another pod: B1_nu-0.02_s8_s128p
+2026-12-21T16:22:35+00:00 claimed by another pod: A_nu-0.02_s8_s128p
+2026-12-21T16:22:35+00:00 start B1_nu-0.02_s8_s128m threads 4 mem_est 7.6 GB
+2026-12-21T16:22:36+00:00 start A_nu-0.02_s8_s128m threads 4 mem_est 7.6 GB
+2026-12-21T16:26:07+00:00 end B1_nu-0.02_s8_s118p rc=0 wall 785 s
+2026-12-21T16:26:07+00:00 end B1_nu-0.02_s8_s118m rc=0 wall 785 s
+2026-12-21T16:26:07+00:00 claimed by another pod: B1_nu-0.02_s8_s129p
+2026-12-21T16:26:07+00:00 claimed by another pod: A_nu-0.02_s8_s129p
+2026-12-21T16:26:07+00:00 claimed by another pod: B1_nu-0.02_s8_s129m
+2026-12-21T16:26:07+00:00 claimed by another pod: A_nu-0.02_s8_s129m
+2026-12-21T16:26:07+00:00 start B1_nu-0.02_s8_s130p threads 4 mem_est 7.6 GB
+2026-12-21T16:26:07+00:00 start A_nu-0.02_s8_s130p threads 4 mem_est 7.6 GB
+2026-12-21T16:26:22+00:00 end B1_nu-0.02_s8_s119p rc=0 wall 785 s
+2026-12-21T16:26:22+00:00 end A_nu-0.02_s8_s122p rc=0 wall 513 s
+2026-12-21T16:26:22+00:00 end A_nu-0.02_s8_s122m rc=0 wall 513 s
+2026-12-21T16:26:22+00:00 end A_nu-0.02_s8_s123p rc=0 wall 513 s
+2026-12-21T16:26:22+00:00 end A_nu-0.02_s8_s123m rc=0 wall 498 s
+2026-12-21T16:26:22+00:00 start B1_nu-0.02_s8_s130m threads 4 mem_est 7.6 GB
+2026-12-21T16:26:22+00:00 start A_nu-0.02_s8_s130m threads 4 mem_est 7.6 GB
+2026-12-21T16:26:22+00:00 start B1_nu-0.02_s8_s131p threads 4 mem_est 7.6 GB
+2026-12-21T16:26:22+00:00 start A_nu-0.02_s8_s131p threads 4 mem_est 7.6 GB
+2026-12-21T16:26:22+00:00 start B1_nu-0.02_s8_s131m threads 4 mem_est 7.6 GB
+2026-12-21T16:26:37+00:00 end A_nu-0.02_s8_s124p rc=0 wall 498 s
+2026-12-21T16:26:37+00:00 claimed by another pod: A_nu-0.02_s8_s131m
+2026-12-21T16:26:37+00:00 start B1_nu-0.02_s8_s132p threads 4 mem_est 7.6 GB
+2026-12-21T16:28:22+00:00 end A_nu-0.02_s8_s125m rc=0 wall 498 s
+2026-12-21T16:28:22+00:00 claimed by another pod: A_nu-0.02_s8_s132p
+2026-12-21T16:28:22+00:00 claimed by another pod: B1_nu-0.02_s8_s132m
+2026-12-21T16:28:22+00:00 claimed by another pod: A_nu-0.02_s8_s132m
+2026-12-21T16:28:22+00:00 claimed by another pod: B1_nu-0.02_s8_s133p
+2026-12-21T16:28:22+00:00 claimed by another pod: A_nu-0.02_s8_s133p
+2026-12-21T16:28:22+00:00 start B1_nu-0.02_s8_s133m threads 4 mem_est 7.6 GB
+2026-12-21T16:29:38+00:00 end B1_nu-0.02_s8_s121m rc=0 wall 784 s
+2026-12-21T16:29:38+00:00 start A_nu-0.02_s8_s133m threads 4 mem_est 7.6 GB
+2026-12-21T16:29:53+00:00 end A_nu-0.02_s8_s126p rc=0 wall 513 s
+2026-12-21T16:29:53+00:00 end A_nu-0.02_s8_s126m rc=0 wall 498 s
+2026-12-21T16:29:53+00:00 start B1_nu-0.02_s8_s134p threads 4 mem_est 7.6 GB
+2026-12-21T16:29:53+00:00 start A_nu-0.02_s8_s134p threads 4 mem_est 7.6 GB
+2026-12-21T16:30:08+00:00 end A_nu-0.02_s8_s127p rc=0 wall 498 s
+2026-12-21T16:30:08+00:00 start B1_nu-0.02_s8_s134m threads 4 mem_est 7.6 GB
+2026-12-21T16:30:53+00:00 end B1_nu-0.02_s8_s122m rc=0 wall 784 s
+2026-12-21T16:30:53+00:00 end B1_nu-0.02_s8_s123p rc=0 wall 784 s
+2026-12-21T16:30:53+00:00 end B1_nu-0.02_s8_s123m rc=0 wall 784 s
+2026-12-21T16:30:53+00:00 end A_nu-0.02_s8_s128m rc=0 wall 498 s
+2026-12-21T16:30:53+00:00 claimed by another pod: A_nu-0.02_s8_s134m
+2026-12-21T16:30:53+00:00 claimed by another pod: B1_nu-0.02_s8_s135p
+2026-12-21T16:30:53+00:00 start A_nu-0.02_s8_s135p threads 4 mem_est 7.6 GB
+2026-12-21T16:30:53+00:00 start B1_nu-0.02_s8_s135m threads 4 mem_est 7.6 GB
+2026-12-21T16:30:53+00:00 start A_nu-0.02_s8_s135m threads 4 mem_est 7.6 GB
+2026-12-21T16:30:53+00:00 start B1_nu-0.02_s8_s136p threads 4 mem_est 7.6 GB
+2026-12-21T16:34:24+00:00 end B1_nu-0.02_s8_s126p rc=0 wall 784 s
+2026-12-21T16:34:24+00:00 end A_nu-0.02_s8_s130p rc=0 wall 498 s
+2026-12-21T16:34:24+00:00 claimed by another pod: A_nu-0.02_s8_s136p
+2026-12-21T16:34:24+00:00 claimed by another pod: B1_nu-0.02_s8_s136m
+2026-12-21T16:34:24+00:00 claimed by another pod: A_nu-0.02_s8_s136m
+2026-12-21T16:34:24+00:00 claimed by another pod: B1_nu-0.02_s8_s137p
+2026-12-21T16:34:24+00:00 claimed by another pod: A_nu-0.02_s8_s137p
+2026-12-21T16:34:24+00:00 claimed by another pod: B1_nu-0.02_s8_s137m
+2026-12-21T16:34:24+00:00 claimed by another pod: A_nu-0.02_s8_s137m
+2026-12-21T16:34:24+00:00 start B1_nu-0.02_s8_s138p threads 4 mem_est 7.6 GB
+2026-12-21T16:34:24+00:00 start A_nu-0.02_s8_s138p threads 4 mem_est 7.6 GB
+2026-12-21T16:34:39+00:00 end B1_nu-0.02_s8_s126m rc=0 wall 784 s
+2026-12-21T16:34:39+00:00 end A_nu-0.02_s8_s130m rc=0 wall 498 s
+2026-12-21T16:34:39+00:00 start B1_nu-0.02_s8_s138m threads 4 mem_est 7.6 GB
+2026-12-21T16:34:39+00:00 start A_nu-0.02_s8_s138m threads 4 mem_est 7.6 GB
+2026-12-21T16:34:54+00:00 end A_nu-0.02_s8_s131p rc=0 wall 513 s
+2026-12-21T16:34:54+00:00 start B1_nu-0.02_s8_s139p threads 4 mem_est 7.6 GB
+2026-12-21T16:35:40+00:00 end B1_nu-0.02_s8_s128m rc=0 wall 784 s
+2026-12-21T16:35:40+00:00 claimed by another pod: A_nu-0.02_s8_s139p
+2026-12-21T16:35:40+00:00 claimed by another pod: B1_nu-0.02_s8_s139m
+2026-12-21T16:35:40+00:00 claimed by another pod: A_nu-0.02_s8_s139m
+2026-12-21T16:35:40+00:00 claimed by another pod: B1_nu-0.02_s8_s140p
+2026-12-21T16:35:40+00:00 claimed by another pod: A_nu-0.02_s8_s140p
+2026-12-21T16:35:40+00:00 start B1_nu-0.02_s8_s140m threads 4 mem_est 7.6 GB
+2026-12-21T16:37:55+00:00 end A_nu-0.02_s8_s133m rc=0 wall 497 s
+2026-12-21T16:37:55+00:00 claimed by another pod: A_nu-0.02_s8_s140m
+2026-12-21T16:37:55+00:00 claimed by another pod: B1_nu-0.02_s8_s141p
+2026-12-21T16:37:55+00:00 claimed by another pod: A_nu-0.02_s8_s141p
+2026-12-21T16:37:55+00:00 start B1_nu-0.02_s8_s141m threads 4 mem_est 7.6 GB
+2026-12-21T16:38:10+00:00 end A_nu-0.02_s8_s134p rc=0 wall 497 s
+2026-12-21T16:38:10+00:00 start A_nu-0.02_s8_s141m threads 4 mem_est 7.6 GB
+2026-12-21T16:39:10+00:00 end B1_nu-0.02_s8_s130p rc=0 wall 784 s
+2026-12-21T16:39:10+00:00 end A_nu-0.02_s8_s135m rc=0 wall 497 s
+2026-12-21T16:39:10+00:00 claimed by another pod: B1_nu-0.02_s8_s142p
+2026-12-21T16:39:10+00:00 claimed by another pod: A_nu-0.02_s8_s142p
+2026-12-21T16:39:10+00:00 start B1_nu-0.02_s8_s142m threads 4 mem_est 7.6 GB
+2026-12-21T16:39:10+00:00 start A_nu-0.02_s8_s142m threads 4 mem_est 7.6 GB
+2026-12-21T16:39:25+00:00 end B1_nu-0.02_s8_s130m rc=0 wall 784 s
+2026-12-21T16:39:25+00:00 end B1_nu-0.02_s8_s131p rc=0 wall 784 s
+2026-12-21T16:39:25+00:00 end B1_nu-0.02_s8_s131m rc=0 wall 784 s
+2026-12-21T16:39:25+00:00 end A_nu-0.02_s8_s135p rc=0 wall 512 s
+2026-12-21T16:39:25+00:00 start B1_nu-0.02_s8_s143p threads 4 mem_est 7.6 GB
+2026-12-21T16:39:25+00:00 start A_nu-0.02_s8_s143p threads 4 mem_est 7.6 GB
+2026-12-21T16:39:25+00:00 start B1_nu-0.02_s8_s143m threads 4 mem_est 7.6 GB
+2026-12-21T16:39:25+00:00 start A_nu-0.02_s8_s143m threads 4 mem_est 7.6 GB
+2026-12-21T16:39:41+00:00 end B1_nu-0.02_s8_s132p rc=0 wall 784 s
+2026-12-21T16:39:41+00:00 claimed by another pod: B1_nu-0.02_s8_s144p
+2026-12-21T16:39:41+00:00 start A_nu-0.02_s8_s144p threads 4 mem_est 7.6 GB
+2026-12-21T16:41:26+00:00 end B1_nu-0.02_s8_s133m rc=0 wall 784 s
+2026-12-21T16:41:26+00:00 claimed by another pod: B1_nu-0.02_s8_s144m
+2026-12-21T16:41:26+00:00 claimed by another pod: A_nu-0.02_s8_s144m
+2026-12-21T16:41:26+00:00 claimed by another pod: B1_nu-0.02_s8_s145p
+2026-12-21T16:41:26+00:00 claimed by another pod: A_nu-0.02_s8_s145p
+2026-12-21T16:41:26+00:00 start B1_nu-0.02_s8_s145m threads 4 mem_est 7.6 GB
+2026-12-21T16:42:41+00:00 end A_nu-0.02_s8_s138p rc=0 wall 497 s
+2026-12-21T16:42:41+00:00 claimed by another pod: A_nu-0.02_s8_s145m
+2026-12-21T16:42:41+00:00 start B1_nu-0.02_s8_s146p threads 4 mem_est 7.6 GB
+2026-12-21T16:42:56+00:00 end B1_nu-0.02_s8_s134p rc=0 wall 784 s
+2026-12-21T16:42:56+00:00 end A_nu-0.02_s8_s138m rc=0 wall 497 s
+2026-12-21T16:42:56+00:00 start A_nu-0.02_s8_s146p threads 4 mem_est 7.6 GB
+2026-12-21T16:42:56+00:00 start B1_nu-0.02_s8_s146m threads 4 mem_est 7.6 GB
+2026-12-21T16:43:11+00:00 end B1_nu-0.02_s8_s134m rc=0 wall 784 s
+2026-12-21T16:43:11+00:00 start A_nu-0.02_s8_s146m threads 4 mem_est 7.6 GB
+2026-12-21T16:43:57+00:00 end B1_nu-0.02_s8_s135m rc=0 wall 784 s
+2026-12-21T16:43:57+00:00 end B1_nu-0.02_s8_s136p rc=0 wall 784 s
+2026-12-21T16:43:57+00:00 claimed by another pod: B1_nu-0.02_s8_s147p
+2026-12-21T16:43:57+00:00 claimed by another pod: A_nu-0.02_s8_s147p
+2026-12-21T16:43:57+00:00 start B1_nu-0.02_s8_s147m threads 4 mem_est 7.6 GB
+2026-12-21T16:43:57+00:00 start A_nu-0.02_s8_s147m threads 4 mem_est 7.6 GB
+2026-12-21T16:46:42+00:00 end A_nu-0.02_s8_s141m rc=0 wall 512 s
+2026-12-21T16:46:42+00:00 claimed by another pod: B1_nu-0.02_s8_s148p
+2026-12-21T16:46:42+00:00 claimed by another pod: A_nu-0.02_s8_s148p
+2026-12-21T16:46:42+00:00 claimed by another pod: B1_nu-0.02_s8_s148m
+2026-12-21T16:46:42+00:00 claimed by another pod: A_nu-0.02_s8_s148m
+2026-12-21T16:46:42+00:00 claimed by another pod: B1_nu-0.01_s8_s101p
+2026-12-21T16:46:42+00:00 claimed by another pod: A_nu-0.01_s8_s101p
+2026-12-21T16:46:42+00:00 claimed by another pod: B1_nu-0.01_s8_s101m
+2026-12-21T16:46:42+00:00 start A_nu-0.01_s8_s101m threads 4 mem_est 7.6 GB
+2026-12-21T16:47:27+00:00 end B1_nu-0.02_s8_s138p rc=0 wall 783 s
+2026-12-21T16:47:27+00:00 claimed by another pod: B1_nu-0.01_s8_s102p
+2026-12-21T16:47:27+00:00 start A_nu-0.01_s8_s102p threads 4 mem_est 7.6 GB
+2026-12-21T16:47:43+00:00 end B1_nu-0.02_s8_s138m rc=0 wall 783 s
+2026-12-21T16:47:43+00:00 end A_nu-0.02_s8_s142m rc=0 wall 512 s
+2026-12-21T16:47:43+00:00 end A_nu-0.02_s8_s143p rc=0 wall 497 s
+2026-12-21T16:47:43+00:00 start B1_nu-0.01_s8_s102m threads 4 mem_est 7.6 GB
+2026-12-21T16:47:43+00:00 start A_nu-0.01_s8_s102m threads 4 mem_est 7.6 GB
+2026-12-21T16:47:43+00:00 start B1_nu-0.01_s8_s103p threads 4 mem_est 7.6 GB
+2026-12-21T16:47:58+00:00 end B1_nu-0.02_s8_s139p rc=0 wall 783 s
+2026-12-21T16:47:58+00:00 end A_nu-0.02_s8_s143m rc=0 wall 512 s
+2026-12-21T16:47:58+00:00 start A_nu-0.01_s8_s103p threads 4 mem_est 7.6 GB
+2026-12-21T16:47:58+00:00 start B1_nu-0.01_s8_s103m threads 4 mem_est 7.6 GB
+2026-12-21T16:48:13+00:00 end A_nu-0.02_s8_s144p rc=0 wall 512 s
+2026-12-21T16:48:13+00:00 start A_nu-0.01_s8_s103m threads 4 mem_est 7.6 GB
+2026-12-21T16:48:43+00:00 end B1_nu-0.02_s8_s140m rc=0 wall 783 s
+2026-12-21T16:48:43+00:00 claimed by another pod: B1_nu-0.01_s8_s104p
+2026-12-21T16:48:43+00:00 start A_nu-0.01_s8_s104p threads 4 mem_est 7.6 GB
+2026-12-21T16:50:58+00:00 end B1_nu-0.02_s8_s141m rc=0 wall 783 s
+2026-12-21T16:50:58+00:00 claimed by another pod: B1_nu-0.01_s8_s104m
+2026-12-21T16:50:58+00:00 claimed by another pod: A_nu-0.01_s8_s104m
+2026-12-21T16:50:58+00:00 claimed by another pod: B1_nu-0.01_s8_s105p
+2026-12-21T16:50:58+00:00 claimed by another pod: A_nu-0.01_s8_s105p
+2026-12-21T16:50:58+00:00 start B1_nu-0.01_s8_s105m threads 4 mem_est 7.6 GB
+2026-12-21T16:51:13+00:00 end A_nu-0.02_s8_s146p rc=0 wall 497 s
+2026-12-21T16:51:13+00:00 claimed by another pod: A_nu-0.01_s8_s105m
+2026-12-21T16:51:13+00:00 start B1_nu-0.01_s8_s106p threads 4 mem_est 7.6 GB
+2026-12-21T16:51:29+00:00 start A_nu-0.01_s8_s106p threads 4 mem_est 7.6 GB
+2026-12-21T16:51:44+00:00 end A_nu-0.02_s8_s146m rc=0 wall 512 s
+2026-12-21T16:52:14+00:00 end B1_nu-0.02_s8_s142m rc=0 wall 783 s
+2026-12-21T16:52:14+00:00 claimed by another pod: B1_nu-0.01_s8_s106m
+2026-12-21T16:52:14+00:00 start A_nu-0.01_s8_s106m threads 4 mem_est 7.6 GB
+2026-12-21T16:52:29+00:00 end B1_nu-0.02_s8_s143p rc=0 wall 783 s
+2026-12-21T16:52:29+00:00 end B1_nu-0.02_s8_s143m rc=0 wall 783 s
+2026-12-21T16:52:29+00:00 end A_nu-0.02_s8_s147m rc=0 wall 512 s
+2026-12-21T16:52:29+00:00 claimed by another pod: B1_nu-0.01_s8_s107p
+2026-12-21T16:52:29+00:00 start A_nu-0.01_s8_s107p threads 4 mem_est 7.6 GB
+2026-12-21T16:52:29+00:00 start B1_nu-0.01_s8_s107m threads 4 mem_est 7.6 GB
+2026-12-21T16:52:29+00:00 start A_nu-0.01_s8_s107m threads 4 mem_est 7.6 GB
+2026-12-21T16:54:29+00:00 end B1_nu-0.02_s8_s145m rc=0 wall 783 s
+2026-12-21T16:54:29+00:00 claimed by another pod: B1_nu-0.01_s8_s108p
+2026-12-21T16:54:29+00:00 claimed by another pod: A_nu-0.01_s8_s108p
+2026-12-21T16:54:29+00:00 claimed by another pod: B1_nu-0.01_s8_s108m
+2026-12-21T16:54:29+00:00 claimed by another pod: A_nu-0.01_s8_s108m
+2026-12-21T16:54:29+00:00 claimed by another pod: B1_nu-0.01_s8_s109p
+2026-12-21T16:54:29+00:00 claimed by another pod: A_nu-0.01_s8_s109p
+2026-12-21T16:54:29+00:00 start B1_nu-0.01_s8_s109m threads 4 mem_est 7.6 GB
+2026-12-21T16:55:14+00:00 end A_nu-0.01_s8_s101m rc=0 wall 512 s
+2026-12-21T16:55:14+00:00 start A_nu-0.01_s8_s109m threads 4 mem_est 7.6 GB
+2026-12-21T16:55:44+00:00 end B1_nu-0.02_s8_s146p rc=0 wall 783 s
+2026-12-21T16:55:44+00:00 start B1_nu-0.01_s8_s110p threads 4 mem_est 7.6 GB
+2026-12-21T16:55:59+00:00 end A_nu-0.01_s8_s102p rc=0 wall 512 s
+2026-12-21T16:55:59+00:00 start A_nu-0.01_s8_s110p threads 4 mem_est 7.6 GB
+2026-12-21T16:56:15+00:00 end B1_nu-0.02_s8_s146m rc=0 wall 798 s
+2026-12-21T16:56:15+00:00 end A_nu-0.01_s8_s102m rc=0 wall 512 s
+2026-12-21T16:56:15+00:00 start B1_nu-0.01_s8_s110m threads 4 mem_est 7.6 GB
+2026-12-21T16:56:15+00:00 start A_nu-0.01_s8_s110m threads 4 mem_est 7.6 GB
+2026-12-21T16:56:30+00:00 end A_nu-0.01_s8_s103p rc=0 wall 512 s
+2026-12-21T16:56:30+00:00 end A_nu-0.01_s8_s103m rc=0 wall 497 s
+2026-12-21T16:56:30+00:00 start B1_nu-0.01_s8_s111p threads 4 mem_est 7.6 GB
+2026-12-21T16:56:30+00:00 start A_nu-0.01_s8_s111p threads 4 mem_est 7.6 GB
+2026-12-21T16:57:00+00:00 end B1_nu-0.02_s8_s147m rc=0 wall 783 s
+2026-12-21T16:57:00+00:00 claimed by another pod: B1_nu-0.01_s8_s111m
+2026-12-21T16:57:00+00:00 start A_nu-0.01_s8_s111m threads 4 mem_est 7.6 GB
+2026-12-21T16:57:15+00:00 end A_nu-0.01_s8_s104p rc=0 wall 512 s
+2026-12-21T16:57:15+00:00 start B1_nu-0.01_s8_s112p threads 4 mem_est 7.6 GB
+2026-12-21T17:00:00+00:00 end A_nu-0.01_s8_s106p rc=0 wall 512 s
+2026-12-21T17:00:00+00:00 claimed by another pod: A_nu-0.01_s8_s112p
+2026-12-21T17:00:00+00:00 claimed by another pod: B1_nu-0.01_s8_s112m
+2026-12-21T17:00:00+00:00 claimed by another pod: A_nu-0.01_s8_s112m
+2026-12-21T17:00:00+00:00 claimed by another pod: B1_nu-0.01_s8_s113p
+2026-12-21T17:00:00+00:00 claimed by another pod: A_nu-0.01_s8_s113p
+2026-12-21T17:00:00+00:00 claimed by another pod: B1_nu-0.01_s8_s113m
+2026-12-21T17:00:00+00:00 claimed by another pod: A_nu-0.01_s8_s113m
+2026-12-21T17:00:00+00:00 start B1_nu-0.01_s8_s114p threads 4 mem_est 7.6 GB
+2026-12-21T17:00:45+00:00 end A_nu-0.01_s8_s106m rc=0 wall 512 s
+2026-12-21T17:00:45+00:00 claimed by another pod: A_nu-0.01_s8_s114p
+2026-12-21T17:00:45+00:00 start B1_nu-0.01_s8_s114m threads 4 mem_est 7.6 GB
+2026-12-21T17:01:01+00:00 end B1_nu-0.01_s8_s102m rc=0 wall 798 s
+2026-12-21T17:01:01+00:00 end B1_nu-0.01_s8_s103p rc=0 wall 798 s
+2026-12-21T17:01:01+00:00 end B1_nu-0.01_s8_s103m rc=0 wall 783 s
+2026-12-21T17:01:01+00:00 end A_nu-0.01_s8_s107p rc=0 wall 512 s
+2026-12-21T17:01:01+00:00 end A_nu-0.01_s8_s107m rc=0 wall 512 s
+2026-12-21T17:01:01+00:00 start A_nu-0.01_s8_s114m threads 4 mem_est 7.6 GB
+2026-12-21T17:01:01+00:00 start B1_nu-0.01_s8_s115p threads 4 mem_est 7.6 GB
+2026-12-21T17:01:01+00:00 start A_nu-0.01_s8_s115p threads 4 mem_est 7.6 GB
+2026-12-21T17:01:01+00:00 start B1_nu-0.01_s8_s115m threads 4 mem_est 7.6 GB
+2026-12-21T17:01:01+00:00 start A_nu-0.01_s8_s115m threads 4 mem_est 7.6 GB
+2026-12-21T17:03:46+00:00 end A_nu-0.01_s8_s109m rc=0 wall 512 s
+2026-12-21T17:03:46+00:00 claimed by another pod: B1_nu-0.01_s8_s116p
+2026-12-21T17:03:46+00:00 claimed by another pod: A_nu-0.01_s8_s116p
+2026-12-21T17:03:46+00:00 claimed by another pod: B1_nu-0.01_s8_s116m
+2026-12-21T17:03:46+00:00 claimed by another pod: A_nu-0.01_s8_s116m
+2026-12-21T17:03:46+00:00 claimed by another pod: B1_nu-0.01_s8_s117p
+2026-12-21T17:03:46+00:00 claimed by another pod: A_nu-0.01_s8_s117p
+2026-12-21T17:03:46+00:00 start B1_nu-0.01_s8_s117m threads 4 mem_est 7.6 GB
+2026-12-21T17:04:01+00:00 end B1_nu-0.01_s8_s105m rc=0 wall 783 s
+2026-12-21T17:04:01+00:00 start A_nu-0.01_s8_s117m threads 4 mem_est 7.6 GB
+2026-12-21T17:04:16+00:00 end B1_nu-0.01_s8_s106p rc=0 wall 783 s
+2026-12-21T17:04:16+00:00 end A_nu-0.01_s8_s110p rc=0 wall 497 s
+2026-12-21T17:04:16+00:00 start B1_nu-0.01_s8_s118p threads 4 mem_est 7.6 GB
+2026-12-21T17:04:16+00:00 start A_nu-0.01_s8_s118p threads 4 mem_est 7.6 GB
+2026-12-21T17:04:31+00:00 end A_nu-0.01_s8_s110m rc=0 wall 497 s
+2026-12-21T17:04:31+00:00 start B1_nu-0.01_s8_s118m threads 4 mem_est 7.6 GB
+2026-12-21T17:04:46+00:00 end A_nu-0.01_s8_s111p rc=0 wall 497 s
+2026-12-21T17:04:46+00:00 start A_nu-0.01_s8_s118m threads 4 mem_est 7.6 GB
+2026-12-21T17:05:31+00:00 end B1_nu-0.01_s8_s107m rc=0 wall 783 s
+2026-12-21T17:05:31+00:00 end A_nu-0.01_s8_s111m rc=0 wall 512 s
+2026-12-21T17:05:31+00:00 claimed by another pod: B1_nu-0.01_s8_s119p
+2026-12-21T17:05:31+00:00 start A_nu-0.01_s8_s119p threads 4 mem_est 7.6 GB
+2026-12-21T17:05:31+00:00 start B1_nu-0.01_s8_s119m threads 4 mem_est 7.6 GB
+2026-12-21T17:07:47+00:00 end B1_nu-0.01_s8_s109m rc=0 wall 797 s
+2026-12-21T17:07:47+00:00 claimed by another pod: A_nu-0.01_s8_s119m
+2026-12-21T17:07:47+00:00 claimed by another pod: B1_nu-0.01_s8_s120p
+2026-12-21T17:07:47+00:00 claimed by another pod: A_nu-0.01_s8_s120p
+2026-12-21T17:07:47+00:00 claimed by another pod: B1_nu-0.01_s8_s120m
+2026-12-21T17:07:47+00:00 claimed by another pod: A_nu-0.01_s8_s120m
+2026-12-21T17:07:47+00:00 claimed by another pod: B1_nu-0.01_s8_s121p
+2026-12-21T17:07:47+00:00 claimed by another pod: A_nu-0.01_s8_s121p
+2026-12-21T17:07:47+00:00 start B1_nu-0.01_s8_s121m threads 4 mem_est 7.6 GB
+2026-12-21T17:08:47+00:00 end B1_nu-0.01_s8_s110p rc=0 wall 782 s
+2026-12-21T17:08:47+00:00 claimed by another pod: A_nu-0.01_s8_s121m
+2026-12-21T17:08:47+00:00 start B1_nu-0.01_s8_s122p threads 4 mem_est 7.6 GB
+2026-12-21T17:09:17+00:00 end A_nu-0.01_s8_s114m rc=0 wall 496 s
+2026-12-21T17:09:17+00:00 claimed by another pod: A_nu-0.01_s8_s122p
+2026-12-21T17:09:17+00:00 start B1_nu-0.01_s8_s122m threads 4 mem_est 7.6 GB
+2026-12-21T17:09:32+00:00 end B1_nu-0.01_s8_s110m rc=0 wall 797 s
+2026-12-21T17:09:32+00:00 end A_nu-0.01_s8_s115p rc=0 wall 511 s
+2026-12-21T17:09:32+00:00 end A_nu-0.01_s8_s115m rc=0 wall 511 s
+2026-12-21T17:09:32+00:00 start A_nu-0.01_s8_s122m threads 4 mem_est 7.6 GB
+2026-12-21T17:09:32+00:00 start B1_nu-0.01_s8_s123p threads 4 mem_est 7.6 GB
+2026-12-21T17:09:32+00:00 start A_nu-0.01_s8_s123p threads 4 mem_est 7.6 GB
+2026-12-21T17:09:47+00:00 end B1_nu-0.01_s8_s111p rc=0 wall 797 s
+2026-12-21T17:09:47+00:00 start B1_nu-0.01_s8_s123m threads 4 mem_est 7.6 GB
+2026-12-21T17:10:32+00:00 end B1_nu-0.01_s8_s112p rc=0 wall 797 s
+2026-12-21T17:10:32+00:00 claimed by another pod: A_nu-0.01_s8_s123m
+2026-12-21T17:10:32+00:00 claimed by another pod: B1_nu-0.01_s8_s124p
+2026-12-21T17:10:32+00:00 start A_nu-0.01_s8_s124p threads 4 mem_est 7.6 GB
+2026-12-21T17:12:32+00:00 end A_nu-0.01_s8_s117m rc=0 wall 511 s
+2026-12-21T17:12:32+00:00 claimed by another pod: B1_nu-0.01_s8_s124m
+2026-12-21T17:12:32+00:00 claimed by another pod: A_nu-0.01_s8_s124m
+2026-12-21T17:12:32+00:00 claimed by another pod: B1_nu-0.01_s8_s125p
+2026-12-21T17:12:32+00:00 claimed by another pod: A_nu-0.01_s8_s125p
+2026-12-21T17:12:32+00:00 claimed by another pod: B1_nu-0.01_s8_s125m
+2026-12-21T17:12:32+00:00 start A_nu-0.01_s8_s125m threads 4 mem_est 7.6 GB
+2026-12-21T17:12:47+00:00 end A_nu-0.01_s8_s118p rc=0 wall 511 s
+2026-12-21T17:12:47+00:00 start B1_nu-0.01_s8_s126p threads 4 mem_est 7.6 GB
+2026-12-21T17:13:02+00:00 end A_nu-0.01_s8_s118m rc=0 wall 496 s
+2026-12-21T17:13:03+00:00 start A_nu-0.01_s8_s126p threads 4 mem_est 7.6 GB
+2026-12-21T17:13:18+00:00 end B1_nu-0.01_s8_s114p rc=0 wall 797 s
+2026-12-21T17:13:18+00:00 start B1_nu-0.01_s8_s126m threads 4 mem_est 7.6 GB
+2026-12-21T17:13:48+00:00 end B1_nu-0.01_s8_s114m rc=0 wall 782 s
+2026-12-21T17:13:48+00:00 end A_nu-0.01_s8_s119p rc=0 wall 496 s
+2026-12-21T17:13:48+00:00 start A_nu-0.01_s8_s126m threads 4 mem_est 7.6 GB
+2026-12-21T17:13:48+00:00 start B1_nu-0.01_s8_s127p threads 4 mem_est 7.6 GB
+2026-12-21T17:14:18+00:00 end B1_nu-0.01_s8_s115p rc=0 wall 797 s
+2026-12-21T17:14:18+00:00 end B1_nu-0.01_s8_s115m rc=0 wall 797 s
+2026-12-21T17:14:18+00:00 claimed by another pod: A_nu-0.01_s8_s127p
+2026-12-21T17:14:18+00:00 start B1_nu-0.01_s8_s127m threads 4 mem_est 7.6 GB
+2026-12-21T17:14:18+00:00 start A_nu-0.01_s8_s127m threads 4 mem_est 7.6 GB
+2026-12-21T17:17:03+00:00 end B1_nu-0.01_s8_s117m rc=0 wall 797 s
+2026-12-21T17:17:03+00:00 claimed by another pod: B1_nu-0.01_s8_s128p
+2026-12-21T17:17:03+00:00 claimed by another pod: A_nu-0.01_s8_s128p
+2026-12-21T17:17:03+00:00 claimed by another pod: B1_nu-0.01_s8_s128m
+2026-12-21T17:17:03+00:00 claimed by another pod: A_nu-0.01_s8_s128m
+2026-12-21T17:17:03+00:00 claimed by another pod: B1_nu-0.01_s8_s129p
+2026-12-21T17:17:03+00:00 claimed by another pod: A_nu-0.01_s8_s129p
+2026-12-21T17:17:03+00:00 claimed by another pod: B1_nu-0.01_s8_s129m
+2026-12-21T17:17:03+00:00 start A_nu-0.01_s8_s129m threads 4 mem_est 7.6 GB
+2026-12-21T17:17:18+00:00 end B1_nu-0.01_s8_s118p rc=0 wall 782 s
+2026-12-21T17:17:18+00:00 start B1_nu-0.01_s8_s130p threads 4 mem_est 7.6 GB
+2026-12-21T17:17:33+00:00 end B1_nu-0.01_s8_s118m rc=0 wall 782 s
+2026-12-21T17:17:33+00:00 start A_nu-0.01_s8_s130p threads 4 mem_est 7.6 GB
+2026-12-21T17:18:03+00:00 end A_nu-0.01_s8_s122m rc=0 wall 511 s
+2026-12-21T17:18:03+00:00 end A_nu-0.01_s8_s123p rc=0 wall 511 s
+2026-12-21T17:18:03+00:00 claimed by another pod: B1_nu-0.01_s8_s130m
+2026-12-21T17:18:03+00:00 start A_nu-0.01_s8_s130m threads 4 mem_est 7.6 GB
+2026-12-21T17:18:03+00:00 start B1_nu-0.01_s8_s131p threads 4 mem_est 7.6 GB
+2026-12-21T17:18:33+00:00 end B1_nu-0.01_s8_s119m rc=0 wall 782 s
+2026-12-21T17:18:33+00:00 start A_nu-0.01_s8_s131p threads 4 mem_est 7.6 GB
+2026-12-21T17:19:03+00:00 end A_nu-0.01_s8_s124p rc=0 wall 511 s
+2026-12-21T17:19:03+00:00 claimed by another pod: B1_nu-0.01_s8_s131m
+2026-12-21T17:19:03+00:00 claimed by another pod: A_nu-0.01_s8_s131m
+2026-12-21T17:19:03+00:00 start B1_nu-0.01_s8_s132p threads 4 mem_est 7.6 GB
+2026-12-21T17:21:03+00:00 end B1_nu-0.01_s8_s121m rc=0 wall 797 s
+2026-12-21T17:21:03+00:00 end A_nu-0.01_s8_s125m rc=0 wall 511 s
+2026-12-21T17:21:03+00:00 claimed by another pod: A_nu-0.01_s8_s132p
+2026-12-21T17:21:03+00:00 claimed by another pod: B1_nu-0.01_s8_s132m
+2026-12-21T17:21:03+00:00 claimed by another pod: A_nu-0.01_s8_s132m
+2026-12-21T17:21:03+00:00 claimed by another pod: B1_nu-0.01_s8_s133p
+2026-12-21T17:21:03+00:00 claimed by another pod: A_nu-0.01_s8_s133p
+2026-12-21T17:21:03+00:00 start B1_nu-0.01_s8_s133m threads 4 mem_est 7.6 GB
+2026-12-21T17:21:03+00:00 start A_nu-0.01_s8_s133m threads 4 mem_est 7.6 GB
+2026-12-21T17:21:18+00:00 end A_nu-0.01_s8_s126p rc=0 wall 496 s
+2026-12-21T17:21:18+00:00 start B1_nu-0.01_s8_s134p threads 4 mem_est 7.6 GB
+2026-12-21T17:21:49+00:00 end B1_nu-0.01_s8_s122p rc=0 wall 782 s
+2026-12-21T17:21:49+00:00 start A_nu-0.01_s8_s134p threads 4 mem_est 7.6 GB
+2026-12-21T17:22:19+00:00 end B1_nu-0.01_s8_s122m rc=0 wall 782 s
+2026-12-21T17:22:19+00:00 end A_nu-0.01_s8_s126m rc=0 wall 511 s
+2026-12-21T17:22:19+00:00 start B1_nu-0.01_s8_s134m threads 4 mem_est 7.6 GB
+2026-12-21T17:22:19+00:00 start A_nu-0.01_s8_s134m threads 4 mem_est 7.6 GB
+2026-12-21T17:22:34+00:00 end A_nu-0.01_s8_s127m rc=0 wall 496 s
+2026-12-21T17:22:34+00:00 start B1_nu-0.01_s8_s135p threads 4 mem_est 7.6 GB
+2026-12-21T17:22:49+00:00 end B1_nu-0.01_s8_s123p rc=0 wall 797 s
+2026-12-21T17:22:49+00:00 claimed by another pod: A_nu-0.01_s8_s135p
+2026-12-21T17:22:49+00:00 start B1_nu-0.01_s8_s135m threads 4 mem_est 7.6 GB
+2026-12-21T17:23:04+00:00 end B1_nu-0.01_s8_s123m rc=0 wall 797 s
+2026-12-21T17:23:04+00:00 start A_nu-0.01_s8_s135m threads 4 mem_est 7.6 GB
+2026-12-21T17:25:34+00:00 end A_nu-0.01_s8_s129m rc=0 wall 511 s
+2026-12-21T17:25:34+00:00 claimed by another pod: B1_nu-0.01_s8_s136p
+2026-12-21T17:25:34+00:00 claimed by another pod: A_nu-0.01_s8_s136p
+2026-12-21T17:25:34+00:00 claimed by another pod: B1_nu-0.01_s8_s136m
+2026-12-21T17:25:34+00:00 claimed by another pod: A_nu-0.01_s8_s136m
+2026-12-21T17:25:34+00:00 claimed by another pod: B1_nu-0.01_s8_s137p
+2026-12-21T17:25:34+00:00 claimed by another pod: A_nu-0.01_s8_s137p
+2026-12-21T17:25:34+00:00 claimed by another pod: B1_nu-0.01_s8_s137m
+2026-12-21T17:25:34+00:00 start A_nu-0.01_s8_s137m threads 4 mem_est 7.6 GB
+2026-12-21T17:25:49+00:00 end B1_nu-0.01_s8_s126p rc=0 wall 781 s
+2026-12-21T17:25:49+00:00 start B1_nu-0.01_s8_s138p threads 4 mem_est 7.6 GB
+2026-12-21T17:26:04+00:00 end A_nu-0.01_s8_s130p rc=0 wall 511 s
+2026-12-21T17:26:04+00:00 start A_nu-0.01_s8_s138p threads 4 mem_est 7.6 GB
+2026-12-21T17:26:19+00:00 end B1_nu-0.01_s8_s126m rc=0 wall 781 s
+2026-12-21T17:26:19+00:00 start B1_nu-0.01_s8_s138m threads 4 mem_est 7.6 GB
+2026-12-21T17:26:34+00:00 end A_nu-0.01_s8_s130m rc=0 wall 511 s
+2026-12-21T17:26:34+00:00 start A_nu-0.01_s8_s138m threads 4 mem_est 7.6 GB
+2026-12-21T17:27:04+00:00 end B1_nu-0.01_s8_s127p rc=0 wall 796 s
+2026-12-21T17:27:04+00:00 end A_nu-0.01_s8_s131p rc=0 wall 511 s
+2026-12-21T17:27:04+00:00 start B1_nu-0.01_s8_s139p threads 4 mem_est 7.6 GB
+2026-12-21T17:27:04+00:00 start A_nu-0.01_s8_s139p threads 4 mem_est 7.6 GB
+2026-12-21T17:27:19+00:00 end B1_nu-0.01_s8_s127m rc=0 wall 781 s
+2026-12-21T17:27:19+00:00 claimed by another pod: B1_nu-0.01_s8_s139m
+2026-12-21T17:27:19+00:00 start A_nu-0.01_s8_s139m threads 4 mem_est 7.6 GB
+2026-12-21T17:29:34+00:00 end A_nu-0.01_s8_s133m rc=0 wall 511 s
+2026-12-21T17:29:34+00:00 claimed by another pod: B1_nu-0.01_s8_s140p
+2026-12-21T17:29:34+00:00 claimed by another pod: A_nu-0.01_s8_s140p
+2026-12-21T17:29:34+00:00 claimed by another pod: B1_nu-0.01_s8_s140m
+2026-12-21T17:29:34+00:00 claimed by another pod: A_nu-0.01_s8_s140m
+2026-12-21T17:29:34+00:00 claimed by another pod: B1_nu-0.01_s8_s141p
+2026-12-21T17:29:34+00:00 claimed by another pod: A_nu-0.01_s8_s141p
+2026-12-21T17:29:34+00:00 start B1_nu-0.01_s8_s141m threads 4 mem_est 7.6 GB
+2026-12-21T17:30:19+00:00 end A_nu-0.01_s8_s134p rc=0 wall 511 s
+2026-12-21T17:30:19+00:00 claimed by another pod: A_nu-0.01_s8_s141m
+2026-12-21T17:30:19+00:00 start B1_nu-0.01_s8_s142p threads 4 mem_est 7.6 GB
+2026-12-21T17:30:34+00:00 end B1_nu-0.01_s8_s130p rc=0 wall 796 s
+2026-12-21T17:30:34+00:00 start A_nu-0.01_s8_s142p threads 4 mem_est 7.6 GB
+2026-12-21T17:30:49+00:00 end A_nu-0.01_s8_s134m rc=0 wall 511 s
+2026-12-21T17:30:49+00:00 start B1_nu-0.01_s8_s142m threads 4 mem_est 7.6 GB
+2026-12-21T17:31:19+00:00 end B1_nu-0.01_s8_s131p rc=0 wall 796 s
+2026-12-21T17:31:19+00:00 claimed by another pod: A_nu-0.01_s8_s142m
+2026-12-21T17:31:19+00:00 claimed by another pod: B1_nu-0.01_s8_s143p
+2026-12-21T17:31:19+00:00 start A_nu-0.01_s8_s143p threads 4 mem_est 7.6 GB
+2026-12-21T17:31:34+00:00 end A_nu-0.01_s8_s135m rc=0 wall 511 s
+2026-12-21T17:31:34+00:00 start B1_nu-0.01_s8_s143m threads 4 mem_est 7.6 GB
+2026-12-21T17:32:20+00:00 end B1_nu-0.01_s8_s132p rc=0 wall 796 s
+2026-12-21T17:32:20+00:00 claimed by another pod: A_nu-0.01_s8_s143m
+2026-12-21T17:32:20+00:00 claimed by another pod: B1_nu-0.01_s8_s144p
+2026-12-21T17:32:20+00:00 start A_nu-0.01_s8_s144p threads 4 mem_est 7.6 GB
+2026-12-21T17:33:50+00:00 end A_nu-0.01_s8_s137m rc=0 wall 496 s
+2026-12-21T17:33:50+00:00 claimed by another pod: B1_nu-0.01_s8_s144m
+2026-12-21T17:33:50+00:00 claimed by another pod: A_nu-0.01_s8_s144m
+2026-12-21T17:33:50+00:00 claimed by another pod: B1_nu-0.01_s8_s145p
+2026-12-21T17:33:50+00:00 claimed by another pod: A_nu-0.01_s8_s145p
+2026-12-21T17:33:50+00:00 start B1_nu-0.01_s8_s145m threads 4 mem_est 7.6 GB
+2026-12-21T17:34:20+00:00 end B1_nu-0.01_s8_s133m rc=0 wall 796 s
+2026-12-21T17:34:20+00:00 start A_nu-0.01_s8_s145m threads 4 mem_est 7.6 GB
+2026-12-21T17:34:35+00:00 end B1_nu-0.01_s8_s134p rc=0 wall 796 s
+2026-12-21T17:34:35+00:00 end A_nu-0.01_s8_s138p rc=0 wall 511 s
+2026-12-21T17:34:35+00:00 start B1_nu-0.01_s8_s146p threads 4 mem_est 7.6 GB
+2026-12-21T17:34:35+00:00 start A_nu-0.01_s8_s146p threads 4 mem_est 7.6 GB
+2026-12-21T17:35:05+00:00 end A_nu-0.01_s8_s138m rc=0 wall 511 s
+2026-12-21T17:35:05+00:00 start B1_nu-0.01_s8_s146m threads 4 mem_est 7.6 GB
+2026-12-21T17:35:35+00:00 end B1_nu-0.01_s8_s134m rc=0 wall 796 s
+2026-12-21T17:35:35+00:00 end B1_nu-0.01_s8_s135p rc=0 wall 781 s
+2026-12-21T17:35:35+00:00 end A_nu-0.01_s8_s139p rc=0 wall 511 s
+2026-12-21T17:35:35+00:00 start A_nu-0.01_s8_s146m threads 4 mem_est 7.6 GB
+2026-12-21T17:35:35+00:00 start B1_nu-0.01_s8_s147p threads 4 mem_est 7.6 GB
+2026-12-21T17:35:35+00:00 start A_nu-0.01_s8_s147p threads 4 mem_est 7.6 GB
+2026-12-21T17:35:50+00:00 end B1_nu-0.01_s8_s135m rc=0 wall 781 s
+2026-12-21T17:35:50+00:00 end A_nu-0.01_s8_s139m rc=0 wall 511 s
+2026-12-21T17:35:50+00:00 start B1_nu-0.01_s8_s147m threads 4 mem_est 7.6 GB
+2026-12-21T17:35:50+00:00 start A_nu-0.01_s8_s147m threads 4 mem_est 7.6 GB
+2026-12-21T17:39:05+00:00 end B1_nu-0.01_s8_s138p rc=0 wall 796 s
+2026-12-21T17:39:05+00:00 end A_nu-0.01_s8_s142p rc=0 wall 511 s
+2026-12-21T17:39:05+00:00 claimed by another pod: B1_nu-0.01_s8_s148p
+2026-12-21T17:39:05+00:00 claimed by another pod: A_nu-0.01_s8_s148p
+2026-12-21T17:39:05+00:00 claimed by another pod: B1_nu-0.01_s8_s148m
+2026-12-21T17:39:05+00:00 claimed by another pod: A_nu-0.01_s8_s148m
+2026-12-21T17:39:05+00:00 claimed by another pod: B2_nu+0.035_s8_s106m
+2026-12-21T17:39:05+00:00 claimed by another pod: B1_nu+0.035_s8_s107p
+2026-12-21T17:39:05+00:00 start B2_nu+0.035_s8_s107p threads 4 mem_est 12.7 GB
+2026-12-21T17:39:05+00:00 claimed by another pod: A_nu+0.035_s8_s107p
+2026-12-21T17:39:05+00:00 start B1_nu+0.035_s8_s107m threads 4 mem_est 12.7 GB
+2026-12-21T17:39:20+00:00 end B1_nu-0.01_s8_s138m rc=0 wall 781 s
+2026-12-21T17:39:20+00:00 claimed by another pod: A_nu+0.035_s8_s107m
+2026-12-21T17:39:20+00:00 start A_nu+0.035_s8_s108p threads 4 mem_est 7.6 GB
+2026-12-21T17:39:50+00:00 end A_nu-0.01_s8_s143p rc=0 wall 511 s
+2026-12-21T17:39:50+00:00 claimed by another pod: A_nu+0.035_s8_s108m
+2026-12-21T17:39:50+00:00 start A_nu+0.035_s8_s109p threads 4 mem_est 7.6 GB
+2026-12-21T17:40:20+00:00 end B1_nu-0.01_s8_s139p rc=0 wall 796 s
+2026-12-21T17:40:20+00:00 start A_nu+0.035_s8_s109m threads 4 mem_est 7.6 GB
+2026-12-21T17:40:50+00:00 end A_nu-0.01_s8_s144p rc=0 wall 511 s
+2026-12-21T17:40:50+00:00 start A_nu+0.035_s8_s110p threads 4 mem_est 7.6 GB
+2026-12-21T17:42:50+00:00 end B1_nu-0.01_s8_s141m rc=0 wall 796 s
+2026-12-21T17:42:50+00:00 end A_nu-0.01_s8_s145m rc=0 wall 510 s
+2026-12-21T17:42:50+00:00 claimed by another pod: B2_nu+0.035_s8_s107m
+2026-12-21T17:42:50+00:00 claimed by another pod: B1_nu+0.035_s8_s108p
+2026-12-21T17:42:50+00:00 claimed by another pod: B2_nu+0.035_s8_s108p
+2026-12-21T17:42:50+00:00 start B1_nu+0.035_s8_s108m threads 4 mem_est 12.7 GB
+2026-12-21T17:43:05+00:00 end A_nu-0.01_s8_s146p rc=0 wall 510 s
+2026-12-21T17:43:05+00:00 claimed by another pod: A_nu+0.035_s8_s110m
+2026-12-21T17:43:05+00:00 claimed by another pod: A_nu+0.035_s8_s111p
+2026-12-21T17:43:05+00:00 start A_nu+0.035_s8_s111m threads 4 mem_est 7.6 GB
+2026-12-21T17:43:35+00:00 end B1_nu-0.01_s8_s142p rc=0 wall 796 s
+2026-12-21T17:43:35+00:00 start A_nu+0.035_s8_s112p threads 4 mem_est 7.6 GB
+2026-12-21T17:43:50+00:00 end B1_nu-0.01_s8_s142m rc=0 wall 781 s
+2026-12-21T17:43:50+00:00 start A_nu+0.035_s8_s112m threads 4 mem_est 7.6 GB
+2026-12-21T17:44:05+00:00 end A_nu-0.01_s8_s146m rc=0 wall 510 s
+2026-12-21T17:44:05+00:00 end A_nu-0.01_s8_s147p rc=0 wall 510 s
+2026-12-21T17:44:05+00:00 end A_nu-0.01_s8_s147m rc=0 wall 495 s
+2026-12-21T17:44:05+00:00 start B2_nu+0.035_s8_s108m threads 4 mem_est 12.7 GB
+2026-12-21T17:44:05+00:00 start B1_nu+0.035_s8_s109p threads 4 mem_est 12.7 GB
+2026-12-21T17:44:50+00:00 end B1_nu-0.01_s8_s143m rc=0 wall 796 s
+2026-12-21T17:44:50+00:00 claimed by another pod: A_nu+0.035_s8_s113p
+2026-12-21T17:44:50+00:00 start A_nu+0.035_s8_s113m threads 4 mem_est 7.6 GB
+2026-12-21T17:46:50+00:00 end B1_nu-0.01_s8_s145m rc=0 wall 781 s
+2026-12-21T17:46:50+00:00 claimed by another pod: A_nu+0.035_s8_s114p
+2026-12-21T17:46:50+00:00 start A_nu+0.035_s8_s114m threads 4 mem_est 7.6 GB
+2026-12-21T17:47:36+00:00 end B1_nu-0.01_s8_s146p rc=0 wall 781 s
+2026-12-21T17:47:36+00:00 claimed by another pod: A_nu+0.035_s8_s115p
+2026-12-21T17:47:36+00:00 start A_nu+0.035_s8_s115m threads 4 mem_est 7.6 GB
+2026-12-21T17:47:51+00:00 end A_nu+0.035_s8_s108p rc=0 wall 511 s
+2026-12-21T17:47:51+00:00 claimed by another pod: A_nu+0.035_s8_s116p
+2026-12-21T17:47:51+00:00 start A_nu+0.035_s8_s116m threads 4 mem_est 7.6 GB
+2026-12-21T17:48:06+00:00 end B1_nu-0.01_s8_s146m rc=0 wall 781 s
+2026-12-21T17:48:06+00:00 start A_nu+0.035_s8_s117p threads 4 mem_est 7.6 GB
+2026-12-21T17:48:21+00:00 end A_nu+0.035_s8_s109p rc=0 wall 511 s
+2026-12-21T17:48:21+00:00 start A_nu+0.035_s8_s117m threads 4 mem_est 7.6 GB
+2026-12-21T17:48:36+00:00 end B1_nu-0.01_s8_s147p rc=0 wall 781 s
+2026-12-21T17:48:36+00:00 end A_nu+0.035_s8_s109m rc=0 wall 496 s
+2026-12-21T17:48:36+00:00 claimed by another pod: B2_nu+0.035_s8_s109p
+2026-12-21T17:48:36+00:00 claimed by another pod: B1_nu+0.035_s8_s109m
+2026-12-21T17:48:36+00:00 claimed by another pod: B2_nu+0.035_s8_s109m
+2026-12-21T17:48:36+00:00 start B1_nu+0.035_s8_s110p threads 4 mem_est 12.7 GB
+2026-12-21T17:48:51+00:00 end B1_nu-0.01_s8_s147m rc=0 wall 781 s
+2026-12-21T17:48:51+00:00 start A_nu+0.035_s8_s118p threads 4 mem_est 7.6 GB
+2026-12-21T17:49:06+00:00 end A_nu+0.035_s8_s110p rc=0 wall 496 s
+2026-12-21T17:49:06+00:00 start A_nu+0.035_s8_s118m threads 4 mem_est 7.6 GB
+2026-12-21T17:51:22+00:00 end A_nu+0.035_s8_s111m rc=0 wall 496 s
+2026-12-21T17:51:22+00:00 claimed by another pod: A_nu+0.035_s8_s119p
+2026-12-21T17:51:22+00:00 claimed by another pod: A_nu+0.035_s8_s119m
+2026-12-21T17:51:22+00:00 start A_nu+0.035_s8_s120p threads 4 mem_est 7.6 GB
+2026-12-21T17:51:52+00:00 end A_nu+0.035_s8_s112p rc=0 wall 496 s
+2026-12-21T17:51:52+00:00 start A_nu+0.035_s8_s120m threads 4 mem_est 7.6 GB
+2026-12-21T17:52:07+00:00 end A_nu+0.035_s8_s112m rc=0 wall 497 s
+2026-12-21T17:52:07+00:00 start A_nu+0.035_s8_s121p threads 4 mem_est 7.6 GB
+2026-12-21T17:53:07+00:00 end A_nu+0.035_s8_s113m rc=0 wall 497 s
+2026-12-21T17:53:07+00:00 claimed by another pod: A_nu+0.035_s8_s121m
+2026-12-21T17:53:07+00:00 start A_nu+0.035_s8_s122p threads 4 mem_est 7.6 GB
+2026-12-21T17:55:08+00:00 end A_nu+0.035_s8_s114m rc=0 wall 497 s
+2026-12-21T17:55:08+00:00 claimed by another pod: A_nu+0.035_s8_s122m
+2026-12-21T17:55:08+00:00 start A_nu+0.035_s8_s123p threads 4 mem_est 7.6 GB
+2026-12-21T17:55:53+00:00 end A_nu+0.035_s8_s115m rc=0 wall 497 s
+2026-12-21T17:55:53+00:00 claimed by another pod: A_nu+0.035_s8_s123m
+2026-12-21T17:55:53+00:00 start A_nu+0.035_s8_s124p threads 4 mem_est 7.6 GB
+2026-12-21T17:56:08+00:00 end A_nu+0.035_s8_s116m rc=0 wall 497 s
+2026-12-21T17:56:08+00:00 claimed by another pod: A_nu+0.035_s8_s124m
+2026-12-21T17:56:08+00:00 start A_nu+0.035_s8_s125p threads 4 mem_est 7.6 GB
+2026-12-21T17:56:23+00:00 end A_nu+0.035_s8_s117p rc=0 wall 497 s
+2026-12-21T17:56:23+00:00 start A_nu+0.035_s8_s125m threads 4 mem_est 7.6 GB
+2026-12-21T17:56:38+00:00 end A_nu+0.035_s8_s117m rc=0 wall 497 s
+2026-12-21T17:56:38+00:00 start A_nu+0.035_s8_s126p threads 4 mem_est 7.6 GB
+2026-12-21T17:57:08+00:00 end A_nu+0.035_s8_s118p rc=0 wall 497 s
+2026-12-21T17:57:08+00:00 start A_nu+0.035_s8_s126m threads 4 mem_est 7.6 GB
+2026-12-21T17:57:23+00:00 end A_nu+0.035_s8_s118m rc=0 wall 497 s
+2026-12-21T17:57:23+00:00 start A_nu+0.035_s8_s127p threads 4 mem_est 7.6 GB
+2026-12-21T17:57:38+00:00 end B2_nu+0.035_s8_s107p rc=0 wall 1113 s
+2026-12-21T17:57:38+00:00 claimed by another pod: B2_nu+0.035_s8_s110p
+2026-12-21T17:57:38+00:00 claimed by another pod: B1_nu+0.035_s8_s110m
+2026-12-21T17:57:38+00:00 start B2_nu+0.035_s8_s110m threads 4 mem_est 12.7 GB
+2026-12-21T17:59:39+00:00 end A_nu+0.035_s8_s120p rc=0 wall 497 s
+2026-12-21T17:59:39+00:00 claimed by another pod: A_nu+0.035_s8_s127m
+2026-12-21T17:59:39+00:00 claimed by another pod: A_nu+0.035_s8_s128p
+2026-12-21T17:59:39+00:00 start A_nu+0.035_s8_s128m threads 4 mem_est 7.6 GB
+2026-12-21T18:00:09+00:00 end A_nu+0.035_s8_s120m rc=0 wall 497 s
+2026-12-21T18:00:09+00:00 start A_nu+0.035_s8_s129p threads 4 mem_est 7.6 GB
+2026-12-21T18:00:24+00:00 end A_nu+0.035_s8_s121p rc=0 wall 497 s
+2026-12-21T18:00:24+00:00 start A_nu+0.035_s8_s129m threads 4 mem_est 7.6 GB
+2026-12-21T18:01:24+00:00 end A_nu+0.035_s8_s122p rc=0 wall 497 s
+2026-12-21T18:01:24+00:00 claimed by another pod: A_nu+0.035_s8_s130p
+2026-12-21T18:01:24+00:00 start A_nu+0.035_s8_s130m threads 4 mem_est 7.6 GB
+2026-12-21T18:02:24+00:00 end B1_nu+0.035_s8_s107m rc=0 wall 1399 s
+2026-12-21T18:02:24+00:00 claimed by another pod: B1_nu+0.035_s8_s111p
+2026-12-21T18:02:24+00:00 claimed by another pod: B2_nu+0.035_s8_s111p
+2026-12-21T18:02:24+00:00 claimed by another pod: B1_nu+0.035_s8_s111m
+2026-12-21T18:02:24+00:00 start B2_nu+0.035_s8_s111m threads 4 mem_est 12.7 GB
+2026-12-21T18:02:39+00:00 end B2_nu+0.035_s8_s108m rc=0 wall 1114 s
+2026-12-21T18:02:39+00:00 start B1_nu+0.035_s8_s112p threads 4 mem_est 12.7 GB
+2026-12-21T18:03:25+00:00 end A_nu+0.035_s8_s123p rc=0 wall 497 s
+2026-12-21T18:03:25+00:00 claimed by another pod: A_nu+0.035_s8_s131p
+2026-12-21T18:03:25+00:00 start A_nu+0.035_s8_s131m threads 4 mem_est 7.6 GB
+2026-12-21T18:04:10+00:00 end A_nu+0.035_s8_s124p rc=0 wall 497 s
+2026-12-21T18:04:10+00:00 claimed by another pod: A_nu+0.035_s8_s132p
+2026-12-21T18:04:10+00:00 start A_nu+0.035_s8_s132m threads 4 mem_est 7.6 GB
+2026-12-21T18:04:25+00:00 end A_nu+0.035_s8_s125p rc=0 wall 497 s
+2026-12-21T18:04:25+00:00 start A_nu+0.035_s8_s133p threads 4 mem_est 7.6 GB
+2026-12-21T18:04:40+00:00 end A_nu+0.035_s8_s125m rc=0 wall 497 s
+2026-12-21T18:04:40+00:00 claimed by another pod: A_nu+0.035_s8_s133m
+2026-12-21T18:04:40+00:00 start A_nu+0.035_s8_s134p threads 4 mem_est 7.6 GB
+2026-12-21T18:04:55+00:00 end A_nu+0.035_s8_s126p rc=0 wall 497 s
+2026-12-21T18:04:55+00:00 start A_nu+0.035_s8_s134m threads 4 mem_est 7.6 GB
+2026-12-21T18:05:25+00:00 end A_nu+0.035_s8_s126m rc=0 wall 497 s
+2026-12-21T18:05:25+00:00 start A_nu+0.035_s8_s135p threads 4 mem_est 7.6 GB
+2026-12-21T18:05:40+00:00 end A_nu+0.035_s8_s127p rc=0 wall 497 s
+2026-12-21T18:05:40+00:00 start A_nu+0.035_s8_s135m threads 4 mem_est 7.6 GB
+2026-12-21T18:06:10+00:00 end B1_nu+0.035_s8_s108m rc=0 wall 1400 s
+2026-12-21T18:06:10+00:00 claimed by another pod: B2_nu+0.035_s8_s112p
+2026-12-21T18:06:10+00:00 claimed by another pod: B1_nu+0.035_s8_s112m
+2026-12-21T18:06:10+00:00 claimed by another pod: B2_nu+0.035_s8_s112m
+2026-12-21T18:06:10+00:00 start B1_nu+0.035_s8_s113p threads 4 mem_est 12.7 GB
+2026-12-21T18:07:26+00:00 end B1_nu+0.035_s8_s109p rc=0 wall 1400 s
+2026-12-21T18:07:26+00:00 start B2_nu+0.035_s8_s113p threads 4 mem_est 12.7 GB
+2026-12-21T18:07:56+00:00 end A_nu+0.035_s8_s128m rc=0 wall 497 s
+2026-12-21T18:07:56+00:00 claimed by another pod: A_nu+0.035_s8_s136p
+2026-12-21T18:07:56+00:00 claimed by another pod: A_nu+0.035_s8_s136m
+2026-12-21T18:07:56+00:00 start A_nu+0.035_s8_s137p threads 4 mem_est 7.6 GB
+2026-12-21T18:08:26+00:00 end A_nu+0.035_s8_s129p rc=0 wall 497 s
+2026-12-21T18:08:26+00:00 start A_nu+0.035_s8_s137m threads 4 mem_est 7.6 GB
+2026-12-21T18:08:41+00:00 end A_nu+0.035_s8_s129m rc=0 wall 497 s
+2026-12-21T18:08:41+00:00 start A_nu+0.035_s8_s138p threads 4 mem_est 7.6 GB
+2026-12-21T18:09:41+00:00 end A_nu+0.035_s8_s130m rc=0 wall 497 s
+2026-12-21T18:09:41+00:00 claimed by another pod: A_nu+0.035_s8_s138m
+2026-12-21T18:09:41+00:00 start A_nu+0.035_s8_s139p threads 4 mem_est 7.6 GB
+2026-12-21T18:11:41+00:00 end B1_nu+0.035_s8_s110p rc=0 wall 1386 s
+2026-12-21T18:11:41+00:00 end A_nu+0.035_s8_s131m rc=0 wall 497 s
+2026-12-21T18:11:41+00:00 claimed by another pod: B1_nu+0.035_s8_s113m
+2026-12-21T18:11:41+00:00 claimed by another pod: B2_nu+0.035_s8_s113m
+2026-12-21T18:11:41+00:00 start B1_nu+0.035_s8_s114p threads 4 mem_est 12.7 GB
+2026-12-21T18:11:42+00:00 claimed by another pod: A_nu+0.035_s8_s139m
+2026-12-21T18:11:42+00:00 start A_nu+0.035_s8_s140p threads 4 mem_est 7.6 GB
+2026-12-21T18:12:27+00:00 end A_nu+0.035_s8_s132m rc=0 wall 497 s
+2026-12-21T18:12:27+00:00 claimed by another pod: A_nu+0.035_s8_s140m
+2026-12-21T18:12:27+00:00 start A_nu+0.035_s8_s141p threads 4 mem_est 7.6 GB
+2026-12-21T18:12:42+00:00 end A_nu+0.035_s8_s133p rc=0 wall 497 s
+2026-12-21T18:12:42+00:00 start A_nu+0.035_s8_s141m threads 4 mem_est 7.6 GB
+2026-12-21T18:12:57+00:00 end A_nu+0.035_s8_s134p rc=0 wall 497 s
+2026-12-21T18:12:57+00:00 claimed by another pod: A_nu+0.035_s8_s142p
+2026-12-21T18:12:57+00:00 start A_nu+0.035_s8_s142m threads 4 mem_est 7.6 GB
+2026-12-21T18:13:12+00:00 end A_nu+0.035_s8_s134m rc=0 wall 497 s
+2026-12-21T18:13:12+00:00 start A_nu+0.035_s8_s143p threads 4 mem_est 7.6 GB
+2026-12-21T18:13:42+00:00 end A_nu+0.035_s8_s135p rc=0 wall 497 s
+2026-12-21T18:13:42+00:00 start A_nu+0.035_s8_s143m threads 4 mem_est 7.6 GB
+2026-12-21T18:13:57+00:00 end A_nu+0.035_s8_s135m rc=0 wall 497 s
+2026-12-21T18:13:57+00:00 start A_nu+0.035_s8_s144p threads 4 mem_est 7.6 GB
+2026-12-21T18:15:57+00:00 end B2_nu+0.035_s8_s110m rc=0 wall 1099 s
+2026-12-21T18:15:57+00:00 start B2_nu+0.035_s8_s114p threads 4 mem_est 12.7 GB
+2026-12-21T18:16:12+00:00 end A_nu+0.035_s8_s137p rc=0 wall 497 s
+2026-12-21T18:16:12+00:00 claimed by another pod: A_nu+0.035_s8_s144m
+2026-12-21T18:16:12+00:00 claimed by another pod: A_nu+0.035_s8_s145p
+2026-12-21T18:16:12+00:00 start A_nu+0.035_s8_s145m threads 4 mem_est 7.6 GB
+2026-12-21T18:16:43+00:00 end A_nu+0.035_s8_s137m rc=0 wall 497 s
+2026-12-21T18:16:43+00:00 start A_nu+0.035_s8_s146p threads 4 mem_est 7.6 GB
+2026-12-21T18:16:58+00:00 end A_nu+0.035_s8_s138p rc=0 wall 497 s
+2026-12-21T18:16:58+00:00 start A_nu+0.035_s8_s146m threads 4 mem_est 7.6 GB
+2026-12-21T18:17:58+00:00 end A_nu+0.035_s8_s139p rc=0 wall 497 s
+2026-12-21T18:17:58+00:00 claimed by another pod: A_nu+0.035_s8_s147p
+2026-12-21T18:17:58+00:00 start A_nu+0.035_s8_s147m threads 4 mem_est 7.6 GB
+2026-12-21T18:19:58+00:00 end A_nu+0.035_s8_s140p rc=0 wall 497 s
+2026-12-21T18:19:58+00:00 claimed by another pod: A_nu+0.035_s8_s148p
+2026-12-21T18:19:58+00:00 start A_nu+0.035_s8_s148m threads 4 mem_est 7.6 GB
+2026-12-21T18:20:43+00:00 end B2_nu+0.035_s8_s111m rc=0 wall 1099 s
+2026-12-21T18:20:43+00:00 end A_nu+0.035_s8_s141p rc=0 wall 497 s
+2026-12-21T18:20:43+00:00 claimed by another pod: B1_nu+0.035_s8_s114m
+2026-12-21T18:20:43+00:00 claimed by another pod: B2_nu+0.035_s8_s114m
+2026-12-21T18:20:43+00:00 start B1_nu+0.035_s8_s115p threads 4 mem_est 12.7 GB
+2026-12-21T18:20:58+00:00 end A_nu+0.035_s8_s141m rc=0 wall 497 s
+2026-12-21T18:20:58+00:00 start B2_nu+0.035_s8_s115p threads 4 mem_est 12.7 GB
+2026-12-21T18:21:13+00:00 end A_nu+0.035_s8_s142m rc=0 wall 497 s
+2026-12-21T18:21:13+00:00 claimed by another pod: B1_nu+0.035_s8_s115m
+2026-12-21T18:21:13+00:00 start B2_nu+0.035_s8_s115m threads 4 mem_est 12.7 GB
+2026-12-21T18:21:28+00:00 end A_nu+0.035_s8_s143p rc=0 wall 497 s
+2026-12-21T18:21:59+00:00 end A_nu+0.035_s8_s143m rc=0 wall 497 s
+2026-12-21T18:21:59+00:00 claimed by another pod: B1_nu+0.035_s8_s116p
+2026-12-21T18:21:59+00:00 claimed by another pod: B2_nu+0.035_s8_s116p
+2026-12-21T18:21:59+00:00 start B1_nu+0.035_s8_s116m threads 4 mem_est 12.7 GB
+2026-12-21T18:22:14+00:00 end A_nu+0.035_s8_s144p rc=0 wall 497 s
+2026-12-21T18:24:29+00:00 end A_nu+0.035_s8_s145m rc=0 wall 496 s
+2026-12-21T18:24:29+00:00 claimed by another pod: B2_nu+0.035_s8_s116m
+2026-12-21T18:24:29+00:00 claimed by another pod: B1_nu+0.035_s8_s117p
+2026-12-21T18:24:29+00:00 claimed by another pod: B2_nu+0.035_s8_s117p
+2026-12-21T18:24:29+00:00 start B1_nu+0.035_s8_s117m threads 4 mem_est 12.7 GB
+2026-12-21T18:24:59+00:00 end A_nu+0.035_s8_s146p rc=0 wall 496 s
+2026-12-21T18:24:59+00:00 start B2_nu+0.035_s8_s117m threads 4 mem_est 12.7 GB
+2026-12-21T18:25:14+00:00 end A_nu+0.035_s8_s146m rc=0 wall 496 s
+2026-12-21T18:25:29+00:00 end B2_nu+0.035_s8_s113p rc=0 wall 1084 s
+2026-12-21T18:25:29+00:00 start B1_nu+0.035_s8_s118p threads 4 mem_est 12.7 GB
+2026-12-21T18:25:29+00:00 start B2_nu+0.035_s8_s118p threads 4 mem_est 12.7 GB
+2026-12-21T18:25:44+00:00 end B1_nu+0.035_s8_s112p rc=0 wall 1385 s
+2026-12-21T18:26:14+00:00 end A_nu+0.035_s8_s147m rc=0 wall 496 s
+2026-12-21T18:26:14+00:00 claimed by another pod: B1_nu+0.035_s8_s118m
+2026-12-21T18:26:14+00:00 claimed by another pod: B2_nu+0.035_s8_s118m
+2026-12-21T18:26:14+00:00 claimed by another pod: B1_nu+0.035_s8_s119p
+2026-12-21T18:26:14+00:00 start B2_nu+0.035_s8_s119p threads 4 mem_est 12.7 GB
+2026-12-21T18:28:00+00:00 end A_nu+0.035_s8_s148m rc=0 wall 481 s
+2026-12-21T18:28:45+00:00 end B1_nu+0.035_s8_s113p rc=0 wall 1354 s
+2026-12-21T18:28:45+00:00 start B1_nu+0.035_s8_s119m threads 4 mem_est 12.7 GB
+2026-12-21T18:33:15+00:00 end B2_nu+0.035_s8_s114p rc=0 wall 1038 s
+2026-12-21T18:33:15+00:00 claimed by another pod: B2_nu+0.035_s8_s119m
+2026-12-21T18:33:15+00:00 start B1_nu+0.035_s8_s120p threads 4 mem_est 12.7 GB
+2026-12-21T18:33:45+00:00 end B1_nu+0.035_s8_s114p rc=0 wall 1324 s
+2026-12-21T18:33:45+00:00 start B2_nu+0.035_s8_s120p threads 4 mem_est 12.7 GB
+2026-12-21T18:38:01+00:00 end B2_nu+0.035_s8_s115p rc=0 wall 1023 s
+2026-12-21T18:38:01+00:00 claimed by another pod: B1_nu+0.035_s8_s120m
+2026-12-21T18:38:01+00:00 start B2_nu+0.035_s8_s120m threads 4 mem_est 12.7 GB
+2026-12-21T18:38:16+00:00 end B2_nu+0.035_s8_s115m rc=0 wall 1023 s
+2026-12-21T18:38:16+00:00 start B1_nu+0.035_s8_s121p threads 4 mem_est 12.7 GB
+2026-12-21T18:42:16+00:00 end B1_nu+0.035_s8_s115p rc=0 wall 1293 s
+2026-12-21T18:42:16+00:00 end B2_nu+0.035_s8_s117m rc=0 wall 1037 s
+2026-12-21T18:42:16+00:00 claimed by another pod: B2_nu+0.035_s8_s121p
+2026-12-21T18:42:17+00:00 claimed by another pod: B1_nu+0.035_s8_s121m
+2026-12-21T18:42:17+00:00 claimed by another pod: B2_nu+0.035_s8_s121m
+2026-12-21T18:42:17+00:00 claimed by another pod: B1_nu+0.035_s8_s122p
+2026-12-21T18:42:17+00:00 start B2_nu+0.035_s8_s122p threads 4 mem_est 12.7 GB
+2026-12-21T18:42:17+00:00 start B1_nu+0.035_s8_s122m threads 4 mem_est 12.7 GB
+2026-12-21T18:42:32+00:00 end B2_nu+0.035_s8_s118p rc=0 wall 1022 s
+2026-12-21T18:42:32+00:00 start B2_nu+0.035_s8_s122m threads 4 mem_est 12.7 GB
+2026-12-21T18:43:17+00:00 end B2_nu+0.035_s8_s119p rc=0 wall 1022 s
+2026-12-21T18:43:17+00:00 claimed by another pod: B1_nu+0.035_s8_s123p
+2026-12-21T18:43:17+00:00 claimed by another pod: B2_nu+0.035_s8_s123p
+2026-12-21T18:43:17+00:00 claimed by another pod: B1_nu+0.035_s8_s123m
+2026-12-21T18:43:17+00:00 start B2_nu+0.035_s8_s123m threads 4 mem_est 12.7 GB
+2026-12-21T18:43:32+00:00 end B1_nu+0.035_s8_s116m rc=0 wall 1293 s
+2026-12-21T18:43:32+00:00 start B1_nu+0.035_s8_s124p threads 4 mem_est 12.7 GB
+2026-12-21T18:45:47+00:00 end B1_nu+0.035_s8_s117m rc=0 wall 1278 s
+2026-12-21T18:45:47+00:00 claimed by another pod: B2_nu+0.035_s8_s124p
+2026-12-21T18:45:47+00:00 start B1_nu+0.035_s8_s124m threads 4 mem_est 12.7 GB
+2026-12-21T18:47:02+00:00 end B1_nu+0.035_s8_s118p rc=0 wall 1293 s
+2026-12-21T18:47:02+00:00 start B2_nu+0.035_s8_s124m threads 4 mem_est 12.7 GB
+2026-12-21T18:50:02+00:00 end B1_nu+0.035_s8_s119m rc=0 wall 1278 s
+2026-12-21T18:50:02+00:00 claimed by another pod: B1_nu+0.035_s8_s125p
+2026-12-21T18:50:02+00:00 claimed by another pod: B2_nu+0.035_s8_s125p
+2026-12-21T18:50:02+00:00 claimed by another pod: B1_nu+0.035_s8_s125m
+2026-12-21T18:50:02+00:00 start B2_nu+0.035_s8_s125m threads 4 mem_est 12.7 GB
+2026-12-21T18:50:47+00:00 end B2_nu+0.035_s8_s120p rc=0 wall 1022 s
+2026-12-21T18:50:47+00:00 start B1_nu+0.035_s8_s126p threads 4 mem_est 12.7 GB
+2026-12-21T18:54:48+00:00 end B1_nu+0.035_s8_s120p rc=0 wall 1293 s
+2026-12-21T18:54:48+00:00 start B2_nu+0.035_s8_s126p threads 4 mem_est 12.7 GB
+2026-12-21T18:55:03+00:00 end B2_nu+0.035_s8_s120m rc=0 wall 1022 s
+2026-12-21T18:55:03+00:00 start B1_nu+0.035_s8_s126m threads 4 mem_est 12.7 GB
+2026-12-21T18:59:18+00:00 end B2_nu+0.035_s8_s122p rc=0 wall 1022 s
+2026-12-21T18:59:18+00:00 claimed by another pod: B2_nu+0.035_s8_s126m
+2026-12-21T18:59:18+00:00 claimed by another pod: B1_nu+0.035_s8_s127p
+2026-12-21T18:59:19+00:00 claimed by another pod: B2_nu+0.035_s8_s127p
+2026-12-21T18:59:19+00:00 start B1_nu+0.035_s8_s127m threads 4 mem_est 12.7 GB
+2026-12-21T18:59:34+00:00 end B2_nu+0.035_s8_s122m rc=0 wall 1022 s
+2026-12-21T18:59:34+00:00 start B2_nu+0.035_s8_s127m threads 4 mem_est 12.7 GB
+2026-12-21T18:59:49+00:00 end B1_nu+0.035_s8_s121p rc=0 wall 1293 s
+2026-12-21T18:59:49+00:00 start B1_nu+0.035_s8_s128p threads 4 mem_est 12.7 GB
+2026-12-21T19:00:19+00:00 end B2_nu+0.035_s8_s123m rc=0 wall 1022 s
+2026-12-21T19:00:19+00:00 claimed by another pod: B2_nu+0.035_s8_s128p
+2026-12-21T19:00:19+00:00 start B1_nu+0.035_s8_s128m threads 4 mem_est 12.7 GB
+2026-12-21T19:03:49+00:00 end B1_nu+0.035_s8_s122m rc=0 wall 1292 s
+2026-12-21T19:03:49+00:00 claimed by another pod: B2_nu+0.035_s8_s128m
+2026-12-21T19:03:49+00:00 claimed by another pod: B1_nu+0.035_s8_s129p
+2026-12-21T19:03:49+00:00 claimed by another pod: B2_nu+0.035_s8_s129p
+2026-12-21T19:03:49+00:00 start B1_nu+0.035_s8_s129m threads 4 mem_est 12.7 GB
+2026-12-21T19:04:04+00:00 end B2_nu+0.035_s8_s124m rc=0 wall 1022 s
+2026-12-21T19:04:04+00:00 start B2_nu+0.035_s8_s129m threads 4 mem_est 12.7 GB
+2026-12-21T19:05:04+00:00 end B1_nu+0.035_s8_s124p rc=0 wall 1292 s
+2026-12-21T19:05:04+00:00 claimed by another pod: B1_nu+0.035_s8_s130p
+2026-12-21T19:05:04+00:00 claimed by another pod: B2_nu+0.035_s8_s130p
+2026-12-21T19:05:04+00:00 claimed by another pod: B1_nu+0.035_s8_s130m
+2026-12-21T19:05:04+00:00 start B2_nu+0.035_s8_s130m threads 4 mem_est 12.7 GB
+2026-12-21T19:07:04+00:00 end B1_nu+0.035_s8_s124m rc=0 wall 1277 s
+2026-12-21T19:07:04+00:00 end B2_nu+0.035_s8_s125m rc=0 wall 1022 s
+2026-12-21T19:07:04+00:00 start B1_nu+0.035_s8_s131p threads 4 mem_est 12.7 GB
+2026-12-21T19:07:04+00:00 start B2_nu+0.035_s8_s131p threads 4 mem_est 12.7 GB
+2026-12-21T19:11:50+00:00 end B2_nu+0.035_s8_s126p rc=0 wall 1022 s
+2026-12-21T19:11:50+00:00 claimed by another pod: B1_nu+0.035_s8_s131m
+2026-12-21T19:11:50+00:00 claimed by another pod: B2_nu+0.035_s8_s131m
+2026-12-21T19:11:50+00:00 start B1_nu+0.035_s8_s132p threads 4 mem_est 12.7 GB
+2026-12-21T19:12:05+00:00 end B1_nu+0.035_s8_s126p rc=0 wall 1277 s
+2026-12-21T19:12:05+00:00 start B2_nu+0.035_s8_s132p threads 4 mem_est 12.7 GB
+2026-12-21T19:16:20+00:00 end B1_nu+0.035_s8_s126m rc=0 wall 1277 s
+2026-12-21T19:16:20+00:00 claimed by another pod: B1_nu+0.035_s8_s132m
+2026-12-21T19:16:20+00:00 claimed by another pod: B2_nu+0.035_s8_s132m
+2026-12-21T19:16:20+00:00 start B1_nu+0.035_s8_s133p threads 4 mem_est 12.7 GB
+2026-12-21T19:16:35+00:00 end B2_nu+0.035_s8_s127m rc=0 wall 1021 s
+2026-12-21T19:16:35+00:00 start B2_nu+0.035_s8_s133p threads 4 mem_est 12.7 GB
+2026-12-21T19:20:50+00:00 end B1_nu+0.035_s8_s127m rc=0 wall 1292 s
+2026-12-21T19:20:50+00:00 claimed by another pod: B1_nu+0.035_s8_s133m
+2026-12-21T19:20:50+00:00 claimed by another pod: B2_nu+0.035_s8_s133m
+2026-12-21T19:20:50+00:00 claimed by another pod: B1_nu+0.035_s8_s134p
+2026-12-21T19:20:50+00:00 claimed by another pod: B2_nu+0.035_s8_s134p
+2026-12-21T19:20:50+00:00 start B1_nu+0.035_s8_s134m threads 4 mem_est 12.7 GB
+2026-12-21T19:21:20+00:00 end B1_nu+0.035_s8_s128p rc=0 wall 1292 s
+2026-12-21T19:21:20+00:00 end B2_nu+0.035_s8_s129m rc=0 wall 1036 s
+2026-12-21T19:21:20+00:00 start B2_nu+0.035_s8_s134m threads 4 mem_est 12.7 GB
+2026-12-21T19:21:20+00:00 start B1_nu+0.035_s8_s135p threads 4 mem_est 12.7 GB
+2026-12-21T19:21:50+00:00 end B1_nu+0.035_s8_s128m rc=0 wall 1292 s
+2026-12-21T19:21:50+00:00 claimed by another pod: B2_nu+0.035_s8_s135p
+2026-12-21T19:21:50+00:00 start B1_nu+0.035_s8_s135m threads 4 mem_est 12.7 GB
+2026-12-21T19:22:05+00:00 end B2_nu+0.035_s8_s130m rc=0 wall 1021 s
+2026-12-21T19:22:05+00:00 start B2_nu+0.035_s8_s135m threads 4 mem_est 12.7 GB
+2026-12-21T19:24:21+00:00 end B2_nu+0.035_s8_s131p rc=0 wall 1036 s
+2026-12-21T19:24:21+00:00 claimed by another pod: B1_nu+0.035_s8_s136p
+2026-12-21T19:24:21+00:00 start B2_nu+0.035_s8_s136p threads 4 mem_est 12.7 GB
+2026-12-21T19:25:21+00:00 end B1_nu+0.035_s8_s129m rc=0 wall 1292 s
+2026-12-21T19:25:21+00:00 start B1_nu+0.035_s8_s136m threads 4 mem_est 12.7 GB
+2026-12-21T19:28:36+00:00 end B1_nu+0.035_s8_s131p rc=0 wall 1291 s
+2026-12-21T19:28:36+00:00 claimed by another pod: B2_nu+0.035_s8_s136m
+2026-12-21T19:28:36+00:00 claimed by another pod: B1_nu+0.035_s8_s137p
+2026-12-21T19:28:36+00:00 claimed by another pod: B2_nu+0.035_s8_s137p
+2026-12-21T19:28:36+00:00 start B1_nu+0.035_s8_s137m threads 4 mem_est 12.7 GB
+2026-12-21T19:29:06+00:00 end B2_nu+0.035_s8_s132p rc=0 wall 1021 s
+2026-12-21T19:29:06+00:00 start B2_nu+0.035_s8_s137m threads 4 mem_est 12.7 GB
+2026-12-21T19:33:21+00:00 end B1_nu+0.035_s8_s132p rc=0 wall 1292 s
+2026-12-21T19:33:21+00:00 claimed by another pod: B1_nu+0.035_s8_s138p
+2026-12-21T19:33:21+00:00 claimed by another pod: B2_nu+0.035_s8_s138p
+2026-12-21T19:33:21+00:00 start B1_nu+0.035_s8_s138m threads 4 mem_est 12.7 GB
+2026-12-21T19:33:36+00:00 end B2_nu+0.035_s8_s133p rc=0 wall 1021 s
+2026-12-21T19:33:36+00:00 start B2_nu+0.035_s8_s138m threads 4 mem_est 12.7 GB
+2026-12-21T19:37:36+00:00 end B1_nu+0.035_s8_s133p rc=0 wall 1276 s
+2026-12-21T19:37:36+00:00 claimed by another pod: B1_nu+0.035_s8_s139p
+2026-12-21T19:37:36+00:00 claimed by another pod: B2_nu+0.035_s8_s139p
+2026-12-21T19:37:36+00:00 claimed by another pod: B1_nu+0.035_s8_s139m
+2026-12-21T19:37:36+00:00 start B2_nu+0.035_s8_s139m threads 4 mem_est 12.7 GB
+2026-12-21T19:38:21+00:00 end B2_nu+0.035_s8_s134m rc=0 wall 1021 s
+2026-12-21T19:38:21+00:00 start B1_nu+0.035_s8_s140p threads 4 mem_est 12.7 GB
+2026-12-21T19:39:06+00:00 end B2_nu+0.035_s8_s135m rc=0 wall 1021 s
+2026-12-21T19:39:06+00:00 claimed by another pod: B2_nu+0.035_s8_s140p
+2026-12-21T19:39:06+00:00 claimed by another pod: B1_nu+0.035_s8_s140m
+2026-12-21T19:39:06+00:00 start B2_nu+0.035_s8_s140m threads 4 mem_est 12.7 GB
+2026-12-21T19:41:22+00:00 end B2_nu+0.035_s8_s136p rc=0 wall 1021 s
+2026-12-21T19:41:22+00:00 claimed by another pod: B1_nu+0.035_s8_s141p
+2026-12-21T19:41:22+00:00 start B2_nu+0.035_s8_s141p threads 4 mem_est 12.7 GB
+2026-12-21T19:42:07+00:00 end B1_nu+0.035_s8_s134m rc=0 wall 1276 s
+2026-12-21T19:42:07+00:00 start B1_nu+0.035_s8_s141m threads 4 mem_est 12.7 GB
+2026-12-21T19:42:52+00:00 end B1_nu+0.035_s8_s135p rc=0 wall 1291 s
+2026-12-21T19:42:52+00:00 claimed by another pod: B2_nu+0.035_s8_s141m
+2026-12-21T19:42:52+00:00 start B1_nu+0.035_s8_s142p threads 4 mem_est 12.7 GB
+2026-12-21T19:43:22+00:00 end B1_nu+0.035_s8_s135m rc=0 wall 1291 s
+2026-12-21T19:43:22+00:00 claimed by another pod: B2_nu+0.035_s8_s142p
+2026-12-21T19:43:22+00:00 start B1_nu+0.035_s8_s142m threads 4 mem_est 12.7 GB
+2026-12-21T19:46:07+00:00 end B2_nu+0.035_s8_s137m rc=0 wall 1021 s
+2026-12-21T19:46:07+00:00 claimed by another pod: B2_nu+0.035_s8_s142m
+2026-12-21T19:46:07+00:00 start B1_nu+0.035_s8_s143p threads 4 mem_est 12.7 GB
+2026-12-21T19:46:52+00:00 end B1_nu+0.035_s8_s136m rc=0 wall 1291 s
+2026-12-21T19:46:52+00:00 start B2_nu+0.035_s8_s143p threads 4 mem_est 12.7 GB
+2026-12-21T19:50:07+00:00 end B1_nu+0.035_s8_s137m rc=0 wall 1291 s
+2026-12-21T19:50:07+00:00 claimed by another pod: B1_nu+0.035_s8_s143m
+2026-12-21T19:50:07+00:00 claimed by another pod: B2_nu+0.035_s8_s143m
+2026-12-21T19:50:07+00:00 start B1_nu+0.035_s8_s144p threads 4 mem_est 12.7 GB
+2026-12-21T19:50:37+00:00 end B2_nu+0.035_s8_s138m rc=0 wall 1021 s
+2026-12-21T19:50:37+00:00 start B2_nu+0.035_s8_s144p threads 4 mem_est 12.7 GB
+2026-12-21T19:54:37+00:00 end B2_nu+0.035_s8_s139m rc=0 wall 1021 s
+2026-12-21T19:54:37+00:00 claimed by another pod: B1_nu+0.035_s8_s144m
+2026-12-21T19:54:37+00:00 claimed by another pod: B2_nu+0.035_s8_s144m
+2026-12-21T19:54:37+00:00 start B1_nu+0.035_s8_s145p threads 4 mem_est 12.7 GB
+2026-12-21T19:54:52+00:00 end B1_nu+0.035_s8_s138m rc=0 wall 1291 s
+2026-12-21T19:54:52+00:00 start B2_nu+0.035_s8_s145p threads 4 mem_est 12.7 GB
+2026-12-21T19:56:07+00:00 end B2_nu+0.035_s8_s140m rc=0 wall 1021 s
+2026-12-21T19:56:07+00:00 claimed by another pod: B1_nu+0.035_s8_s145m
+2026-12-21T19:56:07+00:00 claimed by another pod: B2_nu+0.035_s8_s145m
+2026-12-21T19:56:07+00:00 start B1_nu+0.035_s8_s146p threads 4 mem_est 12.7 GB
+2026-12-21T19:58:22+00:00 end B2_nu+0.035_s8_s141p rc=0 wall 1021 s
+2026-12-21T19:58:22+00:00 claimed by another pod: B2_nu+0.035_s8_s146p
+2026-12-21T19:58:22+00:00 start B1_nu+0.035_s8_s146m threads 4 mem_est 12.7 GB
+2026-12-21T19:59:52+00:00 end B1_nu+0.035_s8_s140p rc=0 wall 1291 s
+2026-12-21T19:59:52+00:00 start B2_nu+0.035_s8_s146m threads 4 mem_est 12.7 GB
+2026-12-21T20:03:37+00:00 end B1_nu+0.035_s8_s141m rc=0 wall 1291 s
+2026-12-21T20:03:37+00:00 claimed by another pod: B1_nu+0.035_s8_s147p
+2026-12-21T20:03:37+00:00 claimed by another pod: B2_nu+0.035_s8_s147p
+2026-12-21T20:03:37+00:00 claimed by another pod: B1_nu+0.035_s8_s147m
+2026-12-21T20:03:37+00:00 claimed by another pod: B2_nu+0.035_s8_s147m
+2026-12-21T20:03:37+00:00 claimed by another pod: B1_nu+0.035_s8_s148p
+2026-12-21T20:03:37+00:00 start B2_nu+0.035_s8_s148p threads 4 mem_est 12.7 GB
+2026-12-21T20:03:52+00:00 end B2_nu+0.035_s8_s143p rc=0 wall 1021 s
+2026-12-21T20:03:52+00:00 start B1_nu+0.035_s8_s148m threads 4 mem_est 12.7 GB
+2026-12-21T20:04:22+00:00 end B1_nu+0.035_s8_s142p rc=0 wall 1291 s
+2026-12-21T20:04:22+00:00 start B2_nu+0.035_s8_s148m threads 4 mem_est 12.7 GB
+2026-12-21T20:04:52+00:00 end B1_nu+0.035_s8_s142m rc=0 wall 1291 s
+2026-12-21T20:07:37+00:00 end B1_nu+0.035_s8_s143p rc=0 wall 1291 s
+2026-12-21T20:07:37+00:00 end B2_nu+0.035_s8_s144p rc=0 wall 1020 s
+2026-12-21T20:11:07+00:00 end B1_nu+0.035_s8_s144p rc=0 wall 1260 s
+2026-12-21T20:11:37+00:00 end B2_nu+0.035_s8_s145p rc=0 wall 1005 s
+2026-12-21T20:15:22+00:00 end B1_nu+0.035_s8_s145p rc=0 wall 1245 s
+2026-12-21T20:16:07+00:00 end B2_nu+0.035_s8_s146m rc=0 wall 975 s
+2026-12-21T20:16:37+00:00 end B1_nu+0.035_s8_s146p rc=0 wall 1230 s
+2026-12-21T20:18:37+00:00 end B1_nu+0.035_s8_s146m rc=0 wall 1215 s
+2026-12-21T20:19:22+00:00 end B2_nu+0.035_s8_s148p rc=0 wall 945 s
+2026-12-21T20:20:07+00:00 end B2_nu+0.035_s8_s148m rc=0 wall 945 s
+2026-12-21T20:23:07+00:00 end B1_nu+0.035_s8_s148m rc=0 wall 1155 s
+2026-12-21T20:23:22+00:00 pool ALL DONE
