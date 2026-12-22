@@ -817,3 +817,41 @@ Free at registration: 97 GB.
 - Sizing unchanged in shape: after item A (~07:40 UTC), two waves of one 512^3 B1 per pod (A and the 256^3 runs beside
   them), ending ~12:40, inside 14:33. Disk ~0.03 GB, no scratch. If not settled before item A ends, item B is not
   started and is reported as not started.
+
+## Round 10 (2026-12-22, pod 5d7cc84d86-r8zzg from ~15:13 UTC)
+
+Registered 2026-12-22 15:18 UTC, before any round-10 run. Nothing above is changed. Eli's instruction supersedes "stop
+at Round 9" for this item only. 5bq79 is paper 2's. Pod ends ~03:13 UTC Dec 23: nothing starts that cannot finish by
+02:53 UTC. Results to ~/p3/r10/out (small files to git), STAGE12.md. Stricter readings marked (J). Nothing is deleted.
+
+### Growth-history test at the production configuration
+
+- Configuration: 256^3 particles in a 256 Mpc/h box, nu = +0.05 onset, s8, round 7's build and settings (~/venv-p3r3 =
+  3a56623; ~/p3/r4/cs: production.py sha256 bd02e926..., round3_hist.py sha256 3fdd200b..., both equal to git).
+- New runs: the history-matched LCDM runs of round 3 (c) / round 4 item 3 (round3_hist.py, corrected amplitude): one
+  with B1's linear D(a) (job histv2_<seed>) and one with B2's (job histB2v2_<seed>), seeds 101-148 x 2 phases (n 96 each;
+  192 runs). Paired with the existing round 7 outputs, not rerun: A and B1 = round 5 item 3's A_ and B1_nu+0.05_s8
+  (round 7's +0.05 reference), B2 = round 7's reference B2_nu+0.05_s8; twins = round 7's twin_onset_fa (for the validity
+  check).
+- **Gate (first):** rerun round 7's B2_nu+0.05_s8_s101p (4 threads, as committed) and require every saved P(k) array
+  bitwise equal to the committed ~/p3/r7/out/ref one. If not equal, no history run starts (reported as a gate FAIL).
+- **q, quoted from round 4 item 3:** "Statistic: q = E_H/E_B1, E = P/P_A - 1 over 0.5 < k <= 1 at z = 0, per
+  realisation." Here E uses `band` (sum_k N_k (P/P_A)_k / sum_k N_k over bin centres 0.5 < k <= 1), the convention
+  round 4 used; and for B2, q = E_H(B2's history)/E_B2.
+- **Validity (round 4 item 3's, per variant):** P_hist/P_twin over k <= 0.05 divided by
+  [(D_B(z)/D_B(0)) / (D_twin(z)/D_twin(0))]^2 (that variant's linear ODE at s8), minus 1, within 0.5 % at every z in
+  {2, 1, 0.5, 0} (mean over n 96). (J) If it fails for a variant, that variant's reading is INVALID (q reported post hoc).
+- **Reading (same rule as round 4 item 3), for B1 and B2 separately:** "history does not explain it" iff
+  mean(q) + 2 SE < 0.5 (n 96); otherwise the prediction fails.
+- No mark: q in the band at z = 2, 1, 0.5; and q(k) per k bin, (P_H/P_A - 1)_k/(P_B/P_A - 1)_k per realisation, mean ±
+  SE, for every bin up to k = 1 at z = 0 and z = 2.
+
+### Sizing (round 7 measured walls at 4 threads in this box; budgets 1.3 x peak; <= 80 threads)
+
+| block | runs | wall each | budget | lane-hours |
+|---|---|---|---|---|
+| gate (B2 s101p rerun) | 1 | ~1205 s | 12.7 GB | 0.3 |
+| history runs (B1's and B2's D(a)) | 192 | ~500 s (as round 7's twins, 495-511 s; history runs in the 512 box took 410-450 s at 8 threads) | 7.5 GB | ~27 |
+
+20 lanes of 4 threads on the pod: ~1.4 h after the gate (~15:45 to ~17:15 UTC). **All 96 realisations fit; no seed is
+cut.** Disk ~0.03 GB (P(k) only; no snapshots, no scratch). Free at registration: 390 GB.
