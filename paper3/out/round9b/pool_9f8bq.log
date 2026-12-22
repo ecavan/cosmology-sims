@@ -1,0 +1,16 @@
+2026-12-22T02:59:44+00:00 pool start: 494 jobs, cores 80, memory budget 163 GB, last start 2026-12-22T14:33:00+00:00
+2026-12-22T02:59:44+00:00 claimed by another pod: A_nu+0.07_fa_s101p
+2026-12-22T02:59:44+00:00 claimed by another pod: B1_nu+0.07_fa_s101p
+2026-12-22T02:59:44+00:00 claimed by another pod: B2_nu+0.07_fa_s101p
+2026-12-22T02:59:44+00:00 claimed by another pod: A_nu+0.07_fa_s101m
+2026-12-22T02:59:44+00:00 claimed by another pod: B1_nu+0.07_fa_s101m
+2026-12-22T02:59:44+00:00 claimed by another pod: B2_nu+0.07_fa_s101m
+2026-12-22T02:59:44+00:00 claimed by another pod: A_nu-0.07_fa_s101p
+2026-12-22T02:59:44+00:00 claimed by another pod: B1_nu-0.07_fa_s101p
+2026-12-22T02:59:44+00:00 claimed by another pod: A_nu-0.07_fa_s101m
+2026-12-22T02:59:44+00:00 claimed by another pod: B1_nu-0.07_fa_s101m
+2026-12-22T02:59:44+00:00 claimed by another pod: B1_nu-0.07_s8_s101p
+2026-12-22T02:59:44+00:00 claimed by another pod: B2_nu-0.07_s8_s101p
+2026-12-22T02:59:44+00:00 claimed by another pod: B1_nu-0.07_s8_s101m
+2026-12-22T02:59:44+00:00 start B2_nu-0.07_s8_s101m threads 4 mem_est 14.3 GB
+2026-12-22T03:11:14+00:00 end B2_nu-0.07_s8_s101m rc=0 wall 690 s

@@ -1,0 +1,11 @@
+2026-12-22T03:30:56+00:00 pool start: 16 jobs, cores 80, memory budget 163 GB, last start 2026-12-22T14:33:00+00:00
+2026-12-22T03:30:56+00:00 claimed by another pod: B1_nu+0.05_s8_s41p
+2026-12-22T03:30:56+00:00 start B1_nu+0.05_s8_s41m threads 16 mem_est 101.0 GB
+2026-12-22T03:31:11+00:00 claimed by another pod: B1_nu+0.05_s8_s42p
+2026-12-22T03:31:11+00:00 start B1_nu+0.05_s8_s42m threads 16 mem_est 101.0 GB
+2026-12-22T03:31:11+00:00 start B1_nu+0.05_s8_s41p threads 4 mem_est 12.7 GB
+2026-12-22T03:31:11+00:00 start B1_nu+0.05_s8_s42p threads 4 mem_est 12.7 GB
+2026-12-22T03:31:11+00:00 start A_nu+0.05_s8_s41p threads 4 mem_est 7.6 GB
+2026-12-22T03:31:11+00:00 start A_nu+0.05_s8_s41m threads 4 mem_est 7.6 GB
+2026-12-22T03:31:11+00:00 start A_nu+0.05_s8_s42p threads 4 mem_est 7.6 GB
+2026-12-22T03:31:26+00:00 start A_nu+0.05_s8_s42m threads 16 mem_est 59.0 GB

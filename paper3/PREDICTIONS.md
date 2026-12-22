@@ -748,3 +748,72 @@ About 30 lanes on two pods (memory-limited at 4 threads): ~4.7 h, i.e. ~15:45 to
 start. No cut is forced; the cut order (item 2, then item 1) applies to whole items if needed. Disk: ~0.19 MB per run,
 ~0.13 GB in all, no snapshots and no scratch (results and logs only; nothing to remove). Pools stop starting jobs if the
 shared home falls below 20 GB free. Free at registration: 185 GB.
+
+## Round 9 (2026-12-22, pods 6c794b5784-2slwk and -9f8bq from ~02:53 UTC)
+
+Registered 2026-12-22 02:57 UTC, before any round-9 run (the nu = +-0.07 draft, approved by Eli with the change below;
+this is the next free round name). Nothing above is changed. Pods end ~14:53 UTC: nothing starts that cannot finish
+by 14:33 UTC. The other three new pods are paper 2's. Results to ~/p3/r9b/out (small files to git), STAGE11.md.
+Stricter readings where ambiguous are marked (J).
+
+### Item A: nu = +0.07 and nu = -0.07 (round 8 configuration)
+
+- Runs: 256^3 in a 256 Mpc/h box, onset, s8, round-4 build (~/venv-p3r3 = 3a56623; ~/p3/r4/cs), seeds 101-148 x 2
+  phases (n 96). nu = +0.07: A, B1, B2. nu = -0.07: A and B1; B1 = B2 at nu < 0, checked bitwise on seed 101 both
+  phases at s8 (as round 8).
+- Gate (as rounds 7-8, the frozen P1 at fixed amplitude): seed 101 both phases, twins = round 7's twin_onset_fa_s101p/m;
+  (J) every production variant is gated: A, B1, B2 at +0.07; A, B1 at -0.07. Pass iff |mean dev| < 0.3 % at every z in
+  {2, 1, 0.5, 0}. A gate fail stops that nu's production (reported).
+- E = R - 1 with `band` (sum_k N_k (P_B/P_A)_k / sum_k N_k over bin centres 0.5 < k <= 1 at z = 0), B and A of the
+  same seed, phase and nu. rho+ = E(+0.07)/E(+0.05) (E(+0.05): round 5 item 3's B1 and A, round 7's reference B2);
+  rho- = E(-0.07)/E(-0.05) (E(-0.05): round 7 item 2). Same 96 realisations; paired delta-method SE with the
+  covariance (round 7); **95 % interval = rho ± 1.96 SE.**
+- **Reading (Eli):** "one curve, b < 0" HOLDS iff the 95 % interval of rho+ (B1) lies entirely below 1.4 AND the 95 %
+  interval of rho- (B1 = B2) lies entirely above 1.4; otherwise it does not hold. Reported separately per side:
+  "concave (positive side)" iff rho+'s interval < 1.4; "steeper than linear (negative side)" iff rho-'s interval > 1.4.
+  (J) The reading uses B1 (the variant with both sides); B2 at +0.07 is run and reported (E, rho+) with no mark.
+- Also reported, no mark: E(+-0.07), and round 8's fit E = a nu + b nu^2 refitted with +0.07 added (B1, B2; paired
+  bootstrap as round 8).
+
+### Item B (only if it fits after A): 512^3 in the 256 Mpc/h box, nu = +0.05, s8, A and B1, fresh seeds
+
+- Seeds 10-11 x 2 phases (n 4 new; seeds 1-9 were used in rounds 4 and 6). (J) Seed count chosen to fit (sizing below).
+- R = band(P_B1/P_A) at z = 0. **"spacing-converged in the 256 box"** holds iff the 95 % interval of
+  R(h = 0.5)/R(h = 1) - 1 lies within ±1 %, with R(h = 0.5) from the new seeds only (n 4) and R(h = 1) = 512^3 in the
+  512 Mpc/h box, seeds 1-8 (n 16, 1.0411 ± 0.0019); unpaired, SEs in quadrature, 95 % = 1.96 SE. The pooled value with
+  round 4/6's seeds 1-9 (n 22) is reported separately, no mark.
+
+### Sizing (measured walls at 4 threads unless noted; budgets 1.3 x peak; <= 80 threads per pod; 2 pods)
+
+| block | runs | wall each | budget | lane-hours |
+|---|---|---|---|---|
+| A gate (fa, s101 p/m): +0.07 A, B1, B2; -0.07 A, B1 | 10 | 470-1500 s | 7.6-14.3 GB | ~3 |
+| A bitwise B1 = B2 at -0.07 (s8, s101 p/m) | 4 | ~750 s | 7.6 GB | ~1 |
+| A production +0.07: A, B1, B2 | 288 | ~470 / ~1500 / ~1400 s | 7.6 / 14.3 / 14.3 GB | ~90 |
+| A production -0.07: A, B1 | 192 | ~470 / ~750 s | 7.6 / 7.6 GB | ~33 |
+| B: 512^3/256 B1 (16 threads, one per pod at a time) | 4 | ~8900 s | 101 GB | 2 waves x 2.5 h |
+| B: 512^3/256 A (16 threads) | 4 | ~2770 s | 59 GB | beside B1 |
+
+A: ~127 lane-hours on ~28 memory-limited lanes, ~4.5 h (~03:05 to ~07:40). B: starts after A's last job has started:
+two waves of one B1 per pod (A beside), ~07:40 to ~12:40, inside 14:33; a third wave would end after it, hence n 4.
+Disk: A ~0.1 GB, B ~0.01 GB (no snapshots: seeds are not 1); no scratch (existing ~/p3/r4/cs clone, no bundle, no
+clone), so nothing exceeds 1 GB and nothing is removed. Pools stop starting jobs if the shared home falls below 20 GB.
+Free at registration: 97 GB.
+
+#### Round 9 item B: correction (dated note, 2026-12-22 03:01 UTC, before any item-B run; the text above is unchanged)
+
+- The registered item B compares h = 0.5 (512^3 in the 256 Mpc/h box) with h = 1 **in the 512 Mpc/h box** (1.0411 ±
+  0.0019, n 16). That mixes box size and spacing. **Item B as corrected compares spacings in the same 256 Mpc/h box:**
+  R(h = 0.5) = 512^3 in 256 Mpc/h and R(h = 1) = 256^3 in 256 Mpc/h, on the same fresh seeds, paired per realisation.
+- **Seeds:** the registered seeds 10-11 are NOT fresh: they were used in round 2 (X7, flipped coupling, 256^3/512 Mpc/h)
+  and round 3 extras (X13 and X14: B1, A and B2 at nu = +0.05, s8, 256^3/512 Mpc/h). Seeds 41-100 appear in no earlier
+  output (searched ~/p3 and git). **Corrected seeds: 41-42 x 2 phases (n 4).**
+- **Runs (corrected):** B1 and A at nu = +0.05 onset, s8, seeds 41-42 x 2 phases, both at 512^3/256 Mpc/h (16 threads,
+  one B1 per pod at a time, ~8900 s; A ~2770 s) and at 256^3/256 Mpc/h (4 threads, ~1214 / ~470 s). 16 runs.
+- **Statistic and reading (corrected):** c_i = R_i(h = 0.5)/R_i(h = 1) - 1 per realisation (R by `band`, z = 0),
+  mean ± SE (n 4); "spacing-converged in the 256 box" iff the 95 % interval mean ± 1.96 SE lies within ±1 %.
+  Reported beside it, no mark: the pooled h = 0.5 value with seeds 1-9 (n 22) and, unpaired, the existing same-box
+  h = 1 value (256^3/256 Mpc/h, seeds 101-148, 1.0401 ± 0.0020, n 96).
+- Sizing unchanged in shape: after item A (~07:40 UTC), two waves of one 512^3 B1 per pod (A and the 256^3 runs beside
+  them), ending ~12:40, inside 14:33. Disk ~0.03 GB, no scratch. If not settled before item A ends, item B is not
+  started and is reported as not started.

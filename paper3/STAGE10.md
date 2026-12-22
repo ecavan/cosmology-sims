@@ -65,3 +65,8 @@ GATE PASS
 
 Shared home free: 101 GB at the start (00:57 UTC), 101 GB at the end (01:23 UTC). No round process left on 7nn79 or
 ddmtq.
+
+## Note (2026-12-22, Eli's ruling)
+
+The shot-noise check above is an unregistered diagnostic (n 1 per variant). Asking for it without a registration was
+the coordinator's error, not a deviation of the run itself; deviation 1 above stands as a record of the missing entry.
