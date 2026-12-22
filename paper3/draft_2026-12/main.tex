@@ -1,5 +1,5 @@
 % Paper 3, first draft of methods and registered results. 2026-12-20.
-% Built from committed files on branch paper3-draft (merged with paper3-stage0 at b84f1a18: STAGE9 final). Every
+% Built from committed files on branch paper3-draft (merged with paper3-stage0 at ead59275: STAGE10). Every
 % number is copied from the file named after it, unless marked "arithmetic in this draft".
 % No introduction, discussion or conclusions by design.
 \documentclass[10pt]{article}
@@ -1827,9 +1827,11 @@ Listed, not resolved.
 \section{Not final: \texorpdfstring{$E(z)$}{E(z)} pending linear and shot-noise checks}\label{sec:notfinal}
 
 \textbf{Not final. Nothing in this section is a result of the draft} (ruling D1: the $E(z)$ table stays out of the
-results until both checks are done). The linear check is done (Tables~\ref{tab:Lz}--\ref{tab:xcheck}); the
-shot-noise check is not: its gate failed (Table~\ref{tab:shotgate}), so no shot-noise value is used. The pods will rerun the shot-noise realisations with build 3a56623, and their numbers will be folded in when pushed. Rules and the gate
-were written before computing (\path{paper3/draft_2026-12/FIGURE_NOTES.md}, ``Rulings D1, D2 and the $E(z)$
+results until both checks are done). The linear check is done (Tables~\ref{tab:Lz}--\ref{tab:xcheck}). The local
+shot-noise rerun failed its gate (Table~\ref{tab:shotgate}), so none of its values is used; the shot-noise numbers
+given here are from the pod rerun with build 3a56623 (STAGE10), an unregistered diagnostic with n 1
+(Tables~\ref{tab:shot}--\ref{tab:shotenl}). $E_{\rm nl}$ per $k$ bin is in Table~\ref{tab:enlk} and
+Fig.~\ref{fig:enlk}. Rules and the gate were written before computing (\path{paper3/draft_2026-12/FIGURE_NOTES.md}, ``Rulings D1, D2 and the $E(z)$
 checks''). One realisation set throughout: $\nu = +0.05$ onset, s8, 256$^3$ in 256 Mpc/$h$, seeds 101--148
 $\times$ 2 phases (n 96); A and B1 from \path{out/round5/item3/}, B2 from \path{out/round7/ref/}. Paired per
 realisation, mean $\pm$ SE (ddof 1).
@@ -1897,7 +1899,7 @@ $(1 - 0.00742)/(1 + 0.00035) - 1 = -0.777$ \% and $(1 - 0.00682)/(1 + 0.00035) -
 draft), against $-0.776 \pm 0.033$ and $-0.717 \pm 0.055$ \% here. It is
 $\le 0.8$ \% against $E_{\rm nl}$ of 4--21 \%. No correction for it is applied to $E_{\rm nl}$.
 
-\paragraph{Shot-noise check (not done: gate failed).} The committed outputs do not hold $\sum w^2$:
+\paragraph{Shot-noise check: local rerun (gate failed, not used).} The committed outputs do not hold $\sum w^2$:
 \texttt{result.json} \texttt{stats} per output give \texttt{total\_weight} ($= \sum w$), \texttt{particles},
 \texttt{injected}, \texttt{n0}, \texttt{m\_init}, \texttt{intended\_weight}, \texttt{misplaced}; \texttt{result.npz}
 holds \texttt{pk\_*}, \texttt{tpi\_*}, \texttt{rsd\_0.5000}, \texttt{halo\_*} and no weights. One realisation (seed
@@ -1921,17 +1923,97 @@ B2 & 518.4612174510605 & 518.4612174510605 & PASS & no ($5.6 \times 10^{-16}$) \
 \end{longtable}
 \src{paper3/draft_2026-12/ez_checks.py; paper3/draft_2026-12/ez_checks.txt (section d); rerun outputs outside git (not committed)}
 
-\begin{longtable}{lll}
-\caption{Not final. Shot noise $P_{\rm shot}/P$ (band-weighted, $0.5 < k \le 1$) and $E_{\rm nl}$ with and without
-subtraction.}\label{tab:shot}\\
-\toprule $z$ & $P_{\rm shot}/P$ (A, B1, B2) & $E_{\rm nl}$ with subtraction \\ \midrule\endfirsthead
-\toprule $z$ & $P_{\rm shot}/P$ (A, B1, B2) & $E_{\rm nl}$ with subtraction \\ \midrule\endhead
-2, 1, 0.5, 0 & not given: gate FAILED (Table~\ref{tab:shotgate}) & not given: gate FAILED; without subtraction see Table~\ref{tab:Lz} \\
+\paragraph{Shot-noise check: pod rerun (STAGE10; unregistered diagnostic, n 1).} The same realisation (s101p) of A,
+B1 and B2 was rerun on the pods with the committed runs' build 3a56623 (Python code at 75611de5, which adds
+\texttt{P3\_SUMW}: output only, it stores $\sum w$, $\sum w^2$ and $N$ at $z = 2, 1, 0.5, 0$), thread counts as the
+committed runs. No PREDICTIONS entry was written before these runs (STAGE10, deviation 1). STAGE10's gate: the
+\texttt{pk\_0.0000} rows over $0.5 < k \le 1$ bitwise equal to the committed run; STAGE10 reports \textbf{GATE PASS}
+(A, B1, B2 each True). STAGE10's definitions: $P_{\rm shot} = V\sum w^2/(\sum w)^2$, $V = 256^3$ (Mpc/$h$)$^3$;
+$P_{\rm band}$ = mode-weighted mean $P$ over $0.5 < k \le 1$ of the same run; $P_{\rm shot}/P_{\rm band}$
+(Table~\ref{tab:shot}). This differs from the draft's rule for $S_X$ (band of $P_{\rm shot}/P$ over the 96
+committed realisations), which was not computed. Over the four redshifts $P_{\rm shot}/P_{\rm band} \le 0.029$ for A
+and $\le 0.019$ for B1 and B2 (largest at $z = 2$).
+
+\begin{longtable}{lllllll}
+\caption{Not final; unregistered diagnostic, n 1 (s101p), no SE. Shot noise from the pod rerun, as STAGE10 gives
+it.}\label{tab:shot}\\
+\toprule variant & $z$ & $\sum w$ & $\sum w^2$ & $N$ & $P_{\rm shot}$ & $P_{\rm shot}/P_{\rm band}$ ($P_{\rm band}$) \\ \midrule\endfirsthead
+\toprule variant & $z$ & $\sum w$ & $\sum w^2$ & $N$ & $P_{\rm shot}$ & $P_{\rm shot}/P_{\rm band}$ ($P_{\rm band}$) \\ \midrule\endhead
+A & 2 & 16777216.0 & 16777216.0 & 16777216 & 1.0000 & 0.02904 (34.437) \\
+A & 1 & 16777216.0 & 16777216.0 & 16777216 & 1.0000 & 0.01021 (97.931) \\
+A & 0.5 & 16777216.0 & 16777216.0 & 16777216 & 1.0000 & 0.00503 (198.860) \\
+A & 0 & 16777216.0 & 16777216.0 & 16777216 & 1.0000 & 0.00219 (456.359) \\
+B1 & 2 & 17517039.4 & 16962171.3 & 19736518 & 0.9274 & 0.01908 (48.615) \\
+B1 & 1 & 18615486.7 & 17236782.4 & 24130319 & 0.8345 & 0.00656 (127.252) \\
+B1 & 0.5 & 19436372.1 & 17442003.3 & 27413868 & 0.7746 & 0.00331 (234.110) \\
+B1 & 0 & 20655175.8 & 17746703.6 & 32289092 & 0.6979 & 0.00146 (477.568) \\
+B2 & 2 & 17517039.4 & 16962171.3 & 19736518 & 0.9274 & 0.01653 (56.114) \\
+B2 & 1 & 18615486.7 & 17236782.4 & 24130319 & 0.8345 & 0.00578 (144.488) \\
+B2 & 0.5 & 19436372.1 & 17442003.3 & 27413868 & 0.7746 & 0.00298 (259.919) \\
+B2 & 0 & 20655175.8 & 17746703.6 & 32289092 & 0.6979 & 0.00135 (518.461) \\
 \bottomrule
 \end{longtable}
-\src{paper3/draft_2026-12/FIGURE_NOTES.md (Rulings D1, D2 and the E(z) checks: gate rule); paper3/draft_2026-12/ez_checks.txt (section d)}
+\noindent{\footnotesize $P_{\rm shot}$ and $P_{\rm band}$ in (Mpc/$h$)$^3$.}
+\src{paper3/STAGE10.md (Item 3); paper3/out/round9/shot.txt; script paper3/round9_shot.py; outputs paper3/out/round9/shot/}
+
+STAGE10 also gives a quantity it labels ``$E_{\rm nl}$'', with and without shot subtraction
+(Table~\ref{tab:shotenl}). By \path{paper3/round9_shot.py} it is $\mathrm{band}(P_B/P_A) - 1$ and, subtracted,
+$\mathrm{band}((P_B - P_{\rm shot,B})/(P_A - P_{\rm shot,A})) - 1$, on s101p alone, with no division by $L_X$: it is
+this draft's $E = R - 1$ (Table~\ref{tab:Ez}) for one realisation, not this draft's $E_{\rm nl} = R/L_X - 1$. It is
+given as STAGE10 gives it, under STAGE10's label.
+
+\begin{longtable}{llll}
+\caption{Not final; unregistered diagnostic, n 1 (s101p), no SE. STAGE10's ``$E_{\rm nl}$'' ($=
+\mathrm{band}(P_B/P_A) - 1$, no $1/L_X$) with and without shot subtraction, as STAGE10 gives it.}\label{tab:shotenl}\\
+\toprule variant & $z$ & STAGE10 ``$E_{\rm nl}$'' & STAGE10 ``$E_{\rm nl}$'', shot-subtracted \\ \midrule\endfirsthead
+\toprule variant & $z$ & STAGE10 ``$E_{\rm nl}$'' & STAGE10 ``$E_{\rm nl}$'', shot-subtracted \\ \midrule\endhead
+B1 & 2 & $+41.964$ \% & $+43.592$ \% \\
+B1 & 1 & $+30.474$ \% & $+30.992$ \% \\
+B1 & 0.5 & $+17.951$ \% & $+18.165$ \% \\
+B1 & 0 & $+4.500$ \% & $+4.579$ \% \\
+B2 & 2 & $+64.227$ \% & $+66.595$ \% \\
+B2 & 1 & $+48.465$ \% & $+49.184$ \% \\
+B2 & 0.5 & $+31.086$ \% & $+31.370$ \% \\
+B2 & 0 & $+13.488$ \% & $+13.587$ \% \\
+\bottomrule
+\end{longtable}
+\src{paper3/STAGE10.md (Item 3); paper3/out/round9/shot.txt; script paper3/round9_shot.py}
+
+\paragraph{$E_{\rm nl}$ per $k$ bin.} Same 96 realisations and the same $L_X(z)$ as Table~\ref{tab:Lz}, no runs.
+$E_{\rm nl}(k, z) = [P_X(k, z)/P_A(k, z)]/L_X(z) - 1$ in each of the spectrum's own bins with centre $k \le
+1\,h$/Mpc (40 bins, $k = 0.0313$--$0.9819$), ratio per realisation on the same seed and phase, then mean $\pm$ SE
+(ddof 1, n 96); no smoothing, no rebinning. Rule written before computing (\path{paper3/draft_2026-12/FIGURE_NOTES.md},
+``E\_nl as a function of k''). Table~\ref{tab:enlk} gives the four bins nearest $k = 0.1, 0.2, 0.5, 1.0$ (chosen
+before computing); all 40 bins are in \path{paper3/draft_2026-12/ez_k.txt} and Fig.~\ref{fig:enlk}.
+
+\begin{longtable}{llllll}
+\caption{Not final. $E_{\rm nl}(k, z) = [P_X/P_A]/L_X(z) - 1$ (\%) at four $k$ bins (bin centre in $h$/Mpc, mode
+count in brackets), mean $\pm$ SE, n 96 per cell. Computed in this draft; not registered; no mark.}\label{tab:enlk}\\
+\toprule variant & $z$ & $k = 0.0997$ (210) & $k = 0.1970$ (762) & $k = 0.4913$ (5034) & $k = 0.9819$ (20234) \\ \midrule\endfirsthead
+\toprule variant & $z$ & $k = 0.0997$ (210) & $k = 0.1970$ (762) & $k = 0.4913$ (5034) & $k = 0.9819$ (20234) \\ \midrule\endhead
+B1 & 2 & $-0.190 \pm 0.038$ & $+0.809 \pm 0.046$ & $+6.992 \pm 0.067$ & $+15.615 \pm 0.094$ \\
+B1 & 1 & $-0.546 \pm 0.049$ & $+0.883 \pm 0.064$ & $+8.453 \pm 0.113$ & $+14.913 \pm 0.138$ \\
+B1 & 0.5 & $-0.930 \pm 0.056$ & $+0.674 \pm 0.084$ & $+7.746 \pm 0.121$ & $+10.790 \pm 0.208$ \\
+B1 & 0 & $-1.578 \pm 0.064$ & $-0.024 \pm 0.112$ & $+4.500 \pm 0.181$ & $+2.582 \pm 0.255$ \\
+B2 & 2 & $-0.153 \pm 0.053$ & $+1.307 \pm 0.063$ & $+10.215 \pm 0.095$ & $+22.776 \pm 0.141$ \\
+B2 & 1 & $-0.386 \pm 0.070$ & $+2.010 \pm 0.093$ & $+13.817 \pm 0.171$ & $+24.202 \pm 0.208$ \\
+B2 & 0.5 & $-0.612 \pm 0.082$ & $+2.433 \pm 0.124$ & $+14.381 \pm 0.186$ & $+20.228 \pm 0.262$ \\
+B2 & 0 & $-0.925 \pm 0.098$ & $+2.770 \pm 0.169$ & $+12.250 \pm 0.263$ & $+11.675 \pm 0.342$ \\
+\bottomrule
+\end{longtable}
+\src{paper3/draft_2026-12/ez_k.py; paper3/draft_2026-12/ez_k.txt; inputs out/round5/item3/, out/round7/ref/}
+
+\begin{figure}[htbp]\centering
+\IfFileExists{figures/fig6_enl_k.pdf}{\includegraphics[width=0.62\textwidth]{figures/fig6_enl_k.pdf}}%
+{\fbox{\parbox{0.6\textwidth}{\centering\small figures/fig6\_enl\_k.pdf not present at compile time.}}}
+\caption{Not final. $E_{\rm nl}(k, z) = [P_X/P_A]/L_X(z) - 1$ per $k$ bin (centre $\le 1\,h$/Mpc, 40 bins) at $z =
+2, 1, 0.5, 0$; (a) B1, (b) B2. $\nu = +0.05$ onset, s8, 256$^3$ in 256 Mpc/$h$, n 96 per point. Bars $\pm 1$ SE
+(mostly smaller than the markers). Log $k$ axis. Values in \protect\path{paper3/draft_2026-12/ez_k.txt}; style in
+\protect\path{paper3/draft_2026-12/FIGURE_NOTES.md}.}\label{fig:enlk}
+\end{figure}
 
 %======================================================================
+\clearpage
 \appendix
 \section{Continuum extrapolation (analysis, not registered on pods)}\label{sec:continuum}
 

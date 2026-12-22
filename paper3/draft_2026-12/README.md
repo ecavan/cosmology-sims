@@ -4,8 +4,8 @@
 tectonic (`tectonic main.tex`, from this directory so that `figures/` resolves); the PDF is not committed. Each figure
 is included with `\IfFileExists`, so the PDF compiles without it.
 
-Built from `paper3/` on branch paper3-draft after the merge of paper3-stage0 at b84f1a18 (STAGE9 final). Every number
-is copied from the committed file named after it (STAGE2-STAGE9, REPORT_B1PRIME, PREDICTIONS*.md, `out/`), at that
+Built from `paper3/` on branch paper3-draft after the merge of paper3-stage0 at ead59275 (STAGE10). Every number
+is copied from the committed file named after it (STAGE2-STAGE10, REPORT_B1PRIME, PREDICTIONS*.md, `out/`), at that
 file's rounding, except the arithmetic listed below.
 
 Contents:
@@ -32,8 +32,12 @@ Contents:
 6. Not final: E(z) pending linear and shot-noise checks (ruling D1). The E(z) table, the linear ratio L_X(z),
    E_nl(z), the k <= 0.05 cross-check and the shot-noise check (`ez_checks.py`, output `ez_checks.txt`;
    one-realisation rerun by `rerun_weights.py`, outputs outside git in ~/p3local/). Rules in FIGURE_NOTES.md,
-   "Rulings D1, D2 and the E(z) checks", written before computing. The pods will rerun the shot-noise realisations
-   with build 3a56623; their numbers will be folded in when pushed.
+   "Rulings D1, D2 and the E(z) checks", written before computing. The local rerun failed its gate and is not used; the
+   shot-noise numbers are STAGE10's pod rerun (build 3a56623; gate PASS; unregistered diagnostic, n 1;
+   `out/round9/shot.txt`), with STAGE10's "E_nl" labelled as given (it is band(P_B/P_A) - 1, no 1/L_X).
+   E_nl per k bin (40 bins with centre k <= 1, z = 2, 1, 0.5, 0, n 96): `ez_k.py`, output `ez_k.txt`, table at four
+   bins and fig 6 (`figures/make_fig6_enl_k.py`); rule in FIGURE_NOTES.md, "E_nl as a function of k", written before
+   computing. Run: `nice -n 15 python ez_k.py > ez_k.txt`, then `python figures/make_fig6_enl_k.py` from `figures/`.
 Appendix A. Continuum extrapolation (analysis, not registered on pods; not used as a correction; short note):
    B/A(k, h) = R0(L, k)[1 + a (k h)^p] fitted to the committed spectra, hold-out test predicting h = 0.5 from h = 2
    and 1, box term [1 + b/L] labelled post hoc (author's ruling). Fig 5 is not in the PDF (file kept). Method
@@ -41,7 +45,7 @@ Appendix A. Continuum extrapolation (analysis, not registered on pods; not used 
    `fit_continuum.txt`, `fit_continuum.npz` for fig 5), run `OMP_NUM_THREADS=4 nice -n 15 python fit_continuum.py >
    fit_continuum.txt` (~6 min).
 
-Figures (made separately; see FIGURE_NOTES.md): fig1_ba_spacing, fig2_excess_nu, fig3_g_spacing, fig4_offset_k, fig5_continuum_resid (not in the PDF).
+Figures (made separately; see FIGURE_NOTES.md): fig1_ba_spacing, fig2_excess_nu, fig3_g_spacing, fig4_offset_k, fig5_continuum_resid (not in the PDF), fig6_enl_k (Not final section).
 
 ## Arithmetic in this draft (inputs from the files named)
 

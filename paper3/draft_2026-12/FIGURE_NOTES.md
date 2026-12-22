@@ -393,3 +393,41 @@ positive points only, by OLS with paired-bootstrap SEs; it is not this fit, so b
 - The main-text section is replaced by a short appendix note in main.tex (method, M1 a and p, chi^2/dof, the
   hold-out verdicts, and the box term labelled post hoc by the author's ruling). The numbers are unchanged
   (`fit_continuum.txt`). Fig 5 is not included in the PDF; the file is kept.
+
+## E_nl as a function of k (written 2026-12-22 ~02:55 UTC, before any per-k value was computed or plotted; not registered)
+
+Author's ruling (round 9 edits): E(z) stays in "Not final" for one more check, from the committed spectra only (no
+runs). Before writing this rule I read only the k row (bin centres) of `pk_0.0000` of A s101p; no ratio was formed.
+
+- Realisations: exactly those of `ez_checks.py`: nu = +0.05 onset, s8, 256^3 in 256 Mpc/h, seeds 101-148 x 2 phases
+  (s101p ... s148m), n 96; A and B1 from `out/round5/item3/`, B2 from `out/round7/ref/`, `result.npz` keys
+  `pk_2.0000`, `pk_1.0000`, `pk_0.5000`, `pk_0.0000`.
+- Definition: E_nl(k, z) = [P_X(k, z) / P_A(k, z)] / L_X(z) - 1, X = B1, B2, with L_X(z) exactly as in
+  `ez_checks.py` section (a) (`linear.solve` with s8_scale's inputs; L_X(z) = [(D_X(z)/D_X(0)) / (D_A(z)/D_A(0))]^2,
+  scale-independent, the same L_X(z) at every k; L_B1 = 1.26338, 1.15471, 1.08827, 1 and L_B2 = 1.39039, 1.23114,
+  1.12935, 1 at z = 2, 1, 0.5, 0, recomputed by the script, not typed in).
+- Bins: the spectrum's own bins (the k row of `pk_*`), every bin with centre k <= 1 h/Mpc: 40 bins, k = 0.0313 to
+  0.9819 h/Mpc. The script asserts that the k row is identical across variants, realisations and z.
+- Per realisation: the ratio P_X/P_A in each bin on the same seed and phase; then mean and SE = sd/sqrt(n) (ddof 1)
+  over the 96 realisations, per bin, per z, per variant. No smoothing, no rebinning, no mode weighting across bins.
+- Figure `figures/fig6_enl_k.pdf` / `.png`, style from `figures/style.py`: two stacked panels sharing x, (a) B1 in
+  B1's colour and marker (`#0072B2`, circle), (b) B2 in B2's (`#009E73`, triangle). One line + marker set per z:
+  z = 0 solid, filled; z = 0.5 dashed, open; z = 1 dash-dot, filled; z = 2 dotted, open. Error bars ±1 SE.
+  x: log k (h/Mpc), fixed now, 0.03 to 1; y: linear, E_nl in %. Grey line at E_nl = 0. No horizontal offsets, no fit,
+  no reference curve.
+- Table in main.tex ("Not final" section): E_nl(k) mean ± SE (%) at the four bins nearest k = 0.1, 0.2, 0.5, 1.0
+  h/Mpc (centres 0.0997, 0.1970, 0.4913, 0.9819; chosen from the k row before computing), z = 2, 1, 0.5, 0, B1 and B2.
+- Full values (all 40 bins x 4 z x 2 variants, mean, SE, n, plus mode count per bin) to `ez_k.txt`, by `ez_k.py`;
+  the figure script reads `ez_k.txt` (no number typed in).
+- Caption describes what is plotted only.
+
+### After computing (2026-12-22 ~03:00 UTC): no deviation from the rule above
+
+- `ez_k.py` ran on the committed spectra (k row identical across variants, realisations and z: asserted). L_X(z)
+  as in `ez_checks.txt`. Check: the mode-weighted average over 0.5 < k <= 1 of the per-bin means reproduces the
+  band E_nl of `ez_checks.txt` (a') to the printed digits (B1 z = 1: 13.122 from the 3-decimal per-bin values vs
+  13.121). Fig 6 as specified; most bars are smaller than the markers (caption says so).
+- STAGE10 shot noise folded into main.tex as an unregistered diagnostic (n 1). STAGE10's column "E_nl" is
+  band(P_B/P_A) - 1 by `round9_shot.py` (no division by L_X), i.e. this draft's E for s101p, not this draft's E_nl;
+  it is quoted under STAGE10's label with that statement. STAGE10's gate compares the pk_0.0000 rows over
+  0.5 < k <= 1 (not the whole array, and not the band power as a float as in this draft's local gate).
