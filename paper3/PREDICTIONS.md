@@ -751,7 +751,7 @@ shared home falls below 20 GB free. Free at registration: 185 GB.
 
 ## Round 9 (2026-12-22, pods 6c794b5784-2slwk and -9f8bq from ~02:53 UTC)
 
-Registered 2026-12-22 02:58 UTC, before any round-9 run (the nu = +-0.07 draft, approved by Eli with the change below;
+Registered 2026-12-22 02:57 UTC, before any round-9 run (the nu = +-0.07 draft, approved by Eli with the change below;
 this is the next free round name). Nothing above is changed. Pods end ~14:53 UTC: nothing starts that cannot finish
 by 14:33 UTC. The other three new pods are paper 2's. Results to ~/p3/r9b/out (small files to git), STAGE11.md.
 Stricter readings where ambiguous are marked (J).
