@@ -177,3 +177,54 @@ that name the wrong source (i11, i19, d24) are reported as notes, not as separat
 - BibianoCroton2017: volume and pages are not in Crossref. Add them from the journal page.
 - main.tex has no `\bibliography` and does not `\input` the new files. Wiring them in is left to whoever edits
   main.tex.
+
+## Revision 2 (2026-12-22)
+
+`intro.tex`, `discussion.tex` and `RULINGS_2026-12-22.md` were copied from the coordinator's revision-2 folder and
+checked byte for byte with `cmp` (all three identical). Before copying, all three were checked for pod names,
+hostnames, home paths, e-mail addresses and private notes; none was found. Nothing in the .tex files was reworded.
+
+### References
+
+- Renamed `SolaGomezValentDESI` -> `deCruzPerez2025` (arXiv:2512.20616; entry unchanged; checked again against
+  `https://export.arxiv.org/api/query?id_list=2512.20616` and `https://api.crossref.org/works/10.1103/xchk-xlk1`:
+  PRD 113, 083521, 2026).
+- Added `SolaLXCDM2026`: Solà Peracaula, Gómez-Valent, González-Fuentes, "ΛXCDM: a running vacuum strategy for
+  crossing the phantom divide", arXiv:2607.26050 (v2), astro-ph.CO, from
+  `https://export.arxiv.org/api/query?id_list=2607.26050`. The arXiv record has no journal-ref or DOI, and a Crossref
+  bibliographic search found no record, so it is built as @misc like Zhai2026.
+- `Cavan2026`: no entry existed; none added. Revision 2 has no active `\cite{Cavan2026}`; it appears only in the
+  comment at discussion.tex:11. `SolaGomezValentDESI` does not appear in revision 2.
+- Every `\cite` key in revision 2 (17 keys, comments excluded) has exactly one entry in refs.bib (17 entries). No
+  unused entries.
+
+### Number re-trace: mismatches only
+
+| file:L | text | source (file:line) | source value |
+|---|---|---|---|
+| discussion:9-10 | "$\nu \approx 0.02$--$0.1$ and active only at $1 \lesssim z \lesssim 2$ ... a sign-changing variant fits the DESI data \cite{deCruzPerez2025,SolaLXCDM2026}" | paper 1 (EPJC source 2026-12-21) appendix_methods.tex:141, 153 and numbers (`NfcaflMnu`); results.tex:171-175 | nu = 0.020 ± 0.007 is at the posterior-mean switches of deCruzPerez2025, (z1, z2) = (2.58, 6.1), i.e. not at 1 ≲ z ≲ 2. At 1 ≲ z ≲ 2 paper 1 has 0.074 ± 0.026 (1.22, 2.16), 0.095 ± 0.025 (1.1, 1.8), compressed prior 0.12, ACT 0.109 ± 0.032. Neither cited abstract gives a value of nu; arXiv:2607.26050 is the ΛXCDM model (running vacuum plus a cosmon X), not the flipped (sign-changing) RVM |
+| discussion:46 (comment) | "% STAGE6" for 2.1 % / 0.3 % between the two schemes | STAGE7.md:17, 88-90 | +2.137 ± 0.012 %, +0.274 ± 0.003 %, +0.252 ± 0.001 %; STAGE6.md has no B1p rows (comment names the wrong file) |
+
+All other numbers and verdict words in revision 2, including the new ones listed in RULINGS_2026-12-22.md (1.028 ±
+0.002, 0.95-0.99, 28 %, 2.9 %, 0.7-1 %, 0.04 %, 0.03 %, 0.27 %, -0.05 ± 0.41, -0.92 ± 0.43, n 22, n 96, 0.94 and
+0.80, -3.60 ± 0.43), match their sources (STAGE2.md:131, PREDICTIONS.md:47, STAGE5.md:49/55/61, STAGE8.md:55-58/75,
+STAGE6.md:13-15/31, STAGE7.md:13-18/72-73/88-90, STAGE9.md:72/79, STAGE11.md:12-16/50-53/67-70, fit_enu.txt:3,
+main.tex Appendix A hold-out note).
+
+### The three places that differ from the proposals
+
+- S5 (hedge kept, intro:37-43): consistent with its source; the thesis has still not been read (see below).
+- S20 (discussion:61-63): "bound ... at 1--2 %, and less well in the 256 box" matches the registered bounds (STAGE7.md:15
+  1.81 %, STAGE7.md:18 1.78 %, STAGE11.md:15 95 % up to +4.51 %), and it is larger than the statistical errors (0.2-0.3 %).
+  Note: the conclusions (discussion:94) repeat "bounded at 1--2 %" without the 256-box qualifier.
+- S2 and d19 (intro:21-22, discussion:45): the weakened wording and TODO match the only source,
+  PREDICTIONS_B1PRIME.md:15; it remains unverified against the thesis.
+
+### Kaeonikhom thesis
+
+Not obtained. EThOS (`https://ethos.bl.uk/OrderDetails.do?uin=uk.bl.ethos.887088`, redirected to
+`ethos.bl.uk/concern/thesis_or_dissertations/887088`) returned the record and abstract only, with "Access thesis
+from university" pointing to the Portsmouth portal; no PDF is held there. The portal (both the
+`interacting-vacuum-cosmology` and the `15af9ef0-...` URL) returned HTTP 403 with a bot-verification page, in a
+script and in a browser; it was not bypassed. The abstract says the last part studies "non-linear inhomogeneities in
+the context of the Newtonian fluid equations"; it does not mention particles or N-body simulations.
