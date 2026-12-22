@@ -1,0 +1,35 @@
++ C=/home/elijahcavan/p3/r9/cs
++ PY=/home/elijahcavan/venv-p3r3/bin/python
++ '[' -d /home/elijahcavan/p3/r9/cs ']'
++ git clone -q -b paper3-stage0 /home/elijahcavan/p3/r9/p3r9.bundle /home/elijahcavan/p3/r9/cs
++ git -C /home/elijahcavan/p3/r9/cs log --oneline -1
+75611de5 paper3 production.py: P3_SUMW stores sum w, sum w^2 at z = 2, 1, 0.5, 0 (output only, default off); test that reading the weights leaves P(k) bitwise unchanged
++ sha256sum /home/elijahcavan/p3/r3/fix/python/cosmology_sims/_core.abi3.so
+a448bb61a9fe64593f25734d66fbd6e3afe8bd5847a36f705a1edc6cc40a86d4  /home/elijahcavan/p3/r3/fix/python/cosmology_sims/_core.abi3.so
++ cd /home/elijahcavan/p3/r9/cs/paper3
++ OMP_NUM_THREADS=1
++ /home/elijahcavan/venv-p3r3/bin/python -m pytest -q test_production.py test_weights.py
++ echo 'pytest exit 0'
+pytest exit 0
++ grep -q ' passed' /home/elijahcavan/p3/r9/pytest.log
++ grep -q failed /home/elijahcavan/p3/r9/pytest.log
++ export P3_N=256 P3_BOX=256 P3_SPLIT=4 P3_SUMW=1 P3_OUT=/home/elijahcavan/p3/r9/out P3_SNAP=/home/elijahcavan/p3/r9/snap OMP_NUM_THREADS=1
++ P3_N=256
++ P3_BOX=256
++ P3_SPLIT=4
++ P3_SUMW=1
++ P3_OUT=/home/elijahcavan/p3/r9/out
++ P3_SNAP=/home/elijahcavan/p3/r9/snap
++ OMP_NUM_THREADS=1
++ for jt in "A_nu+0.05_s8_s101p 8" "B1_nu+0.05_s8_s101p 8" "B2_nu+0.05_s8_s101p 4"
++ set -- A_nu+0.05_s8_s101p 8
++ for jt in "A_nu+0.05_s8_s101p 8" "B1_nu+0.05_s8_s101p 8" "B2_nu+0.05_s8_s101p 4"
++ set -- B1_nu+0.05_s8_s101p 8
++ /home/elijahcavan/venv-p3r3/bin/python production.py job A_nu+0.05_s8_s101p --threads 8
++ for jt in "A_nu+0.05_s8_s101p 8" "B1_nu+0.05_s8_s101p 8" "B2_nu+0.05_s8_s101p 4"
++ set -- B2_nu+0.05_s8_s101p 4
++ /home/elijahcavan/venv-p3r3/bin/python production.py job B1_nu+0.05_s8_s101p --threads 8
++ wait
++ /home/elijahcavan/venv-p3r3/bin/python production.py job B2_nu+0.05_s8_s101p --threads 4
++ echo RUNS_DONE
+RUNS_DONE
