@@ -277,3 +277,28 @@ Appendix A
    it.
 4. The supplement's title says "Supplementary material", but its scope paragraph still says "this draft" and the
    date line says "Draft of 2026-12-20" (unchanged, as instructed).
+
+## Round 13 update (2026-12-22): revision 4, figures, round 10
+
+This section supersedes the page counts, the "Not done" note on names, source-map row 3.5, items 42-45 and points 1-3 above.
+
+- article.pdf: 15 pages; Declarations end on p. 13, references p. 14, Appendix A p. 15. supplement.pdf: 51 pages (longer
+  than before because it inputs intro.tex and discussion.tex). Supplement numbers 3.9 and 4 re-checked in supplement.aux.
+- intro.tex and discussion.tex are revision 4. discussion.tex is byte-identical. intro.tex differs by ONE LINE BREAK:
+  in the source a TODO comment ran into the text, so "For the running vacuum itself we have found only
+  spherical-collapse" was commented out and the PDF read "... perturbation theory [14]. calculations [15]". No word changed.
+- Plain names in prose, letters in tables, figures and symbols. Every prose sentence of 2.6-3.7 and Appendix A that
+  named A, B1, B2 or B1p is therefore reworded in the names only; no number, sign, rule or verdict changed (checked by a
+  number diff against the previous article.tex).
+- 2.1: the weight-update formula of the second scheme and code symbols dropped; meaning kept (Supplement has them).
+- Figures 1-4 and 8 added with captions written for the article (contents from FIGURE_NOTES.md).
+- 3.5 "Growth history and redshift dependence": new, from STAGE12, ez_checks.txt (E_nl) and STAGE10 (shot noise, one
+  sentence). Table 6 is new. E and E_H are STAGE12's fractions times 100. "Not final" removed by ruling. The previous
+  2 Mpc/h fraction table is replaced by Fig. 4 (fig8) and one sentence with the round 4 band values; the round 3 band
+  values and component E_nl are in the Supplement only.
+- "Ratio of the means = 0.06": confirmed. 0.0023/0.0401 = 0.057 from the printed values; 0.0574 +- 0.0043 recomputed
+  from the 96 committed realisations. Labelled arithmetic. STAGE12 gives the same number as an unregistered remark.
+- Every STAGE12 E, E_H and q (both rules, four redshifts) was recomputed from the committed spectra and agrees.
+
+Not placed: round 10 is in the article, while main.tex (and so supplement.tex) has no round 10 section,
+so the Supplement is not yet the full record. STAGE12's q(k) tables are in neither.

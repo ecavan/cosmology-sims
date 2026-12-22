@@ -6,9 +6,9 @@
 The rule for where new matter appears changes the non-linear power spectrum at fixed background and fixed linear
 amplitude. For $\nu = +0.05$ the change is $4\,\%$ without a drag and $13\,\%$ with one, in the band
 $0.5 < k \le 1\,h\,{\rm Mpc}^{-1}$ at $z = 0$. A coupling of this size is larger than fits to background data
-prefer for the minimal model. It is of the order of the coupling, $\nu \approx 0.02$--$0.1$ and active only at
-$1 \lesssim z \lesssim 2$, with which a sign-changing variant fits the DESI data \cite{deCruzPerez2025,SolaLXCDM2026}.
-% add \cite{Cavan2026} (paper 1) here once it has a public identifier
+prefer for the minimal model. It is of the same order as the couplings needed when a sign-changing variant
+\cite{deCruzPerez2025} is fitted to the DESI data, although that variant is active over a limited range of redshift.
+% add \cite{Cavan2026} (paper 1) here, with its numbers, once it has a public identifier
 The excess is close to linear in $\nu$: at $\nu = +0.01$ it is $0.94 \pm 0.05\,\%$ and $2.64 \pm 0.06\,\%$.
 For the rule without drag, $E/\nu$ falls from $0.94$ at $\nu = 0.01$ to $0.80$ at $0.05$.  % STAGE8, STAGE9
 For negative $\nu$, where matter is removed, the two homogeneous rules are the same by construction and the
@@ -20,14 +20,24 @@ rule for a given theory is a question about the theory's perturbations, not abou
 
 \subsection{Why the homogeneous rule has more small-scale power}
 
-We can account for part of the effect. Uniform creation dilutes the density contrast, so to reach the same
+The obvious candidate is the growth history. Uniform creation dilutes the density contrast, so to reach the same
 $\sigma_8$ today the homogeneous model must start with a larger amplitude. Its linear power at $z = 2$ is then
 $28\,\%$ above the $\Lambda$CDM twin's.  % STAGE5: 1.276
-If earlier formation were the whole story, a $\Lambda$CDM run with the same growth history would reproduce the
-excess. We ran that test at a spacing of $2\,h^{-1}{\rm Mpc}$, where the excess is $2.9\,\%$. It reproduces a
-fraction $0.27 \pm 0.02$ of it ($n = 16$).  % STAGE5: q = 0.269 +- 0.017
-The remaining three quarters are not explained by the growth history. We do not have a model for them. Candidates
-are the uniform placement of the created matter, which adds mass to voids and to the outskirts of haloes, and the
+If earlier formation were the whole story, a $\Lambda$CDM run with the same linear growth history would reproduce
+the excess. It does not. At the production settings such runs reproduce $0.23 \pm 0.02\,\%$ of the $4.01 \pm
+0.20\,\%$ excess of the rule without drag ($n = 96$). The registered statistic, the mean over realisations of the
+ratio, is $q = 0.12 \pm 0.05$; it is heavy-tailed, and the ratio of the means is $0.06$.  % STAGE12; ratio of means is arithmetic on STAGE12 values
+For the rule at rest the history run has the opposite sign: $-2.15 \pm 0.02\,\%$ against $+13.01 \pm 0.27\,\%$.
+An earlier test at a spacing of $2\,h^{-1}{\rm Mpc}$ gave $q = 0.27 \pm 0.02$ ($n = 16$) for the rule without
+drag, where the excess is $2.9\,\%$.  % STAGE5
+
+The picture is different at earlier times. At $z = 2$ the homogeneous rules differ from the local rule by more than
+at $z = 0$, even after the linear growth is divided out, and the growth-history runs reproduce about nine tenths of
+that difference ($0.93$ and $0.90$ for the two rules; not a registered reading). The fraction falls to $0.80$ and
+$0.62$ at $z = 0.5$.  % STAGE12, no mark
+So the early difference is mostly the non-linear response to a larger amplitude, which fades as the amplitudes
+converge, and what remains today is specific to the rule. We do not have a model for that remainder. Candidates are
+the uniform placement of the created matter, which adds mass to voids and to the outskirts of haloes, and the
 velocity given to the created matter. We have not tested either.
 
 Several of the predictions we froze before the first runs failed (Section~\ref{sec:failed}). Two bear on the main
@@ -42,10 +52,10 @@ That is the reason to simulate.
 \subsection{Numerical checks and their limits}
 
 \paragraph{Particle scheme.} The homogeneous rule was run with two schemes: new particles at low-discrepancy
-points, and growth of the weights of existing particles (the scheme we attribute to \cite{KaeonikhomThesis}; to be confirmed against the thesis). They differ by $2.1\,\%$ at
-a mesh spacing of $2\,h^{-1}{\rm Mpc}$ and by $0.3\,\%$ at $1$ and $0.5\,h^{-1}{\rm Mpc}$.  % STAGE6
+points, and growth of the weights of existing particles, the discrete form of the number-conserving description of \cite{KaeonikhomThesis}. They differ by $2.1\,\%$ at
+a mesh spacing of $2\,h^{-1}{\rm Mpc}$ and by $0.3\,\%$ at $1$ and $0.5\,h^{-1}{\rm Mpc}$.  % STAGE7
 At $0.5\,h^{-1}{\rm Mpc}$ the registered reading is ``numerical''; at the production spacing the difference is
-$0.27\,\%$.
+$0.27\,\%$.  % STAGE7
 
 \paragraph{Box size.} For the rule without drag at a spacing of $1\,h^{-1}{\rm Mpc}$, the $128$ and
 $256\,h^{-1}{\rm Mpc}$ boxes differ by $-0.05 \pm 0.41\,\%$ and the $256$ and $512\,h^{-1}{\rm Mpc}$ boxes by
@@ -65,7 +75,7 @@ An attempt to remove the dependence by a single extrapolation in $k \times$ spac
 tests (the rule without drag in the $256\,h^{-1}{\rm Mpc}$ box) and is not used (Appendix~\ref{sec:continuum}).
 
 \paragraph{Range of the coupling.} At $\nu = \pm 0.07$ the rule without drag failed the large-scale consistency
-gate that every production run must pass (the rule at rest passed at $+0.07$), so no production was run there.
+gate applied before production (the rule at rest passed at $+0.07$), so no production was run there.
 The results are for $\nu = -0.05, -0.02, -0.01, +0.01, +0.02, +0.035$ and $+0.05$. A fit registered without a pass
 mark (four positive points) gives a negative curvature for the rule without drag, $b = -3.6 \pm 1.0$; a fit to all
 seven points, made after seeing the data, gives $-3.60 \pm 0.43$.  % STAGE11; STAGE9 item 2; fit_enu.txt
@@ -76,10 +86,10 @@ seven points, made after seeing the data, gives $-3.60 \pm 0.43$.  % STAGE11; ST
 \item The code is particle-mesh with a spacing of $1\,h^{-1}{\rm Mpc}$. We quote nothing above
   $k = 1\,h\,{\rm Mpc}^{-1}$ and nothing that depends on halo interiors.
 \item There are no baryons and no neutrinos.
-\item The results are at $z = 0$. The redshift dependence of the excess was measured but its checks are not
-  complete, and it is not reported as a result.
+\item The headline results are at $z = 0$. The redshift dependence was not a registered reading; it is reported
+  with that label.
 \item The coupling switches on at $z = 3$ with a constant $\nu$ afterwards. The results quoted here use this
-  history; a sign-changing history was run in the first round only (Section~\ref{sec:rounds}).
+  history; a sign-changing history was run in the early rounds only (Section~\ref{sec:rounds}).
 \item No comparison with survey data is made. The purpose is to measure how much the choice of rule matters, not
   to constrain $\nu$.
 \item We make no statement about which rule published simulations of related models implement. That requires
@@ -91,10 +101,10 @@ seven points, made after seeing the data, gives $-3.60 \pm 0.43$.  % STAGE11; ST
 A vacuum that exchanges energy with matter is not specified by its background. We ran three rules for where the
 exchanged matter appears, at the same expansion history and the same linear $\sigma_8$. For $\nu = +0.05$ the
 homogeneous rules have $4\,\%$ and $13\,\%$ more power than the local rule at $0.5 < k \le 1\,h\,{\rm Mpc}^{-1}$
-today. The change with mesh spacing is bounded at $1$--$2\,\%$. The effect is close to linear in the coupling and
+today. The change with mesh spacing is bounded at $1$--$2\,\%$, and less well in the $256\,h^{-1}{\rm Mpc}$ box. The effect is close to linear in the coupling and
 reverses with its sign. Two particle schemes for the homogeneous rule agree to $0.3\,\%$ at mesh spacings of
-$1\,h^{-1}{\rm Mpc}$ and finer. In a test at coarser spacing, a quarter of the effect follows from the growth
-history; the rest is open.
+$1\,h^{-1}{\rm Mpc}$ and finer. The growth history explains most of the difference at $z = 2$ and almost none
+of it today; the origin of today's excess is open.
 
 The practical point is for anyone who simulates or emulates these models: the perturbation rule must be stated,
 and the local rule, which needs only a time-dependent particle mass, is not interchangeable with the homogeneous one. The code and

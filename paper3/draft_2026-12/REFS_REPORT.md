@@ -228,3 +228,40 @@ from university" pointing to the Portsmouth portal; no PDF is held there. The po
 `interacting-vacuum-cosmology` and the `15af9ef0-...` URL) returned HTTP 403 with a bot-verification page, in a
 script and in a browser; it was not bypassed. The abstract says the last part studies "non-linear inhomogeneities in
 the context of the Newtonian fluid equations"; it does not mention particles or N-body simulations.
+
+# Revision 4 (2026-12-22): trace against STAGE12, thesis, new citation
+
+**Mismatch.** discussion.tex, "Why the homogeneous rule has more small-scale power": "even after the linear growth is divided
+out, and the growth-history runs reproduce about nine tenths of that difference (0.93 and 0.90 ...)". STAGE12's q = E_H/E_B
+with E = R - 1 is NOT divided by the linear growth: 0.93 and 0.90 are fractions of the total difference, linear part
+included. With the linear growth divided out, the same runs give (arithmetic on committed spectra, ratio of means, n 96):
+
+| rule | z = 2 | z = 1 | z = 0.5 | z = 0 |
+|---|---|---|---|---|
+| B1 | 0.804 | 0.670 | 0.642 | 0.057 |
+| B2 | 0.754 | 0.526 | 0.393 | -0.165 |
+
+The next sentence ("mostly the non-linear response to a larger amplitude") therefore cannot rest on 0.93/0.90: of B1's
++42.3 % at z = 2, linear theory alone gives +26.3 % (L = 1.26338). Proposed: "... reproduce about nine tenths of the whole
+difference, linear growth included (0.93 and 0.90 for the two rules; not a registered reading)", and either drop the
+"mostly" sentence or support it with 0.80 and 0.75. The introduction's item 4 and the conclusions are correct as written.
+All other revision 3/4 numbers match STAGE12 and STAGE5.
+
+**Thesis (Kaeonikhom 2023), spot-checked on the page.** Agree: Sec. 4.1.3, p. 89 (delta V = 0, so delta Q = 0 and f = 0;
+eqs. 4.23-4.25); Sec. 4.3, pp. 93-94 (eq. 4.60, Q = -rho D ln m/Dt; homogeneous vacuum makes the mass inhomogeneous,
+eqs. 4.62-4.64); Sec. 4.5, pp. 100-101, and p. 107 (N-body and COLA as future work; no simulation). No disagreement. Scope: the
+growing modes are solved for Q = alpha H rho_m in the early matter-dominated era only (pp. 86, 100). The introduction calls
+the author "he/his"; "the thesis" avoids assuming.
+
+**SPTInteractingDarkSector** = Wolney et al., arXiv:2603.12431, JCAP 09 (2026) 019. Compares one interacting model with
+LambdaCDM, and time-dependent with Einstein-de Sitter kernels, in one-loop SPT. One rule only: geodesic, delta Q ~ 0 (our
+homogeneous rule). No simulation. The sentence citing it is wrong: it does not compare perturbation rules. Proposed:
+"Homogeneous and inhomogeneous transfer at one background have been compared in linear theory \cite{BorgesPigozzo2023}, and
+the homogeneous case has been treated in one-loop perturbation theory \cite{SPTInteractingDarkSector}."
+BorgesPigozzo2023 = arXiv:2303.04793, JCAP 06 (2023) 009: geodesic/homogeneous vacuum against a covariant ansatz for vacuum
+perturbations, same background; linear growth, no simulation. Its second case is not our local rule.
+
+**arXiv search, since 2023** (titles and abstracts, 2026-12-22): nothing found, i.e. no N-body or COLA simulation of a
+homogeneous or geodesic interacting vacuum, by Kaeonikhom, Assadullahi, Wands, Schewtschenko, Borges, Wolney, Sampaio,
+Baranov or von Marttens, or in topic searches. Nearby: 2606.11368 (Zhai et al., already cited: time-dependent particle
+mass) and 2607.13362 (Luo et al.: voids, momentum-coupled Type 3 dark energy). Abstract-level only; not exhaustive.
