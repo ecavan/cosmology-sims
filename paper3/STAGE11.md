@@ -100,3 +100,5 @@ No mark: pooled R(h = 0.5, 256 box), seeds 1-9 and 41-42: 1.0375 ± 0.0043 (n 22
    --external (claims ~/p3/r9b/claims_b3). Killed jobs had written nothing; they rerun from scratch. Until the 256^3 jobs
    end (~04:00) each pod's budgeted total stays above 163 GB (actual use far lower); no seed is cut.
 3. Item A's gate and B1 = B2 jobs (14) all ran on 2slwk; their pool log shows rc 0 for each.
+   Correction (2026-12-22 09:50 UTC): 13 of the 14 ran on 2slwk and 1 on 9f8bq; both pool logs show rc 0 for each
+   (13 + 1).
