@@ -699,3 +699,52 @@ inside the 03:12 last start. **No cut is forced.** Order: reference B2 and twins
 its gate passes), item 3. If time runs short, the cut order applies to whole items (item 3, then item 2), decided
 before an item's first run starts. Disk: ~170 kB per result directory (~0.2 GB in all); no snapshots (seeds >= 101);
 the pools keep starting only while >= 20 GB is free on the shared home (paper 2 needs ~50 GB of the ~164 GB free).
+
+## Round 8 (2026-12-21, pods 699f4bcdc4-7nn79 and -ddmtq from ~15:28 UTC)
+
+Registered 2026-12-21 15:31 UTC, before any round-8 run. Nothing above is changed. wt26t is paper 2's and is not used.
+Pods end ~03:28 UTC Dec 22: last new start 01:58 UTC (10.5 h), everything pushed by 02:58 UTC (11.5 h). Results to
+~/p3/r8/out (small files to git), STAGE9.md. Stricter readings where ambiguous are marked (J).
+
+Question (Eli): is the response linear on the negative side, and how curved is it on the positive side?
+Setup: every run 256^3 in a 256 Mpc/h box, onset, s8 (round 5/7 settings, round-4 build ~/venv-p3r3, ~/p3/r4/cs),
+seeds 101-148 x 2 phases (n 96). E = R - 1 with R from `band` in score_production.py: sum_k N_k (P_B/P_A)_k /
+sum_k N_k over bin centres 0.5 < k <= 1 h/Mpc at z = 0, B and A of the same seed, phase and nu (STAGE8's estimator).
+
+### Item 1: nu = -0.02 and -0.01, readings A and B
+
+- At nu < 0 the onset model only removes matter, so B1 = B2 (round 7: bitwise). B1 is run for all seeds; (J) B2 is
+  run on seed 101 both phases at each nu (s8) and must be bitwise equal to B1 there (P(k) at every saved z). If not
+  bitwise, item 1 reports B1 only, flags the mismatch, and B2 for all seeds is not run (no extra).
+- Gate first (as round 7's, (J) the frozen P1 at fixed amplitude): A and B1 fa at nu = -0.02 and -0.01, seed 101 both
+  phases; twins = round 7's twin_onset_fa_s101p/m (same box, seeds and code; the twin does not depend on nu). Pass iff
+  |mean of the two phases of dev| < 0.3 % at every z in {2, 1, 0.5, 0} for each run type at each nu. If either nu
+  fails, item 1's production is not run (gate FAIL reported).
+- Reading: rho(nu) = mean E(nu)/mean E(-0.05) over the same 96 realisations, SE by round 7's paired delta method
+  (covariance included); E(-0.05) = round 7 item 2's B1 (-5.799 ± 0.148 %). "linear in nu (negative side)" iff
+  rho(-0.02) ± 2 SE lies inside [0.25, 0.55] AND rho(-0.01) ± 2 SE inside [0.1, 0.3]; otherwise "not linear", with both.
+
+### Item 2: nu = +0.035, readings A, B1, B2 (no reading)
+
+- Report E(+0.035) for B1 and B2 (mean ± SE, n 96).
+- Fit per variant: E(nu) = a nu + b nu^2 (no intercept) through the four positive points nu = +0.01, +0.02, +0.035,
+  +0.05 (round 7 items 3 and 1, this item, and round 5 item 3 / round 7's reference B2), by ordinary least squares on the
+  four mean E values. **SEs (fixed now):** the realisations are shared across nu, so a and b's SEs come from a paired
+  bootstrap over the 96 realisations: each resample draws 96 realisations with replacement and takes each drawn
+  realisation's E at all four nu together, then refits; 2000 resamples, numpy default_rng(20261221); SE = sd of the
+  resampled a and b. Reported with a, b, their SEs and their correlation. No mark.
+
+### Sizing (round 7 measured walls at 4 threads; budgets 1.3 x peak; <= 80 threads per pod; 2 pods)
+
+| block | runs | wall each | peak -> budget | lane-hours |
+|---|---|---|---|---|
+| item 1 gate (A, B1 fa at -0.02, -0.01, s101 p/m) | 8 | ~470 / ~730 s | 5.9 -> 7.6 GB | ~1.4 |
+| item 1 bitwise B2 check (s8, s101 p/m at each nu) | 4 | ~730 s | 7.6 GB | ~0.8 |
+| item 1 production (A, B1 at -0.02, -0.01) | 384 | ~470 / ~730 s | 5.8-5.9 -> 7.6 GB | ~64 |
+| item 2 (A, B1, B2 at +0.035) | 288 | ~470 / <=1300 / <=1050 s | 5.8 / 9.8 / 9.8 -> 7.6 / 12.7 / 12.7 GB | ~75 |
+| total | 684 | | | ~141 |
+
+About 30 lanes on two pods (memory-limited at 4 threads): ~4.7 h, i.e. ~15:45 to ~20:30 UTC, well inside the 01:58 last
+start. No cut is forced; the cut order (item 2, then item 1) applies to whole items if needed. Disk: ~0.19 MB per run,
+~0.13 GB in all, no snapshots and no scratch (results and logs only; nothing to remove). Pools stop starting jobs if the
+shared home falls below 20 GB free. Free at registration: 185 GB.
