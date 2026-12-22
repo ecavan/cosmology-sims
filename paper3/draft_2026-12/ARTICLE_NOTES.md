@@ -314,3 +314,11 @@ so the Supplement is not yet the full record. STAGE12's q(k) tables are in neith
   is updated. The "Not placed" entry of round 13 is closed.
 - Article tables are ordinary floats now (were longtable): with floats nearby, longtable pushed text off the page in a
   first build of this round. The committed round 13 article did not have the fault. No table content changed.
+
+## Round 15-16 update (2026-12-22): title, revision 6
+
+- Title: "N-body simulations of a homogeneous interacting vacuum". main.tex and supplement.tex: the same title with
+  ": supplementary record". The two files are now identical.
+- abstract.tex, intro.tex, discussion.tex and the rulings are byte-identical to the coordinator's revision 6.
+- The comment in abstract.tex still says 196 words; it is about 229 now (each formula counted as one word).
+- article.pdf 15 pages, supplement.pdf 52 pages.
