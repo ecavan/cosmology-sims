@@ -1,82 +1,49 @@
-% Paper 3 introduction. Coordinator draft, 2026-12-22. Every number here must be traced to the STAGE file named in
-% the comment beside it before submission. Citation keys are listed in REFS_TODO.md with arXiv numbers to verify.
+% Paper 3 introduction, rewritten 2026-12-23 (rev 12): prose only. The rules and their equations are in Sec. 2.
 \section{Introduction}\label{sec:intro}
 
 Models in which the vacuum exchanges energy with matter are among the simplest alternatives to a cosmological
-constant. The background is fixed by one function, the rate $Q$ at which energy passes from vacuum to matter. In the
-running vacuum model $Q = 3\nu H \rho_m$, with $\nu$ a small constant, and the matter density in a comoving volume
-grows as $a^{3\nu}$ while the exchange is active \cite{SolaReview}. Interest in such models has grown since DESI reported a
-preference for evolving dark energy \cite{DESIDR2,deCruzPerez2025,SolaLXCDM2026}.
+constant. Their background is fixed by one function, the rate $Q$ at which energy passes from vacuum to matter. In
+the running vacuum model $Q = 3\nu H \rho_m$, with $\nu$ a small constant \cite{SolaReview}, and interest in such
+models has grown since DESI reported a preference for evolving dark energy
+\cite{DESIDR2,deCruzPerez2025,SolaLXCDM2026}.
 
-The background does not fix the model. One must also say \emph{where} the new matter appears and \emph{with what
-velocity}. In linear theory these choices are well known \cite{WangWandsZhaoXu2014,BorgesWands2020,Martinelli2019}.
-They matter more on non-linear scales, where an N-body code must turn each choice into a rule for particles. We
-consider three rules, all with the same background.
-\begin{itemize}
-\item \textbf{Local transfer (A).} New matter appears in proportion to the matter already there. Every particle's
-  mass grows by the same factor. A time-dependent particle mass is used in N-body simulations of interacting dark
-  energy \cite{Zhai2026} and, together with a fifth force, of coupled dark energy \cite{Baldi2010}; see also
-  \cite{MEGADGET,Silva2024}.
-\item \textbf{Homogeneous transfer (B1).} New matter appears uniformly in space and moves with the local flow. This
-  is the interacting vacuum with geodesic dark matter \cite{WangWandsZhaoXu2014,BorgesWands2020}. The thesis of Kaeonikhom \cite{KaeonikhomThesis}
-  derives its Newtonian fluid equations (Chapter~4), shows that with a conserved particle number the particle mass
-  must then vary from place to place, and solves the first- and second-order growing modes of one interaction model
-  in the early matter era, for use as initial conditions. It leaves the N-body simulations to future work.
-  % thesis pp. 85-101 (Sec. 4.1.3, Sec. 4.3, Sec. 4.5) and p. 107
-\item \textbf{Homogeneous transfer at rest (B2).} New matter appears uniformly and at rest in the comoving frame,
-  which adds a drag on the matter. A velocity-dependent term of this kind is the leading non-linear effect in the coupled
-  dark energy simulations of \cite{Baldi2011}.
-\end{itemize}
-The linear equations differ by two switches. With $' = d/d\ln a$, $\theta = \nabla\!\cdot\!v/(aH)$ and
-$\psi = d\ln m/d\ln a$ ($\psi = 3\nu$ once the exchange is active, zero before),
-\begin{align}
-  \delta' &= -\theta - s_B\,\psi\,\delta, \\
-  \theta' &= -\Big(2 + \frac{d\ln E}{d\ln a} + s_D\max(\psi,0)\Big)\theta - \tfrac32\,\Omega_m(a)\,\delta ,
-\end{align}
-with $(s_B, s_D) = (0,0)$ for A, $(1,0)$ for B1 and $(1,1)$ for B2. In words: uniform creation dilutes the density
-contrast ($s_B$), and creation at rest slows the flow ($s_D$). When matter is removed ($\psi < 0$) there is no drag,
-and B2 is the same as B1.
+The background does not fix the model. One must also say \emph{where} the exchanged matter appears and \emph{with
+what velocity}. If it appears in proportion to the matter already present, every particle simply gains mass. If the
+vacuum stays homogeneous, the new matter appears uniformly in space, in voids as much as in haloes. And if it
+appears at rest instead of moving with the local flow, it also slows the flow down. In linear theory these choices
+are well understood \cite{WangWandsZhaoXu2014,BorgesWands2020,Martinelli2019}, and homogeneous and inhomogeneous
+transfer have been compared there \cite{BorgesPigozzo2023}. On non-linear scales they must each be turned into a
+rule for particles, and that is where the literature is uneven.
 
-We have found no N-body simulation of the homogeneous case, and no N-body comparison of homogeneous against local
-transfer at one background. Homogeneous and inhomogeneous transfer at one background have been compared
-in linear perturbation theory \cite{BorgesPigozzo2023}, and the homogeneous case has been treated in one-loop perturbation theory
-\cite{SPTInteractingDarkSector}.
-% BorgesPigozzo2023 = arXiv:2303.04793 (abstract read only: confirm the level of the comparison before submission)
-% SPTInteractingDarkSector = arXiv:2603.12431
-For the running vacuum itself we have found only spherical-collapse
-calculations \cite{BasilakosPlionisSola2010}. A related model in which the gravitational constant also runs, which
-we do not study in detail here, has been studied with halo mass functions \cite{Grande2011} and simulated
-\cite{BibianoCroton2016,BibianoCroton2017}. Our search was not
-exhaustive, and we state the claim accordingly: to our knowledge these are the first simulations of a homogeneous
-interacting vacuum, and the first N-body comparison of the three rules at a fixed background.
+The first choice, a time-dependent particle mass, is what N-body simulations of interacting dark energy use
+\cite{Zhai2026,MEGADGET,Silva2024}, as do simulations of coupled dark energy, together with a fifth force
+\cite{Baldi2010}. The second, the interacting vacuum with geodesic dark matter
+\cite{WangWandsZhaoXu2014,BorgesWands2020}, has been taken as far as one-loop perturbation theory
+\cite{SPTInteractingDarkSector}, and the thesis of Kaeonikhom \cite{KaeonikhomThesis} derives its Newtonian fluid
+equations and the growing modes needed for initial conditions, leaving the simulations to future work. A
+velocity-dependent term like that of the third choice is the leading non-linear effect in the coupled dark energy
+simulations of \cite{Baldi2011}. For the running vacuum itself we have found only spherical-collapse calculations
+\cite{BasilakosPlionisSola2010}; a related model in which the gravitational constant also runs has been studied
+with halo mass functions \cite{Grande2011} and simulated \cite{BibianoCroton2016,BibianoCroton2017}. We have found
+no N-body simulation of the homogeneous case, and no N-body comparison of the choices at one background. Our
+search was not exhaustive, and we state the claim accordingly: to our knowledge these are the first simulations of
+a homogeneous interacting vacuum.
 
 The question of this paper is narrow. \emph{Given the same expansion history and the same linear amplitude today,
 how much does the non-linear matter power spectrum depend on the rule?} If the answer were ``not at all'', a
-simulation of any one rule would serve for all. It is not.
+simulation of any one rule would serve for all.
 
-Our main results are as follows. All refer to $z = \zZero$, to the band $\BandLo{} < k \le \BandHi\,h\,{\rm Mpc}^{-1}$, and to
-models normalised to the same linear $\sigma_8$ today.
-\begin{enumerate}
-\item For $\nu = \NuPFive$ the homogeneous rule has $\EHomPFiveShorterPlain{} \pm \EHomPFiveSEShorter\,\%$ more power than the local rule, and the
-  homogeneous rule at rest has $\ERestPFiveShorterPlain{} \pm \ERestPFiveSEShorter\,\%$ more ($n = \nHead$).  % STAGE8: 4.012 +- 0.201, 13.011 +- 0.272
-\item The excess is close to linear in $\nu$ over the seven values run, from $\NuMFive$ to $\NuPFive$, and changes sign
-  with $\nu$.
-  % STAGE8, STAGE9
-\item Two different particle schemes for the homogeneous rule agree to $\gSMShorterPlain\,\%$ once the mesh spacing is
-  $\DxMid\,h^{-1}{\rm Mpc}$ or finer.  % STAGE7: +0.274 +- 0.003 (1), +0.252 +- 0.001 (0.5)
-\item The different growth history of the homogeneous rules does not explain the excess today. $\Lambda$CDM runs
-  given the homogeneous rule's linear growth history reproduce $\EHHomPlain{} \pm \EHHomSE\,\%$ of its $\EHomPFiveShorterPlain\,\%$ excess
-  ($n = \nHead$), and for the rule at rest they have the opposite sign. At $z = \zTwo$, by contrast, the growth history
-  accounts for about nine tenths of the difference from the local rule.  % STAGE12 (Round 10): E_H +0.0023 +- 0.0002, q = 0.119 +- 0.050; B2 E_H -0.0215, q = -0.173; q(z=2) ~0.93 / 0.90 (no mark)
-\item On large scales ($k \le \BandLarge\,h\,{\rm Mpc}^{-1}$) at fixed $\sigma_8$ the homogeneous rules lie $\oRestPFiveShorterPlain$--$\oScaledShortPlain\,\%$
-  below linear theory, and the local rule lies within $\oLocBound\,\%$ of it. The offset is second order in each model's
-  initial amplitude. That dependence, measured in a separate pair of simulations, reproduces the offset to
-  $\xSecond\,\%$.  % STAGE6 (round 5) item 2; STAGE8 large-scale table
-\end{enumerate}
+It is not. For $\nu = \NuPFive$ the homogeneous rule has $\EHomPFiveShorterPlain{} \pm \EHomPFiveSEShorter\,\%$ more
+power than the local rule in the band $\BandLo{} < k \le \BandHi\,h\,{\rm Mpc}^{-1}$ today, and the homogeneous rule
+at rest $\ERestPFiveShorterPlain{} \pm \ERestPFiveSEShorter\,\%$ more. The difference is close to linear in the coupling
+and reverses with its sign. It is not explained by the different growth history of the rules, which accounts for
+most of the difference at $z = \zTwo$ and for almost none of it today. Two particle schemes for the homogeneous rule
+agree, and the main uncertainty is the mesh spacing, at one to two per cent of the power ratio.
 
-Every registered test was written down, with its pass mark, before the runs it concerns. Analyses made afterwards
-are labelled post hoc, and the extrapolation test of Appendix~\ref{sec:continuum} was registered after the runs but
-before its data were loaded. Tests that failed are reported as failures (Section~\ref{sec:failed}). The simulations use the particle-mesh code of the open-source
-package \texttt{cosmology-sims}; the release used is cited in the data statement.
-Section~\ref{sec:readings} defines the rules and their particle schemes. Section~\ref{sec:results} gives the results.
-Section~\ref{sec:discussion} discusses what they do and do not show.
+We also report how the tests were made. Each registered test was written down, with its pass mark, before the runs
+it concerns, and those that failed are reported, including our own prediction of the sign of the effect
+(Appendix~\ref{sec:failed}).
+
+Section~\ref{sec:model} defines the three rules and how each is put on particles. Section~\ref{sec:methods}
+describes the simulations and the tests. Section~\ref{sec:results} gives the results and Sec.~\ref{sec:robust} the
+numerical checks. Section~\ref{sec:discussion} discusses what they do and do not show.

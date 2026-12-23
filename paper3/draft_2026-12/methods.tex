@@ -1,47 +1,5 @@
-% Paper 3, Section 2 rewritten as prose by the coordinator, 2026-12-22, from article rev 6 (15 pages).
-% RULE FOR THE LOCAL SESSION: every number here was copied from rev 6. Re-trace each one. Tables and figures keep
-% their rev-6 content; "% [TABLE ...]" / "% [FIGURE ...]" lines say where each goes and what changes in the caption.
-% Internal labels (round numbers, item names, X13, extra_scale, P1, s8/fa, "nu") do not appear in the article text;
-% the Supplement keeps them, and the article points to it once.
-\section{Models and methods}\label{sec:methods}
-
-\subsection{Background}\label{sec:background}
-The background is the running vacuum with a constant coupling that switches on at $z_{\rm on}=\zOn$. Before that the
-model is flat $\Lambda$CDM. Afterwards
-\begin{equation}
-E^2(a) = 1 + \frac{\Omega_m}{1-\nu}\left(a^{-3(1-\nu)} - 1\right), \qquad m(a) = a^{3\nu}, \qquad \psi = 3\nu ,
-\end{equation}
-where $m(a)$ is the matter in a comoving volume relative to today and $\psi = d\ln m/d\ln a$. The matter density
-today is chosen as $\Omega_m = \OmTwin\,(1+z_{\rm on})^{3\nu}$, so that the early matter density, and with it the
-initial conditions, are those of a flat $\Lambda$CDM model with $\Omega_m = \OmTwin$. We call that model the
-\emph{twin}. Couplings from $\nu=\NuMFive$ to $\NuPFive$ were run. For $\nu<0$ matter is removed.
-
-\subsection{The three rules as particle schemes}\label{sec:readings}
-\begin{description}
-\item[Local (A).] The transfer is proportional to the local matter density. Every particle has the same mass,
-  which scales as $m(a)$; the Poisson source is multiplied by $m(a)$ and nothing else changes.
-\item[Homogeneous (B1).] The transfer is uniform in space and the created matter moves with the local flow. At
-  every step the created mass is placed on new particles at low-discrepancy points, four per unit particle
-  weight, each with the local mass-weighted momentum. For $\nu<0$ each mesh cell loses the same mass, taken from
-  the particles in proportion to the weight that the mass assignment gives them in that cell, and the removed
-  matter leaves with its own velocity.
-\item[Homogeneous, second scheme (B1p).] The same rule with the particle number conserved, the discrete form
-  of the description in \cite{KaeonikhomThesis}. At every step the created mass is given to the existing
-  particles, uniformly per volume at the resolution of the force mesh. Velocities are unchanged.
-\item[Homogeneous at rest (B2).] As B1, but the created particles have zero momentum, which is a drag
-  $-\psi\,\theta$ on the flow. For $\nu<0$ nothing is created, and B2 is the same run as B1: the two power spectra
-  are bitwise equal, which we checked in every set of runs at negative $\nu$.
-\end{description}
-The linear equations of the three rules are those of Sec.~\ref{sec:intro}. Linear growth factors are obtained by
-integrating them from the growing mode at $a=\aLinStart$.
-
-\subsection{Normalisation}\label{sec:norm}
-The rules have different linear growth, so a choice of normalisation is needed to compare them. Unless stated,
-each model's initial amplitude is scaled so that its linear $\sigma_8$ today equals the twin's, $\sigmaEight$. For
-$\nu=\NuPFive$ the initial amplitude is then larger than the twin's by a factor $\AmpHom$ for the homogeneous rule and
-$\AmpRest$ for the rule at rest. This fixes the linear amplitude at $z=\zZero$ only: at $z>0$ a ratio of power spectra
-contains the difference in linear growth. A few tests instead use the same primordial amplitude for all models,
-and say so.
+% Paper 3, Section 3 (rev 12): simulations, statistic, how the tests were made.
+\section{Simulations and tests}\label{sec:methods}
 
 \subsection{Simulations}\label{sec:sims}
 The runs use the particle-mesh code of the open-source package \texttt{cosmology-sims}: $N^3$ particles in a
@@ -65,7 +23,8 @@ $\NgM^3$ & \BoxL{} & \DxCoarse{} & \nTotLC{} & early runs: frozen predictions, s
 \end{tabular}}
 \end{table}
 
-\subsection{Statistics}\label{sec:stats}
+
+\subsection{What is measured}\label{sec:stats}
 The main statistic is the ratio of the power spectrum of a rule B to that of the local rule A, averaged over a
 band of wavenumbers with the number of modes $N_i$ in each bin as weight,
 \begin{equation}
@@ -76,15 +35,17 @@ $R$ is formed for each realisation, with A and B from the same seed and phase, a
 mean and its standard error over the $n$ realisations. Comparisons between boxes cannot be paired, and their
 errors are added in quadrature.
 
-\subsection{Registered tests}\label{sec:registered}
+
+\subsection{How the tests were made}\label{sec:registered}
 Before each set of runs we wrote down, in the public repository, what would be measured and what result would
 count as which verdict. A typical rule is ``converged at \markMesh\% if $|x| + 2\,{\rm SE} \le \markMesh\%$''. Verdicts are quoted
 below in quotation marks, in the words in which they were registered. Some registered measurements had no pass
 mark, and some analyses were made afterwards; both are labelled where they appear. The complete record, including
-every test that failed, is in the Supplement, where the tests keep their original numbering.
+every test that failed, is in the Supplement, where the tests keep their original numbering. In the text we give the verdicts that matter for the argument; Appendix~\ref{sec:failed} lists
+the predictions we froze before the first runs and what became of them.
 
-\subsection{Validity check}\label{sec:gate}
-For the homogeneous rules at couplings added after the first production runs, with $\nu<0$ or $|\nu|>\NuFive$,
+As a guard against a scheme that fails outright, new couplings had to pass a check on large scales before
+production. For the homogeneous rules at couplings added after the first production runs, with $\nu<0$ or $|\nu|>\NuFive$,
 production was started only if two test realisations, at fixed primordial amplitude, reproduced the linear growth
 relative to the twin on large scales to within $\markGate\,\%$ at all four output redshifts. The check passed at
 $\nu=\NuMFive$, $\NuMTwo$ and $\NuMOne$; the largest deviation was $\devGate\,\%$. It was not run at $\nu=\NuPOne$ and

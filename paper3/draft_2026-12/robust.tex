@@ -1,0 +1,65 @@
+% Paper 3, Section 5 (rev 12): numerical checks.
+\section{Numerical checks}\label{sec:robust}
+The results above are differences of a few per cent between simulations, so they are only as good as the
+numerics. We checked three things: the particle scheme, the box size and the mesh spacing. The mesh spacing is the
+weakest.
+
+\subsection{Two particle schemes for the homogeneous rule}\label{sec:res:schemes}
+The homogeneous rule was run with new particles (B1) and with growing particle weights (B1p). The second scheme
+was registered, with unit tests, before its code was written. Table~\ref{tab:schemes} and Fig.~\ref{fig:schemes}
+give the difference in band power between them, $g = P_{\rm B1p}/P_{\rm B1} - 1$, at three mesh spacings.
+\begin{table}[tbp]\centering\footnotesize
+\caption{The two particle schemes: $g=P_{\rm B1p}/P_{\rm B1}-1$; $\BandLo<k\le\BandHi\,h\,{\rm Mpc}^{-1}$, $z=\zZero$, fixed $\sigma_8$, at three mesh spacings. The registered test applies at \DxFine{} Mpc/$h$ only.}\label{tab:schemes}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{lllll}
+\toprule spacing (Mpc/$h$) & $g$ & B1p/A & B1/A & n \\ \midrule
+\DxCoarse{} (\NgM$^{3}$/\BoxL{} Mpc/h) & \gLC{} $\pm$ \gLCSE{} \% & \RSecLC{} $\pm$ \RSecLCSE{} & \RHomLC{} $\pm$ \RHomLCSE{} & \gLCN{} \\
+\DxMid{} (\NgS$^{3}$/\BoxS{} Mpc/h) & \gSM{} $\pm$ \gSMSE{} \% & \RSecSM{} $\pm$ \RSecSMSE{} & \RHomSM{} $\pm$ \RHomSMSE{} & \gSMN{} \\
+\DxFine{} (\NgM$^{3}$/\BoxS{} Mpc/h) & \gSF{} $\pm$ \gSFSE{} \% & \RSecSF{} $\pm$ \RSecSFSE{} & \RHomSF{} $\pm$ \RHomSFSE{} & \gSFN{} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=0.5\textwidth]{figures/fig3_g_spacing.pdf}
+\caption{Difference between the two particle schemes, $P_{\rm B1p}/P_{\rm B1}-1$, against mesh spacing; $\BandLo<k\le\BandHi\,h\,{\rm Mpc}^{-1}$, $z=\zZero$, fixed $\sigma_8$ ($n=\gLCN$, \gSMN{} and \gSFN{} at \DxCoarse, \DxMid{} and \DxFine{} Mpc/$h$; Table~\ref{tab:schemes}). Dotted: the registered marks at \markNum{} and \markPersist{} \%, which apply at \DxFine{} Mpc/$h$ only.}\label{fig:schemes}
+\end{figure}
+It is $\gLCShort\pm\gLCSEShort\,\%$ at $\DxCoarse\,h^{-1}{\rm Mpc}$, $\gSM\pm\gSMSE\,\%$ at $\DxMid\,h^{-1}{\rm Mpc}$ and
+$\gSF\pm\gSFSE\,\%$ at $\DxFine\,h^{-1}{\rm Mpc}$. The registered test applied at the finest spacing only, where
+$|g| + 2\,{\rm SE} \le \markNumShort\%$ reads ``numerical''. An earlier registered test at $\DxCoarse\,h^{-1}{\rm Mpc}$ and fixed
+primordial amplitude found a difference of $\gFixedAmp\pm\gFixedAmpSE\,\%$ and read ``discretisation-dependent''. The two values differ because
+of the normalisation: on the same four realisations the difference is $\gFixedAmp\pm\gFixedAmpSE\,\%$ at fixed primordial
+amplitude and $\gSameSeeds\pm\gSameSeedsSE\,\%$ at fixed $\sigma_8$ (a comparison made afterwards, not registered). So the two
+schemes disagree at a mesh spacing of $\DxCoarse\,h^{-1}{\rm Mpc}$ and agree to $\gSMShorterPlain\,\%$ at $\DxMid\,h^{-1}{\rm Mpc}$ and
+finer. On large scales they agree to $\gLarge\,\%$ at $\DxCoarse\,h^{-1}{\rm Mpc}$.
+% CHECK (pod correction note 7215bf86): the gap between 3.10 % (fixed amplitude) and 2.14 % (fixed sigma8) at
+% 2 Mpc/h was reported as explained by the normalisation (fixed sigma8 on the same seeds: +2.125 +- 0.015 %, n 4).
+% Rev 6 says "not resolved". Report which is right; the sentence is left out until then.
+
+\subsection{Box size and mesh spacing}\label{sec:res:mesh}
+Figure~\ref{fig:mesh} shows the dependence on mesh spacing, and Table~\ref{tab:mesh} in Appendix~\ref{sec:allmesh} lists every comparison between configurations, registered or not.
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=0.6\textwidth]{figures/fig1_ba_spacing.pdf}
+\caption{Ratio to the local rule against mesh spacing; $\BandLo<k\le\BandHi\,h\,{\rm Mpc}^{-1}$, $z=\zZero$, $\nu=\NuPFive$, fixed $\sigma_8$: (a) the rule at rest (B2), (b) the homogeneous rule in its two particle schemes (B1, B1p). Bars $\pm1$ SE; $n=\RHomSFN$, \RHomSMN{} and \RHomLCN{} at \DxFine, \DxMid{} and \DxCoarse{} Mpc/$h$. The point at \DxCoarse{} Mpc/$h$ is in the \BoxL{} Mpc/$h$ box, the others in the \BoxS{} Mpc/$h$ box.}\label{fig:mesh}
+\end{figure}
+
+\emph{From \DxCoarse{} to \DxMid{} $h^{-1}$Mpc} the ratio to the local rule rises by $\cSpacingHomPlain\pm\cSpacingHomSE\,\%$ for the homogeneous rule
+($n=\cSpacingHomN$) and by $\cSpacingRestPlain\pm\cSpacingRestSE\,\%$ for the rule at rest ($n=\cSpacingRestN$). The coarser spacing underestimates the effect, and
+we do not use it for the excess in the band.
+
+\emph{Box size.} At $\DxMid\,h^{-1}{\rm Mpc}$ the homogeneous rule gives the same ratio in boxes of \BoxM{} and
+$\BoxL\,h^{-1}{\rm Mpc}$, to $\cBox\pm\cBoxSE\,\%$ (``box-converged at \markBoxLM\%''), and in boxes of \BoxS{} and
+$\BoxM\,h^{-1}{\rm Mpc}$, to $\cBoxSmall\pm\cBoxSmallSE\,\%$. There is no box test for the rule at rest.
+
+\emph{From \DxMid{} to \DxFine{} $h^{-1}$Mpc.} In the $\BoxS\,h^{-1}{\rm Mpc}$ box, with \cFineHomN{} paired realisations, the change is
+$\cFineHomShort\pm\cFineHomSEShort\,\%$ for the homogeneous rule (``mesh-converged at \markMesh\%''), $\cFineSecShort\pm\cFineSecSEShort\,\%$ for its second scheme,
+and $\cFineRestShort\pm\cFineRestSEShort\,\%$ for the rule at rest, which fails the same test (``not converged'').
+In the $\BoxM\,h^{-1}{\rm Mpc}$ box, the box of the headline numbers, the evidence is weaker. A comparison that
+changed box and spacing together gave $\cBoxSpacingShort\pm\cBoxSpacingSEShort\,\%$ (``not converged''). A paired test of the spacing alone
+gave $\cSameBoxShort\pm\cSameBoxSEShort\,\%$ with four realisations and failed its test, without being able to decide it. All the runs
+at $\DxFine\,h^{-1}{\rm Mpc}$ in that box together ($n=\nPool$), against the headline runs ($n=\nHead$), give
+$\cPool\pm\cPoolSE\,\%$; this comparison was not registered.
+
+We do not combine these into one number. A fit of the dependence on $k\times$spacing, tested on held-out
+configurations, failed one of three tests and is not used (Appendix~\ref{sec:continuum}).
+

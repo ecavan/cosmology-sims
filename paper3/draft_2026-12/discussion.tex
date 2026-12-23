@@ -1,5 +1,5 @@
 % Paper 3 discussion and conclusions. Coordinator draft, 2026-12-22. Numbers to be traced as in intro.tex.
-\section{Discussion}\label{sec:discussion}
+\section{Discussion and conclusions}\label{sec:discussion}
 
 \subsection{What the simulations show}
 
@@ -42,7 +42,7 @@ converge, and what remains today is specific to the rule. We do not have a model
 the uniform placement of the created matter, which adds mass to voids and to the outskirts of haloes, and the
 velocity given to the created matter. We have not tested either.
 
-Several of the predictions we froze before the first runs failed (Section~\ref{sec:failed}). Two bear on the main
+Several of the predictions we froze before the first runs failed (Appendix~\ref{sec:failed}). Two bear on the main
 result. We predicted that the homogeneous rule would have \emph{less} power in the band than the local rule
 (a ratio of $\markBandLow$--$\markBandHigh$; measured $\RHomLCShort{} \pm \RHomLCSEShort$), and that the rule at rest would have less than the rule
 without drag. Both have more.  % STAGE2: P2
@@ -51,40 +51,11 @@ We also predicted the size of the redshift-space signal and found about half of 
 The linear-theory and halo-model expectations we wrote down did not predict the sign or the size of these effects.
 That is the reason to simulate.
 
-\subsection{Numerical checks and their limits}
-
-\paragraph{Particle scheme.} The homogeneous rule was run with two schemes: new particles at low-discrepancy
-points, and growth of the weights of existing particles, the discrete form of the number-conserving description of \cite{KaeonikhomThesis}. They differ by $\gLCShorterPlain\,\%$ at
-a mesh spacing of $\DxCoarse\,h^{-1}{\rm Mpc}$ and by $\gSMShorterPlain\,\%$ at $\DxMid$ and $\DxFine\,h^{-1}{\rm Mpc}$.  % STAGE7
-At $\DxFine\,h^{-1}{\rm Mpc}$ the registered reading is ``numerical''; at the production spacing the difference is
-$\gSMShortPlain\,\%$.  % STAGE7
-
-\paragraph{Box size.} For the rule without drag at a spacing of $\DxMid\,h^{-1}{\rm Mpc}$, the $\BoxS$ and
-$\BoxM\,h^{-1}{\rm Mpc}$ boxes differ by $\cBoxSmall{} \pm \cBoxSmallSE\,\%$ and the $\BoxM$ and $\BoxL\,h^{-1}{\rm Mpc}$ boxes by
-$\cBox{} \pm \cBoxSE\,\%$.  % STAGE7 item 1; STAGE6 item 3
-
-\paragraph{Mesh spacing.} This is the weakest check. In the $\BoxS\,h^{-1}{\rm Mpc}$ box, halving the spacing from
-$\DxMid$ to $\DxFine\,h^{-1}{\rm Mpc}$ changes the result for the rule without drag by $\cFineHomShort{} \pm \cFineHomSEShort\,\%$, and for the
-rule at rest by $\cFineRestShort{} \pm \cFineRestSEShort\,\%$, which is not shown to be converged.  % STAGE7 items 2
-In the $\BoxM\,h^{-1}{\rm Mpc}$ box a registered paired test gave $\cSameBoxShort{} \pm \cSameBoxSEShort\,\%$ ($n = \cSameBoxN$) and failed its pass
-mark. The pooled runs at $\DxFine\,h^{-1}{\rm Mpc}$ in that box ($n = \nPool$) against those at $\DxMid\,h^{-1}{\rm Mpc}$
-($n = \nHead$), unpaired, give $\cPool{} \pm \cPoolSE\,\%$; this comparison was not registered. An earlier registered
-comparison against the $\BoxL\,h^{-1}{\rm Mpc}$ box gave $\cBoxSpacingShort{} \pm \cBoxSpacingSEShort\,\%$ (``not converged'').  % STAGE11; STAGE7 item 3
-The registered tests therefore bound the change with mesh spacing at $\cFineHomBound$--$\cFineRestBound\,\%$ of the power ratio, and less
-well in the $\BoxM\,h^{-1}{\rm Mpc}$ box. This is the largest uncertainty on the quoted excesses, and it is larger
-than their statistical errors.
-An attempt to remove the dependence by a single extrapolation in $k \times$ spacing failed one of its three hold-out
-tests (the rule without drag in the $\BoxM\,h^{-1}{\rm Mpc}$ box) and is not used (Appendix~\ref{sec:continuum}).
-
-\paragraph{Range of the coupling.} At $\nu = \pm \NuSeven$ the rule without drag failed the large-scale consistency
-gate applied before production (the rule at rest passed at $\NuPSeven$), so no production was run there.
-The results are for $\nu = \NuMFive, \NuMTwo, \NuMOne, \NuPOne, \NuPTwo, \NuPThreeFive$ and $\NuPFive$. A fit registered without a pass
-mark (four positive points) gives a negative curvature for the rule without drag, $b = \bFitHom{} \pm \bFitHomSE$; a fit to all
-seven points, made after seeing the data, gives $\bAll{} \pm \bAllSE$.  % STAGE11; STAGE9 item 2; fit_enu.txt
-
 \subsection{What this paper does not show}
 
 \begin{itemize}
+\item The numerical checks of Sec.~\ref{sec:robust} bound the change with mesh spacing at one to two per cent of
+  the power ratio, and less well in the box of the headline numbers. That is larger than the statistical errors.
 \item The code is particle-mesh with a spacing of $\DxMid\,h^{-1}{\rm Mpc}$. Our numbers are for
   $k\le\BandHi\,h\,{\rm Mpc}^{-1}$, and nothing here depends on halo interiors.
 \item The excess is a statement about the band $\BandLo<k\le\BandHi\,h\,{\rm Mpc}^{-1}$. At larger $k$ the homogeneous rule
@@ -101,7 +72,7 @@ seven points, made after seeing the data, gives $\bAll{} \pm \bAllSE$.  % STAGE1
   reading each scheme's particle equations and, ideally, asking the authors.
 \end{itemize}
 
-\section{Conclusions}\label{sec:conclusions}
+\subsection{Conclusions}\label{sec:conclusions}
 
 A vacuum that exchanges energy with matter is not specified by its background. We ran three rules for where the
 exchanged matter appears, at the same expansion history and the same linear $\sigma_8$. For $\nu = \NuPFive$ the

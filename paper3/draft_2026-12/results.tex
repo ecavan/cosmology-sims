@@ -1,5 +1,6 @@
-% Paper 3, Section 3 rewritten as prose by the coordinator, 2026-12-22, from article rev 6. Same rules as methods.tex.
+% Paper 3, Section 4 (rev 12).
 \section{Results}\label{sec:results}
+
 All values are for $z=\zZero$, the band $\BandLo<k\le\BandHi\,h\,{\rm Mpc}^{-1}$, $\nu=\NuPFive$ and fixed $\sigma_8$, unless stated.
 
 \subsection{More power in the band \texorpdfstring{$\BandLo<k\le\BandHi\,h\,{\rm Mpc}^{-1}$}{\BandLo{} < k <= \BandHi{} h/Mpc}}\label{sec:res:excess}
@@ -11,7 +12,7 @@ Figure~\ref{fig:rk} shows the ratio of each homogeneous rule to the local rule a
 the band, the homogeneous rule has $E = \EHomPFiveShort{} \pm \EHomPFiveSEShort\,\%$ and the rule at rest $E = \ERestPFiveShort{} \pm \ERestPFiveSEShort\,\%$
 ($n=\nHead$). The order of the two was also tested directly at $\NgL^3$ particles in a $\BoxL\,h^{-1}{\rm Mpc}$ box:
 the ratio for the rule at rest exceeds that for the homogeneous rule by $\OrderPlain{} \pm \OrderSE$ ($n=\OrderN$, paired).
-Table~\ref{tab:configsR} gives the ratios in every configuration.
+Table~\ref{tab:configsR} in Appendix~\ref{sec:allmesh} gives the ratios in every configuration.
 The excess is confined to a range of scales. For the homogeneous rule $R$ is above 1 from $k\simeq\kCrossLow$ to
 $k\simeq\kCrossHigh\,h\,{\rm Mpc}^{-1}$, peaks near $\kPeakLow$--$\kPeakHigh$, and falls to $\RkEndHom\pm\RkEndHomSE$ at
 $k=\kQuote\,h\,{\rm Mpc}^{-1}$: on those scales the homogeneous rule has \emph{less} power than the local rule. The
@@ -22,19 +23,6 @@ rule at rest they differ by $\dRestBin\pm\dRestBinSE\,\%$ in one bin inside the 
 was not registered.
 % src: r_of_k.txt (local session round 18): B1 0.9648 +- 0.0023, B2 1.0419 +- 0.0028 at k = 1.5 (256^3/256, n 96);
 % agreement limits B1 k = 2.700, B2 k = 0.690 (bin k = 0.737: +1.04 +- 0.71 %)
-\begin{table}[tbp]\centering\footnotesize
-\caption{Ratio of each rule to the local rule (A) by configuration; $\BandLo<k\le\BandHi\,h\,{\rm Mpc}^{-1}$, $z=\zZero$, $\nu=\NuPFive$, fixed $\sigma_8$. Where several values are given, the larger sets contain the smaller ones. The B2 entry for the \BoxM{} Mpc/$h$ box at \DxMid{} Mpc/$h$ is given as $E=R-1$.}\label{tab:configsR}
-\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{P{1.6cm}P{2.0cm}P{5.2cm}P{4.4cm}P{3.2cm}}
-\toprule spacing (Mpc/$h$) & $N^3$ / box (Mpc/$h$) & B1/A & B2/A & B1p/A \\ \midrule
-\DxCoarse{} & \NgM$^3$ / \BoxL{} & \RHomLC{} $\pm$ \RHomLCSE{} (n \RHomLCN); \RHomLCMore{} $\pm$ \RHomLCMoreSE{} (n \RHomLCMoreN) & \RRestLC{} $\pm$ \RRestLCSE{} (n \RRestLCN); \RRestLCMore{} $\pm$ \RRestLCMoreSE{} (n \RRestLCMoreN) & \RSecLC{} $\pm$ \RSecLCSE{} (n \RSecLCN) \\
-\DxMid{} & \NgL$^3$ / \BoxL{} & \RHomLM{} $\pm$ \RHomLMSE{} (n \RHomLMN); \RHomLMMid{} $\pm$ \RHomLMMidSE{} (n \RHomLMMidN); \RHomLMAll{} $\pm$ \RHomLMAllSE{} (n \RHomLMAllN) & \RRestLM{} $\pm$ \RRestLMSE{} (n \RRestLMN) & -- \\
-\DxMid{} & \NgM$^3$ / \BoxM{} & \RHomMM{} $\pm$ \RHomMMSE{} (n \RHomMMN) & $E = \ERestPFive{} \pm \ERestPFiveSE$ \% (n \ERestPFiveN) & -- \\
-\DxMid{} & \NgS$^3$ / \BoxS{} & \RHomSM{} $\pm$ \RHomSMSE{} (n \RHomSMN) & \RRestSM{} $\pm$ \RRestSMSE{} (n \RRestSMN) & \RSecSM{} $\pm$ \RSecSMSE{} (n \RSecSMN) \\
-\DxFine{} & \NgL$^3$ / \BoxM{} & \RHomMF{} $\pm$ \RHomMFSE{} (n \RHomMFN); \RHomMFMore{} $\pm$ \RHomMFMoreSE{} (n \RHomMFMoreN) & -- (not run) & -- \\
-\DxFine{} & \NgM$^3$ / \BoxS{} & \RHomSF{} $\pm$ \RHomSFSE{} (n \RHomSFN) & \RRestSF{} $\pm$ \RRestSFSE{} (n \RRestSFN) & \RSecSF{} $\pm$ \RSecSFSE{} (n \RSecSFN) \\
-\bottomrule
-\end{tabular}}
-\end{table}
 
 \subsection{Dependence on the coupling}\label{sec:res:nu}
 Table~\ref{tab:enu} and Fig.~\ref{fig:enu} give the excess at seven couplings, on the same \nHead{} realisations.
@@ -79,87 +67,6 @@ gives $a = \aAll\pm\aAllSE$ and $b = \bAll\pm\bAllSE$; it treats the seven means
 share realisations.
 % the post hoc 7-point fit for B2 (chi2/dof 470/5) is NOT quoted in the article: B2 = B1 at nu < 0, so one
 % quadratic cannot describe both sides. It stays in the Supplement.
-
-\subsection{Two particle schemes for the homogeneous rule}\label{sec:res:schemes}
-The homogeneous rule was run with new particles (B1) and with growing particle weights (B1p). The second scheme
-was registered, with unit tests, before its code was written. Table~\ref{tab:schemes} and Fig.~\ref{fig:schemes}
-give the difference in band power between them, $g = P_{\rm B1p}/P_{\rm B1} - 1$, at three mesh spacings.
-\begin{table}[tbp]\centering\footnotesize
-\caption{The two particle schemes: $g=P_{\rm B1p}/P_{\rm B1}-1$; $\BandLo<k\le\BandHi\,h\,{\rm Mpc}^{-1}$, $z=\zZero$, fixed $\sigma_8$, at three mesh spacings. The registered test applies at \DxFine{} Mpc/$h$ only.}\label{tab:schemes}
-\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{lllll}
-\toprule spacing (Mpc/$h$) & $g$ & B1p/A & B1/A & n \\ \midrule
-\DxCoarse{} (\NgM$^{3}$/\BoxL{} Mpc/h) & \gLC{} $\pm$ \gLCSE{} \% & \RSecLC{} $\pm$ \RSecLCSE{} & \RHomLC{} $\pm$ \RHomLCSE{} & \gLCN{} \\
-\DxMid{} (\NgS$^{3}$/\BoxS{} Mpc/h) & \gSM{} $\pm$ \gSMSE{} \% & \RSecSM{} $\pm$ \RSecSMSE{} & \RHomSM{} $\pm$ \RHomSMSE{} & \gSMN{} \\
-\DxFine{} (\NgM$^{3}$/\BoxS{} Mpc/h) & \gSF{} $\pm$ \gSFSE{} \% & \RSecSF{} $\pm$ \RSecSFSE{} & \RHomSF{} $\pm$ \RHomSFSE{} & \gSFN{} \\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-\begin{figure}[tbp]\centering
-\includegraphics[width=0.5\textwidth]{figures/fig3_g_spacing.pdf}
-\caption{Difference between the two particle schemes, $P_{\rm B1p}/P_{\rm B1}-1$, against mesh spacing; $\BandLo<k\le\BandHi\,h\,{\rm Mpc}^{-1}$, $z=\zZero$, fixed $\sigma_8$ ($n=\gLCN$, \gSMN{} and \gSFN{} at \DxCoarse, \DxMid{} and \DxFine{} Mpc/$h$; Table~\ref{tab:schemes}). Dotted: the registered marks at \markNum{} and \markPersist{} \%, which apply at \DxFine{} Mpc/$h$ only.}\label{fig:schemes}
-\end{figure}
-It is $\gLCShort\pm\gLCSEShort\,\%$ at $\DxCoarse\,h^{-1}{\rm Mpc}$, $\gSM\pm\gSMSE\,\%$ at $\DxMid\,h^{-1}{\rm Mpc}$ and
-$\gSF\pm\gSFSE\,\%$ at $\DxFine\,h^{-1}{\rm Mpc}$. The registered test applied at the finest spacing only, where
-$|g| + 2\,{\rm SE} \le \markNumShort\%$ reads ``numerical''. An earlier registered test at $\DxCoarse\,h^{-1}{\rm Mpc}$ and fixed
-primordial amplitude found a difference of $\gFixedAmp\pm\gFixedAmpSE\,\%$ and read ``discretisation-dependent''. The two values differ because
-of the normalisation: on the same four realisations the difference is $\gFixedAmp\pm\gFixedAmpSE\,\%$ at fixed primordial
-amplitude and $\gSameSeeds\pm\gSameSeedsSE\,\%$ at fixed $\sigma_8$ (a comparison made afterwards, not registered). So the two
-schemes disagree at a mesh spacing of $\DxCoarse\,h^{-1}{\rm Mpc}$ and agree to $\gSMShorterPlain\,\%$ at $\DxMid\,h^{-1}{\rm Mpc}$ and
-finer. On large scales they agree to $\gLarge\,\%$ at $\DxCoarse\,h^{-1}{\rm Mpc}$.
-% CHECK (pod correction note 7215bf86): the gap between 3.10 % (fixed amplitude) and 2.14 % (fixed sigma8) at
-% 2 Mpc/h was reported as explained by the normalisation (fixed sigma8 on the same seeds: +2.125 +- 0.015 %, n 4).
-% Rev 6 says "not resolved". Report which is right; the sentence is left out until then.
-
-\subsection{Box size and mesh spacing}\label{sec:res:mesh}
-Table~\ref{tab:mesh} lists every comparison between configurations, registered or not, and
-Fig.~\ref{fig:mesh} shows the dependence on mesh spacing.
-\begin{table}[tbp]\centering\footnotesize
-\caption{Every comparison of the ratio to the local rule between mesh spacings and boxes. ``Paired'': same seeds and phases in both configurations; otherwise the errors are added in quadrature. $c$ is the ratio at the second configuration over that at the first, minus 1. The last two rows were not registered.}\label{tab:mesh}
-\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{P{2.4cm}P{1.0cm}P{3.4cm}P{3.9cm}P{2.5cm}P{3.1cm}}
-\toprule test & variant & from $\to$ to & value $\pm$ SE (n) & rule & reading \\ \midrule
-spacing, fixed primordial amplitude & A, B1, B2 & \DxCoarse{} $\to$ \DxMid{} Mpc/$h$, box \BoxL; statistic $P/P_{\rm twin}$, \NgL$^3$/\NgM$^3$ $-$ 1 & A $\cFixedAmpLoc{} \pm \cFixedAmpLocSE$ \%, B1 $\cFixedAmpHom{} \pm \cFixedAmpHomSE$ \%, B2 $\cFixedAmpRest{} \pm \cFixedAmpRestSE$ \% (n \cFixedAmpRestN, paired) & no mark & reported \\
-spacing & B1 & \DxCoarse{} $\to$ \DxMid{} Mpc/$h$, box \BoxL{} & $\cSpacingHomFour{} \pm \cSpacingHomFourSE$ \% (n \cSpacingHomFourN); $\cSpacingHomEight{} \pm \cSpacingHomEightSE$ \% (n \cSpacingHomEightN); pooled $\cSpacingHom{} \pm \cSpacingHomSE$ \% (n \cSpacingHomN), paired & no mark & ``grows with resolution'' \\
-spacing & B2 & \DxCoarse{} $\to$ \DxMid{} Mpc/$h$, box \BoxL{} & $\cSpacingRest{} \pm \cSpacingRestSE$ \% (n \cSpacingRestN, paired) & no mark & -- \\
-box and spacing, first runs & B1 & box \BoxL, \DxMid{} Mpc/$h$ $\to$ box \BoxM, \DxFine{} Mpc/$h$ & $\cBoxSpacingFirst{} \pm \cBoxSpacingFirstSE$ \% (n \RHomMFN{} vs \RHomLMN) & $|\cdot| + 2$ SE $\le \markFirst$ \% & \textbf{not converged} \\
-box & B1 & box \BoxL{} $\to$ \BoxM{} at \DxMid{} Mpc/$h$ & $\cBox{} \pm \cBoxSE$ \% (n \nHead{} vs \RHomLMMidN) & $|\cdot| + 2$ SE $\le \markBoxLM$ \% & \textbf{box-converged at \markBoxLM{} \%} \\
-box & B1 & box \BoxM{} $\to$ \BoxS{} at \DxMid{} Mpc/$h$ & $\cBoxSmall{} \pm \cBoxSmallSE$ \% (n \RHomSMN{} vs \nHead) & $|\cdot| + 2$ SE $\le \markBox$ \% & \textbf{\BoxS{} box usable} \\
-spacing & B1 & \DxMid{} $\to$ \DxFine{} Mpc/$h$, box \BoxS{} & $c = \cFineHom{} \pm \cFineHomSE$ \% (n \cFineHomN, paired) & $|c| + 2$ SE $\le \markMesh$ \% & \textbf{mesh-converged at \markMesh{} \%} \\
-spacing & B2 & same & $c = \cFineRest{} \pm \cFineRestSE$ \% (n \cFineRestN, paired) & same & \textbf{not converged} \\
-spacing & B1p & same & $c = \cFineSec{} \pm \cFineSecSE$ \% (n \cFineSecN, paired) & same & \textbf{mesh-converged at \markMesh{} \%} \\
-box and spacing, more runs & B1 & box \BoxL, \DxMid{} Mpc/$h$ $\to$ box \BoxM, \DxFine{} Mpc/$h$ & $c_3 = \cBoxSpacing{} \pm \cBoxSpacingSE$ \% (n \RHomMFMoreN{} vs \RHomLMAllN) & $|c_3| + 2$ SE $\le \markMeshBox$ \% & \textbf{not converged} \\
-difference & B1 & spacing in the \BoxS{} box ($c$) minus box and spacing ($c_3$) & $c - c_3 = \cDifference{} \pm \cDifferenceSE$ \% & state if $> 2$ SE & consistent within 2 SE (no combined verdict) \\
-spacing, same box & B1 & \DxMid{} $\to$ \DxFine{} Mpc/$h$, box \BoxM{} & $c = \cSameBox{} \pm \cSameBoxSE$ \% (n \cSameBoxN, paired) & mean $\pm$ \zNinetyFive{} SE within $\pm \markSameBox$ \% & \textbf{fails (inconclusive, n \cSameBoxN)} \\
-not registered & B1 & \DxMid{} $\to$ \DxFine{} Mpc/$h$, box \BoxM, pooled (n \nHead{} vs \nPool) & $\cPool{} \pm \cPoolSE$ \% & no mark & -- \\
-not registered & B1 & \NgL$^3$/\BoxL{} (\DxMid{} Mpc/$h$) $\to$ box \BoxM, \DxFine{} Mpc/$h$, pooled (n \RHomLMAllN{} vs \nPool) & $\cPoolRef{} \pm \cPoolRefSE$ \% & no mark & -- \\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-\begin{figure}[tbp]\centering
-\includegraphics[width=0.6\textwidth]{figures/fig1_ba_spacing.pdf}
-\caption{Ratio to the local rule against mesh spacing; $\BandLo<k\le\BandHi\,h\,{\rm Mpc}^{-1}$, $z=\zZero$, $\nu=\NuPFive$, fixed $\sigma_8$: (a) the rule at rest (B2), (b) the homogeneous rule in its two particle schemes (B1, B1p). Bars $\pm1$ SE; $n=\RHomSFN$, \RHomSMN{} and \RHomLCN{} at \DxFine, \DxMid{} and \DxCoarse{} Mpc/$h$. The point at \DxCoarse{} Mpc/$h$ is in the \BoxL{} Mpc/$h$ box, the others in the \BoxS{} Mpc/$h$ box.}\label{fig:mesh}
-\end{figure}
-
-\emph{From \DxCoarse{} to \DxMid{} $h^{-1}$Mpc} the ratio to the local rule rises by $\cSpacingHomPlain\pm\cSpacingHomSE\,\%$ for the homogeneous rule
-($n=\cSpacingHomN$) and by $\cSpacingRestPlain\pm\cSpacingRestSE\,\%$ for the rule at rest ($n=\cSpacingRestN$). The coarser spacing underestimates the effect, and
-we do not use it for the excess in the band.
-
-\emph{Box size.} At $\DxMid\,h^{-1}{\rm Mpc}$ the homogeneous rule gives the same ratio in boxes of \BoxM{} and
-$\BoxL\,h^{-1}{\rm Mpc}$, to $\cBox\pm\cBoxSE\,\%$ (``box-converged at \markBoxLM\%''), and in boxes of \BoxS{} and
-$\BoxM\,h^{-1}{\rm Mpc}$, to $\cBoxSmall\pm\cBoxSmallSE\,\%$. There is no box test for the rule at rest.
-
-\emph{From \DxMid{} to \DxFine{} $h^{-1}$Mpc.} In the $\BoxS\,h^{-1}{\rm Mpc}$ box, with \cFineHomN{} paired realisations, the change is
-$\cFineHomShort\pm\cFineHomSEShort\,\%$ for the homogeneous rule (``mesh-converged at \markMesh\%''), $\cFineSecShort\pm\cFineSecSEShort\,\%$ for its second scheme,
-and $\cFineRestShort\pm\cFineRestSEShort\,\%$ for the rule at rest, which fails the same test (``not converged'').
-In the $\BoxM\,h^{-1}{\rm Mpc}$ box, the box of the headline numbers, the evidence is weaker. A comparison that
-changed box and spacing together gave $\cBoxSpacingShort\pm\cBoxSpacingSEShort\,\%$ (``not converged''). A paired test of the spacing alone
-gave $\cSameBoxShort\pm\cSameBoxSEShort\,\%$ with four realisations and failed its test, without being able to decide it. All the runs
-at $\DxFine\,h^{-1}{\rm Mpc}$ in that box together ($n=\nPool$), against the headline runs ($n=\nHead$), give
-$\cPool\pm\cPoolSE\,\%$; this comparison was not registered.
-
-We do not combine these into one number. A fit of the dependence on $k\times$spacing, tested on held-out
-configurations, failed one of three tests and is not used (Appendix~\ref{sec:continuum}).
 
 \subsection{Growth history and redshift}\label{sec:res:history}
 Part of the excess could come from the different growth history: at fixed $\sigma_8$ today the homogeneous rules
@@ -236,37 +143,3 @@ rules, inside the registered $\markSecond\,\%$: ``second order in the model's am
 across the band, from about $\oFund\,\%$ at the fundamental mode to about $\oPlateau\,\%$ at $k=\kPlateauLow$--$\kPlateauHigh\,h\,{\rm
 Mpc}^{-1}$ (Fig.~\ref{fig:offset}), and it scales roughly in proportion to $\nu$ for $\nu>0$ (Table~\ref{tab:offset}).
 
-\subsection{Predictions that failed}\label{sec:failed}
-Before the first production runs we froze six predictions. Table~\ref{tab:failed} lists them, and the registered
-predictions of later sets of runs, with their outcomes.
-\begin{table}[tbp]\centering\footnotesize
-\caption{Predictions and their outcomes. Frozen predictions: first scored at $\NgM^3$ particles in a \BoxL{} Mpc/$h$ box ($n=\RHomLCN$), with halo masses that include the weight of the created matter. $\rho$ is the ratio of the excess to that at $\nu=\NuPFive$ (or $\NuMFive$ on the negative side). The Supplement gives the original label of each row.}\label{tab:failed}
-\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{P{3.4cm}P{3.0cm}P{5.6cm}P{4.6cm}}
-\toprule prediction & mark & outcome (as first scored) & later \\ \midrule
-\multicolumn{4}{l}{\textit{Frozen before the first production runs}} \\
-Linear growth on large scales & deviation within \markLinear{} \% & \textbf{FAIL}: \LinPass/\LinTotal{} pass. All \LinFails{} fails are the homogeneous rules with the sign-changing history, about $\LinFailDev$ \% & with corrected removal of matter: \textbf{PASS \LinLater/\LinLaterTotal} (n \LinLaterN) \\
-Homogeneous against local rule, band power at fixed $\sigma_8$ & B1/A in [\markBandLow, \markBandHigh] ($\nu = \NuPFive$) & \textbf{FAIL} (all \nCouplings{} couplings): B1/A \BandRatioLow--\BandRatioHigh; $\nu = \NuPFive$: $\RHomLC{} \pm \RHomLCSE$ & more realisations: $\RHomLCMore{} \pm \RHomLCMoreSE$ (n \RHomLCMoreN): \textbf{FAIL} \\
-Rule at rest below the homogeneous rule & B2/A $<$ B1/A & \textbf{FAIL} (all \nCouplings): B2 is above B1, not below & $\NgL^3$ particles, \BoxL{} Mpc/$h$ box: $d = \Order{} \pm \OrderSE$ (n \OrderN): fails at both resolutions \\
-Velocity against density growth rate, $f_{\theta\pi} - f_\delta = \psi$ & within \markVel{} \% & \textbf{FAIL}: \VelPass/\VelTotal{} pass & statistic defined afterwards: $D/\psi = \DpsiLow$--\DpsiHigh{} (no mark) \\
-Redshift-space ratio $P_2/P_0$, B1 against A, $\nu = \NuPFive$ & \markRsdLow{} to \markRsdHigh{} \% & \textbf{FAIL}: $\RsdFirst{} \pm \RsdFirstSE$ \%, later declared invalid & re-measured: $\RsdAgain{} \pm \RsdAgainSE$ \% (n \RsdAgainN); more realisations: $\RsdMore{} \pm \RsdMoreSE$ \% (n \RsdMoreN): \textbf{FAIL} \\
-Halo counts: deficit for $\nu > 0$ & ratio to twin $< 1$ & \textbf{FAIL}: \HaloSign/\HaloSignTotal{} & unchanged after re-scoring \\
-Halo counts: size of the deficit & within $\times$\markHaloSize{} & \textbf{FAIL}: \HaloSize/\HaloSizeTotal. Every measured deficit is much smaller than the halo-model guess & unchanged \\
-Halo counts: deeper deficit for B1 and B2 than for A & B1, B2 below A & \textbf{FAIL} (strict): \HaloDeep/\HaloDeepTotal{} & unchanged \\
-Halo counts at fixed $\sigma_8$ & within \markHaloFixed{} \% & \textbf{FAIL}: \HaloFixed/\HaloFixedTotal{} & unchanged \\
-Removed mass that could not be taken locally & $< \markMisplaced$ \% & PASS: exactly \Misplaced{} in all \MisplacedN{} runs with removal & counter verified live \\
-Running-$G$ comparison case, $\nu = \NuBC$ & within \markCase{} \%; ranges & PASS & unchanged \\ \midrule
-\multicolumn{4}{l}{\textit{Registered for later sets of runs}} \\
-Large-scale deficit of B1 with the sign-changing history, $\NgL^3$ particles & within 2 SE of $\DeficitPred$ \% and grows & $\Deficit{} \pm \DeficitSE$ \% (n \DeficitN): \textbf{NOT explained} (grows, but to about half the predicted size) & -- \\
-Growth history, B1, \DxCoarse{} Mpc/$h$ & $q + 2$ SE $< \markQ$ & $q = \qHomEarly{} \pm \qHomEarlySE$ (n \qHomEarlyN): prediction holds & -- \\
-Growth history, B1, headline configuration & $q + 2$ SE $< \markQ$ & $q = \qHom{} \pm \qHomSE$ (n \qHomN): prediction holds & -- \\
-Growth history, B2, headline configuration & $q + 2$ SE $< \markQ$ & $q = \qRest{} \pm \qRestSE$ (n \qRestN): prediction holds & -- \\
-Linearity, $\nu = \NuPTwo$ and $\NuPOne$ & $\rho \pm 2$ SE in [\markRhoTwoLow, \markRhoTwoHigh], [\markRhoOneLow, \markRhoOneHigh] & linear in $\nu$ (B1 and B2) & -- \\
-Sign, $\nu = \NuMFive$ & $E(\NuMFive) + 2$ SE $< 0$ & sign flips & -- \\
-Linearity, $\nu = \NuMTwo$ and $\NuMOne$ & $\rho \pm 2$ SE in [\markRhoTwoLow, \markRhoTwoHigh], [\markRhoOneLow, \markRhoOneHigh] & linear in $\nu$ (negative side) & -- \\
-Curve including $\nu = \pm\NuSeven$ & ``one curve, $b < 0$'' & not made: validity check failed at $\nu = \pm \NuSeven$ & -- \\
-\bottomrule
-\end{tabular}}
-\end{table}
-Most of the frozen predictions failed, including the sign of the main effect. The full list of failed tests,
-negative outcomes and failed code tests is in the Supplement.
-\supplabel{sec:rounds}{3.10}
