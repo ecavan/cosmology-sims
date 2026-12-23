@@ -54,24 +54,24 @@ The question of this paper is narrow. \emph{Given the same expansion history and
 how much does the non-linear matter power spectrum depend on the rule?} If the answer were ``not at all'', a
 simulation of any one rule would serve for all. It is not.
 
-Our main results are as follows. All refer to $z = 0$, to the band $0.5 < k \le 1\,h\,{\rm Mpc}^{-1}$, and to
+Our main results are as follows. All refer to $z = \zZero$, to the band $\BandLo{} < k \le \BandHi\,h\,{\rm Mpc}^{-1}$, and to
 models normalised to the same linear $\sigma_8$ today.
 \begin{enumerate}
-\item For $\nu = +0.05$ the homogeneous rule has $4.0 \pm 0.2\,\%$ more power than the local rule, and the
-  homogeneous rule at rest has $13.0 \pm 0.3\,\%$ more ($n = 96$).  % STAGE8: 4.012 +- 0.201, 13.011 +- 0.272
-\item The excess is close to linear in $\nu$ over the seven values run, from $-0.05$ to $+0.05$, and changes sign
+\item For $\nu = \NuPFive$ the homogeneous rule has $\EHomPFiveShorterPlain{} \pm \EHomPFiveSEShorter\,\%$ more power than the local rule, and the
+  homogeneous rule at rest has $\ERestPFiveShorterPlain{} \pm \ERestPFiveSEShorter\,\%$ more ($n = \nHead$).  % STAGE8: 4.012 +- 0.201, 13.011 +- 0.272
+\item The excess is close to linear in $\nu$ over the seven values run, from $\NuMFive$ to $\NuPFive$, and changes sign
   with $\nu$.
   % STAGE8, STAGE9
-\item Two different particle schemes for the homogeneous rule agree to $0.3\,\%$ once the mesh spacing is
-  $1\,h^{-1}{\rm Mpc}$ or finer.  % STAGE7: +0.274 +- 0.003 (1), +0.252 +- 0.001 (0.5)
+\item Two different particle schemes for the homogeneous rule agree to $\gSMShorterPlain\,\%$ once the mesh spacing is
+  $\DxMid\,h^{-1}{\rm Mpc}$ or finer.  % STAGE7: +0.274 +- 0.003 (1), +0.252 +- 0.001 (0.5)
 \item The different growth history of the homogeneous rules does not explain the excess today. $\Lambda$CDM runs
-  given the homogeneous rule's linear growth history reproduce $0.23 \pm 0.02\,\%$ of its $4.0\,\%$ excess
-  ($n = 96$), and for the rule at rest they have the opposite sign. At $z = 2$, by contrast, the growth history
+  given the homogeneous rule's linear growth history reproduce $\EHHomPlain{} \pm \EHHomSE\,\%$ of its $\EHomPFiveShorterPlain\,\%$ excess
+  ($n = \nHead$), and for the rule at rest they have the opposite sign. At $z = \zTwo$, by contrast, the growth history
   accounts for about nine tenths of the difference from the local rule.  % STAGE12 (Round 10): E_H +0.0023 +- 0.0002, q = 0.119 +- 0.050; B2 E_H -0.0215, q = -0.173; q(z=2) ~0.93 / 0.90 (no mark)
-\item On large scales ($k \le 0.05\,h\,{\rm Mpc}^{-1}$) at fixed $\sigma_8$ the homogeneous rules lie $0.7$--$1\,\%$
-  below linear theory, and the local rule lies within $0.04\,\%$ of it. The offset is second order in each model's
+\item On large scales ($k \le \BandLarge\,h\,{\rm Mpc}^{-1}$) at fixed $\sigma_8$ the homogeneous rules lie $\oRestPFiveShorterPlain$--$\oScaledShortPlain\,\%$
+  below linear theory, and the local rule lies within $\oLocBound\,\%$ of it. The offset is second order in each model's
   initial amplitude. That dependence, measured in a separate pair of simulations, reproduces the offset to
-  $0.03\,\%$.  % STAGE6 (round 5) item 2; STAGE8 large-scale table
+  $\xSecond\,\%$.  % STAGE6 (round 5) item 2; STAGE8 large-scale table
 \end{enumerate}
 
 Every registered test was written down, with its pass mark, before the runs it concerns. Analyses made afterwards

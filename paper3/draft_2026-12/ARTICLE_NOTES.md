@@ -338,3 +338,15 @@ so the Supplement is not yet the full record. STAGE12's q(k) tables are in neith
 - Tables 2 and 8, Appendix A and the discussion: internal labels replaced; main.tex and supplement.tex have a new last section with the map.
 - discussion.tex is no longer byte-identical to revision 6 (two headings/phrases, "early sets of runs", one slot).
 - article.pdf 14 pages, supplement.pdf 52 pages.
+
+## Round 19 (2026-12-22): the coordinator writes the text, the local session supplies numbers
+
+- Source: the coordinator's revision 9 (commit b55f7a88), prose unchanged.
+- make_numbers.py writes numbers.tex from committed outputs; the six .tex files use its macros. To change a number, change the
+  outputs or the script, run `python make_numbers.py`, and compile. `--check` tells whether numbers.tex is current. It stops if
+  a source line is missing or if a number printed without its sign changes sign.
+- Macro names: the longest form has no suffix; "Short", "Shorter", "Shortest" have fewer decimals; "Plain" drops the sign; SE and N are the
+  standard error and the number of realisations.
+- Not macros: equations, exponents, R = 1 and nu = 0 as thresholds, "2 SE" and "1 SE", layout, labels, chapter numbers, numbers written as
+  words, and the counts "1 pass / 1 fail" in Appendix A.
+- fit_continuum_digits.txt: two exponents with more digits.

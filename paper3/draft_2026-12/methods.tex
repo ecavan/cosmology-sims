@@ -6,15 +6,15 @@
 \section{Models and methods}\label{sec:methods}
 
 \subsection{Background}\label{sec:background}
-The background is the running vacuum with a constant coupling that switches on at $z_{\rm on}=3$. Before that the
+The background is the running vacuum with a constant coupling that switches on at $z_{\rm on}=\zOn$. Before that the
 model is flat $\Lambda$CDM. Afterwards
 \begin{equation}
 E^2(a) = 1 + \frac{\Omega_m}{1-\nu}\left(a^{-3(1-\nu)} - 1\right), \qquad m(a) = a^{3\nu}, \qquad \psi = 3\nu ,
 \end{equation}
 where $m(a)$ is the matter in a comoving volume relative to today and $\psi = d\ln m/d\ln a$. The matter density
-today is chosen as $\Omega_m = 0.31\,(1+z_{\rm on})^{3\nu}$, so that the early matter density, and with it the
-initial conditions, are those of a flat $\Lambda$CDM model with $\Omega_m = 0.31$. We call that model the
-\emph{twin}. Couplings from $\nu=-0.05$ to $+0.05$ were run. For $\nu<0$ matter is removed.
+today is chosen as $\Omega_m = \OmTwin\,(1+z_{\rm on})^{3\nu}$, so that the early matter density, and with it the
+initial conditions, are those of a flat $\Lambda$CDM model with $\Omega_m = \OmTwin$. We call that model the
+\emph{twin}. Couplings from $\nu=\NuMFive$ to $\NuPFive$ were run. For $\nu<0$ matter is removed.
 
 \subsection{The three rules as particle schemes}\label{sec:readings}
 \begin{description}
@@ -33,34 +33,34 @@ initial conditions, are those of a flat $\Lambda$CDM model with $\Omega_m = 0.31
   are bitwise equal, which we checked in every set of runs at negative $\nu$.
 \end{description}
 The linear equations of the three rules are those of Sec.~\ref{sec:intro}. Linear growth factors are obtained by
-integrating them from the growing mode at $a=10^{-3}$.
+integrating them from the growing mode at $a=\aLinStart$.
 
 \subsection{Normalisation}\label{sec:norm}
 The rules have different linear growth, so a choice of normalisation is needed to compare them. Unless stated,
-each model's initial amplitude is scaled so that its linear $\sigma_8$ today equals the twin's, $0.811$. For
-$\nu=+0.05$ the initial amplitude is then larger than the twin's by a factor $1.194$ for the homogeneous rule and
-$1.259$ for the rule at rest. This fixes the linear amplitude at $z=0$ only: at $z>0$ a ratio of power spectra
+each model's initial amplitude is scaled so that its linear $\sigma_8$ today equals the twin's, $\sigmaEight$. For
+$\nu=\NuPFive$ the initial amplitude is then larger than the twin's by a factor $\AmpHom$ for the homogeneous rule and
+$\AmpRest$ for the rule at rest. This fixes the linear amplitude at $z=\zZero$ only: at $z>0$ a ratio of power spectra
 contains the difference in linear growth. A few tests instead use the same primordial amplitude for all models,
 and say so.
 
 \subsection{Simulations}\label{sec:sims}
 The runs use the particle-mesh code of the open-source package \texttt{cosmology-sims}: $N^3$ particles in a
-periodic box of side $L$ with an $N^3$ force mesh, 200 steps from $z=49$, and power spectra from a
+periodic box of side $L$ with an $N^3$ force mesh, \nSteps{} steps from $z=\zStart$, and power spectra from a
 cloud-in-cell deposit of the particle weights with deconvolution. Each seed is run twice, with opposite phases;
 a \emph{realisation} is one seed in one phase. The initial conditions have fixed amplitudes. Outputs are at
-$z=2$, $1$, $0.5$ and $0$. Table~\ref{tab:configs} lists the configurations. The headline results use $256^3$
-particles in a $256\,h^{-1}{\rm Mpc}$ box, a mesh spacing of $1\,h^{-1}{\rm Mpc}$, with 96 realisations.
+$z=\zTwo$, $\zOne$, $\zHalf$ and $\zZero$. Table~\ref{tab:configs} lists the configurations. The headline results use $\NgM^3$
+particles in a $\BoxM\,h^{-1}{\rm Mpc}$ box, a mesh spacing of $\DxMid\,h^{-1}{\rm Mpc}$, with \nHead{} realisations.
 \begin{table}[tbp]\centering\footnotesize
 \caption{Configurations: $N^3$ particles in a periodic box of side $L$ with an $N^3$ force mesh, so the mesh spacing is
 $L/N$. $n$ is the number of different realisations (one seed in one phase) used in this article.}\label{tab:configs}
 \begin{tabular}{llllP{9.2cm}}
 \toprule $N^3$ & $L$ (Mpc/$h$) & $L/N$ (Mpc/$h$) & $n$ & used for \\ \midrule
-$256^3$ & 256 & 1 & 100 & headline results, dependence on $\nu$, growth history (96); spacing test in the same box (4) \\
-$512^3$ & 512 & 1 & 16 & box test; order of the two homogeneous rules; spacing test, 2 to 1 Mpc/$h$ \\
-$128^3$ & 128 & 1 & 192 & box test; spacing test, 1 to 0.5 Mpc/$h$; two particle schemes \\
-$512^3$ & 256 & 0.5 & 22 & spacing tests, with and without a change of box \\
-$256^3$ & 128 & 0.5 & 400 & spacing test, 1 to 0.5 Mpc/$h$; two particle schemes \\
-$256^3$ & 512 & 2 & 64 & early runs: frozen predictions, spacing test, two particle schemes, large-scale offset, first growth-history test \\
+$\NgM^3$ & \BoxM{} & \DxMid{} & \nTotMM{} & headline results, dependence on $\nu$, growth history (\nHead); spacing test in the same box (\cSameBoxN) \\
+$\NgL^3$ & \BoxL{} & \DxMid{} & \nTotLM{} & box test; order of the two homogeneous rules; spacing test, \DxCoarse{} to \DxMid{} Mpc/$h$ \\
+$\NgS^3$ & \BoxS{} & \DxMid{} & \nTotSM{} & box test; spacing test, \DxMid{} to \DxFine{} Mpc/$h$; two particle schemes \\
+$\NgL^3$ & \BoxM{} & \DxFine{} & \nTotMF{} & spacing tests, with and without a change of box \\
+$\NgM^3$ & \BoxS{} & \DxFine{} & \nTotSF{} & spacing test, \DxMid{} to \DxFine{} Mpc/$h$; two particle schemes \\
+$\NgM^3$ & \BoxL{} & \DxCoarse{} & \nTotLC{} & early runs: frozen predictions, spacing test, two particle schemes, large-scale offset, first growth-history test \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -71,25 +71,25 @@ band of wavenumbers with the number of modes $N_i$ in each bin as weight,
 \begin{equation}
 R = \frac{\sum_i N_i\,(P_B/P_A)_i}{\sum_i N_i}, \qquad E = R - 1 .
 \end{equation}
-The band is $0.5<k\le1\,h\,{\rm Mpc}^{-1}$ unless stated, and the large-scale band is $k\le0.05\,h\,{\rm Mpc}^{-1}$.
+The band is $\BandLo<k\le\BandHi\,h\,{\rm Mpc}^{-1}$ unless stated, and the large-scale band is $k\le\BandLarge\,h\,{\rm Mpc}^{-1}$.
 $R$ is formed for each realisation, with A and B from the same seed and phase, and then averaged. We quote the
 mean and its standard error over the $n$ realisations. Comparisons between boxes cannot be paired, and their
 errors are added in quadrature.
 
 \subsection{Registered tests}\label{sec:registered}
 Before each set of runs we wrote down, in the public repository, what would be measured and what result would
-count as which verdict. A typical rule is ``converged at 1\% if $|x| + 2\,{\rm SE} \le 1\%$''. Verdicts are quoted
+count as which verdict. A typical rule is ``converged at \markMesh\% if $|x| + 2\,{\rm SE} \le \markMesh\%$''. Verdicts are quoted
 below in quotation marks, in the words in which they were registered. Some registered measurements had no pass
 mark, and some analyses were made afterwards; both are labelled where they appear. The complete record, including
 every test that failed, is in the Supplement, where the tests keep their original numbering.
 
 \subsection{Validity check}\label{sec:gate}
-For the homogeneous rules at couplings added after the first production runs, with $\nu<0$ or $|\nu|>0.05$,
+For the homogeneous rules at couplings added after the first production runs, with $\nu<0$ or $|\nu|>\NuFive$,
 production was started only if two test realisations, at fixed primordial amplitude, reproduced the linear growth
-relative to the twin on large scales to within $0.3\,\%$ at all four output redshifts. The check passed at
-$\nu=-0.05$, $-0.02$ and $-0.01$; the largest deviation was $-0.22\,\%$. It was not run at $\nu=+0.01$ and
-$+0.035$. At $\nu=+0.02$ and $+0.05$ the same quantity was tested in the first production runs against a
-$1\,\%$ mark.
-At $\nu=\pm0.07$ the $0.3\,\%$ check failed for the homogeneous rule, with mean deviations of $-0.33\,\%$ and
-$-1.63\,\%$ at $z=0$, while the local rule passed, as did the rule at rest at $+0.07$. No production was run at $|\nu|=0.07$,
-and we restrict our statements to $|\nu|\le0.05$.
+relative to the twin on large scales to within $\markGate\,\%$ at all four output redshifts. The check passed at
+$\nu=\NuMFive$, $\NuMTwo$ and $\NuMOne$; the largest deviation was $\devGate\,\%$. It was not run at $\nu=\NuPOne$ and
+$\NuPThreeFive$. At $\nu=\NuPTwo$ and $\NuPFive$ the same quantity was tested in the first production runs against a
+$\markLinear\,\%$ mark.
+At $\nu=\pm\NuSeven$ the $\markGate\,\%$ check failed for the homogeneous rule, with mean deviations of $\devPSeven\,\%$ and
+$\devMSeven\,\%$ at $z=\zZero$, while the local rule passed, as did the rule at rest at $\NuPSeven$. No production was run at $|\nu|=\NuSeven$,
+and we restrict our statements to $|\nu|\le\NuFive$.

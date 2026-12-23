@@ -1,0 +1,6 @@
+Two exponents of fit_continuum.txt with more digits: the file prints them with three decimals ending in 5, which does not decide
+the second decimal. Point estimates only; they do not depend on the bootstrap. Made by running fit_continuum.py with p
+printed to six decimals (FC_B=20); every other point estimate agrees with fit_continuum.txt.
+
+B1, M1 training fit (h = 2 and 1): p = 2.805136
+B2, M1 full fit (all spacings): p = 3.125415
