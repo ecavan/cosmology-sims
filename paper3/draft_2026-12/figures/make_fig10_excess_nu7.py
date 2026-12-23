@@ -30,7 +30,7 @@ for v, kw in (("B2", dict(mfc="none", ms=6.5, mew=0.9)), ("B1", dict(ms=4))):
     ax.plot(x, E[v][0.05][0] * x / 0.05, "--", color=VAR[v]["color"], lw=0.7)
     ax.errorbar(nus, [E[v][u][0] for u in nus], yerr=[E[v][u][1] for u in nus], fmt=VAR[v]["marker"],
                 color=VAR[v]["color"], lw=0.8, capsize=2, label=v, **kw)
-ax.text(-0.0545, -8.2, "$\\nu<0$: B1 = B2", fontsize=7)
+ax.text(0.006, -10.5, "$\\nu<0$: B1 = B2", fontsize=7)
 ax.plot([], [], "--", color=REF, lw=0.7, label="$\\propto\\nu$ through $\\nu=+0.05$")
 h, l = ax.get_legend_handles_labels()
 ax.legend(h[::-1], l[::-1], frameon=False, loc="upper left")
