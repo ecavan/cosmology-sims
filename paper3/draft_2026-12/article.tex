@@ -1,30 +1,30 @@
 % Paper 3, journal-article version. Assembled 2026-12-22 from main.tex (the full record), intro.tex and
 % discussion.tex (revision 6), methods.tex and results.tex (prose by the coordinator, floats added here). Source map and every non-verbatim sentence: ARTICLE_NOTES.md.
 % Everything not placed here is in supplement.tex (main.tex unchanged apart from the title).
-\documentclass[10pt]{article}
+\documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[margin=2cm]{geometry}
+\usepackage{lmodern,microtype}
+\usepackage[margin=2.5cm]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs,array}
 \usepackage[obeyspaces,spaces]{url}
 \usepackage{graphicx}
-\usepackage[hidelinks]{hyperref}
+\usepackage[colorlinks,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{4pt}
 \emergencystretch=2em
-\usepackage{caption}\captionsetup[table]{skip=4pt}\captionsetup{font=small}
+\usepackage{caption}\captionsetup[table]{skip=4pt}\captionsetup{font=small,labelfont=bf}
 \renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.7}\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.75}
 \setcounter{topnumber}{3}\setcounter{totalnumber}{5}
-% A label that points to a section of the Supplement (supplement.tex). The number is that section's number in
-% supplement.pdf (check against supplement.aux after any change to main.tex).
 \makeatletter
 \newcommand{\supplabel}[2]{\begingroup\def\@currentlabel{#2 of the Supplement}\label{#1}\endgroup}
 \makeatother
 \newcommand{\slot}[1]{\fbox{\parbox{0.95\textwidth}{\centering\textbf{[#1]}}}}
 
 \title{N-body simulations of a homogeneous interacting vacuum}
-\author{Elijah Cavan}
+\author{Elijah Cavan\\[2pt] \small Independent researcher, Montr\'eal, Canada}
 \date{}
 
 \input{numbers.tex}
@@ -34,6 +34,8 @@
 \begin{abstract}
 \input{abstract.tex}
 \end{abstract}
+\noindent\textbf{Keywords:} dark energy theory, cosmological simulations, power spectrum, modified gravity
+
 
 %======================================================================
 \input{intro.tex}
@@ -87,13 +89,13 @@ $b = 0$ (M2a). The registration lists the box term as a descriptive comparison; 
 \caption{M1 fit on all spacings ($\pm$ bootstrap SE), hold-out test (predicted vs measured $h = \DxFine$ band ratio,
 measured n \MeasHomSN{} in the \BoxS{} box and n \MeasHomMN{} in the \BoxM{} box) and the post hoc box term (M2b $b$ $\pm$ bootstrap SE;
 $\Delta\chi^2 = \chi^2({\rm M2a}) - \chi^2({\rm M2b})$, 1 parameter).}\label{tab:cx}
-\begin{tabular}{P{0.9cm}P{2.4cm}P{1.6cm}P{3.6cm}P{3.6cm}P{2.0cm}P{1.2cm}}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{P{0.9cm}P{2.4cm}P{1.6cm}P{3.6cm}P{3.6cm}P{2.0cm}P{1.2cm}}
 \toprule variant & M1 $a$; $p$ & M1 $\chi^2$/dof & hold-out, \BoxS{} Mpc/$h$ box & hold-out, \BoxM{} Mpc/$h$ box & box term $b$ (Mpc/$h$), post hoc & $\Delta\chi^2$ \\ \midrule
 B1 & $\MaHom{} \pm \MaHomSE$; $\MpHom{} \pm \MpHomSE$ & \MchiHom{} (dof \MdofHom) & pred $\PredHomS{} \pm \PredHomSSE$, meas $\MeasHomS{} \pm \MeasHomSSE$: \textbf{pass} & pred $\PredHomM{} \pm \PredHomMSE$, meas $\MeasHomM{} \pm \MeasHomMSE$: \textbf{FAIL} & $\BtermHom{} \pm \BtermHomSE$ & \dChiHom{} \\
 B1p & $\MaSec{} \pm \MaSecSE$; $\MpSec{} \pm \MpSecSE$ & \MchiSec{} (dof \MdofSec) & not possible ($a$, $p$ not identified by the training set) & not possible (no $h = \DxFine$) & $\BtermSec{} \pm \BtermSecSE$ & \dChiSec{} \\
 B2 & $\MaRest{} \pm \MaRestSE$; $\MpRest{} \pm \MpRestSE$ & \MchiRest{} (dof \MdofRest) & pred $\PredRestS{} \pm \PredRestSSE$, meas $\MeasRestS{} \pm \MeasRestSSE$: \textbf{pass} & not possible (no $h = \DxFine$) & $\BtermRest{} \pm \BtermRestSE$ & \dChiRest{} \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 \noindent Hold-out: homogeneous rule 1 pass (\BoxS{} Mpc/$h$ box; $|$diff$|$ \DiffHomS{} against 2 SE \TolHomS) and 1 fail (\BoxM{}
 Mpc/$h$ box; \DiffHomM{} against \TolHomM); rule at rest 1 pass (\BoxS{} Mpc/$h$ box; \DiffRestS{} against \TolRestS); second particle scheme

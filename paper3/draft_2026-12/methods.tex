@@ -53,7 +53,7 @@ particles in a $\BoxM\,h^{-1}{\rm Mpc}$ box, a mesh spacing of $\DxMid\,h^{-1}{\
 \begin{table}[tbp]\centering\footnotesize
 \caption{Configurations: $N^3$ particles in a periodic box of side $L$ with an $N^3$ force mesh, so the mesh spacing is
 $L/N$. $n$ is the number of different realisations (one seed in one phase) used in this article.}\label{tab:configs}
-\begin{tabular}{llllP{9.2cm}}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{llllP{9.2cm}}
 \toprule $N^3$ & $L$ (Mpc/$h$) & $L/N$ (Mpc/$h$) & $n$ & used for \\ \midrule
 $\NgM^3$ & \BoxM{} & \DxMid{} & \nTotMM{} & headline results, dependence on $\nu$, growth history (\nHead); spacing test in the same box (\cSameBoxN) \\
 $\NgL^3$ & \BoxL{} & \DxMid{} & \nTotLM{} & box test; order of the two homogeneous rules; spacing test, \DxCoarse{} to \DxMid{} Mpc/$h$ \\
@@ -62,7 +62,7 @@ $\NgL^3$ & \BoxM{} & \DxFine{} & \nTotMF{} & spacing tests, with and without a c
 $\NgM^3$ & \BoxS{} & \DxFine{} & \nTotSF{} & spacing test, \DxMid{} to \DxFine{} Mpc/$h$; two particle schemes \\
 $\NgM^3$ & \BoxL{} & \DxCoarse{} & \nTotLC{} & early runs: frozen predictions, spacing test, two particle schemes, large-scale offset, first growth-history test \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \subsection{Statistics}\label{sec:stats}

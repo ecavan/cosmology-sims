@@ -15,8 +15,8 @@ Table~\ref{tab:configsR} gives the ratios in every configuration.
 The excess is confined to a range of scales. For the homogeneous rule $R$ is above 1 from $k\simeq\kCrossLow$ to
 $k\simeq\kCrossHigh\,h\,{\rm Mpc}^{-1}$, peaks near $\kPeakLow$--$\kPeakHigh$, and falls to $\RkEndHom\pm\RkEndHomSE$ at
 $k=\kQuote\,h\,{\rm Mpc}^{-1}$: on those scales the homogeneous rule has \emph{less} power than the local rule. The
-rule at rest peaks at the same place and falls to $\RkEndRest\pm\RkEndRestSE$. The turnover is not set by the mesh. Runs with
-half the mesh spacing, in a $\BoxS\,h^{-1}{\rm Mpc}$ box, cross $R=1$ at the same wavenumber, and for the
+rule at rest peaks at a similar or slightly higher wavenumber and falls to $\RkEndRest\pm\RkEndRestSE$. The turnover is not set by the mesh. Runs with
+half the mesh spacing, in a $\BoxS\,h^{-1}{\rm Mpc}$ box, cross $R=1$ at nearly the same wavenumber, and for the
 homogeneous rule the two spacings agree to $\markAgree\,\%$ in the mean at every $k$ up to $\kAgreeHom\,h\,{\rm Mpc}^{-1}$. For the
 rule at rest they differ by $\dRestBin\pm\dRestBinSE\,\%$ in one bin inside the band. This comparison was made after the runs and
 was not registered.
@@ -24,7 +24,7 @@ was not registered.
 % agreement limits B1 k = 2.700, B2 k = 0.690 (bin k = 0.737: +1.04 +- 0.71 %)
 \begin{table}[tbp]\centering\footnotesize
 \caption{Ratio of each rule to the local rule (A) by configuration; $\BandLo<k\le\BandHi\,h\,{\rm Mpc}^{-1}$, $z=\zZero$, $\nu=\NuPFive$, fixed $\sigma_8$. Where several values are given, the larger sets contain the smaller ones. The B2 entry for the \BoxM{} Mpc/$h$ box at \DxMid{} Mpc/$h$ is given as $E=R-1$.}\label{tab:configsR}
-\begin{tabular}{P{1.6cm}P{2.0cm}P{5.2cm}P{4.4cm}P{3.2cm}}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{P{1.6cm}P{2.0cm}P{5.2cm}P{4.4cm}P{3.2cm}}
 \toprule spacing (Mpc/$h$) & $N^3$ / box (Mpc/$h$) & B1/A & B2/A & B1p/A \\ \midrule
 \DxCoarse{} & \NgM$^3$ / \BoxL{} & \RHomLC{} $\pm$ \RHomLCSE{} (n \RHomLCN); \RHomLCMore{} $\pm$ \RHomLCMoreSE{} (n \RHomLCMoreN) & \RRestLC{} $\pm$ \RRestLCSE{} (n \RRestLCN); \RRestLCMore{} $\pm$ \RRestLCMoreSE{} (n \RRestLCMoreN) & \RSecLC{} $\pm$ \RSecLCSE{} (n \RSecLCN) \\
 \DxMid{} & \NgL$^3$ / \BoxL{} & \RHomLM{} $\pm$ \RHomLMSE{} (n \RHomLMN); \RHomLMMid{} $\pm$ \RHomLMMidSE{} (n \RHomLMMidN); \RHomLMAll{} $\pm$ \RHomLMAllSE{} (n \RHomLMAllN) & \RRestLM{} $\pm$ \RRestLMSE{} (n \RRestLMN) & -- \\
@@ -33,14 +33,14 @@ was not registered.
 \DxFine{} & \NgL$^3$ / \BoxM{} & \RHomMF{} $\pm$ \RHomMFSE{} (n \RHomMFN); \RHomMFMore{} $\pm$ \RHomMFMoreSE{} (n \RHomMFMoreN) & -- (not run) & -- \\
 \DxFine{} & \NgM$^3$ / \BoxS{} & \RHomSF{} $\pm$ \RHomSFSE{} (n \RHomSFN) & \RRestSF{} $\pm$ \RRestSFSE{} (n \RRestSFN) & \RSecSF{} $\pm$ \RSecSFSE{} (n \RSecSFN) \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \subsection{Dependence on the coupling}\label{sec:res:nu}
 Table~\ref{tab:enu} and Fig.~\ref{fig:enu} give the excess at seven couplings, on the same \nHead{} realisations.
 \begin{table}[tbp]\centering\footnotesize
 \caption{Excess $E(\nu)=R-1$; $\BandLo<k\le\BandHi\,h\,{\rm Mpc}^{-1}$, $z=\zZero$, fixed $\sigma_8$, $\NgM^3$ particles in a \BoxM{} Mpc/$h$ box, mean $\pm$ SE over the same \nHead{} realisations at every $\nu$. For $\nu<0$ the power spectra of B1 and B2 are bitwise equal.}\label{tab:enu}
-\begin{tabular}{llll}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{llll}
 \toprule $\nu$ & $E$(B1) & $E$(B2) & $n$ \\ \midrule
 $\NuPFive$ & $\EHomPFive{} \pm \EHomPFiveSE$ \% & $\ERestPFive{} \pm \ERestPFiveSE$ \% & \ERestPFiveN{} \\
 $\NuPThreeFive$ & $\EHomPThreeFive{} \pm \EHomPThreeFiveSE$ \% & $\ERestPThreeFive{} \pm \ERestPThreeFiveSE$ \% & \ERestPThreeFiveN{} \\
@@ -50,7 +50,7 @@ $\NuMOne$ & $\EHomMOne{} \pm \EHomMOneSE$ \% & as B1 (bitwise) & \EHomMOneN{} \\
 $\NuMTwo$ & $\EHomMTwo{} \pm \EHomMTwoSE$ \% & as B1 (bitwise) & \EHomMTwoN{} \\
 $\NuMFive$ & $\EHomMFive{} \pm \EHomMFiveSE$ \% & $\ERestMFive{} \pm \ERestMFiveSE$ \% & \ERestMFiveN{} \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \begin{figure}[tbp]\centering
@@ -86,13 +86,13 @@ was registered, with unit tests, before its code was written. Table~\ref{tab:sch
 give the difference in band power between them, $g = P_{\rm B1p}/P_{\rm B1} - 1$, at three mesh spacings.
 \begin{table}[tbp]\centering\footnotesize
 \caption{The two particle schemes: $g=P_{\rm B1p}/P_{\rm B1}-1$; $\BandLo<k\le\BandHi\,h\,{\rm Mpc}^{-1}$, $z=\zZero$, fixed $\sigma_8$, at three mesh spacings. The registered test applies at \DxFine{} Mpc/$h$ only.}\label{tab:schemes}
-\begin{tabular}{lllll}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{lllll}
 \toprule spacing (Mpc/$h$) & $g$ & B1p/A & B1/A & n \\ \midrule
 \DxCoarse{} (\NgM$^{3}$/\BoxL{} Mpc/h) & \gLC{} $\pm$ \gLCSE{} \% & \RSecLC{} $\pm$ \RSecLCSE{} & \RHomLC{} $\pm$ \RHomLCSE{} & \gLCN{} \\
 \DxMid{} (\NgS$^{3}$/\BoxS{} Mpc/h) & \gSM{} $\pm$ \gSMSE{} \% & \RSecSM{} $\pm$ \RSecSMSE{} & \RHomSM{} $\pm$ \RHomSMSE{} & \gSMN{} \\
 \DxFine{} (\NgM$^{3}$/\BoxS{} Mpc/h) & \gSF{} $\pm$ \gSFSE{} \% & \RSecSF{} $\pm$ \RSecSFSE{} & \RHomSF{} $\pm$ \RHomSFSE{} & \gSFN{} \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \begin{figure}[tbp]\centering
@@ -116,7 +116,7 @@ Table~\ref{tab:mesh} lists every comparison between configurations, registered o
 Fig.~\ref{fig:mesh} shows the dependence on mesh spacing.
 \begin{table}[tbp]\centering\footnotesize
 \caption{Every comparison of the ratio to the local rule between mesh spacings and boxes. ``Paired'': same seeds and phases in both configurations; otherwise the errors are added in quadrature. $c$ is the ratio at the second configuration over that at the first, minus 1. The last two rows were not registered.}\label{tab:mesh}
-\begin{tabular}{P{2.4cm}P{1.0cm}P{3.4cm}P{3.9cm}P{2.5cm}P{3.1cm}}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{P{2.4cm}P{1.0cm}P{3.4cm}P{3.9cm}P{2.5cm}P{3.1cm}}
 \toprule test & variant & from $\to$ to & value $\pm$ SE (n) & rule & reading \\ \midrule
 spacing, fixed primordial amplitude & A, B1, B2 & \DxCoarse{} $\to$ \DxMid{} Mpc/$h$, box \BoxL; statistic $P/P_{\rm twin}$, \NgL$^3$/\NgM$^3$ $-$ 1 & A $\cFixedAmpLoc{} \pm \cFixedAmpLocSE$ \%, B1 $\cFixedAmpHom{} \pm \cFixedAmpHomSE$ \%, B2 $\cFixedAmpRest{} \pm \cFixedAmpRestSE$ \% (n \cFixedAmpRestN, paired) & no mark & reported \\
 spacing & B1 & \DxCoarse{} $\to$ \DxMid{} Mpc/$h$, box \BoxL{} & $\cSpacingHomFour{} \pm \cSpacingHomFourSE$ \% (n \cSpacingHomFourN); $\cSpacingHomEight{} \pm \cSpacingHomEightSE$ \% (n \cSpacingHomEightN); pooled $\cSpacingHom{} \pm \cSpacingHomSE$ \% (n \cSpacingHomN), paired & no mark & ``grows with resolution'' \\
@@ -133,7 +133,7 @@ spacing, same box & B1 & \DxMid{} $\to$ \DxFine{} Mpc/$h$, box \BoxM{} & $c = \c
 not registered & B1 & \DxMid{} $\to$ \DxFine{} Mpc/$h$, box \BoxM, pooled (n \nHead{} vs \nPool) & $\cPool{} \pm \cPoolSE$ \% & no mark & -- \\
 not registered & B1 & \NgL$^3$/\BoxL{} (\DxMid{} Mpc/$h$) $\to$ box \BoxM, \DxFine{} Mpc/$h$, pooled (n \RHomLMAllN{} vs \nPool) & $\cPoolRef{} \pm \cPoolRefSE$ \% & no mark & -- \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \begin{figure}[tbp]\centering
@@ -180,7 +180,7 @@ $\DxCoarse\,h^{-1}{\rm Mpc}$, where the excess is $\EHomEarly\,\%$, gave $q = \q
 Table~\ref{tab:history} gives the same quantities at earlier redshifts, where no test was registered.
 \begin{table}[tbp]\centering\footnotesize
 \caption{Growth history and redshift; $\BandLo<k\le\BandHi\,h\,{\rm Mpc}^{-1}$, $\nu=\NuPFive$, fixed $\sigma_8$, $\NgM^3$ particles in a \BoxM{} Mpc/$h$ box, mean $\pm$ SE over \nHead{} realisations. $q$ at $z=\zZero$ (bold) is the registered statistic. $E_{\rm nl}$ is the excess after division by the linear ratio. The entries at $z>0$ and $E_{\rm nl}$ had no registered test.}\label{tab:history}
-\begin{tabular}{llllll}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{llllll}
 \toprule rule & $z$ & $E$ (\%) & $E_H$ (\%) & $q$ & $E_{\rm nl}$ (\%) \\ \midrule
 B1 & \zTwo{} & $\EHomZTwo{} \pm \EHomZTwoSE$ & $\EHHomZTwo{} \pm \EHHomZTwoSE$ & \qHomZTwo{} (SE $< \qSEBound$) & $\EnlHomZTwo{} \pm \EnlHomZTwoSE$ \\
 B1 & \zOne{} & $\EHomZOne{} \pm \EHomZOneSE$ & $\EHHomZOne{} \pm \EHHomZOneSE$ & $\qHomZOne{} \pm \qHomZOneSE$ & $\EnlHomZOne{} \pm \EnlHomZOneSE$ \\
@@ -191,7 +191,7 @@ B2 & \zOne{} & $\ERestZOne{} \pm \ERestZOneSE$ & $\EHRestZOne{} \pm \EHRestZOneS
 B2 & \zHalf{} & $\ERestZHalf{} \pm \ERestZHalfSE$ & $\EHRestZHalf{} \pm \EHRestZHalfSE$ & $\qRestZHalf{} \pm \qRestZHalfSE$ & $\EnlRestZHalf{} \pm \EnlRestZHalfSE$ \\
 B2 & \zZero{} & $\ERestPFiveShort{} \pm \ERestPFiveSEShort$ & $\EHRest{} \pm \EHRestSE$ & $\mathbf{\qRest{} \pm \qRestSE}$ & $\EnlRest{} \pm \EnlRestSE$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 At $z>0$ the excess is large, $\EHomZTwoShortPlain\,\%$ for the homogeneous rule at $z=\zTwo$, mostly because the linear amplitudes
 differ there. Dividing by the linear ratio leaves $E_{\rm nl} = \EnlHomZTwoShortPlain\,\%$ at $z=\zTwo$ and $\EnlHomShortPlain\,\%$ at $z=\zZero$. The
@@ -208,14 +208,14 @@ by $\oHomPFiveShortPlain\pm\oHomPFiveSEShort\,\%$ for the homogeneous rule and $
 configuration, against $\oLocPFiveShort\,\%$ for the local rule (Table~\ref{tab:offset}).
 \begin{table}[tbp]\centering\footnotesize
 \caption{Large-scale offset from linear theory at fixed $\sigma_8$; $k\le\BandLarge\,h\,{\rm Mpc}^{-1}$, $z=\zZero$, $\NgM^3$ particles in a \BoxM{} Mpc/$h$ box, mean $\pm$ SE over \nHead{} realisations. No test was registered.}\label{tab:offset}
-\begin{tabular}{llll}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{llll}
 \toprule $\nu$ & A & B1 & B2 \\ \midrule
 $\NuPFive$ & $\oLocPFive{} \pm \oLocPFiveSE$ \% & $\oHomPFive{} \pm \oHomPFiveSE$ \% & $\oRestPFive{} \pm \oRestPFiveSE$ \% \\
 $\NuPTwo$ & $\oLocPTwo{} \pm \oLocPTwoSE$ \% & $\oHomPTwo{} \pm \oHomPTwoSE$ \% & $\oRestPTwo{} \pm \oRestPTwoSE$ \% \\
 $\NuPOne$ & $\oLocPOne{} \pm \oLocPOneSE$ \% & $\oHomPOne{} \pm \oHomPOneSE$ \% & $\oRestPOne{} \pm \oRestPOneSE$ \% \\
 $\NuMFive$ & $\oLocMFive{} \pm \oLocMFiveSE$ \% & $\oHomMFive{} \pm \oHomMFiveSE$ \% & $\oRestMFive{} \pm \oRestMFiveSE$ \% \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \begin{figure}[tbp]\centering
@@ -241,7 +241,7 @@ Before the first production runs we froze six predictions. Table~\ref{tab:failed
 predictions of later sets of runs, with their outcomes.
 \begin{table}[tbp]\centering\footnotesize
 \caption{Predictions and their outcomes. Frozen predictions: first scored at $\NgM^3$ particles in a \BoxL{} Mpc/$h$ box ($n=\RHomLCN$), with halo masses that include the weight of the created matter. $\rho$ is the ratio of the excess to that at $\nu=\NuPFive$ (or $\NuMFive$ on the negative side). The Supplement gives the original label of each row.}\label{tab:failed}
-\begin{tabular}{P{3.4cm}P{3.0cm}P{5.6cm}P{4.6cm}}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{\begin{tabular}{P{3.4cm}P{3.0cm}P{5.6cm}P{4.6cm}}
 \toprule prediction & mark & outcome (as first scored) & later \\ \midrule
 \multicolumn{4}{l}{\textit{Frozen before the first production runs}} \\
 Linear growth on large scales & deviation within \markLinear{} \% & \textbf{FAIL}: \LinPass/\LinTotal{} pass. All \LinFails{} fails are the homogeneous rules with the sign-changing history, about $\LinFailDev$ \% & with corrected removal of matter: \textbf{PASS \LinLater/\LinLaterTotal} (n \LinLaterN) \\
@@ -265,7 +265,7 @@ Sign, $\nu = \NuMFive$ & $E(\NuMFive) + 2$ SE $< 0$ & sign flips & -- \\
 Linearity, $\nu = \NuMTwo$ and $\NuMOne$ & $\rho \pm 2$ SE in [\markRhoTwoLow, \markRhoTwoHigh], [\markRhoOneLow, \markRhoOneHigh] & linear in $\nu$ (negative side) & -- \\
 Curve including $\nu = \pm\NuSeven$ & ``one curve, $b < 0$'' & not made: validity check failed at $\nu = \pm \NuSeven$ & -- \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 Most of the frozen predictions failed, including the sign of the main effect. The full list of failed tests,
 negative outcomes and failed code tests is in the Supplement.
