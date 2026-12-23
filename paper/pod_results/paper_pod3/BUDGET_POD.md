@@ -2,8 +2,8 @@
 
 **Window:** 6 h, hard limit, from launch (~15:00 UTC) to ~21:00 UTC.
 
-**Machine:** 96-core Neoverse-V3 pod (zdvw8), 185 GB. The paper-two lanes on this pod had finished (14:17 UTC). The
-fig 6 timing run is on a different pod (25pvn).
+**Machine:** 96-core Neoverse-V3 pod, 185 GB. The paper-two lanes on this pod had finished (14:17 UTC). The
+fig 6 timing run is on a different pod.
 
 ## Measured small runs (this pod, run_sim.py, PM-200, z = 0, one at a time)
 
@@ -20,7 +20,7 @@ fig 6 timing run is on a different pod (25pvn).
 | GR 128³ | 8 | 35.0 s |
 | GR 128³ | 16 | 30.5 s |
 
-From the fig 6 timing run (pod 25pvn, 8 threads): GR PM-200 256³ 293 s, f(R) 128³ 155 s, nDGP 128³ 999 s.
+From the fig 6 timing run (8 threads): GR PM-200 256³ 293 s, f(R) 128³ 155 s, nDGP 128³ 999 s.
 
 ## Projected cost at 256³
 
