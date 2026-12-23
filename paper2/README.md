@@ -16,8 +16,8 @@ repository, so the scripts find their inputs; `crates/kz3d` (the field and parti
 | block scores per landscape | `results/pm_recipe/r256ae/{E,C28,C29,F30}/*.json` and `*_tables.md` |
 | earlier tests per landscape | `results/pm_recipe/r256*/` |
 | reports the paper's numbers are read from | `results/pm_recipe/SUMMARY_*.md`, `REPORT_*.md` |
-| the paper's numbers | `paper_rewrite_2026-12/draft_2026-12-22/draft12/src/make_numbers.py`, `numbers.tex` |
-| figure scripts | `paper_rewrite_2026-12/draft_2026-12-19/figures/`, `.../draft12/src/figures/` |
+| the paper's numbers | `paper_rewrite_2026-12/draft_2026-12-22/draft13/src/make_numbers.py`, `numbers.tex` |
+| figure scripts | `paper_rewrite_2026-12/draft_2026-12-19/figures/`, `.../draft13/src/figures/` |
 
 The pre-registrations were committed to a private repository before the runs or the scoring they concern, and are made
 public with this release. A reader cannot verify their dates independently.
@@ -25,7 +25,7 @@ public with this release. A reader cannot verify their dates independently.
 ## Check the results
 
 ```sh
-python paper2/paper_rewrite_2026-12/draft_2026-12-22/draft12/src/make_numbers.py --check   # every number of the paper
+python paper2/paper_rewrite_2026-12/draft_2026-12-22/draft13/src/make_numbers.py --check   # every number of the paper
 cd paper2/python/walls
 python readings29.py ../../results/pm_recipe/r256ae/C28 12 16 4 10    # registered readings C1-C5, seeds 301-304
 python readings29.py ../../results/pm_recipe/r256ae/C29               # the same, seeds 307-312

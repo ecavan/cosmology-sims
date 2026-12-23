@@ -226,7 +226,8 @@ grab("REPORT_FRI.md", r"\| ([\d.]+) against ([\d.]+) \(ratio 0\.938\)", "PbOld",
 grab("REPORT_FRI.md", r"reaches the minimum only by a ≈ ([\d.]+),", "aReach")
 put("betaOne", 1, "PREDICTIONS_21.md"), put("aEnd", 1, "PREDICTIONS_20.md (G5, a = 1)"), put("aStarOne", 1, "a_* < 1")
 grab("SUMMARY_256w.md", r"a\*³ = ([\d.]+)e-8, against", "Kval"), put("KExp", "10^{-8}", "SUMMARY_256w.md")
-grab("REPORT_SAT.md", r"P3a, P1b; coef (\d+)-(\d+)x larger", "KratLow", "KratHigh")
+K = lambda t, z: float(V["Lc" + t][0]) ** 2 * (1 + float(z)) ** 3                # K is proportional to L_C^2 / a_*^3, Eq. (fifth)
+put("KratLow", K("OnsC", V["zsOnsC"][0]) / K("C", -0.3), "L_C^2 / a_*^3, P3a over C"), put("KratHigh", K("OnsB", V["zsOnsB"][0]) / K("C", -0.3), "L_C^2 / a_*^3, P1b over C")
 z = re.findall(r"\| (C|P2a) \(z = -0\.\d+\) \| ((?:0, )*0) \|", path("SUMMARY_256w.md").read_text())   # zero-epoch changes of a_1
 assert [r[0] for r in z] == ["C", "P2a"]
 put("nFifth", sum(len(r[1].split(", ")) for r in z), "SUMMARY_256w.md, C and P2a")

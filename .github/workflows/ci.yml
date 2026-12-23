@@ -28,7 +28,7 @@ jobs:
       - name: Paper 2 numbers from the released tables
         run: |
           . .venv/bin/activate
-          python paper2/paper_rewrite_2026-12/draft_2026-12-22/draft12/src/make_numbers.py --check
+          python paper2/paper_rewrite_2026-12/draft_2026-12-22/draft13/src/make_numbers.py --check
       - name: Examples 01-03 and 16
         run: |
           . .venv/bin/activate
