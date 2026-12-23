@@ -1,4 +1,4 @@
-# Software-paper runs on pod 3 (zdvw8), 2026-12-12
+# Software-paper runs on pod 3, 2026-12-12
 
 cosmology-sims 2.1.3 (pip), scripts from the repo's paper/ folder (fetched read-only; nothing pushed to cosmology-sims).
 Pod: 96-core Neoverse-V3, 185 GB. Driver `run_pod.sh` (T0 14:58:12 UTC); plan and sizing in `BUDGET_POD.md`.
