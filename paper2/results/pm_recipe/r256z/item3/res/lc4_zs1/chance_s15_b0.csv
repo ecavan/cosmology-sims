@@ -1,0 +1,3 @@
+setting,lseed,z,purity,purity_chance,sd_chance,skill,z_score,scored,counts,cond_pos,cond_neg,broken_frac,condensed_frac,dominant_sign_share,domains_cond,nshift,min_shift_cells
+G5Z4_1,15,0.9048,0.0,0.0,0.0,0.0,nan,False,False,0,0,0.7683467864990234,0.0,nan,0,200,16
+G5Z4_1,15,0.7391,0.983933491666235,0.9838676788197405,0.0005220138283983793,0.004079564605685638,0.1260749101158177,True,False,88253,1633041,0.8459615707397461,0.8207769393920898,0.9487286889979283,5,200,16

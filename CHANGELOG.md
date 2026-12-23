@@ -2,6 +2,20 @@
 
 Earlier versions: [docs/history.md](docs/history.md) and the GitHub releases. Test records: [STATUS.md](STATUS.md).
 
+## 2.4.0 (2026-12-24)
+
+The code, pre-registrations and result tables of paper two, on symmetron domains (`paper2/`).
+
+- **`crates/kz3d`**: the paper's field code (symmetron on particle-mesh density, with the fifth force and density
+  dumps), built as `kz-symm` and `kz-pm`. It is separate from `cs.Symmetron`, which is unchanged. It has to be built from
+  source; the wheels do not contain these programs.
+- **`cosmology_sims.kz`**: the flood-fill domain predictor, the mode partition and the scores (purity, adjusted Rand
+  index, two baselines). `import cosmology_sims` does not load it. Example 16.
+  See [docs/symmetron_domains.md](docs/symmetron_domains.md).
+- **`paper2/`**: every pre-registration, the block definition and scoring, the per-landscape tables, and the script
+  that reads every number of the paper from them. Failed tests are included. Raw field files are not.
+- Nothing else in the package changed since 2.3.0.
+
 ## 2.3.0 (2026-12-23)
 
 Homogeneous energy exchange between the vacuum and matter in the N-body code (paper three, `paper3/`).

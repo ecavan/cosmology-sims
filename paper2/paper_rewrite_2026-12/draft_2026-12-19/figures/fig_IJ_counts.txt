@@ -1,0 +1,16 @@
+S seed 301 z 0.1: eligible 17375 sites in slice; p 0.400-0.607, median 0.562; p < 0.1 or > 0.9: 0
+S block: 6 labels in slice; 0 coloured with a radius below 8; touching pairs of one colour: 0
+S flood: 13 labels in slice; 0 coloured with a radius below 8; touching pairs of one colour: 0
+S mode: 9 labels in slice; 0 coloured with a radius below 8; touching pairs of one colour: 0
+C seed 301 z -0.013: eligible 17773 sites in slice; p 0.387-0.679, median 0.562; p < 0.1 or > 0.9: 0
+C block: 9 labels in slice; 0 coloured with a radius below 8; touching pairs of one colour: 0
+C flood: 17 labels in slice; 0 coloured with a radius below 8; touching pairs of one colour: 0
+C mode: 13 labels in slice; 0 coloured with a radius below 8; touching pairs of one colour: 0
+A seed 301 z -0.117: eligible 16895 sites in slice; p 0.286-0.786, median 0.419; p < 0.1 or > 0.9: 0
+A block: 15 labels in slice; 0 coloured with a radius below 8; touching pairs of one colour: 0
+A flood: 14 labels in slice; 0 coloured with a radius below 8; touching pairs of one colour: 0
+A mode: 33 labels in slice; 1 coloured with a radius below 8; touching pairs of one colour: 0
+L seed 301 z -0.2: eligible 13703 sites in slice; p 0.207-0.714, median 0.438; p < 0.1 or > 0.9: 0
+L block: 41 labels in slice; 1 coloured with a radius below 8; touching pairs of one colour: 0
+L flood: 12 labels in slice; 0 coloured with a radius below 8; touching pairs of one colour: 0
+L mode: 13 labels in slice; 0 coloured with a radius below 8; touching pairs of one colour: 0

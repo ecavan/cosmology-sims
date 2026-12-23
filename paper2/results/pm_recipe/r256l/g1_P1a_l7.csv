@@ -1,0 +1,2 @@
+setting,lseed,censored,a_c,a_m,a_1,cond_at_a1,first_scan_a,G1,note
+P1a,7,True,0.4622478949085664,0.546747,0.546747,0.419533371925354,0.546747,nan,a_1 is the first scanned epoch (censored)

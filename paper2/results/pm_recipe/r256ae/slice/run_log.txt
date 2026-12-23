@@ -1,0 +1,11 @@
+2026-12-22 17:36:45 start pod06; 6d5dd8308fec35e40092c7b42ec73b8b847cd8142f760e55bd0bc318433b671f  python/walls/slice128.py 82015999fd586883292cf3ac3df0fb1690e800d813b91849c7546c86b9ba6c8b  python/walls/analysis28e 
+slice128 selftest PASS
+S l301: 68 inputs match the manifests; eligible in box 4188189, blocks in box 125; eligible in slice 17375; arrays eligible:bool n_settled:uint8 n_pos:uint8 n_pos_all:uint8 p_pos:float32 block:int32 flood:int32 mode:int32 B1:int32 B2:int32
+S rc=0
+C l301: 68 inputs match the manifests; eligible in box 4290180, blocks in box 57; eligible in slice 17773; arrays eligible:bool n_settled:uint8 n_pos:uint8 n_pos_all:uint8 p_pos:float32 block:int32 flood:int32 mode:int32 B1:int32 B2:int32
+C rc=0
+A l301: 68 inputs match the manifests; eligible in box 4181193, blocks in box 144; eligible in slice 16895; arrays eligible:bool n_settled:uint8 n_pos:uint8 n_pos_all:uint8 p_pos:float32 block:int32 flood:int32 mode:int32 B1:int32 B2:int32
+A rc=0
+L l301: 68 inputs match the manifests; eligible in box 3468945, blocks in box 965; eligible in slice 13703; arrays eligible:bool n_settled:uint8 n_pos:uint8 n_pos_all:uint8 p_pos:float32 block:int32 flood:int32 mode:int32 B1:int32 B2:int32
+L rc=0
+2026-12-22 17:37:15 ALL DONE

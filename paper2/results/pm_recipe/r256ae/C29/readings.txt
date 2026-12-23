@@ -1,0 +1,6 @@
+# counts: n_SCA 18, n_all 24, n_L 6, C3 needs 14 wins
+C1: fails (flood >= 0.30 in 13/18)
+C2: holds (flood > B1 and > B2 in 24/24)
+C3: holds (flood > mode in 17/18; mean paired diff 0.1408 +- 0.0189 (n 18))
+C4: holds (mode > flood in 6/6; mean paired diff 0.1529 +- 0.0203 (n 6); a sign test at n 6 cannot go below p = 0.01562 (one-sided))
+C5: holds (flood >= 0.10 in 6/6)
