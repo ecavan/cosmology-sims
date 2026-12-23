@@ -12,7 +12,16 @@ the band, the homogeneous rule has $E = +4.01 \pm 0.20\,\%$ and the rule at rest
 ($n=96$). The order of the two was also tested directly at $512^3$ particles in a $512\,h^{-1}{\rm Mpc}$ box:
 the ratio for the rule at rest exceeds that for the homogeneous rule by $0.0917 \pm 0.0009$ ($n=8$, paired).
 Table~\ref{tab:configsR} gives the ratios in every configuration.
-\slot{Coordinator: one sentence on $R(k)$ and mesh spacing (r\_of\_k.txt)}
+The excess is confined to a range of scales. For the homogeneous rule $R$ is above 1 from $k\simeq0.2$ to
+$k\simeq1.2\,h\,{\rm Mpc}^{-1}$, peaks near $0.6$--$0.75$, and falls to $0.965\pm0.002$ at
+$k=1.5\,h\,{\rm Mpc}^{-1}$: on those scales the homogeneous rule has \emph{less} power than the local rule. The
+rule at rest peaks at the same place and falls to $1.042\pm0.003$. The turnover is not set by the mesh. Runs with
+half the mesh spacing, in a $128\,h^{-1}{\rm Mpc}$ box, cross $R=1$ at the same wavenumber, and for the
+homogeneous rule the two spacings agree to $1\,\%$ in the mean at every $k$ up to $2.7\,h\,{\rm Mpc}^{-1}$. For the
+rule at rest they differ by $1.0\pm0.7\,\%$ in one bin inside the band. This comparison was made after the runs and
+was not registered.
+% src: r_of_k.txt (local session round 18): B1 0.9648 +- 0.0023, B2 1.0419 +- 0.0028 at k = 1.5 (256^3/256, n 96);
+% agreement limits B1 k = 2.700, B2 k = 0.690 (bin k = 0.737: +1.04 +- 0.71 %)
 \begin{table}[tbp]\centering\footnotesize
 \caption{Ratio of each rule to the local rule (A) by configuration; $0.5<k\le1\,h\,{\rm Mpc}^{-1}$, $z=0$, $\nu=+0.05$, fixed $\sigma_8$. Where several values are given, the larger sets contain the smaller ones. The B2 entry for the 256 Mpc/$h$ box at 1 Mpc/$h$ is given as $E=R-1$.}\label{tab:configsR}
 \begin{tabular}{P{1.6cm}P{2.0cm}P{5.2cm}P{4.4cm}P{3.2cm}}

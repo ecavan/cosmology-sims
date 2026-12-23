@@ -85,9 +85,11 @@ seven points, made after seeing the data, gives $-3.60 \pm 0.43$.  % STAGE11; ST
 \subsection{What this paper does not show}
 
 \begin{itemize}
-\item The code is particle-mesh with a spacing of $1\,h^{-1}{\rm Mpc}$. We quote nothing above
-  $k = 1\,h\,{\rm Mpc}^{-1}$ and nothing that depends on halo interiors.
-\item \slot{Coordinator: limitation on $R(k)$ and mesh spacing (r\_of\_k.txt)}
+\item The code is particle-mesh with a spacing of $1\,h^{-1}{\rm Mpc}$. Our numbers are for
+  $k\le1\,h\,{\rm Mpc}^{-1}$, and nothing here depends on halo interiors.
+\item The excess is a statement about the band $0.5<k\le1\,h\,{\rm Mpc}^{-1}$. At larger $k$ the homogeneous rule
+  falls below the local rule (Fig.~\ref{fig:rk}). Two mesh spacings agree on this, but a particle-mesh code does
+  not resolve the interiors of haloes, and we do not interpret the power beyond the band.
 \item There are no baryons and no neutrinos.
 \item The headline results are at $z = 0$. The redshift dependence was not a registered reading; it is reported
   with that label.
