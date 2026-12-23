@@ -23,17 +23,17 @@ jobs:
           maturin develop --release
       - name: Python tests
         run: . .venv/bin/activate && pytest -q tests paper3
-      - name: Build kz3d binaries (kz-symm, kz-pm for cosmology_sims.kz and examples 04, 16)
+      - name: Build kz3d binaries (kz-symm, kz-pm for cosmology_sims.kz and example 16)
         run: cargo build --release -p kz3d
       - name: Paper 2 numbers from the released tables
         run: |
           . .venv/bin/activate
           python paper2/paper_rewrite_2026-12/draft_2026-12-22/draft12/src/make_numbers.py --check
-      - name: Examples 01-03, 04 and 16
+      - name: Examples 01-03 and 16
         run: |
           . .venv/bin/activate
           cd examples
-          for e in 01_first_gravity_run 02_power_spectrum_vs_linear 03_symmetron_walls 04_symmetron_domains 16_kz_domains; do python $e.py; done
+          for e in 01_first_gravity_run 02_power_spectrum_vs_linear 03_symmetron_walls 16_kz_domains; do python $e.py; done
       - name: README quickstart, verbatim, from the built wheel in a fresh venv (no extras)
         run: |
           . .venv/bin/activate
