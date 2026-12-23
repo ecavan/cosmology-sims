@@ -20,6 +20,7 @@ The code is in the package: `set_exchange` (see [docs/exchange.md](../docs/excha
 | Gates and scorers | `round*_gate.py`, `round*_score*.py`, `score_production.py` |
 | Analysis and figures for the article | `draft_2026-12/` |
 | Scores as text | `out/` |
+| Bitwise check of the release build | `RELEASE_CHECK.md`, `check_release_run.py` |
 
 **Not here:** the power spectra (5,890 files, 1.0 GB) and the run logs. They are available on request. The scorers, the analysis and the
 figure scripts read them, so those scripts do not run from this folder alone. A STAGE file may name a log or spectrum that is not here.

@@ -47,3 +47,12 @@ The sha256 of each file before redaction:
 | `round9_specs.py` | `b9c3eff0844317f53ad82a31018c197eccf84dd6bbe7e2698df6c7078b2a8b6d` |
 | `round9_specs_b.py` | `0552305e4e6e4bf66f74b3a480cf6f5868684bf1f47ae521217e4e09c4d50400` |
 | `split_conv.py` | `d4e767910f12777c3a94fd493e08aabc67fbf08862f150895d649bd0d76aa1b5` |
+
+## Outside `paper3/`
+
+The home path was removed from two traceback lines of an older log (`/.../cosmology-sims/` is now `cosmology-sims/`);
+nothing else in it was changed.
+
+| file | sha256 before |
+|---|---|
+| `validation/v2/d5_workflows.run1.out.txt` | `c11859f4be9fc8382f17c1c5e2eae194f3d70d5086c68b891650620839d9e7c8` |
