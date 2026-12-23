@@ -2,7 +2,7 @@
 
 Earlier versions: [docs/history.md](docs/history.md) and the GitHub releases. Test records: [STATUS.md](STATUS.md).
 
-## 2.3.0 (unreleased)
+## 2.3.0 (2026-12-23)
 
 Homogeneous energy exchange between the vacuum and matter in the N-body code (paper three, `paper3/`).
 
