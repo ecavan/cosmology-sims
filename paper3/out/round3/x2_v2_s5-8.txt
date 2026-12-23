@@ -1,0 +1,12 @@
+| z | P_hist/P_B - 1, k <= 0.05 | within 0.5 % |
+|---|---|---|
+| 2.0 | +0.00151 ± 0.00003 (n 8) | True |
+| 1.0 | +0.00418 ± 0.00010 (n 8) | True |
+| 0.5 | +0.00676 ± 0.00018 (n 8) | False |
+| 0.0 | +0.01125 ± 0.00034 (n 8) | False |
+
+E_B1 = P_B1/P_A - 1 (0.5 < k <= 1, z = 0): +0.0298 ± 0.0027 (n 8)
+E_H = P_hist/P_A - 1: +0.0072 ± 0.0002 (n 8)
+q = E_H/E_B1: +0.256 ± 0.026 (n 8); mean - 2 SE = 0.204; literal mean >= 0.70: False
+verdict: INVALID (validity check failed)
+per realisation q: s5p 0.262, s5m 0.222, s6p 0.204, s6m 0.179, s7p 0.233, s7m 0.252, s8p 0.418, s8m 0.274

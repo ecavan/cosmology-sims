@@ -1,0 +1,3 @@
+(i) R = P_B1/P_A: 1.0312 ± 0.0011 (n 48)
+(ii) RSD (P2/P0)_B1/(P2/P0)_A - 1: +2.66 ± 0.06 % (n 48); mark +4 to +6 %: FAIL
+(iii) B2/A: 1.1189 ± 0.0016 (n 48); B2 below B1 (frozen P2 'B2 lies below B1'): FAIL

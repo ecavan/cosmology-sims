@@ -13,12 +13,12 @@ cosmosims fit rvm_demo.py --data bao sn cmb fsigma8 --chain: exit 0, files ok, 2
 cosmosims report rvm_demo.py: exit 0, files ok, 1 s
    wrote rvm_demo_report.html and rvm_demo_report.png
 cosmosims simulate rvm_demo.py --n 128 --box 256 --paired --field symmetron --lc 3: exit 1, files MISSING, 230 s
-     File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmosims/cli.py", line 151, in cmd_simulate
+     File "cosmology-sims/python/cosmosims/cli.py", line 151, in cmd_simulate
        _, info = simulate_model(a.model, n=a.n, box=a.box, z=a.z, seed=a.seed, steps=a.steps, paired=a.paired, field=a.field,
                  ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                 lc=a.lc, zstar=a.zstar, z_field=a.z_field, threads=a.threads)
                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-     File "/Users/elijahcavan/code/personal/cosmology-sims/python/cosmosims/workflow.py", line 202, in simulate_model
+     File "cosmology-sims/python/cosmosims/workflow.py", line 202, in simulate_model
        out["symmetron_chi_slice"] = sy.chi[:, :, 0].astype("f4")
                                     ~~~~~~^^^^^^^^^
    TypeError: 'method' object is not subscriptable

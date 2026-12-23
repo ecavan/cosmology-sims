@@ -281,6 +281,54 @@ impl PyPm {
         let inner = Pm::from_parts(np, np, boxl, pm_background(om, e_fn, m_fn), a, x, p, g, threads, deconv);
         Ok(PyPm { inner, fofr: None, ndgp: None, hook_state: None })
     }
+    /// Paper 3, reading B: uniform exchange (gravity::pm::Exchange). mode 1 = B1 (created with the local flow),
+    /// 2 = B2 (created at rest), 3 = B1p (created mass given to existing particles, uniform per volume); target(a) = a^3 rho_m(a) / rho_m0 (usually the background's m(a)); massless: injected
+    /// particles weigh nothing (test). Call before the first step.
+    /// flow_mesh (B1 flow-momentum mesh, 0 = force mesh) and split (created particles per unit weight) are diagnostics.
+    #[pyo3(signature = (mode, target, massless=false, flow_mesh=0, split=1))]
+    fn set_exchange(&mut self, py: Python<'_>, mode: u8, target: Py<PyAny>, massless: bool, flow_mesh: usize, split: usize) -> PyResult<()> {
+        if !(1..=3).contains(&mode) {
+            return Err(PyValueError::new_err("mode is 1 (B1), 2 (B2) or 3 (B1p)"));
+        }
+        if self.inner.cola.is_some() {
+            return Err(PyValueError::new_err("exchange is for plain PM"));
+        }
+        if split == 0 {
+            return Err(PyValueError::new_err("split >= 1"));
+        }
+        let mut ex = gravity::pm::Exchange::new(mode, py_fn(target, "exchange target"), self.inner.a, self.inner.particles(), massless);
+        ex.flow_nm = flow_mesh;
+        ex.split = split;
+        self.inner.set_exchange(ex);
+        Ok(())
+    }
+    /// Multiply every momentum by s (plain PM, before the first step): sets the initial growth rate of a run whose
+    /// gravity the core's IC table does not know (running G, mg = g(a)); s = f_true(a_init) / f_core(a_init).
+    fn scale_momenta(&mut self, s: f32) -> PyResult<()> {
+        if self.inner.cola.is_some() {
+            return Err(PyValueError::new_err("scale_momenta is for plain PM"));
+        }
+        for v in self.inner.p.iter_mut() {
+            *v *= s;
+        }
+        Ok(())
+    }
+    /// Particle weights (N,) in units of an initial particle (all 1 if none were set).
+    fn weights<'py>(&self, py: Python<'py>) -> Bound<'py, PyArray1<f32>> {
+        if self.inner.w.is_empty() {
+            PyArray1::from_vec(py, vec![1.0f32; self.inner.particles()])
+        } else {
+            PyArray1::from_slice(py, &self.inner.w)
+        }
+    }
+    /// Exchange bookkeeping: total weight, intended weight, n0, m_init, injected, misplaced (units rho_m0 V).
+    fn exchange_stats(&self) -> Option<HashMap<&'static str, f64>> {
+        let tot: f64 = if self.inner.w.is_empty() { self.inner.particles() as f64 } else { self.inner.w.iter().map(|&v| v as f64).sum() };
+        self.inner.exchange.as_ref().map(|e| HashMap::from([
+            ("total_weight", tot), ("intended_weight", e.intended), ("n0", e.n0 as f64), ("m_init", e.m_init),
+            ("injected", e.injected as f64), ("misplaced", e.misplaced), ("particles", self.inner.particles() as f64),
+        ]))
+    }
     /// Forces g = -grad(phi~) at the particles (N, 3), f32: part of the state for a bitwise restart.
     fn forces<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyArray2<f32>>> {
         PyArray1::from_slice(py, &self.inner.g).reshape([self.inner.g.len() / 3, 3])

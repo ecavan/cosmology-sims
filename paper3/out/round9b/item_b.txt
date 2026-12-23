@@ -1,0 +1,7 @@
+R(h = 0.5, 512^3/256 Mpc/h) = 1.0642 ± 0.0026 (n 4); R(h = 1, 256^3/256 Mpc/h) = 1.0427 ± 0.0102 (n 4)
+per realisation (h 0.5, h 1, c): s41p 1.0703/1.0207/+4.85 %, s41m 1.0576/1.0695/-1.12 %, s42p 1.0637/1.0365/+2.62 %, s42m 1.0655/1.0442/+2.04 %
+c = R(0.5)/R(1) - 1, paired: +2.099 ± 1.231 % (n 4); 95 % interval [-0.31, +4.51] % -> **not spacing-converged in the 256 box**
+
+No mark: pooled R(h = 0.5, 256 box), seeds 1-9 and 41-42: 1.0375 ± 0.0043 (n 22)
+  pooled / same-box h = 1 (256^3/256, seeds 101-148) 1.0401 ± 0.0020 (n 96) - 1 = -0.254 ± 0.459 % (unpaired)
+  pooled / Round 6 reference, h = 1 in the 512 Mpc/h box (512^3/512, seeds 1-8) 1.0411 ± 0.0019 (n 16) - 1 = -0.351 ± 0.453 % (unpaired)

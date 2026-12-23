@@ -1,0 +1,8 @@
+| z | ODE | deficit (mean ± SE, n) | \|mean\| <= 2 SE |
+|---|---|---|---|
+| 2.0 | 1.0085 | +0.030 ± 0.005 % (n 4) | False |
+| 1.0 | 1.0872 | +0.124 ± 0.001 % (n 4) | False |
+| 0.5 | 0.9253 | +0.006 ± 0.003 % (n 4) | True |
+| 0.0 | 0.7695 | -0.159 ± 0.018 % (n 4) | False |
+
+reading (J, every z): NOT within 2 SE of zero

@@ -34,5 +34,8 @@ site/
 # example logs
 examples/*.log
 
+# paper3: run outputs
+p3_work/
+
 # paper: large outputs (snapshots, fields, chains)
 paper/out/

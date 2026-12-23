@@ -1,0 +1,43 @@
+## (a) linear L_X(z) = [(D_X(z)/D_X(0)) / (D_A(z)/D_A(0))]^2 (linear.solve, s8_scale's inputs; no k dependence)
+
+f_core (core IC growth rate at a_i = 1/50): {'A': 0.9999768809506907, 'B1': 0.9999768809506907, 'B2': 0.9999768809506907}
+s8_scale(A) recomputed 1.0223984290689108 vs committed s101p 1.022398429068914: diff -3.22e-15
+s8_scale(B1) recomputed 1.194192186576421 vs committed s101p 1.1941921865764258: diff -4.11e-15
+s8_scale(B2) recomputed 1.2587201141612727 vs committed s101p 1.258720114161278: diff -4.22e-15
+
+| z | L_B1 | L_B2 |
+|---|---|---|
+| 2 | 1.26338 | 1.39039 |
+| 1 | 1.15471 | 1.23114 |
+| 0.5 | 1.08827 | 1.12935 |
+| 0 | 1.00000 | 1.00000 |
+
+## (a') E(z) = R - 1 and E_nl(z) = R/L - 1, 0.5 < k <= 1, per realisation, mean ± SE (%)
+
+| z | E(B1) | E_nl(B1) | E(B2) | E_nl(B2) |
+|---|---|---|---|---|
+| 2 | +42.331 ± 0.074 (n 96) | +12.659 ± 0.058 (n 96) | +64.689 ± 0.121 (n 96) | +18.448 ± 0.087 (n 96) |
+| 1 | +30.623 ± 0.101 (n 96) | +13.121 ± 0.087 (n 96) | +49.298 ± 0.174 (n 96) | +21.267 ± 0.141 (n 96) |
+| 0.5 | +20.147 ± 0.161 (n 96) | +10.402 ± 0.148 (n 96) | +34.700 ± 0.232 (n 96) | +19.272 ± 0.206 (n 96) |
+| 0 | +4.012 ± 0.201 (n 96) | +4.012 ± 0.201 (n 96) | +13.011 ± 0.272 (n 96) | +13.011 ± 0.272 (n 96) |
+
+## (b) cross-check C_X = P_X/P_A over 0 < k <= 0.05 (bins: k = [0.0313], modes [18]), mean ± SE, vs L_X
+
+| z | C_B1 | L_B1 | C_B1/L_B1 - 1 (%) | C_B2 | L_B2 | C_B2/L_B2 - 1 (%) |
+|---|---|---|---|---|---|---|
+| 2 | 1.26127 ± 0.00026 (n 96) | 1.26338 | -0.167 ± 0.021 | 1.38838 ± 0.00041 (n 96) | 1.39039 | -0.145 ± 0.029 |
+| 1 | 1.15057 ± 0.00031 (n 96) | 1.15471 | -0.359 ± 0.027 | 1.22722 ± 0.00050 (n 96) | 1.23114 | -0.319 ± 0.040 |
+| 0.5 | 1.08251 ± 0.00033 (n 96) | 1.08827 | -0.529 ± 0.031 | 1.12389 ± 0.00054 (n 96) | 1.12935 | -0.483 ± 0.048 |
+| 0 | 0.99224 ± 0.00033 (n 96) | 1.00000 | -0.776 ± 0.033 | 0.99283 ± 0.00055 (n 96) | 1.00000 | -0.717 ± 0.055 |
+
+## (c) fa rows: linear [D_B1(0)/D_A(0)]^2 (both start at delta = a_i on f_core; linear.py has no N)
+
+box 512: [D_B1/D_A]^2 at z = 0 = 0.73298
+box 256: [D_B1/D_A]^2 at z = 0 = 0.73298
+
+## (d) shot noise from the one-realisation rerun (s101p)
+
+GATE A: band power rerun 456.3593988476584 committed 456.3593988476584 -> PASS; pk_0.0000 bitwise False; max |rel diff| of P 6.66e-16; band power rel diff +0.00e+00
+GATE B1: band power rerun 477.56760616661984 committed 477.56760616662 -> FAIL; pk_0.0000 bitwise False; max |rel diff| of P 4.44e-16; band power rel diff -3.33e-16
+GATE B2: band power rerun 518.4612174510605 committed 518.4612174510605 -> PASS; pk_0.0000 bitwise False; max |rel diff| of P 5.55e-16; band power rel diff +0.00e+00
+Shot noise: not computed (rerun missing or gate FAILED; rule: weights not used).

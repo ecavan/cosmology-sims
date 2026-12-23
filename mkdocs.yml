@@ -27,6 +27,7 @@ nav:
       - Background cosmology: background.md
       - Gravity (particle mesh, COLA): gravity.md
       - 2LPT initial conditions: lpt2.md
+      - Vacuum-matter energy exchange: exchange.md
       - Modified gravity: modified_gravity.md
       - Hu-Sawicki f(R): fofr.md
       - nDGP: ndgp.md

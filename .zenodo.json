@@ -8,14 +8,15 @@
   }
  ],
  "license": "MIT",
- "description": "A Python package with a Rust core: particle-mesh gravity, modified gravity (Yukawa, f(R), nDGP, user-defined), dark-energy backgrounds (LCDM, w0wa, running vacuum, quintessence, user-defined), scalar fields on the evolving matter density, and BAO, supernova, CMB and growth likelihoods with MCMC.",
+ "description": "A Python package with a Rust core: particle-mesh gravity, modified gravity (Yukawa, f(R), nDGP, user-defined), dark-energy backgrounds (LCDM, w0wa, running vacuum, quintessence, user-defined), scalar fields on the evolving matter density, homogeneous vacuum-matter energy exchange, and BAO, supernova, CMB and growth likelihoods with MCMC.",
  "keywords": [
   "cosmology",
   "dark energy",
   "running vacuum",
+  "interacting vacuum",
   "DESI",
   "N-body",
   "scalar fields"
  ],
- "version": "2.1.4"
+ "version": "2.3.0"
 }

@@ -41,6 +41,7 @@ Four laws of gravity from the same initial conditions (`cs.compare`). More in th
 - **Gravity:** particle-mesh N-body with Zel'dovich or 2LPT starts, COLA stepping, paired-and-fixed initial conditions.
 - **Modified gravity:** Yukawa, linear and screened Hu-Sawicki f(R), nDGP with Vainshtein screening, or your own G_eff(k, a).
 - **Dark energy:** ΛCDM, w0wa, running vacuum, quintessence from a potential V(φ), or your own E(z).
+- **Vacuum-matter energy exchange:** matter created or removed uniformly in space, with the local flow or at rest ([docs](docs/exchange.md)).
 - **Scalar fields on the evolving density:** symmetron domain walls, chameleon, dilaton, global cosmic strings.
 - **Data:** DESI DR2 BAO, Pantheon+ / Union3 / DES supernovae, compressed CMB, f σ8; best fits and MCMC with model comparison.
 - **Analysis:** power spectra, redshift-space multipoles, friends-of-friends haloes, voids, Gadget-2 export.
@@ -54,7 +55,7 @@ Every feature ships with a known-answer test against an analytic result, a publi
 Summary: [docs/validation.md](docs/validation.md). Full record, including recorded failures: [STATUS.md](STATUS.md).
 
 ```bash
-cargo test --release && pytest tests
+cargo test --release && pytest tests paper3
 ```
 
 ## Cite

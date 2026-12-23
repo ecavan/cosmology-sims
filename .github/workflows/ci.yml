@@ -22,7 +22,7 @@ jobs:
           pip install maturin numpy scipy matplotlib emcee pytest
           maturin develop --release
       - name: Python tests
-        run: . .venv/bin/activate && pytest -q tests
+        run: . .venv/bin/activate && pytest -q tests paper3
       - name: Examples 01-03
         run: |
           . .venv/bin/activate
