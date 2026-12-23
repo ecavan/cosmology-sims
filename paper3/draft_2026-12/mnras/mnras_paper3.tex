@@ -1,0 +1,66 @@
+% Paper 3, MNRAS version, 2026-12-23. Same text and numbers as rev 12 (article class); only the class, the
+% citation style (author-year), the float placement for two columns, and the closing sections differ.
+\PassOptionsToPackage{obeyspaces,spaces}{url}
+\documentclass[fleqn,usenatbib]{mnras}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{times}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\tabcolsep}{4pt}
+\emergencystretch=2em
+\makeatletter
+\newcommand{\supplabel}[2]{\begingroup\def\@currentlabel{#2 of the Supplement}\label{#1}\endgroup}
+\makeatother
+
+\title[N-body simulations of a homogeneous interacting vacuum]{N-body simulations of a homogeneous interacting vacuum}
+\author[E. Cavan]{Elijah Cavan$^{1}$\\
+$^{1}$Independent researcher, Montr\'eal, QC, Canada}
+\date{Accepted XXX. Received YYY; in original form ZZZ}
+\pubyear{2026}
+
+\input{numbers.tex}
+\begin{document}
+\label{firstpage}
+\pagerange{\pageref{firstpage}--\pageref{lastpage}}
+\maketitle
+
+\begin{abstract}
+\input{abstract.tex}
+\end{abstract}
+
+\begin{keywords}
+methods: numerical -- cosmology: theory -- dark energy -- large-scale structure of Universe
+\end{keywords}
+
+\input{intro.tex}
+\input{model.tex}
+\input{methods.tex}
+\input{results.tex}
+\input{robust.tex}
+\input{discussion.tex}
+
+\section*{Acknowledgements}
+Large language models (Anthropic's Claude) were used as research assistants throughout
+this work: to write and test the simulation, scoring and analysis code, to draft and check derivations, and to
+draft and edit the text. The author designed the study, directed each step, checked the results, and takes full
+responsibility for the content. This work received no funding. The author declares no conflicts of interest.
+
+\section*{Data Availability}
+The simulations use the particle-mesh code of the open-source package \texttt{cosmology-sims}. The code, the run
+drivers and scorers, and the pre-registered test records are in the public repository
+\url{https://github.com/ecavan/cosmology-sims}. A tagged release (2.3.0), archived with a DOI, will accompany the accepted paper.
+
+\bibliographystyle{mnras}
+\bibliography{refs}
+
+\appendix
+\input{appendix_tables.tex}
+\input{appendix_cx.tex}
+
+\bsp
+\label{lastpage}
+\end{document}

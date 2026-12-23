@@ -1,0 +1,65 @@
+% Paper 3, Section 2 (rev 12, 2026-12-23): background, the three rules, their particle schemes, normalisation.
+\section{Three rules for one background}\label{sec:model}
+
+\subsection{Background}\label{sec:background}
+The background is the running vacuum with a constant coupling that switches on at $z_{\rm on}=\zOn$. Before that the
+model is flat $\Lambda$CDM. Afterwards
+\begin{equation}
+\begin{gathered}
+E^2(a) = 1 + \frac{\Omega_m}{1-\nu}\left(a^{-3(1-\nu)} - 1\right), \\
+m(a) = a^{3\nu}, \qquad \psi = 3\nu ,
+\end{gathered}
+\end{equation}
+where $m(a)$ is the matter in a comoving volume relative to today and $\psi = d\ln m/d\ln a$. The matter density
+today is chosen as $\Omega_m = \OmTwin\,(1+z_{\rm on})^{3\nu}$, so that the early matter density, and with it the
+initial conditions, are those of a flat $\Lambda$CDM model with $\Omega_m = \OmTwin$. We call that model the
+\emph{twin}. Couplings from $\nu=\NuMFive$ to $\NuPFive$ were run. For $\nu<0$ matter is removed.
+
+
+\subsection{The rules and their linear theory}\label{sec:readings}
+With $' = d/d\ln a$, $\theta = \nabla\!\cdot\!v/(aH)$ and $\psi = d\ln m/d\ln a$, the linear equations of all three
+rules are
+\begin{align}
+  \delta' &= -\theta - s_B\,\psi\,\delta, \\
+  \theta' &= -\Big(2 + \frac{d\ln E}{d\ln a} + s_D\max(\psi,0)\Big)\theta - \tfrac32\,\Omega_m(a)\,\delta ,
+\end{align}
+and the rules differ only in the two switches $s_B$ and $s_D$.
+
+\emph{Local transfer (A)}, $s_B=s_D=0$. New matter appears in proportion to the matter already there, so the
+density contrast is untouched and only the source of gravity changes.
+
+\emph{Homogeneous transfer (B1)}, $s_B=1$, $s_D=0$. New matter appears uniformly in space and moves with the local
+flow. Uniform creation dilutes the density contrast, which is the term $-\psi\delta$.
+
+\emph{Homogeneous transfer at rest (B2)}, $s_B=s_D=1$. New matter appears uniformly and at rest in the comoving
+frame. Sharing momentum with it slows the flow, which is the drag $-\psi\theta$. When matter is removed ($\psi<0$)
+there is nothing to share momentum with, and B2 is the same as B1.
+
+Linear growth factors are obtained by integrating these equations from the growing mode at $a=\aLinStart$.
+
+\subsection{From rules to particles}\label{sec:schemes}
+\emph{Local.} Every particle has the same mass, which scales as $m(a)$; the Poisson source is multiplied by $m(a)$
+and nothing else changes.
+
+\emph{Homogeneous.} At every step the created mass is placed on new particles at low-discrepancy points, four per
+unit particle weight, each with the local mass-weighted momentum. For $\nu<0$ each mesh cell loses the same mass,
+taken from the particles in proportion to the weight that the mass assignment gives them in that cell, and the
+removed matter leaves with its own velocity.
+
+\emph{Homogeneous, second scheme (B1p).} To check that the result does not depend on how the rule is discretised, we
+also ran it with the particle number conserved, the discrete form of the description in \citet{KaeonikhomThesis}. At
+every step the created mass is given to the existing particles, uniformly per volume at the resolution of the force
+mesh. Velocities are unchanged.
+
+\emph{Homogeneous at rest.} As the homogeneous scheme, but the created particles have zero momentum. For $\nu<0$
+nothing is created, and the run is the same as the homogeneous one: the two power spectra are bitwise equal, which
+we checked in every set of runs at negative $\nu$.
+
+\subsection{Normalisation}\label{sec:norm}
+The rules have different linear growth, so a choice of normalisation is needed to compare them. Unless stated,
+each model's initial amplitude is scaled so that its linear $\sigma_8$ today equals the twin's, $\sigmaEight$. For
+$\nu=\NuPFive$ the initial amplitude is then larger than the twin's by a factor $\AmpHom$ for the homogeneous rule and
+$\AmpRest$ for the rule at rest. This fixes the linear amplitude at $z=\zZero$ only: at $z>0$ a ratio of power spectra
+contains the difference in linear growth. A few tests instead use the same primordial amplitude for all models,
+and say so.
+

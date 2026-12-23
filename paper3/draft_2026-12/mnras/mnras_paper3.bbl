@@ -1,0 +1,114 @@
+\begin{thebibliography}{}
+\makeatletter
+\relax
+\def\mn@urlcharsother{\let\do\@makeother \do\$\do\&\do\#\do\^\do\_\do\%\do\~}
+\def\mn@doi{\begingroup\mn@urlcharsother \@ifnextchar [ {\mn@doi@}
+  {\mn@doi@[]}}
+\def\mn@doi@[#1]#2{\def\@tempa{#1}\ifx\@tempa\@empty \href
+  {http://dx.doi.org/#2} {doi:#2}\else \href {http://dx.doi.org/#2} {#1}\fi
+  \endgroup}
+\def\mn@eprint#1#2{\mn@eprint@#1:#2::\@nil}
+\def\mn@eprint@arXiv#1{\href {http://arxiv.org/abs/#1} {{\tt arXiv:#1}}}
+\def\mn@eprint@dblp#1{\href {http://dblp.uni-trier.de/rec/bibtex/#1.xml}
+  {dblp:#1}}
+\def\mn@eprint@#1:#2:#3:#4\@nil{\def\@tempa {#1}\def\@tempb {#2}\def\@tempc
+  {#3}\ifx \@tempc \@empty \let \@tempc \@tempb \let \@tempb \@tempa \fi \ifx
+  \@tempb \@empty \def\@tempb {arXiv}\fi \@ifundefined
+  {mn@eprint@\@tempb}{\@tempb:\@tempc}{\expandafter \expandafter \csname
+  mn@eprint@\@tempb\endcsname \expandafter{\@tempc}}}
+
+\bibitem[\protect\citeauthoryear{Abdul-Karim et~al.}{Abdul-Karim
+  et~al.}{2025}]{DESIDR2}
+Abdul-Karim M.,  et~al., 2025, \mn@doi [Phys. Rev. D] {10.1103/tr6y-kpc6}, 112,
+  083515
+
+\bibitem[\protect\citeauthoryear{Baldi}{Baldi}{2011}]{Baldi2011}
+Baldi M.,  2011, \mn@doi [Mon. Not. Roy. Astron. Soc.]
+  {10.1111/j.1365-2966.2011.18263.x}, 414, 116
+
+\bibitem[\protect\citeauthoryear{Baldi, Pettorino, Robbers  \& Springel}{Baldi
+  et~al.}{2010}]{Baldi2010}
+Baldi M.,  Pettorino V.,  Robbers G.,   Springel V.,  2010, \mn@doi [Mon. Not.
+  Roy. Astron. Soc.] {10.1111/j.1365-2966.2009.15987.x}, 403, 1684
+
+\bibitem[\protect\citeauthoryear{Basilakos, Plionis  \& Sol{\`a}}{Basilakos
+  et~al.}{2010}]{BasilakosPlionisSola2010}
+Basilakos S.,  Plionis M.,   Sol{\`a} J.,  2010, \mn@doi [Phys. Rev. D]
+  {10.1103/PhysRevD.82.083512}, 82, 083512
+
+\bibitem[\protect\citeauthoryear{Bibiano \& Croton}{Bibiano \&
+  Croton}{2016}]{BibianoCroton2016}
+Bibiano A.,  Croton D.~J.,  2016, \mn@doi [Mon. Not. Roy. Astron. Soc.]
+  {10.1093/mnras/stw1047}, 460, 729
+
+\bibitem[\protect\citeauthoryear{Bibiano \& Croton}{Bibiano \&
+  Croton}{2017}]{BibianoCroton2017}
+Bibiano A.,  Croton D.~J.,  2017, \mn@doi [Mon. Not. Roy. Astron. Soc.]
+  {10.1093/mnras/stx070}
+
+\bibitem[\protect\citeauthoryear{Borges \& Wands}{Borges \&
+  Wands}{2020}]{BorgesWands2020}
+Borges H.~A.,  Wands D.,  2020, \mn@doi [Phys. Rev. D]
+  {10.1103/PhysRevD.101.103519}, 101, 103519
+
+\bibitem[\protect\citeauthoryear{Borges, Pigozzo, Hepp, Bara{\'u}na  \&
+  Benetti}{Borges et~al.}{2023}]{BorgesPigozzo2023}
+Borges H.~A.,  Pigozzo C.,  Hepp P.,  Bara{\'u}na L.~O.,   Benetti M.,  2023,
+  \mn@doi [JCAP] {10.1088/1475-7516/2023/06/009}, 06, 009
+
+\bibitem[\protect\citeauthoryear{Grande, Sol{\`a}, Basilakos  \&
+  Plionis}{Grande et~al.}{2011}]{Grande2011}
+Grande J.,  Sol{\`a} J.,  Basilakos S.,   Plionis M.,  2011, \mn@doi [JCAP]
+  {10.1088/1475-7516/2011/08/007}, 08, 007
+
+\bibitem[\protect\citeauthoryear{Kaeonikhom}{Kaeonikhom}{2023}]{KaeonikhomThesis}
+Kaeonikhom C.,  2023, PhD thesis, University of Portsmouth
+
+\bibitem[\protect\citeauthoryear{Martinelli, Hogg, Peirone, Bruni  \&
+  Wands}{Martinelli et~al.}{2019}]{Martinelli2019}
+Martinelli M.,  Hogg N.~B.,  Peirone S.,  Bruni M.,   Wands D.,  2019, \mn@doi
+  [Mon. Not. Roy. Astron. Soc.] {10.1093/mnras/stz1915}, 488, 3423
+
+\bibitem[\protect\citeauthoryear{Silva, Z{\'u}{\~n}iga-Bola{\~n}o, Nunes  \&
+  Di~Valentino}{Silva et~al.}{2024}]{Silva2024}
+Silva E.,  Z{\'u}{\~n}iga-Bola{\~n}o U.,  Nunes R.~C.,   Di~Valentino E.,
+  2024, \mn@doi [Eur. Phys. J. C] {10.1140/epjc/s10052-024-13487-x}, 84, 1104
+
+\bibitem[\protect\citeauthoryear{Sol{\`a}~Peracaula}{Sol{\`a}~Peracaula}{2022}]{SolaReview}
+Sol{\`a}~Peracaula J.,  2022, \mn@doi [Phil. Trans. Roy. Soc. Lond. A]
+  {10.1098/rsta.2021.0182}, 380, 20210182
+
+\bibitem[\protect\citeauthoryear{Sol{\`a}~Peracaula, G{\'o}mez-Valent  \&
+  Gonz{\'a}lez-Fuentes}{Sol{\`a}~Peracaula et~al.}{2026}]{SolaLXCDM2026}
+Sol{\`a}~Peracaula J.,  G{\'o}mez-Valent A.,   Gonz{\'a}lez-Fuentes A.,  2026,
+  {$\Lambda$XCDM: a running vacuum strategy for crossing the phantom divide}
+  (\mn@eprint {arXiv} {2607.26050})
+
+\bibitem[\protect\citeauthoryear{Wang, Wands, Zhao  \& Xu}{Wang
+  et~al.}{2014}]{WangWandsZhaoXu2014}
+Wang Y.,  Wands D.,  Zhao G.-B.,   Xu L.,  2014, \mn@doi [Phys. Rev. D]
+  {10.1103/PhysRevD.90.023502}, 90, 023502
+
+\bibitem[\protect\citeauthoryear{Wolney, Sampaio, Borges, Baranov  \& von
+  Marttens}{Wolney et~al.}{2026}]{SPTInteractingDarkSector}
+Wolney M.,  Sampaio G.,  Borges H.,  Baranov I.,   von Marttens R.,  2026,
+  \mn@doi [JCAP] {10.1088/1475-7516/2026/09/019}, 09, 019
+
+\bibitem[\protect\citeauthoryear{Zhai, van~de Bruck, Di~Valentino, Li  \&
+  Nunes}{Zhai et~al.}{2026}]{Zhai2026}
+Zhai Y.,  van~de Bruck C.,  Di~Valentino E.,  Li B.,   Nunes R.~C.,  2026,
+  {Non-linear Structure Formation in Planck+DESI Favoured Interacting Dark
+  Energy Cosmologies} (\mn@eprint {arXiv} {2606.11368})
+
+\bibitem[\protect\citeauthoryear{Zhang, An, Liao, Luo, Li  \& Wang}{Zhang
+  et~al.}{2018}]{MEGADGET}
+Zhang J.,  An R.,  Liao S.,  Luo W.,  Li Z.,   Wang B.,  2018, \mn@doi [Phys.
+  Rev. D] {10.1103/PhysRevD.98.103530}, 98, 103530
+
+\bibitem[\protect\citeauthoryear{{de Cruz P{\'e}rez}, G{\'o}mez-Valent  \&
+  Sol{\`a}~Peracaula}{{de Cruz P{\'e}rez} et~al.}{2026}]{deCruzPerez2025}
+{de Cruz P{\'e}rez} J.,  G{\'o}mez-Valent A.,   Sol{\`a}~Peracaula J.,  2026,
+  \mn@doi [Phys. Rev. D] {10.1103/xchk-xlk1}, 113, 083521
+
+\makeatother
+\end{thebibliography}

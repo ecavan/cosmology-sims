@@ -1,0 +1,88 @@
+% Paper 3 discussion and conclusions. Coordinator draft, 2026-12-22. Numbers to be traced as in intro.tex.
+\section{Discussion and conclusions}\label{sec:discussion}
+
+\subsection{What the simulations show}
+
+The rule for where new matter appears changes the non-linear power spectrum at fixed background and fixed linear
+amplitude. For $\nu = \NuPFive$ the change is $\EHomPFiveShortestPlain\,\%$ without a drag and $\ERestPFiveShortestPlain\,\%$ with one, in the band
+$\BandLo{} < k \le \BandHi\,h\,{\rm Mpc}^{-1}$ at $z = \zZero$. A coupling of this size is larger than fits to background data
+prefer for the minimal model. It is of the same order as the couplings needed when a sign-changing variant
+\citep{deCruzPerez2025} is fitted to the DESI data, although that variant is active over a limited range of redshift.
+% add \citep{Cavan2026} (paper 1) here, with its numbers, once it has a public identifier
+The excess is close to linear in $\nu$: at $\nu = \NuPOne$ it is $\EHomPOneShortPlain{} \pm \EHomPOneSEShort\,\%$ and $\ERestPOneShortPlain{} \pm \ERestPOneSEShort\,\%$.
+For the rule without drag, $E/\nu$ falls from $\EoverNuPOne$ at $\nu = \NuOne$ to $\EoverNuPFive$ at $\NuFive$.  % STAGE8, STAGE9
+For negative $\nu$, where matter is removed, the two homogeneous rules are the same by construction and the
+excess is negative: $\EHomMFiveShort{} \pm \EHomMFiveSEShort\,\%$ at $\nu = \NuMFive$.  % STAGE8
+
+For couplings $|\nu| \gtrsim \NuOne$, a survey analysis that aims at per-cent accuracy on these scales cannot
+therefore treat ``the running vacuum'' as one model. A simulation that rescales every particle mass implements the local rule. Whether that is the right
+rule for a given theory is a question about the theory's perturbations, not about its background.
+
+\subsection{Why the homogeneous rules have more power in the band}
+
+The obvious candidate is the growth history. Uniform creation dilutes the density contrast, so to reach the same
+$\sigma_8$ today the homogeneous model must start with a larger amplitude. Its linear power at $z = \zTwo$ is then
+$\LinHomZTwo\,\%$ above the $\Lambda$CDM twin's.  % STAGE5: 1.276
+If earlier formation were the whole story, a $\Lambda$CDM run with the same linear growth history would reproduce
+the excess. It does not. At the production settings such runs reproduce $\EHHomPlain{} \pm \EHHomSE\,\%$ of the $\EHomPFiveShortPlain{} \pm
+\EHomPFiveSEShort\,\%$ excess of the rule without drag ($n = \nHead$). The registered statistic, the mean over realisations of the
+ratio, is $q = \qHomShort{} \pm \qHomSEShort$; it is heavy-tailed, and the ratio of the means is $\qHomMeans$.  % STAGE12; ratio of means is arithmetic on STAGE12 values
+For the rule at rest the history run has the opposite sign: $\EHRest{} \pm \EHRestSE\,\%$ against $\ERestPFiveShort{} \pm \ERestPFiveSEShort\,\%$.
+An earlier test at a spacing of $\DxCoarse\,h^{-1}{\rm Mpc}$ gave $q = \qHomEarlyShort{} \pm \qHomEarlySEShort$ ($n = \qHomEarlyN$) for the rule without
+drag, where the excess is $\EHomEarly\,\%$.  % STAGE5
+
+The picture is different at earlier times. At $z = \zTwo$ the homogeneous rules differ from the local rule by much
+more than at $z = \zZero$, and the growth-history runs reproduce about nine tenths of the whole difference, linear
+growth included ($\qHomZTwoShort$ and $\qRestZTwoShort$ for the two rules; not a registered reading). The fractions fall to $\qHomZHalfShort$ and
+$\qRestZHalfShort$ at $z = \zHalf$.  % STAGE12, no mark
+With the linear growth divided out, the growth-history runs still reproduce $\FHomZTwo$ and $\FRestZTwo$ of the remainder at
+$z = \zTwo$, against $\FHom$ and $\FRest$ at $z = \zZero$.  % arithmetic on committed spectra, ratio of means, n 96 (local session, round 13)
+So the early difference is mostly a matter of growth history, linear and non-linear, which fades as the amplitudes
+converge, and what remains today is specific to the rule. We do not have a model for that remainder. Candidates are
+the uniform placement of the created matter, which adds mass to voids and to the outskirts of haloes, and the
+velocity given to the created matter. We have not tested either.
+
+Several of the predictions we froze before the first runs failed (Appendix~\ref{sec:failed}). Two bear on the main
+result. We predicted that the homogeneous rule would have \emph{less} power in the band than the local rule
+(a ratio of $\markBandLow$--$\markBandHigh$; measured $\RHomLCShort{} \pm \RHomLCSEShort$), and that the rule at rest would have less than the rule
+without drag. Both have more.  % STAGE2: P2
+We also predicted the size of the redshift-space signal and found about half of it.
+% RSD +2.66 +- 0.06 vs 4-6 predicted (STAGE4)
+The linear-theory and halo-model expectations we wrote down did not predict the sign or the size of these effects.
+That is the reason to simulate.
+
+\subsection{What this paper does not show}
+
+\begin{itemize}
+\item The numerical checks of Sec.~\ref{sec:robust} give a change with mesh spacing of at most one per cent of the
+  power ratio for the homogeneous rule and two per cent for the rule at rest, which failed its one-per-cent test.
+  The box of the headline numbers is constrained less well. That is larger than the statistical errors.
+\item The code is particle-mesh with a spacing of $\DxMid\,h^{-1}{\rm Mpc}$. Our numbers are for
+  $k\le\BandHi\,h\,{\rm Mpc}^{-1}$, and nothing here depends on halo interiors.
+\item The excess is a statement about the band $\BandLo<k\le\BandHi\,h\,{\rm Mpc}^{-1}$. At larger $k$ the homogeneous rule
+  falls below the local rule (Fig.~\ref{fig:rk}). Two mesh spacings agree on this, but a particle-mesh code does
+  not resolve the interiors of haloes, and we do not interpret the power beyond the band.
+\item There are no baryons and no neutrinos.
+\item The headline results are at $z = \zZero$. The redshift dependence was not a registered reading; it is reported
+  with that label.
+\item The coupling switches on at $z = \zOn$ with a constant $\nu$ afterwards. The results quoted here use this
+  history; a sign-changing history was run in the early sets of runs only (Section~\ref{sec:rounds}).
+\item No comparison with survey data is made. The purpose is to measure how much the choice of rule matters, not
+  to constrain $\nu$.
+\item Beyond the one case cited in the Introduction, we make no statement about which rule published simulations of related models implement. That requires
+  reading each scheme's particle equations and, ideally, asking the authors.
+\end{itemize}
+
+\subsection{Conclusions}\label{sec:conclusions}
+
+A vacuum that exchanges energy with matter is not specified by its background. We ran three rules for where the
+exchanged matter appears, at the same expansion history and the same linear $\sigma_8$. For $\nu = \NuPFive$ the
+homogeneous rules have $\EHomPFiveShortestPlain\,\%$ and $\ERestPFiveShortestPlain\,\%$ more power than the local rule at $\BandLo{} < k \le \BandHi\,h\,{\rm Mpc}^{-1}$
+today. The change with mesh spacing is at most $\cFineHomBound\,\%$ for the homogeneous rule and $\cFineRestBound\,\%$ for the rule at rest, which failed its $\markMesh\,\%$ test; the $\BoxM\,h^{-1}{\rm Mpc}$ box is constrained less well. The effect is close to linear in the coupling and
+reverses with its sign. Two particle schemes for the homogeneous rule agree to $\gSMShorterPlain\,\%$ at mesh spacings of
+$\DxMid\,h^{-1}{\rm Mpc}$ and finer. The growth history explains most of the difference at $z = \zTwo$ and almost none
+of it today; the origin of today's excess is open.
+
+The practical point is for anyone who simulates or emulates these models: the perturbation rule must be stated,
+and the local rule, which needs only a time-dependent particle mass, is not interchangeable with the homogeneous one. The code and
+the pre-registered test records are public.

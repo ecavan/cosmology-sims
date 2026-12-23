@@ -54,8 +54,9 @@ That is the reason to simulate.
 \subsection{What this paper does not show}
 
 \begin{itemize}
-\item The numerical checks of Sec.~\ref{sec:robust} bound the change with mesh spacing at one to two per cent of
-  the power ratio, and less well in the box of the headline numbers. That is larger than the statistical errors.
+\item The numerical checks of Sec.~\ref{sec:robust} give a change with mesh spacing of at most one per cent of the
+  power ratio for the homogeneous rule and two per cent for the rule at rest, which failed its one-per-cent test.
+  The box of the headline numbers is constrained less well. That is larger than the statistical errors.
 \item The code is particle-mesh with a spacing of $\DxMid\,h^{-1}{\rm Mpc}$. Our numbers are for
   $k\le\BandHi\,h\,{\rm Mpc}^{-1}$, and nothing here depends on halo interiors.
 \item The excess is a statement about the band $\BandLo<k\le\BandHi\,h\,{\rm Mpc}^{-1}$. At larger $k$ the homogeneous rule
@@ -68,7 +69,7 @@ That is the reason to simulate.
   history; a sign-changing history was run in the early sets of runs only (Section~\ref{sec:rounds}).
 \item No comparison with survey data is made. The purpose is to measure how much the choice of rule matters, not
   to constrain $\nu$.
-\item We make no statement about which rule published simulations of related models implement. That requires
+\item Beyond the one case cited in the Introduction, we make no statement about which rule published simulations of related models implement. That requires
   reading each scheme's particle equations and, ideally, asking the authors.
 \end{itemize}
 
@@ -77,7 +78,7 @@ That is the reason to simulate.
 A vacuum that exchanges energy with matter is not specified by its background. We ran three rules for where the
 exchanged matter appears, at the same expansion history and the same linear $\sigma_8$. For $\nu = \NuPFive$ the
 homogeneous rules have $\EHomPFiveShortestPlain\,\%$ and $\ERestPFiveShortestPlain\,\%$ more power than the local rule at $\BandLo{} < k \le \BandHi\,h\,{\rm Mpc}^{-1}$
-today. The change with mesh spacing is bounded at $\cFineHomBound$--$\cFineRestBound\,\%$, and less well in the $\BoxM\,h^{-1}{\rm Mpc}$ box. The effect is close to linear in the coupling and
+today. The change with mesh spacing is at most $\cFineHomBound\,\%$ for the homogeneous rule and $\cFineRestBound\,\%$ for the rule at rest, which failed its $\markMesh\,\%$ test; the $\BoxM\,h^{-1}{\rm Mpc}$ box is constrained less well. The effect is close to linear in the coupling and
 reverses with its sign. Two particle schemes for the homogeneous rule agree to $\gSMShorterPlain\,\%$ at mesh spacings of
 $\DxMid\,h^{-1}{\rm Mpc}$ and finer. The growth history explains most of the difference at $z = \zTwo$ and almost none
 of it today; the origin of today's excess is open.

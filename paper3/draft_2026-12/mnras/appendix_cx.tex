@@ -1,0 +1,32 @@
+\section{Continuum-extrapolation test}\label{sec:continuum}
+
+\textbf{An analysis made after the runs; not used as a correction.} Computed from the saved spectra only (no new runs);
+it changes no registered reading. Method, test and verdict rule were written down before any spectrum was loaded; no
+deviation. Data: per realisation and bin $r = P_B/P_A$ ($z = \zZero$, $\nu = \NuPFive$
+fixed $\sigma_8$, $k \le \kFitMax\,h$/Mpc) for every fixed-$\sigma_8$ $N^3$/box configuration (homogeneous \nConfigHom, its second scheme \nConfigSec, at rest \nConfigRest{} configurations;
+runs at fixed primordial amplitude excluded), mesh spacing $h = L/N$. Model M1: $R(k, h) = R_0(L, k)\,[1 + a (k h)^p]$, $R_0$ free per (box, bin),
+$a$, $p$ shared; weighted least squares, weights $1/{\rm SE}^2$ per (configuration, bin); SEs from $B = \nBoot$
+bootstrap resamples of realisations within each configuration. Hold-out test: fit on $h = \DxCoarse$ and \DxMid, predict the
+$h = \DxFine$ band ratio ($\BandLo{} < k \le \BandHi$) per box; passes iff $|{\rm pred} - {\rm meas}| \le 2$ SE (in quadrature).
+Box term: M2, $R_0(k)$ shared across boxes (piecewise linear, \nNodes{} nodes), with a factor $[1 + b/L]$ (M2b) against
+$b = 0$ (M2a). The registration lists the box term as a descriptive comparison; by the author's ruling its form is
+\textbf{post hoc}.
+
+\begin{table*}\centering\footnotesize
+\caption{M1 fit on all spacings ($\pm$ bootstrap SE), hold-out test (predicted vs measured $h = \DxFine$ band ratio,
+measured n \MeasHomSN{} in the \BoxS{} box and n \MeasHomMN{} in the \BoxM{} box) and the post hoc box term (M2b $b$ $\pm$ bootstrap SE;
+$\Delta\chi^2 = \chi^2({\rm M2a}) - \chi^2({\rm M2b})$, 1 parameter).}\label{tab:cx}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\begin{tabular}{P{0.9cm}P{2.4cm}P{1.6cm}P{3.6cm}P{3.6cm}P{2.0cm}P{1.2cm}}
+\toprule variant & M1 $a$; $p$ & M1 $\chi^2$/dof & hold-out, \BoxS{} Mpc/$h$ box & hold-out, \BoxM{} Mpc/$h$ box & box term $b$ (Mpc/$h$), post hoc & $\Delta\chi^2$ \\ \midrule
+B1 & $\MaHom{} \pm \MaHomSE$; $\MpHom{} \pm \MpHomSE$ & \MchiHom{} (dof \MdofHom) & pred $\PredHomS{} \pm \PredHomSSE$, meas $\MeasHomS{} \pm \MeasHomSSE$: \textbf{pass} & pred $\PredHomM{} \pm \PredHomMSE$, meas $\MeasHomM{} \pm \MeasHomMSE$: \textbf{FAIL} & $\BtermHom{} \pm \BtermHomSE$ & \dChiHom{} \\
+B1p & $\MaSec{} \pm \MaSecSE$; $\MpSec{} \pm \MpSecSE$ & \MchiSec{} (dof \MdofSec) & not possible ($a$, $p$ not identified by the training set) & not possible (no $h = \DxFine$) & $\BtermSec{} \pm \BtermSecSE$ & \dChiSec{} \\
+B2 & $\MaRest{} \pm \MaRestSE$; $\MpRest{} \pm \MpRestSE$ & \MchiRest{} (dof \MdofRest) & pred $\PredRestS{} \pm \PredRestSSE$, meas $\MeasRestS{} \pm \MeasRestSSE$: \textbf{pass} & not possible (no $h = \DxFine$) & $\BtermRest{} \pm \BtermRestSE$ & \dChiRest{} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+\noindent Hold-out: homogeneous rule 1 pass (\BoxS{} Mpc/$h$ box; $|$diff$|$ \DiffHomS{} against 2 SE \TolHomS) and 1 fail (\BoxM{}
+Mpc/$h$ box; \DiffHomM{} against \TolHomM); rule at rest 1 pass (\BoxS{} Mpc/$h$ box; \DiffRestS{} against \TolRestS); second particle scheme
+not possible. Training fits: homogeneous $a = \TaHom{} \pm \TaHomSE$, $p = \TpHom{} \pm \TpHomSE$; at rest $a = \TaRest{} \pm \TaRestSE$,
+$p = \TpRest{} \pm \TpRestSE$. M2a/M2b $\chi^2$/dof:
+homogeneous \ChiBzeroHom/\ChiBfreeHom, second scheme \ChiBzeroSec/\ChiBfreeSec, at rest \ChiBzeroRest/\ChiBfreeRest.
+
