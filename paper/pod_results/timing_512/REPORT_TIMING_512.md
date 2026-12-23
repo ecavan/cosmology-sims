@@ -1,6 +1,6 @@
 # Timing rows at n = 512 and the memory column, cosmology-sims software paper (pod)
 
-Machine: CPU Neoverse-V3; cores (nproc) 96; cpu.max max 100000; RAM 185 GB; Debian GNU/Linux 12 (bookworm); kernel 6.12.68-92.122.amzn2023.aarch64; Python 3.11.18; cosmology-sims 2.1.3 (Location: /home/elijahcavan/v512/lib/python3.11/site-packages)
+Machine: CPU Neoverse-V3; cores (nproc) 96; cpu.max max 100000; RAM 185 GB; Debian GNU/Linux 12 (bookworm); kernel 6.12.68-92.122.amzn2023.aarch64; Python 3.11.18; cosmology-sims 2.1.3 (Location: $HOME/v512/lib/python3.11/site-packages)
 
 Idle load average before the first run: 0.25 0.53 0.45
 
@@ -42,7 +42,7 @@ The probe (probe_pm1_n512) is one PM step to z = 0 at n = 512, used only to size
 ## Driver log
 
 ```
-2026-12-13 01:18:14 machine: CPU Neoverse-V3; cores (nproc) 96; cpu.max max 100000; RAM 185 GB; Debian GNU/Linux 12 (bookworm); kernel 6.12.68-92.122.amzn2023.aarch64; Python 3.11.18; cosmology-sims 2.1.3 (Location: /home/elijahcavan/v512/lib/python3.11/site-packages)
+2026-12-13 01:18:14 machine: CPU Neoverse-V3; cores (nproc) 96; cpu.max max 100000; RAM 185 GB; Debian GNU/Linux 12 (bookworm); kernel 6.12.68-92.122.amzn2023.aarch64; Python 3.11.18; cosmology-sims 2.1.3 (Location: $HOME/v512/lib/python3.11/site-packages)
 2026-12-13 01:18:14 idle loadavg before first run: 0.25 0.53 0.45
 2026-12-13 01:19:01 probe_pm1_n512 rc=0 loadavg start 0.25 0.53 0.45 end 1.69 0.92 0.59; probe_pm1_n512: run 38.0 s, setup 0.0 s, peak RSS 0.01 GB
 2026-12-13 01:19:01 one PM step at 512: 37.95 s; projected 3 x PM-200 = 3 x 200 x that x 1.2 -> repeats 3

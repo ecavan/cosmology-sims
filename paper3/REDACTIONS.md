@@ -51,8 +51,11 @@ The sha256 of each file before redaction:
 ## Outside `paper3/`
 
 The home path was removed from two traceback lines of an older log (`/.../cosmology-sims/` is now `cosmology-sims/`);
-nothing else in it was changed.
+nothing else in it was changed. In the three timing files, the home directory of the package path is now `$HOME/`.
 
 | file | sha256 before |
 |---|---|
 | `validation/v2/d5_workflows.run1.out.txt` | `c11859f4be9fc8382f17c1c5e2eae194f3d70d5086c68b891650620839d9e7c8` |
+| `paper/pod_results/timing_512/REPORT_TIMING_512.md` | `91fe941e7544893993245e91039fd51994e77f75af7ddc88080bec46756b0b6b` |
+| `paper/pod_results/timing_512/out/report_stdout.txt` | `01e3e241aecda1bcca7ae5c63438073d1b7c32f95e78a8f4656ee66d9a11f5f5` |
+| `paper/pod_results/timing_512/out/timing_log.txt` | `93a3ad9c1625d81cdb6d7c8ccfa96b1d43ebfdba2e2608a3a32f48a1b8d71abc` |
