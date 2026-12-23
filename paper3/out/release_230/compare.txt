@@ -1,0 +1,8 @@
+A_nu+0.05_s8_s101p/result.npz z=0: PASS
+  pk_0.0000: equal, largest relative difference 0
+  tpi_0.0000: equal, largest relative difference 0
+  (descriptive) other arrays bitwise equal: 11/11
+B1_nu+0.05_s8_s101p/result.npz z=0: PASS
+  pk_0.0000: equal, largest relative difference 0
+  tpi_0.0000: equal, largest relative difference 0
+  (descriptive) other arrays bitwise equal: 11/11
