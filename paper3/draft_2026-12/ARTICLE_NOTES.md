@@ -322,3 +322,8 @@ so the Supplement is not yet the full record. STAGE12's q(k) tables are in neith
 - abstract.tex, intro.tex, discussion.tex and the rulings are byte-identical to the coordinator's revision 6.
 - The comment in abstract.tex still says 196 words; it is about 229 now (each formula counted as one word).
 - article.pdf 15 pages, supplement.pdf 52 pages.
+
+## Round 17 update (2026-12-22): Sections 2 and 3 as prose
+
+- methods.tex and results.tex are the coordinator's text with the floats inserted; article.tex inputs them. The only word change is in BODY_TRACE.md.
+- The notes above on Sections 2 and 3, and on which sentences are non-verbatim, describe the earlier version. article.pdf: 14 pages.

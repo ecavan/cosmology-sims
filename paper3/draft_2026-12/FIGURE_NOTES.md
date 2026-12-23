@@ -552,3 +552,22 @@ was loaded and no ratio was formed.
   the registered q of round 4 item 3 (0.269 ± 0.017) and of round 3 X2-v2 n 16 (0.262 ± 0.016).
 - Masked per-k values (|mean E_nl,B1| <= 2 SE): 8 bin-z pairs in R4, 5 in R3, all at 0.11 <= k <= 0.20 h/Mpc.
 - Fig 8 as specified, except the panel labels are "(a) R4" and "(b) R3" (set and seeds given in the caption).
+
+## Article figures of the prose rewrite (written 2026-12-22, before any value was computed or drawn)
+
+### fig9_rk (Figure 1 of the article): R(k)
+
+- Data: 256^3 in 256 Mpc/h, nu = +0.05, fixed sigma8, z = 0, seeds 101-148 x 2 phases (n 96). A and B1 from out/round5/item3,
+  B2 from out/round7/ref (the same realisations). Committed spectra only.
+- Per bin: r = P_B/P_A for each realisation (same seed and phase), then mean and SE = sd/sqrt(n) (ddof 1). No rebinning, no smoothing.
+- Range: every bin whose centre is at or below half the Nyquist wavenumber, k <= pi N / (2 L) = 1.571 h/Mpc.
+- Drawing: line = mean, band = +-1 SE, colours of the other figures (B1 blue, B2 green, dashed for B2). Log k axis, linear R axis.
+  Grey line at R = 1; the band 0.5 < k <= 1 shaded. No fit, no mark.
+- Gate: the mode-weighted band mean per realisation, averaged, must give round7/scores.txt's +4.012 +- 0.201 % and
+  +13.011 +- 0.272 %. If not, no figure.
+
+### fig10_excess_nu7: E(nu), all seven couplings
+
+- As fig 2, with nu = -0.02, -0.01 (out/round8/scores.txt, item 1 table) and +0.035 (item 2 table) added. Same symbols, same
+  dashed reference lines (proportional through each rule's own nu = +0.05 point; not a fit). fig 2 stays as it is, for the Supplement.
+- Article versions of figs 1, 3 and 4 are not redrawn; only captions change.
