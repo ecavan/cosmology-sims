@@ -1,0 +1,5 @@
+setting,lseed,z,n,label,domains,pairs,pairs_opp,pairs_same,predictor,available,s_opp,s_same,n_opp,n_same,excluded,raw,chance,n_chance,score,t_pairs_s,t_s
+S,33,0.1,256,S,193,199,0,199,flood,1,nan,0.6180904522613065,0,199,0,nan,nan,0,nan,85,226
+S,33,0.1,256,S,193,199,0,199,mode,1,nan,0.6111111111111112,0,198,1,nan,nan,0,nan,85,226
+S,33,0.1,256,S,193,199,0,199,B1,1,nan,1.0,0,199,0,nan,nan,0,nan,85,226
+S,33,0.1,256,S,193,199,0,199,B2,1,nan,0.09547738693467336,0,199,0,nan,nan,0,nan,85,226

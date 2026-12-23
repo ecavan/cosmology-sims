@@ -1,10 +1,10 @@
 [workspace]
 resolver = "2"
-members = ["crates/background", "crates/gravity", "crates/analysis", "crates/fields", "crates/cli", "crates/py"]
-default-members = ["crates/background", "crates/gravity", "crates/analysis", "crates/fields", "crates/cli"]
+members = ["crates/background", "crates/gravity", "crates/analysis", "crates/fields", "crates/cli", "crates/py", "crates/kz3d"]
+default-members = ["crates/background", "crates/gravity", "crates/analysis", "crates/fields", "crates/cli", "crates/kz3d"]
 
 [workspace.package]
-version = "2.3.0"
+version = "2.4.0"
 edition = "2021"
 license = "MIT"
 authors = ["Elijah Cavan"]

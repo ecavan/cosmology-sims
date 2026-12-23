@@ -1,0 +1,463 @@
+% Written by make_numbers.py. Do not edit: change the script or the outputs it reads.
+
+\newcommand{\fricMin}{0.041}% SUMMARY_256m.md
+\newcommand{\fricMax}{0.148}% SUMMARY_256m.md
+\newcommand{\fricMed}{0.092}% SUMMARY_256m.md
+\newcommand{\fricN}{77}% SUMMARY_256m.md
+\newcommand{\minPiece}{8}% PREDICTIONS_7.md
+\newcommand{\deepThr}{0.1}% rust/kz3d/src/bin/symm.rs
+\newcommand{\dropped}{0.4}% REPORT_SAT.md (rms(dropped)/rms(kept fifth force), in %)
+\newcommand{\LcG}{8}% PREDICTIONS_22.md
+\newcommand{\zsG}{1}% PREDICTIONS_22.md
+\newcommand{\betaOne}{1}% PREDICTIONS_21.md
+\newcommand{\kFifth}{0.1}% SUMMARY_256w.md
+\newcommand{\aEnd}{1}% PREDICTIONS_20.md (G5, a = 1)
+\newcommand{\PbA}{1.0698}% SUMMARY_256w.md
+\newcommand{\PbB}{1.0695}% REPORT_SUN.md
+\newcommand{\PbC}{1.0697}% REPORT_SUN.md
+\newcommand{\shortA}{1.35}% REPORT_SUN.md
+\newcommand{\shortASE}{0.07}% REPORT_SUN.md
+\newcommand{\shortB}{1.75}% REPORT_SUN.md
+\newcommand{\shortBSE}{0.06}% REPORT_SUN.md
+\newcommand{\shortBN}{3}% REPORT_SUN.md
+\newcommand{\markFifth}{2}% REPORT_SUN.md
+\newcommand{\PbOld}{1.0724}% REPORT_FRI.md
+\newcommand{\PbOldPred}{1.1433}% REPORT_FRI.md
+\newcommand{\aReach}{0.8}% REPORT_FRI.md
+\newcommand{\aStar}{1.43}% 1/(1 + z_star)
+\newcommand{\Kval}{7}% SUMMARY_256w.md
+\newcommand{\KExp}{10^{-8}}% SUMMARY_256w.md
+\newcommand{\nFifth}{14}% SUMMARY_256w.md, C and P2a
+\newcommand{\dSkillC}{+0.8}% SUMMARY_256w.md, in units of 1e-6
+\newcommand{\dSkillCSE}{1.6}% SUMMARY_256w.md
+\newcommand{\skillExp}{10^{-6}}% SUMMARY_256w.md
+\newcommand{\dSkillWide}{+1.3}% SUMMARY_256w.md
+\newcommand{\dSkillWideSE}{0.7}% SUMMARY_256w.md, in units of 1e-6
+\newcommand{\nSeven}{7}% SUMMARY_256w.md
+\newcommand{\KratLow}{40}% REPORT_SAT.md
+\newcommand{\KratHigh}{46}% REPORT_SAT.md
+\newcommand{\nFifthB}{14}% REPORT_SAT.md
+\newcommand{\GEpoch}{1.3}% SUMMARY_256x.md
+\newcommand{\GSkill}{-0.0005}% SUMMARY_256x.md
+\newcommand{\GSkillSE}{0.0009}% SUMMARY_256x.md
+\newcommand{\GSkillN}{7}% SUMMARY_256x.md
+\newcommand{\GCond}{90}% SUMMARY_256x.md
+\newcommand{\GSign}{97}% r256x/it2/res/chance_s*_b0.csv
+\newcommand{\GridLcLow}{4}% REPORT_MON.md, item 3 per cell
+\newcommand{\GridLcHigh}{8}% REPORT_MON.md, item 3 per cell
+\newcommand{\GridzA}{1}% REPORT_MON.md, item 3 per cell
+\newcommand{\GridzB}{0.5}% REPORT_MON.md, item 3 per cell
+\newcommand{\GridzC}{0.2}% REPORT_MON.md, item 3 per cell
+\newcommand{\GridaLow}{1.05}% REPORT_MON.md, item 3 per cell
+\newcommand{\GridaHigh}{1.15}% REPORT_MON.md, item 3 per cell
+\newcommand{\nGrid}{7}% REPORT_MON.md
+\newcommand{\markUse}{0.3}% REPORT_MON.md
+\newcommand{\markBoost}{1}% REPORT_MON.md
+\newcommand{\GridSkill}{0.143}% REPORT_MON.md, item 3 per cell
+\newcommand{\GridSkillSE}{0.143}% REPORT_MON.md, item 3 per cell
+\newcommand{\GridBoost}{0.37}% REPORT_MON.md, item 3 per cell
+\newcommand{\GridBoostSE}{0.02}% REPORT_MON.md, item 3 per cell
+\newcommand{\AsGood}{0}% SUMMARY_256u.md
+\newcommand{\AsTotal}{27}% SUMMARY_256u.md
+\newcommand{\AsMap}{0.26}% SUMMARY_256u.md
+\newcommand{\Om}{0.315}% rust/kz3d/src/bin/symm.rs
+\newcommand{\Ng}{256}% python/walls/analysis27.py (N)
+\newcommand{\epsCap}{30}% rust/kz3d/src/bin/symm.rs
+\newcommand{\ainitFac}{0.4}% rust/kz3d/src/bin/symm.rs
+\newcommand{\ainitMax}{0.3}% rust/kz3d/src/bin/symm.rs
+\newcommand{\ampMid}{10^{-4}}% rust/kz3d/src/bin/symm.rs
+\newcommand{\ampSmall}{10^{-8}}% PREDICTIONS_12.md
+\newcommand{\ampLarge}{10^{-2}}% PREDICTIONS_12.md
+\newcommand{\sigmaEight}{0.811}% python/walls/make_density.py
+\newcommand{\ns}{0.965}% python/walls/make_density.py
+\newcommand{\hub}{0.674}% python/walls/make_density.py
+\newcommand{\aPM}{0.02}% rust/kz3d/src/bin/symm.rs
+\newcommand{\NgLin}{64}% pm_draft/NOTES.md
+\newcommand{\linMin}{0.996}% pm_draft/NOTES.md (four shells)
+\newcommand{\linMax}{1.002}% pm_draft/NOTES.md (four shells)
+\newcommand{\aLin}{0.25}% pm_draft/NOTES.md
+\newcommand{\stepsMin}{166}% pm_recipe256s_x3.sh, SUMMARY_256n.md (P3b), fu22_pod1/it2_run.sh (G5), PREDICTIONS_12.md (C, P2a)
+\newcommand{\stepsMax}{239}% pm_recipe256s_x3.sh, SUMMARY_256n.md (P3b), fu22_pod1/it2_run.sh (G5), PREDICTIONS_12.md (C, P2a)
+\newcommand{\refresh}{4}% rust/kz3d/src/bin/symm.rs
+\newcommand{\cfl}{0.4}% rust/kz3d/src/bin/symm.rs
+\newcommand{\seedOut}{11}% SUMMARY_256t.md
+\newcommand{\outA}{30}% SUMMARY_256t.md
+\newcommand{\outB}{59}% SUMMARY_256t.md
+\newcommand{\chiMove}{6.4}% SUMMARY_256t.md
+\newcommand{\chiExp}{10^{-5}}% SUMMARY_256t.md
+\newcommand{\outEqual}{30}% SUMMARY_256t.md
+\newcommand{\outSkillA}{0.567226}% SUMMARY_256t.md
+\newcommand{\outSkillB}{0.567202}% SUMMARY_256t.md
+\newcommand{\outSd}{0.031}% SUMMARY_256t.md
+\newcommand{\nOut}{1}% SUMMARY_256t.md
+\newcommand{\arpAMin}{0.004}% PREDICTIONS_22.md addendum (A seed 31, 4 runs)
+\newcommand{\arpAMax}{0.006}% PREDICTIONS_22.md addendum (A seed 31, 4 runs)
+\newcommand{\arpLMin}{0.012}% paper_rewrite_2026-12/draft_2026-12-19/FIGURE_NOTES.md
+\newcommand{\arpLMax}{0.014}% paper_rewrite_2026-12/draft_2026-12-19/FIGURE_NOTES.md
+\newcommand{\degen}{24}% REPORT_MON.md
+\newcommand{\torA}{3}% REPORT_MON.md
+\newcommand{\torAall}{7}% REPORT_MON.md
+\newcommand{\torB}{45}% REPORT_MON.md
+\newcommand{\torBall}{57}% REPORT_MON.md
+\newcommand{\seedExpA}{31}% PREDICTIONS_28.md, PREDICTIONS_28C.md, PREDICTIONS_29.md
+\newcommand{\nCompSmall}{3117}% REPORT_MON.md
+\newcommand{\compSmall}{5000}% REPORT_MON.md
+\newcommand{\nCompLarge}{179}% REPORT_MON.md
+\newcommand{\nCompAll}{3296}% REPORT_MON.md
+\newcommand{\onePctMark}{1}% PREDICTIONS_12.md: condensed fraction > 0.01
+\newcommand{\onePct}{38.0}% SUMMARY_256l.md
+\newcommand{\onePctLow}{25.5}% SUMMARY_256l.md
+\newcommand{\onePctHigh}{50.2}% SUMMARY_256l.md
+\newcommand{\onePctN}{27}% SUMMARY_256l.md
+\newcommand{\ampInv}{10^4}% 1/A
+\newcommand{\lnAmp}{9.21}% ln(10^4)
+\newcommand{\onePctRatio}{1.97}% SUMMARY_256l.md
+\newcommand{\sPool}{0.947}% paper_rewrite_2026-12/draft_2026-12-19/figures/onset_check.txt
+\newcommand{\sPoolLow}{0.783}% paper_rewrite_2026-12/draft_2026-12-19/figures/onset_check.txt
+\newcommand{\sPoolHigh}{1.094}% paper_rewrite_2026-12/draft_2026-12-19/figures/onset_check.txt
+\newcommand{\sPoolN}{28}% paper_rewrite_2026-12/draft_2026-12-19/figures/onset_check.txt
+\newcommand{\sFine}{0.911}% SUMMARY_256s.md
+\newcommand{\sFineLow}{0.758}% SUMMARY_256s.md
+\newcommand{\sFineHigh}{1.048}% SUMMARY_256s.md
+\newcommand{\sOwnOnsA}{0.647}% SUMMARY_256n.md
+\newcommand{\sOwnOnsC}{0.903}% SUMMARY_256n.md
+\newcommand{\sOwnOnsB}{1.111}% SUMMARY_256n.md
+\newcommand{\sOwnOnsD}{1.125}% SUMMARY_256n.md
+\newcommand{\notMonotone}{3}% SUMMARY_256m.md
+\newcommand{\sSetOnsB}{1.17}% SUMMARY_256m.md
+\newcommand{\sSetOnsBSE}{0.09}% SUMMARY_256m.md
+\newcommand{\sEdge}{1.2}% SUMMARY_256m.md
+\newcommand{\purAmpSmallC}{0.653}% SUMMARY_256l.md
+\newcommand{\purAmpSmallCSE}{0.057}% SUMMARY_256l.md
+\newcommand{\purAmpSmallCN}{7}% SUMMARY_256l.md
+\newcommand{\purAmpLargeC}{0.638}% SUMMARY_256l.md
+\newcommand{\purAmpLargeCSE}{0.053}% SUMMARY_256l.md
+\newcommand{\purAmpLargeCN}{7}% SUMMARY_256l.md
+\newcommand{\purAmpMidC}{0.601}% SUMMARY_256w.md
+\newcommand{\purAmpMidCSE}{0.079}% SUMMARY_256w.md
+\newcommand{\purAmpMidN}{7}% SUMMARY_256w.md
+\newcommand{\purAmpSmallWide}{0.699}% SUMMARY_256l.md
+\newcommand{\purAmpSmallWideSE}{0.063}% SUMMARY_256l.md
+\newcommand{\purAmpSmallWideN}{6}% SUMMARY_256l.md
+\newcommand{\purAmpLargeWide}{0.644}% SUMMARY_256l.md
+\newcommand{\purAmpLargeWideSE}{0.037}% SUMMARY_256l.md
+\newcommand{\purAmpLargeWideN}{7}% SUMMARY_256l.md
+\newcommand{\purAmpMidWide}{0.691}% SUMMARY_256w.md
+\newcommand{\purAmpMidWideSE}{0.051}% SUMMARY_256w.md
+\newcommand{\nSettings}{4}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\cOnsOnsBN}{7}% SUMMARY_256n.md
+\newcommand{\sSetOnsC}{0.99}% SUMMARY_256m.md
+\newcommand{\sSetOnsCSE}{0.28}% SUMMARY_256m.md
+\newcommand{\sSetOnsA}{0.84}% SUMMARY_256m.md
+\newcommand{\sSetOnsASE}{0.81}% SUMMARY_256m.md
+\newcommand{\sSetOnsD}{1.22}% SUMMARY_256m.md
+\newcommand{\sSetOnsDSE}{0.19}% SUMMARY_256m.md
+\newcommand{\cOnsA}{19.7}% SUMMARY_256n.md (per landscape)
+\newcommand{\cOnsASE}{4.0}% SUMMARY_256n.md (per landscape)
+\newcommand{\cOnsC}{12.1}% SUMMARY_256n.md (per landscape)
+\newcommand{\cOnsCSE}{1.2}% SUMMARY_256n.md (per landscape)
+\newcommand{\cOnsB}{10.4}% SUMMARY_256n.md (per landscape)
+\newcommand{\cOnsBSE}{0.9}% SUMMARY_256n.md (per landscape)
+\newcommand{\cOnsD}{9.8}% SUMMARY_256n.md (per landscape)
+\newcommand{\cOnsDSE}{0.6}% SUMMARY_256n.md (per landscape)
+\newcommand{\bLnM}{0.158}% SUMMARY_256o.md
+\newcommand{\bLnMLow}{-9.8}% SUMMARY_256o.md
+\newcommand{\bLnMHigh}{15.3}% SUMMARY_256o.md
+\newcommand{\bLnMN}{14}% SUMMARY_256o.md
+\newcommand{\Mmin}{1}% SUMMARY_256o.md
+\newcommand{\Mmax}{30}% SUMMARY_256o.md
+\newcommand{\MmedLow}{2}% SUMMARY_256o.md
+\newcommand{\MmedHigh}{3}% SUMMARY_256o.md
+\newcommand{\lnMmin}{0}% SUMMARY_256o.md
+\newcommand{\lnMmax}{1.7}% SUMMARY_256o.md
+\newcommand{\cMin}{8.5}% SUMMARY_256o.md
+\newcommand{\cMax}{38}% SUMMARY_256o.md
+\newcommand{\seedExpB}{33}% PREDICTIONS_28.md, PREDICTIONS_28C.md, PREDICTIONS_29.md
+\newcommand{\seedOneA}{301}% PREDICTIONS_28.md, PREDICTIONS_28C.md, PREDICTIONS_29.md
+\newcommand{\seedOneB}{304}% PREDICTIONS_28.md, PREDICTIONS_28C.md, PREDICTIONS_29.md
+\newcommand{\seedTwoA}{307}% PREDICTIONS_28.md, PREDICTIONS_28C.md, PREDICTIONS_29.md
+\newcommand{\seedTwoB}{312}% PREDICTIONS_28.md, PREDICTIONS_28C.md, PREDICTIONS_29.md
+\newcommand{\seedOldA}{4}% PREDICTIONS_12.md
+\newcommand{\seedOldB}{30}% PREDICTIONS_16.md
+\newcommand{\zStar}{-0.3}% PREDICTIONS_27.md (--zstar -0.3)
+\newcommand{\condensed}{40}% r256s/x3/chance_{S,C,A,L}.csv, to the nearest 10 %
+\newcommand{\zS}{0.1}% scripts/pm_recipe256s_x3.sh
+\newcommand{\zL}{-0.2}% scripts/pm_recipe256s_x3.sh
+\newcommand{\NgG}{128}% PREDICTIONS_22.md
+\newcommand{\dxFac}{2}% L_C / (box/256)
+\newcommand{\LcS}{0.5}% scripts/pm_recipe256s_x3.sh
+\newcommand{\RsS}{0.5}% scripts/pm_recipe256s_x3.sh
+\newcommand{\BoxS}{64}% scripts/pm_recipe256s_x3.sh
+\newcommand{\LcC}{1}% scripts/pm_recipe256s_x3.sh
+\newcommand{\RsC}{1}% scripts/pm_recipe256s_x3.sh
+\newcommand{\BoxC}{128}% scripts/pm_recipe256s_x3.sh
+\newcommand{\zC}{-0.013}% scripts/pm_recipe256s_x3.sh
+\newcommand{\LcA}{2}% scripts/pm_recipe256s_x3.sh
+\newcommand{\RsA}{2}% scripts/pm_recipe256s_x3.sh
+\newcommand{\BoxA}{256}% scripts/pm_recipe256s_x3.sh
+\newcommand{\zA}{-0.117}% scripts/pm_recipe256s_x3.sh
+\newcommand{\LcL}{4}% scripts/pm_recipe256s_x3.sh
+\newcommand{\RsL}{4}% scripts/pm_recipe256s_x3.sh
+\newcommand{\BoxL}{512}% scripts/pm_recipe256s_x3.sh
+\newcommand{\LcWide}{1}% scripts/pm_recipe256s_x3.sh
+\newcommand{\RsWide}{2}% scripts/pm_recipe256s_x3.sh
+\newcommand{\BoxWide}{128}% scripts/pm_recipe256s_x3.sh
+\newcommand{\zWide}{-0.112}% scripts/pm_recipe256s_x3.sh
+\newcommand{\LcOnsA}{1}% SUMMARY_256j.md
+\newcommand{\RsOnsA}{1}% SUMMARY_256j.md
+\newcommand{\BoxOnsA}{128}% SUMMARY_256j.md
+\newcommand{\zsOnsA}{0.5}% SUMMARY_256j.md
+\newcommand{\LcOnsB}{1}% SUMMARY_256j.md
+\newcommand{\RsOnsB}{1}% SUMMARY_256j.md
+\newcommand{\BoxOnsB}{128}% SUMMARY_256j.md
+\newcommand{\zsOnsB}{1.5}% SUMMARY_256j.md
+\newcommand{\LcOnsC}{2}% SUMMARY_256j.md
+\newcommand{\RsOnsC}{2}% SUMMARY_256j.md
+\newcommand{\BoxOnsC}{256}% SUMMARY_256j.md
+\newcommand{\zsOnsC}{0.5}% SUMMARY_256j.md
+\newcommand{\LcOnsD}{2}% SUMMARY_256j.md
+\newcommand{\RsOnsD}{2}% SUMMARY_256j.md
+\newcommand{\BoxOnsD}{256}% SUMMARY_256j.md
+\newcommand{\zsOnsD}{1.5}% SUMMARY_256j.md
+\newcommand{\RsG}{0}% PREDICTIONS_22.md
+\newcommand{\BoxG}{512}% PREDICTIONS_22.md
+\newcommand{\RcLow}{2.2}% Eq. (rc): pi/(2k) with mu^2 = 1/(2 L_C^2), eps_0 = 1
+\newcommand{\RcHigh}{4.4}% Eq. (rc): pi/k, same
+\newcommand{\NgVoid}{48}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\dR}{0.25}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\belowMin}{0.02}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\belowMax}{0.10}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\oddAbove}{0.06}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\oddTime}{3200}% results/pod_2026-12-05/sizerule_tables.md, to the nearest 100
+\newcommand{\oddAmp}{2}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\tVoid}{12000}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\eInA}{0.1}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\eOutA}{0.1}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\RcA}{7.451}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\RlatA}{7.348}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\RemptyA}{7.25}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\RfillA}{7.5}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\eInB}{0.1}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\eOutB}{0.3}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\RcB}{8.279}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\RlatB}{8.246}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\RemptyB}{8.0}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\RfillB}{8.25}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\eInC}{0.1}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\eOutC}{1.0}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\RcC}{8.966}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\RlatC}{8.944}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\RemptyC}{9.0}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\RfillC}{9.25}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\eInD}{0.1}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\eOutD}{3.0}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\RcD}{9.364}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\RlatD}{9.274}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\RemptyD}{9.25}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\RfillD}{9.5}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\eInE}{0.05}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\eOutE}{1.0}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\RcE}{13.066}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\RlatE}{13.038}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\RemptyE}{13.0}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\RfillE}{13.25}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\eInF}{0.2}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\eOutF}{1.0}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\RcF}{6.084}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\RlatF}{6.000}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\RemptyF}{6.0}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\RfillF}{6.25}% results/pod_2026-12-05/sizerule_tables.md
+\newcommand{\nRuns}{32}% python/walls/analysis27.py (K)
+\newcommand{\flipsMin}{10}% r256ad/analysis/a27_*.json
+\newcommand{\flipsMax}{15}% r256ad/analysis/a27_*.json
+\newcommand{\nAboveBase}{40}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\nLand}{40}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\FloodShortMin}{0.43}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\FloodShortMax}{0.45}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\FloodAllL}{0.197}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\FloodAllLShort}{0.20}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\FloodAllLShorter}{0.2}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\PassModeAll}{29}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\SCAAll}{30}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\PassLAll}{9}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\nSeeds}{10}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\minSettled}{28}% python/walls/analysis27.py (MIN_SETTLED)
+\newcommand{\nRunsLess}{31}% nRuns - 1
+\newcommand{\tFirst}{-0.5}% python/walls/run11.py
+\newcommand{\tLast}{-0.9}% python/walls/run11.py
+\newcommand{\maxComp}{2}% python/walls/run11.py
+\newcommand{\maxCompExp}{10^5}% python/walls/run11.py
+\newcommand{\modeCap}{4000}% PREDICTIONS_12.md
+\newcommand{\compCap}{512}% PREDICTIONS_12.md
+\newcommand{\ModeUnlabelled}{2.1}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\nOffsets}{200}% PREDICTIONS_28.md
+\newcommand{\minShift}{8}% PREDICTIONS_28.md
+\newcommand{\purBasinsMin}{0.96}% r256ae/E/e28_*.json
+\newcommand{\purBasinsMax}{1.00}% r256ae/E/e28_*.json
+\newcommand{\BaseMax}{0.04}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\needTwo}{14}% PREDICTIONS_29.md
+\newcommand{\SCATwo}{18}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\needOne}{10}% PREDICTIONS_28C.md
+\newcommand{\SCAOne}{12}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\corrSeedMin}{0.95}% draft6/src/seed_corr.txt (seeds 301, 302)
+\newcommand{\corrSeedMax}{1.00}% draft6/src/seed_corr.txt (seeds 301, 302)
+\newcommand{\nExpl}{12}% r256ad/analysis/a27_*.json
+\newcommand{\pLow}{0.1}% python/walls/analysis27.py (part_a)
+\newcommand{\pHigh}{0.9}% python/walls/analysis27.py (part_a)
+\newcommand{\pMostLow}{0.25}% r256ad/analysis/a27_*.json (more than 99.9 % in every landscape)
+\newcommand{\pMostHigh}{0.80}% r256ad/analysis/a27_*.json (more than 99.9 % in every landscape)
+\newcommand{\settledMin}{20}% r256ad/analysis/a27_*.json (setting means)
+\newcommand{\settledMax}{27}% r256ad/analysis/a27_*.json (setting means)
+\newcommand{\dFour}{4}% r256ad/analysis/a27_*.json
+\newcommand{\corrEightMin}{0.96}% r256ad/analysis/a27_*.json
+\newcommand{\corrEightMax}{1.00}% r256ad/analysis/a27_*.json
+\newcommand{\dEight}{8}% r256ad/analysis/a27_*.json
+\newcommand{\corrSixteenMin}{0.63}% r256ad/analysis/a27_*.json
+\newcommand{\corrSixteenMax}{0.94}% r256ad/analysis/a27_*.json
+\newcommand{\dSixteen}{16}% r256ad/analysis/a27_*.json
+\newcommand{\corrSameMin}{0.74}% r256ad/analysis/a27_*.json
+\newcommand{\corrSameMax}{1.00}% r256ad/analysis/a27_*.json
+\newcommand{\corrDiffMin}{0.34}% r256ad/analysis/a27_*.json
+\newcommand{\corrDiffMax}{0.75}% r256ad/analysis/a27_*.json
+\newcommand{\BlocksSCMin}{11}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\BlocksSCMax}{227}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\BlocksAMin}{103}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\BlocksAMax}{453}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\BlocksLMin}{957}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\BlocksLMax}{1521}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\TopTenSCMin}{0.77}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\TopTenSCMax}{1.00}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\TopTenAMin}{0.55}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\TopTenAMax}{0.79}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\TopTenLMin}{0.32}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\TopTenLMax}{0.54}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\MergedSCMin}{8}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\MergedSCMax}{28}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\MergedAMin}{33}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\MergedAMax}{54}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\MergedLMin}{59}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\MergedLMax}{99}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\BlocksMeanL}{1170}% r256ae/F30/f30_*.json, to the nearest 10
+\newcommand{\BlocksHalfL}{490}% r256ae/F30/f30_*.json, mean of the halves, to the nearest 10
+\newcommand{\nOne}{4}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\FloodOneS}{0.520}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\FloodOneSSE}{0.061}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\ModeOneS}{0.367}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\ModeOneSSE}{0.063}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\FloodOneC}{0.487}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\FloodOneCSE}{0.018}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\ModeOneC}{0.356}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\ModeOneCSE}{0.013}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\FloodOneA}{0.493}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\FloodOneASE}{0.054}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\ModeOneA}{0.243}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\ModeOneASE}{0.019}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\FloodOneL}{0.270}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\FloodOneLSE}{0.045}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\ModeOneL}{0.328}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\ModeOneLSE}{0.030}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\nTwo}{6}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\FloodTwoS}{0.397}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\FloodTwoSSE}{0.035}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\ModeTwoS}{0.250}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\ModeTwoSSE}{0.038}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\FloodTwoC}{0.401}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\FloodTwoCSE}{0.050}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\ModeTwoC}{0.264}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\ModeTwoCSE}{0.037}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\FloodTwoA}{0.384}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\FloodTwoASE}{0.044}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\ModeTwoA}{0.245}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\ModeTwoASE}{0.027}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\FloodTwoL}{0.148}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\FloodTwoLSE}{0.013}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\ModeTwoL}{0.301}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\ModeTwoLSE}{0.020}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\FloodAllS}{0.446}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\FloodAllSSE}{0.036}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\ModeAllS}{0.297}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\FloodAllC}{0.435}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\FloodAllCSE}{0.033}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\ModeAllC}{0.301}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\FloodAllA}{0.428}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\FloodAllASE}{0.037}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\ModeAllA}{0.244}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\FloodAllLSE}{0.027}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\ModeAllL}{0.311}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\ModeAllLSE}{0.016}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\nMaps}{4}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\markOne}{0.30}% PREDICTIONS_28C.md
+\newcommand{\PassSkillOne}{12}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\MinSkillOne}{0.340}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\PassSkillTwo}{13}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\MinSkillTwo}{0.274}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\PassBaseOne}{16}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\AllLandOne}{16}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\PassBaseTwo}{24}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\AllLandTwo}{24}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\PassModeOne}{12}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\DiffModeOne}{0.178}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\DiffModeOneSE}{0.026}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\PassModeTwo}{17}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\DiffModeTwo}{0.141}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\DiffModeTwoSE}{0.019}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\PassLOne}{3}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\DiffLOne}{0.058}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\DiffLOneSE}{0.049}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\PassLTwo}{6}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\DiffLTwo}{0.153}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\DiffLTwoSE}{0.020}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\markFive}{0.10}% PREDICTIONS_28C.md
+\newcommand{\PassKeepOne}{4}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\MinLOne}{0.154}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\PassKeepTwo}{6}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\MinLTwo}{0.126}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\MarginMin}{0.098}% r256ae/C28, C29 (c28_*.json), rounded down
+\newcommand{\BasinsAllA}{0.009}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\BasinsAllASE}{0.001}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\BasinsAllL}{0.024}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\BasinsAllLSE}{0.003}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\lowSeedA}{308}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\lowSeedB}{308}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\lowSeedC}{309}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\lowSeedD}{309}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\lowSeedE}{312}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\MinExplore}{0.42}% r256ae/E/e28_*.json
+\newcommand{\DiffLOneInSE}{1.2}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\excSeed}{302}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\SeedsPositive}{10}% r256ae/C28, C29 (c28_*.json)
+\newcommand{\thrLow}{24}% PREDICTIONS_30.md
+\newcommand{\MoveMax}{0.02}% r256ae/F30/f30_*.json
+\newcommand{\FloodThrLow}{0.183}% r256ae/F30/f30_*.json
+\newcommand{\FloodThrLowSE}{0.026}% r256ae/F30/f30_*.json
+\newcommand{\FloodThrHigh}{0.235}% r256ae/F30/f30_*.json
+\newcommand{\FloodThrHighSE}{0.029}% r256ae/F30/f30_*.json
+\newcommand{\MoveL}{0.05}% r256ae/F30/f30_*.json
+\newcommand{\ModeThrLow}{0.298}% r256ae/F30/f30_*.json
+\newcommand{\ModeThrLowSE}{0.016}% r256ae/F30/f30_*.json
+\newcommand{\ModeThrHigh}{0.346}% r256ae/F30/f30_*.json
+\newcommand{\ModeThrHighSE}{0.020}% r256ae/F30/f30_*.json
+\newcommand{\nHalf}{16}% PREDICTIONS_30.md: runs 0-15 and 16-31
+\newcommand{\FloodHalfOneA}{0.426}% r256ae/F30/f30_*.json
+\newcommand{\FloodHalfTwoA}{0.430}% r256ae/F30/f30_*.json
+\newcommand{\HalfOneL}{0.014}% r256ae/F30/f30_*.json
+\newcommand{\HalfOneLSE}{0.004}% r256ae/F30/f30_*.json
+\newcommand{\HalfTwoL}{0.013}% r256ae/F30/f30_*.json
+\newcommand{\HalfTwoLSE}{0.002}% r256ae/F30/f30_*.json
+\newcommand{\HalfMaxMove}{0.13}% r256ae/F30/f30_*.json
+\newcommand{\ResHigh}{0.101}% SUMMARY_256ab.md
+\newcommand{\ResHighSE}{0.010}% SUMMARY_256ab.md
+\newcommand{\ResHighN}{34}% SUMMARY_256ab.md
+\newcommand{\ResLow}{0.108}% r256ab/a25/a25_C_l*.csv
+\newcommand{\ResLowSE}{0.013}% r256ab/a25/a25_C_l*.csv
+\newcommand{\ResLowN}{20}% r256ab/a25/a25_C_l*.csv
+\newcommand{\FloodRoundMin}{0.4}% r256ae/C28, C29 (c28_*.json) (means of each round, S, C, A)
+\newcommand{\FloodRoundMax}{0.5}% r256ae/C28, C29 (c28_*.json) (means of each round, S, C, A)
+\newcommand{\BlocksMeanS}{46}% r256ae/F30/f30_*.json
+\newcommand{\BlocksHalfS}{21}% r256ae/F30/f30_*.json, mean of the two halves
+\newcommand{\BlocksMeanC}{100}% r256ae/F30/f30_*.json
+\newcommand{\BlocksHalfC}{48}% r256ae/F30/f30_*.json, mean of the two halves
+\newcommand{\BlocksMeanA}{252}% r256ae/F30/f30_*.json
+\newcommand{\BlocksHalfA}{121}% r256ae/F30/f30_*.json, mean of the two halves
+\newcommand{\floodMinSites}{20}% python/flood/flood_symm.py
+\newcommand{\floodMinFrac}{0.15}% python/flood/flood_symm.py

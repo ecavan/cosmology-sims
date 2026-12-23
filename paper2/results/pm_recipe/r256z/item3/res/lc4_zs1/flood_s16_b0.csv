@@ -1,0 +1,3 @@
+purity,opp_pairs,n_pairs,pred_domains,meas_domains,pred_pieces,meas_pieces_cond,meas_pieces,pred_size,meas_size,meas_walls,broken_frac,settled_frac,wall_near_r2,base_r2,wall_near_r3,base_r3,wall_near_r4,base_r4,tag,mode,N,z,flood_s,n,box,lc
+0.0,nan,0,1,0,2,0,3,234.45806006608302,nan,0,0.7682023048400879,0.0,0.0,0.0,0.0,0.0,0.0,0.0,n128_box256_lc4_zs1_l16_noise0,A,,0.9048,257,128,256.0,4.0
+0.8182939322960482,nan,0,1,5,1,1,1,242.1427111708571,141.60591652850817,35487,0.8462414741516113,0.6592600206624168,0.0,0.0,0.0,0.0,0.0,0.0,n128_box256_lc4_zs1_l16_noise0,A,,0.7391,257,128,256.0,4.0

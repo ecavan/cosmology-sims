@@ -1,0 +1,6 @@
+# n=512 box=128 dx=0.25 lc=1 zstar=-0.3 om=0.315 a_init=0.3 g_rms=0.7479 lseed=131 noise=0 amp=0.0001 cap=30 dt=0.1
+z,a,broken_frac,void_pieces,pieces_condensed,wall_links,wall_links_condensed,wall_area_per_volume,domains,domains_condensed,mean_abs_chi
+0.25,0.80000,0.1255,1316,1,10438566,1650,0.000049,10734,4,0.0032
+0.1,0.90910,0.2965,623,1,231007,122529,0.003652,1172,224,0.0878
+0,1.00002,0.4357,188,1,127548,113460,0.003381,389,148,0.2133
+-0.013,1.01319,0.4542,166,2,124204,113632,0.003386,332,133,0.2316

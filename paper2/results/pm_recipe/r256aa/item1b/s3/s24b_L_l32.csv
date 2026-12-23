@@ -1,0 +1,2 @@
+setting,lseed,z,meas_domains_box,sites,meas_domains,flood_pred_labels,flood_ari,flood_ari_chance,flood_ari_skill,flood_purity_skill,mode_pred_labels,mode_ari,mode_ari_chance,mode_ari_skill,mode_purity_skill,t_s
+L,32,-0.2,188,4105964,187,17,0.034198913438565626,0.0075758375686347315,0.02682630761901881,0.039282372162214856,28,0.041908512167335425,0.004467715628169373,0.03760882206124612,0.1906216437122011,181

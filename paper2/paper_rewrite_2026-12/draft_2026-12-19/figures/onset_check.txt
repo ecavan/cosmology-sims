@@ -1,0 +1,4 @@
+raw CSVs: n 28, s = 0.9466, 95% bootstrap [0.7833, 1.0940] (2000 resamples, default_rng(14)), SE 0.0797
+SUMMARY_256n 2-dp table: n 28, s = 0.9465
+paper: 0.947 [0.783, 1.094]; match at 3 decimals: True
+own slopes: P1a 0.647, P3a 0.903, P1b 1.111, P3b 1.125

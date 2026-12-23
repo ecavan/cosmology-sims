@@ -1,0 +1,2 @@
+setting,lseed,lc,rs,box,zstar,z_m,a_m,spacing,censored,broken_frac,cond_frac,delta_rms,eps_min,a_c,onset_status,lag,onset_solves,lambda0,lambda0_lat,v90,res0,N_D,N_D_thr,N_u_ge64_certified,t_am_s,t_total_s
+S,10,0.5,0.5,64,-0.3,0.25,0.8,nan,True,0.2516469955444336,0.05796939134597778,4.189146317155498,-0.9014697074890137,0.6547950412587671,ok,nan,10,-0.6492126337708714,-0.04057578961067946,0.002298116683959961,8.114954791872703e-07,7,-0.5,False,1057,2726

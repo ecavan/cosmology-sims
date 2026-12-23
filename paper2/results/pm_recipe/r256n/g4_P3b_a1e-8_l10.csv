@@ -1,0 +1,2 @@
+setting,lseed,amp,a_c,a_1,first_scan_a,last_scan_a,n_epochs,G1,status,solves,lambda0_a1,t_s
+P3b,10,1e-8,0.36863142728998394,0.428009,0.271998,0.519994,63,28.612599814558045,ok,8,-0.008518411275791567,447

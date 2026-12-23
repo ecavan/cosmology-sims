@@ -1,0 +1,2 @@
+setting,lseed,z,r_cells,ball_cells,flood_purity,flood_chance,flood_skill,their_purity,their_chance,their_skill,their_domains,their_broken_frac,their_labelled_deep_share,broken_frac,condensed_frac,valid
+S,8,0.1,2,33,0.8823265589378181,0.8520110257076362,0.20484994490394381,0.801988586279576,0.8009371873675245,0.005281744481289417,1438,0.28650879859924316,0.6940173620721177,0.451432466506958,0.4085124731063843,1
