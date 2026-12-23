@@ -1,0 +1,57 @@
+% Paper 3, Physical Review D version, 2026-12-23. Same text and numbers as rev 15; only the class,
+% the citation style and the closing sections differ.
+\documentclass[aps,prd,reprint,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks,allcolors=blue]{hyperref}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\tabcolsep}{4pt}
+\emergencystretch=2em
+\makeatletter
+\newcommand{\supplabel}[2]{\begingroup\def\@currentlabel{#2 of the Supplemental Material}\label{#1}\endgroup}
+\makeatother
+\input{numbers.tex}
+\begin{document}
+
+\title{N-body simulations of a homogeneous interacting vacuum}
+\author{Elijah Cavan}
+\affiliation{Independent researcher, Montr\'eal, Qu\'ebec, Canada}
+\date{\today}
+
+\begin{abstract}
+\input{abstract.tex}
+\end{abstract}
+
+\maketitle
+
+\input{intro.tex}
+\input{model.tex}
+\input{methods.tex}
+\input{results.tex}
+\input{robust.tex}
+\input{discussion.tex}
+
+\begin{acknowledgments}
+Large language models (Anthropic's Claude) were used as research assistants throughout
+this work: to write and test the simulation, scoring and analysis code, to draft and check derivations, and to
+draft and edit the text. The author designed the study, directed each step, checked the results, and takes full
+responsibility for the content. This work received no funding. The author declares no conflicts of interest.
+\end{acknowledgments}
+
+\section*{Data availability}
+The simulations use the particle-mesh code of the open-source package \texttt{cosmology-sims}. The code, the run
+drivers, the scorers and figure scripts, and the pre-registered test records are in release 2.3.0 of the public
+repository \url{https://github.com/ecavan/cosmology-sims}, archived at \url{https://doi.org/10.5281/zenodo.25579120}.
+The measured power spectra (about 1\,GB) are not part of the archive and are available from the author on request.
+
+\appendix
+\input{appendix_tables.tex}
+\input{appendix_cx.tex}
+
+\bibliography{refs}
+\end{document}

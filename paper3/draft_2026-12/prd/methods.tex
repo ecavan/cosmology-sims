@@ -1,0 +1,56 @@
+% Paper 3, Section 3 (rev 12): simulations, statistic, how the tests were made.
+\section{Simulations and tests}\label{sec:methods}
+
+\subsection{Simulations}\label{sec:sims}
+The runs use the particle-mesh code of the open-source package \texttt{cosmology-sims}: $N^3$ particles in a
+periodic box of side $L$ with an $N^3$ force mesh, \nSteps{} steps from $z=\zStart$, and power spectra from a
+cloud-in-cell deposit of the particle weights with deconvolution. Each seed is run twice, with opposite phases;
+a \emph{realisation} is one seed in one phase. The initial conditions have fixed amplitudes. Outputs are at
+$z=\zTwo$, $\zOne$, $\zHalf$ and $\zZero$. Table~\ref{tab:configs} lists the configurations. The headline results use $\NgM^3$
+particles in a $\BoxM\,h^{-1}{\rm Mpc}$ box, a mesh spacing of $\DxMid\,h^{-1}{\rm Mpc}$, with \nHead{} realisations.
+\begin{table*}\centering\footnotesize
+\caption{Configurations: $N^3$ particles in a periodic box of side $L$ with an $N^3$ force mesh, so the mesh spacing is
+$L/N$. $n$ is the number of different realisations (one seed in one phase) used in this article.}\label{tab:configs}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\begin{tabular}{llllP{9.2cm}}
+\toprule $N^3$ & $L$ (Mpc/$h$) & $L/N$ (Mpc/$h$) & $n$ & used for \\ \midrule
+$\NgM^3$ & \BoxM{} & \DxMid{} & \nTotMM{} & headline results, dependence on $\nu$, growth history (\nHead); spacing test in the same box (\cSameBoxN) \\
+$\NgL^3$ & \BoxL{} & \DxMid{} & \nTotLM{} & box test; order of the two homogeneous rules; spacing test, \DxCoarse{} to \DxMid{} Mpc/$h$ \\
+$\NgS^3$ & \BoxS{} & \DxMid{} & \nTotSM{} & box test; spacing test, \DxMid{} to \DxFine{} Mpc/$h$; two particle schemes \\
+$\NgL^3$ & \BoxM{} & \DxFine{} & \nTotMF{} & spacing tests, with and without a change of box \\
+$\NgM^3$ & \BoxS{} & \DxFine{} & \nTotSF{} & spacing test, \DxMid{} to \DxFine{} Mpc/$h$; two particle schemes \\
+$\NgM^3$ & \BoxL{} & \DxCoarse{} & \nTotLC{} & early runs: frozen predictions, spacing test, two particle schemes, large-scale offset, first growth-history test \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+
+\subsection{What is measured}\label{sec:stats}
+The main statistic is the ratio of the power spectrum of a rule B to that of the local rule A, averaged over a
+band of wavenumbers with the number of modes $N_i$ in each bin as weight,
+\begin{equation}
+R = \frac{\sum_i N_i\,(P_B/P_A)_i}{\sum_i N_i}, \qquad E = R - 1 .
+\end{equation}
+The band is $\BandLo<k\le\BandHi\,h\,{\rm Mpc}^{-1}$ unless stated, and the large-scale band is $k\le\BandLarge\,h\,{\rm Mpc}^{-1}$.
+$R$ is formed for each realisation, with A and B from the same seed and phase, and then averaged. We quote the
+mean and its standard error over the $n$ realisations. Comparisons between boxes cannot be paired, and their
+errors are added in quadrature.
+
+
+\subsection{How the tests were made}\label{sec:registered}
+Before each set of runs we wrote down, in the public repository, what would be measured and what result would
+count as which verdict. A typical rule is ``converged at \markMesh\% if $|x| + 2\,{\rm SE} \le \markMesh\%$''. Verdicts are quoted
+below in quotation marks, in the words in which they were registered. Some registered measurements had no pass
+mark, and some analyses were made afterwards; both are labelled where they appear. The complete record, including
+every test that failed, is in the Supplemental Material \cite{supp}, where the tests keep their original numbering. In the text we give the verdicts that matter for the argument; Appendix~\ref{sec:failed} lists
+the predictions we froze before the first runs and what became of them.
+
+As a guard against a scheme that fails outright, some of the couplings added later had to pass a check on large
+scales before production. For the homogeneous rules at couplings added after the first production runs, with $\nu<0$ or $|\nu|>\NuFive$,
+production was started only if two test realisations, at fixed primordial amplitude, reproduced the linear growth
+relative to the twin on large scales to within $\markGate\,\%$ at all four output redshifts. The check passed at
+$\nu=\NuMFive$, $\NuMTwo$ and $\NuMOne$; the largest deviation was $\devGate\,\%$. It was not run at $\nu=\NuPOne$ and
+$\NuPThreeFive$. At $\nu=\NuPTwo$ and $\NuPFive$ the same quantity was tested in the first production runs against a
+$\markLinear\,\%$ mark.
+At $\nu=\pm\NuSeven$ the $\markGate\,\%$ check failed for the homogeneous rule, with mean deviations of $\devPSeven\,\%$ and
+$\devMSeven\,\%$ at $z=\zZero$, while the local rule passed, as did the rule at rest at $\NuPSeven$. No production was run at $|\nu|=\NuSeven$,
+and we restrict our statements to $|\nu|\le\NuFive$.

@@ -1,0 +1,538 @@
+% Written by make_numbers.py. Do not edit: change the script or the outputs it reads.
+
+\newcommand{\zOn}{3}% production.py
+\newcommand{\NuPFive}{+0.05}% coupling in the job names
+\newcommand{\EHomPFive}{+4.012}% paper3/out/{round5/item3,round7/ref}/*/result.npz
+\newcommand{\EHomPFiveShort}{+4.01}% paper3/out/{round5/item3,round7/ref}/*/result.npz
+\newcommand{\EHomPFiveShortPlain}{4.01}% paper3/out/{round5/item3,round7/ref}/*/result.npz
+\newcommand{\EHomPFiveShorterPlain}{4.0}% paper3/out/{round5/item3,round7/ref}/*/result.npz
+\newcommand{\EHomPFiveShortestPlain}{4}% paper3/out/{round5/item3,round7/ref}/*/result.npz
+\newcommand{\EHomPFiveSE}{0.201}% paper3/out/{round5/item3,round7/ref}/*/result.npz
+\newcommand{\EHomPFiveSEShort}{0.20}% paper3/out/{round5/item3,round7/ref}/*/result.npz
+\newcommand{\EHomPFiveSEShorter}{0.2}% paper3/out/{round5/item3,round7/ref}/*/result.npz
+\newcommand{\ERestPFive}{+13.011}% paper3/out/{round5/item3,round7/ref}/*/result.npz
+\newcommand{\ERestPFiveShort}{+13.01}% paper3/out/{round5/item3,round7/ref}/*/result.npz
+\newcommand{\ERestPFiveShorterPlain}{13.0}% paper3/out/{round5/item3,round7/ref}/*/result.npz
+\newcommand{\ERestPFiveShortestPlain}{13}% paper3/out/{round5/item3,round7/ref}/*/result.npz
+\newcommand{\ERestPFiveSE}{0.272}% paper3/out/{round5/item3,round7/ref}/*/result.npz
+\newcommand{\ERestPFiveSEShort}{0.27}% paper3/out/{round5/item3,round7/ref}/*/result.npz
+\newcommand{\ERestPFiveSEShorter}{0.3}% paper3/out/{round5/item3,round7/ref}/*/result.npz
+\newcommand{\BandLo}{0.5}% band of make_numbers.ratio (as score_production.band)
+\newcommand{\BandHi}{1}% band of make_numbers.ratio (as score_production.band)
+\newcommand{\zZero}{0}% result.json of each configuration
+\newcommand{\NuMFive}{-0.05}% coupling in the job names
+\newcommand{\gSM}{+0.274}% paper3/out/{round6/item1}/*/result.npz
+\newcommand{\gSMShortPlain}{0.27}% paper3/out/{round6/item1}/*/result.npz
+\newcommand{\gSMShorterPlain}{0.3}% paper3/out/{round6/item1}/*/result.npz
+\newcommand{\DxMid}{1}% result.json of each configuration
+\newcommand{\cFineHomBound}{1}% |mean| + 2 SE of cFineHom
+\newcommand{\cFineRestBound}{2}% |mean| + 2 SE of cFineRest
+\newcommand{\zTwo}{2}% result.json of each configuration
+\newcommand{\nHead}{96}% seeds 101-148, two phases
+\newcommand{\EHHom}{+0.23}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\EHHomPlain}{0.23}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\EHHomSE}{0.02}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\BandLarge}{0.05}% large-scale band, PREDICTIONS.md
+\newcommand{\oRestPFive}{-0.682}% paper3/out/{round5/item3,round7/ref,round7/twins}/*/result.npz
+\newcommand{\oRestPFiveShortPlain}{0.68}% paper3/out/{round5/item3,round7/ref,round7/twins}/*/result.npz
+\newcommand{\oRestPFiveShorterPlain}{0.7}% paper3/out/{round5/item3,round7/ref,round7/twins}/*/result.npz
+\newcommand{\oScaled}{-0.99}% out/round4/item1.txt
+\newcommand{\oScaledShortPlain}{1}% out/round4/item1.txt
+\newcommand{\oLocBound}{0.04}% oLocPFive, rounded up ("within ... of linear theory")
+\newcommand{\xSecond}{0.03}% out/round5/item2.txt (|mean| + 2 SE, larger rule)
+\newcommand{\OmTwin}{0.31}% production.py
+\newcommand{\sigmaEight}{0.811}% production.py
+\newcommand{\AmpHom}{1.194}% out/round5/item3/B1_nu+0.05_s8_s101p/result.json
+\newcommand{\AmpRest}{1.259}% out/round7/ref/B2_nu+0.05_s8_s101p/result.json
+\newcommand{\nSteps}{200}% result.json of each configuration
+\newcommand{\zStart}{49}% sim.py
+\newcommand{\zOne}{1}% result.json of each configuration
+\newcommand{\zHalf}{0.5}% result.json of each configuration
+\newcommand{\NgM}{256}% result.json of each configuration
+\newcommand{\BoxM}{256}% result.json of each configuration
+\newcommand{\nTotMM}{100}% paper3/out/{round5/item3,round9b/b256}/*/result.npz
+\newcommand{\cSameBoxN}{4}% paper3/out/{round9b/b512,round9b/b256}/*/result.npz
+\newcommand{\NgL}{512}% result.json of each configuration
+\newcommand{\BoxL}{512}% result.json of each configuration
+\newcommand{\nTotLM}{16}% paper3/out/{round3/b_512,round5/item4}/*/result.npz
+\newcommand{\DxCoarse}{2}% result.json of each configuration
+\newcommand{\NgS}{128}% result.json of each configuration
+\newcommand{\BoxS}{128}% result.json of each configuration
+\newcommand{\nTotSM}{192}% paper3/out/{round6/item1}/*/result.npz
+\newcommand{\DxFine}{0.5}% result.json of each configuration
+\newcommand{\nTotMF}{22}% paper3/out/{round4/box256,round6/item3,round9b/b512}/*/result.npz
+\newcommand{\nTotSF}{400}% paper3/out/{round6/item2}/*/result.npz
+\newcommand{\nTotLC}{64}% paper3/out/{production,round3/x2_s8,round3/x13_s8,round4/item3}/*/result.npz
+\newcommand{\markMesh}{1}% PREDICTIONS.md
+\newcommand{\NuFive}{0.05}% coupling in the job names
+\newcommand{\markGate}{0.3}% PREDICTIONS.md
+\newcommand{\NuMTwo}{-0.02}% coupling in the job names
+\newcommand{\NuMOne}{-0.01}% coupling in the job names
+\newcommand{\devGate}{-0.22}% out/round7/gate.txt, out/round8/gate.txt
+\newcommand{\NuPOne}{+0.01}% coupling in the job names
+\newcommand{\NuPThreeFive}{+0.035}% coupling in the job names
+\newcommand{\NuPTwo}{+0.02}% coupling in the job names
+\newcommand{\markLinear}{1}% PREDICTIONS.md
+\newcommand{\NuSeven}{0.07}% coupling in the job names
+\newcommand{\devPSeven}{-0.33}% out/round9b/gate.txt
+\newcommand{\devMSeven}{-1.63}% out/round9b/gate.txt
+\newcommand{\NuPSeven}{+0.07}% out/round9b/gate job names
+\newcommand{\RHomSFN}{400}% paper3/out/{round6/item2}/*/result.npz
+\newcommand{\Order}{+0.0917}% paper3/out/{round3/b_512,round5/item4,round5/item1}/*/result.npz
+\newcommand{\OrderPlain}{0.0917}% paper3/out/{round3/b_512,round5/item4,round5/item1}/*/result.npz
+\newcommand{\OrderSE}{0.0009}% paper3/out/{round3/b_512,round5/item4,round5/item1}/*/result.npz
+\newcommand{\OrderN}{8}% paper3/out/{round3/b_512,round5/item4,round5/item1}/*/result.npz
+\newcommand{\kCrossLow}{0.2}% draft_2026-12/r_of_k.py, 256^3/256: mean R(k) of B1 crosses 1
+\newcommand{\kCrossHigh}{1.2}% draft_2026-12/r_of_k.py, 256^3/256: mean R(k) of B1 crosses 1
+\newcommand{\kPeakLow}{0.6}% draft_2026-12/r_of_k.py, 256^3/256, B1: lowest bin within 1 SE of the maximum
+\newcommand{\kPeakHigh}{0.66}% draft_2026-12/r_of_k.py, 256^3/256, B1: highest bin within 1 SE of the maximum
+\newcommand{\RkEndHom}{0.965}% draft_2026-12/r_of_k.py, 256^3/256
+\newcommand{\RkEndHomSE}{0.002}% draft_2026-12/r_of_k.py, 256^3/256
+\newcommand{\kQuote}{1.5}% make_numbers.py: wavenumber at which R(k) is quoted
+\newcommand{\RkEndRest}{1.042}% draft_2026-12/r_of_k.py, 256^3/256
+\newcommand{\RkEndRestSE}{0.003}% draft_2026-12/r_of_k.py, 256^3/256
+\newcommand{\markAgree}{1}% draft_2026-12/r_of_k.py, criterion (b)
+\newcommand{\kAgreeHom}{2.7}% draft_2026-12/r_of_k.txt
+\newcommand{\dRestBin}{1.0}% draft_2026-12/r_of_k.txt
+\newcommand{\dRestBinSE}{0.7}% draft_2026-12/r_of_k.txt
+\newcommand{\RHomLC}{1.0280}% paper3/out/{production,round3/x2_s8,round3/x13_s8,round3/x14_s8}/*/result.npz
+\newcommand{\RHomLCShort}{1.028}% paper3/out/{production,round3/x2_s8,round3/x13_s8,round3/x14_s8}/*/result.npz
+\newcommand{\RHomLCSE}{0.0020}% paper3/out/{production,round3/x2_s8,round3/x13_s8,round3/x14_s8}/*/result.npz
+\newcommand{\RHomLCSEShort}{0.002}% paper3/out/{production,round3/x2_s8,round3/x13_s8,round3/x14_s8}/*/result.npz
+\newcommand{\RHomLCN}{8}% paper3/out/{production,round3/x2_s8,round3/x13_s8,round3/x14_s8}/*/result.npz
+\newcommand{\RHomLCMore}{1.0312}% paper3/out/{production,round3/x2_s8,round3/x13_s8,round3/x14_s8}/*/result.npz
+\newcommand{\RHomLCMoreSE}{0.0011}% paper3/out/{production,round3/x2_s8,round3/x13_s8,round3/x14_s8}/*/result.npz
+\newcommand{\RHomLCMoreN}{48}% paper3/out/{production,round3/x2_s8,round3/x13_s8,round3/x14_s8}/*/result.npz
+\newcommand{\RRestLC}{1.1141}% paper3/out/{production,round3/x2_s8,round3/x13_s8,round3/x14_s8}/*/result.npz
+\newcommand{\RRestLCSE}{0.0027}% paper3/out/{production,round3/x2_s8,round3/x13_s8,round3/x14_s8}/*/result.npz
+\newcommand{\RRestLCN}{8}% paper3/out/{production,round3/x2_s8,round3/x13_s8,round3/x14_s8}/*/result.npz
+\newcommand{\RRestLCMore}{1.1189}% paper3/out/{production,round3/x2_s8,round3/x13_s8,round3/x14_s8}/*/result.npz
+\newcommand{\RRestLCMoreSE}{0.0016}% paper3/out/{production,round3/x2_s8,round3/x13_s8,round3/x14_s8}/*/result.npz
+\newcommand{\RRestLCMoreN}{48}% paper3/out/{production,round3/x2_s8,round3/x13_s8,round3/x14_s8}/*/result.npz
+\newcommand{\RSecLC}{1.0500}% paper3/out/{production,round3/x2_s8,round3/x13_s8,round3/x14_s8}/*/result.npz
+\newcommand{\RSecLCSE}{0.0020}% paper3/out/{production,round3/x2_s8,round3/x13_s8,round3/x14_s8}/*/result.npz
+\newcommand{\RSecLCN}{8}% paper3/out/{production,round3/x2_s8,round3/x13_s8,round3/x14_s8}/*/result.npz
+\newcommand{\RHomLM}{1.0417}% paper3/out/{round3/b_512,round5/item4,round5/item1}/*/result.npz
+\newcommand{\RHomLMSE}{0.0028}% paper3/out/{round3/b_512,round5/item4,round5/item1}/*/result.npz
+\newcommand{\RHomLMN}{8}% paper3/out/{round3/b_512,round5/item4,round5/item1}/*/result.npz
+\newcommand{\RHomLMMid}{1.0400}% paper3/out/{round3/b_512,round5/item4,round5/item1}/*/result.npz
+\newcommand{\RHomLMMidSE}{0.0023}% paper3/out/{round3/b_512,round5/item4,round5/item1}/*/result.npz
+\newcommand{\RHomLMMidN}{12}% paper3/out/{round3/b_512,round5/item4,round5/item1}/*/result.npz
+\newcommand{\RHomLMAll}{1.0411}% paper3/out/{round3/b_512,round5/item4,round5/item1}/*/result.npz
+\newcommand{\RHomLMAllSE}{0.0019}% paper3/out/{round3/b_512,round5/item4,round5/item1}/*/result.npz
+\newcommand{\RHomLMAllN}{16}% paper3/out/{round3/b_512,round5/item4,round5/item1}/*/result.npz
+\newcommand{\RRestLM}{1.1334}% paper3/out/{round3/b_512,round5/item4,round5/item1}/*/result.npz
+\newcommand{\RRestLMSE}{0.0032}% paper3/out/{round3/b_512,round5/item4,round5/item1}/*/result.npz
+\newcommand{\RRestLMN}{8}% paper3/out/{round3/b_512,round5/item4,round5/item1}/*/result.npz
+\newcommand{\RHomMM}{1.0401}% paper3/out/{round5/item3}/*/result.npz
+\newcommand{\RHomMMSE}{0.0020}% paper3/out/{round5/item3}/*/result.npz
+\newcommand{\RHomMMN}{96}% paper3/out/{round5/item3}/*/result.npz
+\newcommand{\ERestPFiveN}{96}% paper3/out/{round5/item3,round7/ref}/*/result.npz
+\newcommand{\RHomSM}{1.0396}% paper3/out/{round6/item1}/*/result.npz
+\newcommand{\RHomSMSE}{0.0037}% paper3/out/{round6/item1}/*/result.npz
+\newcommand{\RHomSMN}{192}% paper3/out/{round6/item1}/*/result.npz
+\newcommand{\RRestSM}{1.1268}% paper3/out/{round6/item1}/*/result.npz
+\newcommand{\RRestSMSE}{0.0050}% paper3/out/{round6/item1}/*/result.npz
+\newcommand{\RRestSMN}{192}% paper3/out/{round6/item1}/*/result.npz
+\newcommand{\RSecSM}{1.0424}% paper3/out/{round6/item1}/*/result.npz
+\newcommand{\RSecSMSE}{0.0037}% paper3/out/{round6/item1}/*/result.npz
+\newcommand{\RSecSMN}{192}% paper3/out/{round6/item1}/*/result.npz
+\newcommand{\RHomMF}{1.0375}% paper3/out/{round4/box256,round6/item3}/*/result.npz
+\newcommand{\RHomMFSE}{0.0071}% paper3/out/{round4/box256,round6/item3}/*/result.npz
+\newcommand{\RHomMFN}{8}% paper3/out/{round4/box256,round6/item3}/*/result.npz
+\newcommand{\RHomMFMore}{1.0315}% paper3/out/{round4/box256,round6/item3}/*/result.npz
+\newcommand{\RHomMFMoreSE}{0.0041}% paper3/out/{round4/box256,round6/item3}/*/result.npz
+\newcommand{\RHomMFMoreN}{18}% paper3/out/{round4/box256,round6/item3}/*/result.npz
+\newcommand{\RHomSF}{1.0339}% paper3/out/{round6/item2}/*/result.npz
+\newcommand{\RHomSFSE}{0.0025}% paper3/out/{round6/item2}/*/result.npz
+\newcommand{\RRestSF}{1.1247}% paper3/out/{round6/item2}/*/result.npz
+\newcommand{\RRestSFSE}{0.0034}% paper3/out/{round6/item2}/*/result.npz
+\newcommand{\RRestSFN}{400}% paper3/out/{round6/item2}/*/result.npz
+\newcommand{\RSecSF}{1.0365}% paper3/out/{round6/item2}/*/result.npz
+\newcommand{\RSecSFSE}{0.0025}% paper3/out/{round6/item2}/*/result.npz
+\newcommand{\RSecSFN}{400}% paper3/out/{round6/item2}/*/result.npz
+\newcommand{\EHomPThreeFive}{+3.009}% paper3/out/{round8/item2}/*/result.npz
+\newcommand{\EHomPThreeFiveSE}{0.154}% paper3/out/{round8/item2}/*/result.npz
+\newcommand{\ERestPThreeFive}{+9.162}% paper3/out/{round8/item2}/*/result.npz
+\newcommand{\ERestPThreeFiveSE}{0.206}% paper3/out/{round8/item2}/*/result.npz
+\newcommand{\ERestPThreeFiveN}{96}% paper3/out/{round8/item2}/*/result.npz
+\newcommand{\EHomPTwo}{+1.823}% paper3/out/{round7/item1}/*/result.npz
+\newcommand{\EHomPTwoSE}{0.093}% paper3/out/{round7/item1}/*/result.npz
+\newcommand{\ERestPTwo}{+5.279}% paper3/out/{round7/item1}/*/result.npz
+\newcommand{\ERestPTwoSE}{0.131}% paper3/out/{round7/item1}/*/result.npz
+\newcommand{\ERestPTwoN}{96}% paper3/out/{round7/item1}/*/result.npz
+\newcommand{\EHomPOne}{+0.936}% paper3/out/{round7/item3}/*/result.npz
+\newcommand{\EHomPOneShortPlain}{0.94}% paper3/out/{round7/item3}/*/result.npz
+\newcommand{\EHomPOneSE}{0.046}% paper3/out/{round7/item3}/*/result.npz
+\newcommand{\EHomPOneSEShort}{0.05}% paper3/out/{round7/item3}/*/result.npz
+\newcommand{\ERestPOne}{+2.635}% paper3/out/{round7/item3}/*/result.npz
+\newcommand{\ERestPOneShortPlain}{2.64}% paper3/out/{round7/item3}/*/result.npz
+\newcommand{\ERestPOneSE}{0.064}% paper3/out/{round7/item3}/*/result.npz
+\newcommand{\ERestPOneSEShort}{0.06}% paper3/out/{round7/item3}/*/result.npz
+\newcommand{\ERestPOneN}{96}% paper3/out/{round7/item3}/*/result.npz
+\newcommand{\EHomMOne}{-1.043}% paper3/out/{round8/item1}/*/result.npz
+\newcommand{\EHomMOneSE}{0.046}% paper3/out/{round8/item1}/*/result.npz
+\newcommand{\EHomMOneN}{96}% paper3/out/{round8/item1}/*/result.npz
+\newcommand{\EHomMTwo}{-2.122}% paper3/out/{round8/item1}/*/result.npz
+\newcommand{\EHomMTwoSE}{0.090}% paper3/out/{round8/item1}/*/result.npz
+\newcommand{\EHomMTwoN}{96}% paper3/out/{round8/item1}/*/result.npz
+\newcommand{\EHomMFive}{-5.799}% paper3/out/{round7/item2}/*/result.npz
+\newcommand{\EHomMFiveShort}{-5.80}% paper3/out/{round7/item2}/*/result.npz
+\newcommand{\EHomMFiveSE}{0.148}% paper3/out/{round7/item2}/*/result.npz
+\newcommand{\EHomMFiveSEShort}{0.15}% paper3/out/{round7/item2}/*/result.npz
+\newcommand{\ERestMFive}{-5.799}% paper3/out/{round7/item2}/*/result.npz
+\newcommand{\ERestMFiveSE}{0.148}% paper3/out/{round7/item2}/*/result.npz
+\newcommand{\ERestMFiveN}{96}% paper3/out/{round7/item2}/*/result.npz
+\newcommand{\markRhoTwoLow}{0.25}% PREDICTIONS.md
+\newcommand{\markRhoTwoHigh}{0.55}% PREDICTIONS.md
+\newcommand{\NuTwo}{0.02}% coupling in the job names
+\newcommand{\markRhoOneLow}{0.1}% PREDICTIONS.md
+\newcommand{\markRhoOneHigh}{0.3}% PREDICTIONS.md
+\newcommand{\NuOne}{0.01}% coupling in the job names
+\newcommand{\PropTwo}{0.4}% 0.02/0.05
+\newcommand{\PropOne}{0.2}% 0.01/0.05
+\newcommand{\rhoHomPTwo}{0.454}% ratio of the two means over the same realisations; see E macros
+\newcommand{\rhoHomPTwoSE}{0.016}% ratio of the two means over the same realisations; see E macros
+\newcommand{\rhoHomPOne}{0.233}% ratio of the two means over the same realisations; see E macros
+\newcommand{\rhoHomPOneSE}{0.010}% ratio of the two means over the same realisations; see E macros
+\newcommand{\rhoRestPTwo}{0.406}% ratio of the two means over the same realisations; see E macros
+\newcommand{\rhoRestPTwoSE}{0.008}% ratio of the two means over the same realisations; see E macros
+\newcommand{\rhoRestPOne}{0.203}% ratio of the two means over the same realisations; see E macros
+\newcommand{\rhoRestPOneSE}{0.005}% ratio of the two means over the same realisations; see E macros
+\newcommand{\rhoHomMTwo}{0.366}% ratio of the two means over the same realisations; see E macros
+\newcommand{\rhoHomMTwoSE}{0.010}% ratio of the two means over the same realisations; see E macros
+\newcommand{\rhoHomMOne}{0.180}% ratio of the two means over the same realisations; see E macros
+\newcommand{\rhoHomMOneSE}{0.006}% ratio of the two means over the same realisations; see E macros
+\newcommand{\aFitHom}{0.98}% out/round8/scores.txt
+\newcommand{\aFitHomSE}{0.06}% out/round8/scores.txt
+\newcommand{\bFitHom}{-3.6}% out/round8/scores.txt
+\newcommand{\bFitHomSE}{1.0}% out/round8/scores.txt
+\newcommand{\aFitRest}{2.66}% out/round8/scores.txt
+\newcommand{\aFitRestSE}{0.09}% out/round8/scores.txt
+\newcommand{\bFitRest}{-1.1}% out/round8/scores.txt
+\newcommand{\bFitRestSE}{1.7}% out/round8/scores.txt
+\newcommand{\aAll}{0.985}% weighted fit to the seven E values, as fit_enu.py
+\newcommand{\aAllSE}{0.015}% weighted fit to the seven E values, as fit_enu.py
+\newcommand{\bAll}{-3.60}% weighted fit to the seven E values, as fit_enu.py
+\newcommand{\bAllSE}{0.43}% weighted fit to the seven E values, as fit_enu.py
+\newcommand{\gLC}{+2.137}% paper3/out/{round6/b1p_512box}/*/result.npz
+\newcommand{\gLCShort}{+2.14}% paper3/out/{round6/b1p_512box}/*/result.npz
+\newcommand{\gLCShorterPlain}{2.1}% paper3/out/{round6/b1p_512box}/*/result.npz
+\newcommand{\gLCSE}{0.012}% paper3/out/{round6/b1p_512box}/*/result.npz
+\newcommand{\gLCSEShort}{0.01}% paper3/out/{round6/b1p_512box}/*/result.npz
+\newcommand{\gLCN}{8}% paper3/out/{round6/b1p_512box}/*/result.npz
+\newcommand{\gSMSE}{0.003}% paper3/out/{round6/item1}/*/result.npz
+\newcommand{\gSMN}{192}% paper3/out/{round6/item1}/*/result.npz
+\newcommand{\gSF}{+0.252}% paper3/out/{round6/item2}/*/result.npz
+\newcommand{\gSFSE}{0.001}% paper3/out/{round6/item2}/*/result.npz
+\newcommand{\gSFN}{400}% paper3/out/{round6/item2}/*/result.npz
+\newcommand{\markNum}{1.0}% PREDICTIONS.md
+\newcommand{\markNumShort}{1}% PREDICTIONS.md
+\newcommand{\markPersist}{1.5}% PREDICTIONS.md
+\newcommand{\gFixedAmp}{3.10}% paper3/out/{round6/item0b/b1prime_pod,production}/*/result.npz
+\newcommand{\gFixedAmpSE}{0.03}% paper3/out/{round6/item0b/b1prime_pod,production}/*/result.npz
+\newcommand{\gSameSeeds}{2.12}% paper3/out/{round6/b1p_512box,production}/*/result.npz
+\newcommand{\gSameSeedsSE}{0.01}% paper3/out/{round6/b1p_512box,production}/*/result.npz
+\newcommand{\gLarge}{0.04}% paper3/out/{round6/b1p_512box,production}/*/result.npz
+\newcommand{\cFixedAmpLoc}{-0.28}% paper3/out/{round2_n512,production}/*/result.npz
+\newcommand{\cFixedAmpLocSE}{0.05}% paper3/out/{round2_n512,production}/*/result.npz
+\newcommand{\cFixedAmpHom}{-0.01}% paper3/out/{round2_n512,production}/*/result.npz
+\newcommand{\cFixedAmpHomSE}{0.21}% paper3/out/{round2_n512,production}/*/result.npz
+\newcommand{\cFixedAmpRest}{-0.53}% paper3/out/{round2_n512,production}/*/result.npz
+\newcommand{\cFixedAmpRestSE}{0.23}% paper3/out/{round2_n512,production}/*/result.npz
+\newcommand{\cFixedAmpRestN}{4}% paper3/out/{round2_n512,production}/*/result.npz
+\newcommand{\cSpacingHomFour}{+1.88}% paper3/out/{production,round3/b_512}/*/result.npz
+\newcommand{\cSpacingHomFourSE}{0.41}% paper3/out/{production,round3/b_512}/*/result.npz
+\newcommand{\cSpacingHomFourN}{4}% paper3/out/{production,round3/b_512}/*/result.npz
+\newcommand{\cSpacingHomEight}{+1.33}% paper3/out/{production,round3/b_512}/*/result.npz
+\newcommand{\cSpacingHomEightSE}{0.37}% paper3/out/{production,round3/b_512}/*/result.npz
+\newcommand{\cSpacingHomEightN}{8}% paper3/out/{production,round3/b_512}/*/result.npz
+\newcommand{\cSpacingHom}{+0.96}% paper3/out/{production,round3/x2_s8,round3/b_512}/*/result.npz
+\newcommand{\cSpacingHomPlain}{0.96}% paper3/out/{production,round3/x2_s8,round3/b_512}/*/result.npz
+\newcommand{\cSpacingHomSE}{0.31}% paper3/out/{production,round3/x2_s8,round3/b_512}/*/result.npz
+\newcommand{\cSpacingHomN}{12}% paper3/out/{production,round3/x2_s8,round3/b_512}/*/result.npz
+\newcommand{\cSpacingRest}{+1.74}% paper3/out/{production,round3/b_512,round5/item1}/*/result.npz
+\newcommand{\cSpacingRestPlain}{1.74}% paper3/out/{production,round3/b_512,round5/item1}/*/result.npz
+\newcommand{\cSpacingRestSE}{0.43}% paper3/out/{production,round3/b_512,round5/item1}/*/result.npz
+\newcommand{\cSpacingRestN}{8}% paper3/out/{production,round3/b_512,round5/item1}/*/result.npz
+\newcommand{\cBoxSpacingFirst}{-0.40}% paper3/out/{round4/box256,round3/b_512}/*/result.npz
+\newcommand{\cBoxSpacingFirstSE}{0.73}% paper3/out/{round4/box256,round3/b_512}/*/result.npz
+\newcommand{\markFirst}{0.5}% STAGE5.md
+\newcommand{\cBox}{+0.01}% paper3/out/{round5/item3,round3/b_512}/*/result.npz
+\newcommand{\cBoxSE}{0.30}% paper3/out/{round5/item3,round3/b_512}/*/result.npz
+\newcommand{\markBoxLM}{1}% PREDICTIONS.md
+\newcommand{\cBoxSmall}{-0.05}% paper3/out/{round6/item1,round5/item3}/*/result.npz
+\newcommand{\cBoxSmallSE}{0.41}% paper3/out/{round6/item1,round5/item3}/*/result.npz
+\newcommand{\markBox}{1}% PREDICTIONS.md
+\newcommand{\cFineHom}{-0.054}% paper3/out/{round6/item1,round6/item2}/*/result.npz
+\newcommand{\cFineHomShort}{-0.05}% paper3/out/{round6/item1,round6/item2}/*/result.npz
+\newcommand{\cFineHomSE}{0.459}% paper3/out/{round6/item1,round6/item2}/*/result.npz
+\newcommand{\cFineHomSEShort}{0.46}% paper3/out/{round6/item1,round6/item2}/*/result.npz
+\newcommand{\cFineHomN}{192}% paper3/out/{round6/item1,round6/item2}/*/result.npz
+\newcommand{\cFineRest}{+0.569}% paper3/out/{round6/item1,round6/item2}/*/result.npz
+\newcommand{\cFineRestShort}{+0.57}% paper3/out/{round6/item1,round6/item2}/*/result.npz
+\newcommand{\cFineRestSE}{0.619}% paper3/out/{round6/item1,round6/item2}/*/result.npz
+\newcommand{\cFineRestSEShort}{0.62}% paper3/out/{round6/item1,round6/item2}/*/result.npz
+\newcommand{\cFineRestN}{192}% paper3/out/{round6/item1,round6/item2}/*/result.npz
+\newcommand{\cFineSec}{-0.077}% paper3/out/{round6/item1,round6/item2}/*/result.npz
+\newcommand{\cFineSecShort}{-0.08}% paper3/out/{round6/item1,round6/item2}/*/result.npz
+\newcommand{\cFineSecSE}{0.458}% paper3/out/{round6/item1,round6/item2}/*/result.npz
+\newcommand{\cFineSecSEShort}{0.46}% paper3/out/{round6/item1,round6/item2}/*/result.npz
+\newcommand{\cFineSecN}{192}% paper3/out/{round6/item1,round6/item2}/*/result.npz
+\newcommand{\cBoxSpacing}{-0.922}% paper3/out/{round4/box256,round6/item3,round3/b_512,round5/item4}/*/result.npz
+\newcommand{\cBoxSpacingShort}{-0.92}% paper3/out/{round4/box256,round6/item3,round3/b_512,round5/item4}/*/result.npz
+\newcommand{\cBoxSpacingSE}{0.430}% paper3/out/{round4/box256,round6/item3,round3/b_512,round5/item4}/*/result.npz
+\newcommand{\cBoxSpacingSEShort}{0.43}% paper3/out/{round4/box256,round6/item3,round3/b_512,round5/item4}/*/result.npz
+\newcommand{\markMeshBox}{1}% STAGE7.md
+\newcommand{\cDifference}{+0.869}% cFineHom - cBoxSpacing
+\newcommand{\cDifferenceSE}{0.629}% cFineHom - cBoxSpacing
+\newcommand{\cSameBox}{+2.099}% paper3/out/{round9b/b512,round9b/b256}/*/result.npz
+\newcommand{\cSameBoxShort}{+2.1}% paper3/out/{round9b/b512,round9b/b256}/*/result.npz
+\newcommand{\cSameBoxSE}{1.231}% paper3/out/{round9b/b512,round9b/b256}/*/result.npz
+\newcommand{\cSameBoxSEShort}{1.2}% paper3/out/{round9b/b512,round9b/b256}/*/result.npz
+\newcommand{\zNinetyFive}{1.96}% PREDICTIONS.md
+\newcommand{\markSameBox}{1}% PREDICTIONS.md
+\newcommand{\nPool}{22}% paper3/out/{round4/box256,round6/item3,round9b/b512}/*/result.npz
+\newcommand{\cPool}{-0.25}% paper3/out/{round4/box256,round6/item3,round9b/b512,round5/item3}/*/result.npz
+\newcommand{\cPoolSE}{0.46}% paper3/out/{round4/box256,round6/item3,round9b/b512,round5/item3}/*/result.npz
+\newcommand{\cPoolRef}{-0.35}% paper3/out/{round4/box256,round6/item3,round9b/b512,round3/b_512,round5/item4}/*/result.npz
+\newcommand{\cPoolRefSE}{0.45}% paper3/out/{round4/box256,round6/item3,round9b/b512,round3/b_512,round5/item4}/*/result.npz
+\newcommand{\markQ}{0.5}% PREDICTIONS.md
+\newcommand{\qHom}{0.119}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\qHomShort}{0.12}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\qHomSE}{0.050}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\qHomSEShort}{0.05}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\EHRest}{-2.15}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\EHRestSE}{0.02}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\qRest}{-0.173}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\qRestSE}{0.005}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\qHomMedian}{0.06}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\qHomMeans}{0.06}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\EHomEarly}{2.9}% paper3/out/{round4/item3}/*/result.npz
+\newcommand{\qHomEarly}{0.269}% paper3/out/{round4/item3}/*/result.npz
+\newcommand{\qHomEarlyShort}{0.27}% paper3/out/{round4/item3}/*/result.npz
+\newcommand{\qHomEarlySE}{0.017}% paper3/out/{round4/item3}/*/result.npz
+\newcommand{\qHomEarlySEShort}{0.02}% paper3/out/{round4/item3}/*/result.npz
+\newcommand{\qHomEarlyN}{16}% paper3/out/{round4/item3}/*/result.npz
+\newcommand{\EHomZTwo}{+42.33}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\EHomZTwoShortPlain}{42}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\EHomZTwoSE}{0.07}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\EHHomZTwo}{+39.20}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\EHHomZTwoSE}{0.05}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\qHomZTwo}{0.926}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\qHomZTwoShort}{0.93}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\qSEBound}{0.001}% bound; the script checks both SEs
+\newcommand{\EnlHomZTwo}{+12.659}% draft_2026-12/ez_checks.txt
+\newcommand{\EnlHomZTwoShortPlain}{12.7}% draft_2026-12/ez_checks.txt
+\newcommand{\EnlHomZTwoSE}{0.058}% draft_2026-12/ez_checks.txt
+\newcommand{\EHomZOne}{+30.62}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\EHomZOneSE}{0.10}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\EHHomZOne}{+25.62}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\EHHomZOneSE}{0.05}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\qHomZOne}{0.837}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\qHomZOneSE}{0.001}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\EnlHomZOne}{+13.121}% draft_2026-12/ez_checks.txt
+\newcommand{\EnlHomZOneSE}{0.087}% draft_2026-12/ez_checks.txt
+\newcommand{\EHomZHalf}{+20.15}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\EHomZHalfSE}{0.16}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\EHHomZHalf}{+16.09}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\EHHomZHalfSE}{0.06}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\qHomZHalf}{0.801}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\qHomZHalfShort}{0.80}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\qHomZHalfSE}{0.004}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\EnlHomZHalf}{+10.402}% draft_2026-12/ez_checks.txt
+\newcommand{\EnlHomZHalfSE}{0.148}% draft_2026-12/ez_checks.txt
+\newcommand{\EnlHom}{+4.012}% draft_2026-12/ez_checks.txt
+\newcommand{\EnlHomShortPlain}{4.0}% draft_2026-12/ez_checks.txt
+\newcommand{\EnlHomSE}{0.201}% draft_2026-12/ez_checks.txt
+\newcommand{\ERestZTwo}{+64.69}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\ERestZTwoSE}{0.12}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\EHRestZTwo}{+58.37}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\EHRestZTwoSE}{0.09}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\qRestZTwo}{0.902}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\qRestZTwoShort}{0.90}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\EnlRestZTwo}{+18.448}% draft_2026-12/ez_checks.txt
+\newcommand{\EnlRestZTwoSE}{0.087}% draft_2026-12/ez_checks.txt
+\newcommand{\ERestZOne}{+49.30}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\ERestZOneSE}{0.17}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\EHRestZOne}{+36.89}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\EHRestZOneSE}{0.08}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\qRestZOne}{0.749}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\qRestZOneSE}{0.002}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\EnlRestZOne}{+21.267}% draft_2026-12/ez_checks.txt
+\newcommand{\EnlRestZOneSE}{0.141}% draft_2026-12/ez_checks.txt
+\newcommand{\ERestZHalf}{+34.70}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\ERestZHalfSE}{0.23}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\EHRestZHalf}{+21.50}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\EHRestZHalfSE}{0.08}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\qRestZHalf}{0.621}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\qRestZHalfShort}{0.62}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\qRestZHalfSE}{0.003}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\EnlRestZHalf}{+19.272}% draft_2026-12/ez_checks.txt
+\newcommand{\EnlRestZHalfSE}{0.206}% draft_2026-12/ez_checks.txt
+\newcommand{\EnlRest}{+13.011}% draft_2026-12/ez_checks.txt
+\newcommand{\EnlRestSE}{0.272}% draft_2026-12/ez_checks.txt
+\newcommand{\FHomZTwo}{0.80}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz; linear ratio from draft_2026-12/ez_checks.txt
+\newcommand{\FRestZTwo}{0.75}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz; linear ratio from draft_2026-12/ez_checks.txt
+\newcommand{\FHom}{0.06}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz; linear ratio from draft_2026-12/ez_checks.txt
+\newcommand{\FRest}{-0.17}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz; linear ratio from draft_2026-12/ez_checks.txt
+\newcommand{\ShotMax}{3}% STAGE10.md (n 1)
+\newcommand{\oHomPFive}{-0.742}% paper3/out/{round5/item3,round7/ref,round7/twins}/*/result.npz
+\newcommand{\oHomPFiveShortPlain}{0.74}% paper3/out/{round5/item3,round7/ref,round7/twins}/*/result.npz
+\newcommand{\oHomPFiveSE}{0.035}% paper3/out/{round5/item3,round7/ref,round7/twins}/*/result.npz
+\newcommand{\oHomPFiveSEShort}{0.04}% paper3/out/{round5/item3,round7/ref,round7/twins}/*/result.npz
+\newcommand{\oRestPFiveSE}{0.058}% paper3/out/{round5/item3,round7/ref,round7/twins}/*/result.npz
+\newcommand{\oRestPFiveSEShort}{0.06}% paper3/out/{round5/item3,round7/ref,round7/twins}/*/result.npz
+\newcommand{\oLocPFive}{+0.035}% paper3/out/{round5/item3,round7/ref,round7/twins}/*/result.npz
+\newcommand{\oLocPFiveShort}{+0.03}% paper3/out/{round5/item3,round7/ref,round7/twins}/*/result.npz
+\newcommand{\oLocPFiveSE}{0.003}% paper3/out/{round5/item3,round7/ref,round7/twins}/*/result.npz
+\newcommand{\oLocPTwo}{+0.014}% paper3/out/{round7/item1,round7/twins}/*/result.npz
+\newcommand{\oLocPTwoSE}{0.001}% paper3/out/{round7/item1,round7/twins}/*/result.npz
+\newcommand{\oHomPTwo}{-0.281}% paper3/out/{round7/item1,round7/twins}/*/result.npz
+\newcommand{\oHomPTwoSE}{0.014}% paper3/out/{round7/item1,round7/twins}/*/result.npz
+\newcommand{\oRestPTwo}{-0.253}% paper3/out/{round7/item1,round7/twins}/*/result.npz
+\newcommand{\oRestPTwoSE}{0.022}% paper3/out/{round7/item1,round7/twins}/*/result.npz
+\newcommand{\oLocPOne}{+0.007}% paper3/out/{round7/item3,round7/twins}/*/result.npz
+\newcommand{\oLocPOneSE}{0.001}% paper3/out/{round7/item3,round7/twins}/*/result.npz
+\newcommand{\oHomPOne}{-0.138}% paper3/out/{round7/item3,round7/twins}/*/result.npz
+\newcommand{\oHomPOneSE}{0.007}% paper3/out/{round7/item3,round7/twins}/*/result.npz
+\newcommand{\oRestPOne}{-0.124}% paper3/out/{round7/item3,round7/twins}/*/result.npz
+\newcommand{\oRestPOneSE}{0.011}% paper3/out/{round7/item3,round7/twins}/*/result.npz
+\newcommand{\oLocMFive}{-0.034}% paper3/out/{round7/item2,round7/twins}/*/result.npz
+\newcommand{\oLocMFiveSE}{0.003}% paper3/out/{round7/item2,round7/twins}/*/result.npz
+\newcommand{\oHomMFive}{+0.487}% paper3/out/{round7/item2,round7/twins}/*/result.npz
+\newcommand{\oHomMFiveSE}{0.032}% paper3/out/{round7/item2,round7/twins}/*/result.npz
+\newcommand{\oRestMFive}{+0.487}% paper3/out/{round7/item2,round7/twins}/*/result.npz
+\newcommand{\oRestMFiveSE}{0.032}% paper3/out/{round7/item2,round7/twins}/*/result.npz
+\newcommand{\oFundN}{8}% out/round5/item2.txt
+\newcommand{\oFixedAmpMax}{0.31}% out/round4/item1.txt
+\newcommand{\ampLow}{0.5}% out/round4/amp0.5
+\newcommand{\ampOne}{1}% out/production (unscaled amplitude)
+\newcommand{\ampHigh}{1.5}% out/round4/amp1.5
+\newcommand{\oScaledSE}{0.04}% out/round4/item1.txt
+\newcommand{\oCurve}{-0.17}% out/round4/item1.txt
+\newcommand{\oCurveSE}{0.02}% out/round4/item1.txt
+\newcommand{\markSecond}{0.3}% PREDICTIONS.md
+\newcommand{\oFund}{0.2}% out/round5/item2.txt (first bin, mean of the two rules)
+\newcommand{\oPlateau}{1}% out/round5/item2.txt (bins 0.0498 to 0.0868, mean of the two rules)
+\newcommand{\kPlateauLow}{0.05}% out/round5/item2.txt
+\newcommand{\kPlateauHigh}{0.09}% out/round5/item2.txt
+\newcommand{\LinPass}{60}% STAGE2.md
+\newcommand{\LinTotal}{64}% STAGE2.md
+\newcommand{\LinFails}{4}% STAGE2.md
+\newcommand{\LinFailDev}{-1.2}% STAGE2.md
+\newcommand{\LinLater}{8}% out/round3/flipped_r3_score.md
+\newcommand{\LinLaterTotal}{8}% out/round3/flipped_r3_score.md
+\newcommand{\LinLaterN}{16}% out/round3/flipped_r3_score.md
+\newcommand{\markBandLow}{0.95}% PREDICTIONS.md
+\newcommand{\markBandHigh}{0.99}% PREDICTIONS.md
+\newcommand{\nCouplings}{3}% STAGE2.md
+\newcommand{\BandRatioLow}{1.015}% STAGE2.md
+\newcommand{\BandRatioHigh}{1.028}% STAGE2.md
+\newcommand{\markVel}{2}% PREDICTIONS.md
+\newcommand{\VelPass}{25}% STAGE2.md
+\newcommand{\VelTotal}{36}% STAGE2.md
+\newcommand{\DpsiLow}{0.999}% STAGE2.md
+\newcommand{\DpsiHigh}{1.005}% STAGE2.md
+\newcommand{\markRsdLow}{+4}% PREDICTIONS.md
+\newcommand{\markRsdHigh}{+6}% PREDICTIONS.md
+\newcommand{\RsdFirst}{+22.8}% STAGE2.md
+\newcommand{\RsdFirstSE}{0.2}% STAGE2.md
+\newcommand{\RsdAgain}{+2.62}% out/round2_step2/rsd_table.md
+\newcommand{\RsdAgainSE}{0.12}% out/round2_step2/rsd_table.md
+\newcommand{\RsdAgainN}{8}% out/round2_step2/rsd_table.md
+\newcommand{\RsdMore}{+2.66}% out/round3/x13_x14.txt
+\newcommand{\RsdMoreSE}{0.06}% out/round3/x13_x14.txt
+\newcommand{\RsdMoreN}{48}% out/round3/x13_x14.txt
+\newcommand{\HaloSign}{10}% STAGE2.md
+\newcommand{\HaloSignTotal}{21}% STAGE2.md
+\newcommand{\markHaloSize}{1.5}% PREDICTIONS.md
+\newcommand{\HaloSize}{0}% STAGE2.md
+\newcommand{\HaloSizeTotal}{25}% STAGE2.md
+\newcommand{\HaloDeep}{5}% STAGE2.md
+\newcommand{\HaloDeepTotal}{6}% STAGE2.md
+\newcommand{\markHaloFixed}{10}% PREDICTIONS.md
+\newcommand{\HaloFixed}{7}% STAGE2.md
+\newcommand{\HaloFixedTotal}{12}% STAGE2.md
+\newcommand{\markMisplaced}{1}% PREDICTIONS.md
+\newcommand{\Misplaced}{0}% STAGE2.md
+\newcommand{\MisplacedN}{16}% STAGE2.md
+\newcommand{\NuBC}{-0.004}% PREDICTIONS.md
+\newcommand{\markCase}{0.5}% PREDICTIONS.md
+\newcommand{\DeficitPred}{-3.82}% out/round2_n512/score_3b.md
+\newcommand{\Deficit}{-2.052}% out/round2_n512/score_3b.md
+\newcommand{\DeficitSE}{0.022}% out/round2_n512/score_3b.md
+\newcommand{\DeficitN}{4}% out/round2_n512/score_3b.md
+\newcommand{\qHomN}{96}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\qRestN}{96}% paper3/out/{round5/item3,round7/ref,round10/hist}/*/result.npz
+\newcommand{\EoverNuPOne}{0.94}% EHomPOne / (100 nu)
+\newcommand{\EoverNuPFive}{0.80}% EHomPFive / (100 nu)
+\newcommand{\LinHomZTwo}{28}% out/round4/item3.txt
+\newcommand{\kFitMax}{1.5}% draft_2026-12/fit_continuum.txt
+\newcommand{\nConfigHom}{6}% draft_2026-12/fit_continuum.txt
+\newcommand{\nConfigSec}{3}% draft_2026-12/fit_continuum.txt
+\newcommand{\nConfigRest}{5}% draft_2026-12/fit_continuum.txt
+\newcommand{\nBoot}{1000}% draft_2026-12/fit_continuum.txt
+\newcommand{\nNodes}{30}% draft_2026-12/fit_continuum.txt
+\newcommand{\MeasHomSN}{400}% draft_2026-12/fit_continuum.txt
+\newcommand{\MeasHomMN}{18}% draft_2026-12/fit_continuum.txt
+\newcommand{\MaHom}{-0.0021}% draft_2026-12/fit_continuum.txt
+\newcommand{\MaHomSE}{0.0009}% draft_2026-12/fit_continuum.txt
+\newcommand{\MpHom}{3.08}% draft_2026-12/fit_continuum.txt
+\newcommand{\MpHomSE}{0.31}% draft_2026-12/fit_continuum.txt
+\newcommand{\MchiHom}{1.761}% draft_2026-12/fit_continuum.txt
+\newcommand{\MdofHom}{211}% draft_2026-12/fit_continuum.txt
+\newcommand{\PredHomS}{1.0411}% draft_2026-12/fit_continuum.txt
+\newcommand{\PredHomSSE}{0.0038}% draft_2026-12/fit_continuum.txt
+\newcommand{\MeasHomS}{1.0339}% draft_2026-12/fit_continuum.txt
+\newcommand{\MeasHomSSE}{0.0025}% draft_2026-12/fit_continuum.txt
+\newcommand{\PredHomM}{1.0416}% draft_2026-12/fit_continuum.txt
+\newcommand{\PredHomMSE}{0.0021}% draft_2026-12/fit_continuum.txt
+\newcommand{\MeasHomM}{1.0315}% draft_2026-12/fit_continuum.txt
+\newcommand{\MeasHomMSE}{0.0041}% draft_2026-12/fit_continuum.txt
+\newcommand{\BtermHom}{-0.739}% draft_2026-12/fit_continuum.txt
+\newcommand{\BtermHomSE}{0.095}% draft_2026-12/fit_continuum.txt
+\newcommand{\dChiHom}{421.2}% draft_2026-12/fit_continuum.txt
+\newcommand{\MaSec}{+0.0084}% draft_2026-12/fit_continuum.txt
+\newcommand{\MaSecSE}{0.0089}% draft_2026-12/fit_continuum.txt
+\newcommand{\MpSec}{2.29}% draft_2026-12/fit_continuum.txt
+\newcommand{\MpSecSE}{1.03}% draft_2026-12/fit_continuum.txt
+\newcommand{\MchiSec}{1.595}% draft_2026-12/fit_continuum.txt
+\newcommand{\MdofSec}{28}% draft_2026-12/fit_continuum.txt
+\newcommand{\BtermSec}{-0.542}% draft_2026-12/fit_continuum.txt
+\newcommand{\BtermSecSE}{0.242}% draft_2026-12/fit_continuum.txt
+\newcommand{\dChiSec}{24.5}% draft_2026-12/fit_continuum.txt
+\newcommand{\MaRest}{-0.0027}% draft_2026-12/fit_continuum.txt
+\newcommand{\MaRestSE}{0.0014}% draft_2026-12/fit_continuum.txt
+\newcommand{\MpRest}{3.13}% draft_2026-12/fit_continuum_digits.txt
+\newcommand{\MpRestSE}{0.40}% draft_2026-12/fit_continuum.txt
+\newcommand{\MchiRest}{0.798}% draft_2026-12/fit_continuum.txt
+\newcommand{\MdofRest}{150}% draft_2026-12/fit_continuum.txt
+\newcommand{\PredRestS}{1.1285}% draft_2026-12/fit_continuum.txt
+\newcommand{\PredRestSSE}{0.0052}% draft_2026-12/fit_continuum.txt
+\newcommand{\MeasRestS}{1.1247}% draft_2026-12/fit_continuum.txt
+\newcommand{\MeasRestSSE}{0.0034}% draft_2026-12/fit_continuum.txt
+\newcommand{\BtermRest}{-1.159}% draft_2026-12/fit_continuum.txt
+\newcommand{\BtermRestSE}{0.164}% draft_2026-12/fit_continuum.txt
+\newcommand{\dChiRest}{434.3}% draft_2026-12/fit_continuum.txt
+\newcommand{\DiffHomS}{0.0072}% draft_2026-12/fit_continuum.txt
+\newcommand{\TolHomS}{0.0091}% draft_2026-12/fit_continuum.txt
+\newcommand{\DiffHomM}{0.0101}% draft_2026-12/fit_continuum.txt
+\newcommand{\TolHomM}{0.0092}% draft_2026-12/fit_continuum.txt
+\newcommand{\DiffRestS}{0.0038}% draft_2026-12/fit_continuum.txt
+\newcommand{\TolRestS}{0.0123}% draft_2026-12/fit_continuum.txt
+\newcommand{\TaHom}{-0.0029}% draft_2026-12/fit_continuum.txt
+\newcommand{\TaHomSE}{0.0013}% draft_2026-12/fit_continuum.txt
+\newcommand{\TpHom}{2.81}% draft_2026-12/fit_continuum_digits.txt
+\newcommand{\TpHomSE}{0.34}% draft_2026-12/fit_continuum.txt
+\newcommand{\TaRest}{-0.0030}% draft_2026-12/fit_continuum.txt
+\newcommand{\TaRestSE}{0.0016}% draft_2026-12/fit_continuum.txt
+\newcommand{\TpRest}{3.03}% draft_2026-12/fit_continuum.txt
+\newcommand{\TpRestSE}{0.41}% draft_2026-12/fit_continuum.txt
+\newcommand{\ChiBzeroHom}{2.477}% draft_2026-12/fit_continuum.txt
+\newcommand{\ChiBfreeHom}{1.354}% draft_2026-12/fit_continuum.txt
+\newcommand{\ChiBzeroSec}{2.705}% draft_2026-12/fit_continuum.txt
+\newcommand{\ChiBfreeSec}{2.550}% draft_2026-12/fit_continuum.txt
+\newcommand{\ChiBzeroRest}{2.194}% draft_2026-12/fit_continuum.txt
+\newcommand{\ChiBfreeRest}{0.822}% draft_2026-12/fit_continuum.txt
+\newcommand{\aLinStart}{10^{-3}}% linear.py

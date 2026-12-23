@@ -1,0 +1,52 @@
+% Paper 3 introduction, rewritten 2026-12-23 (rev 12): prose only. The rules and their equations are in Sec. 2.
+\section{Introduction}\label{sec:intro}
+
+Models in which the vacuum exchanges energy with matter are among the simplest alternatives to a cosmological
+constant. Their background is fixed by one function, the rate $Q$ at which energy passes from vacuum to matter. In
+the running vacuum model $Q = 3\nu H \rho_m$, with $\nu$ a small constant \cite{SolaReview}, and interest in such
+models has grown since DESI reported a preference for evolving dark energy
+\cite{DESIDR2,deCruzPerez2025,SolaLXCDM2026}.
+
+The background does not fix the model. One must also say \emph{where} the exchanged matter appears and \emph{with
+what velocity}. If it appears in proportion to the matter already present, every particle simply gains mass. If the
+vacuum stays homogeneous, the new matter appears uniformly in space, in voids as much as in haloes. And if it
+appears at rest instead of moving with the local flow, it also slows the flow down. In linear theory these choices
+are well understood \cite{WangWandsZhaoXu2014,BorgesWands2020,Martinelli2019}, and homogeneous and inhomogeneous
+transfer have been compared there \cite{BorgesPigozzo2023}. On non-linear scales they must each be turned into a
+rule for particles, and that is where the literature is uneven.
+
+N-body simulations of interacting dark energy exist \cite{MEGADGET,Silva2024,Zhai2026}. Where we could confirm how
+the interaction is put on particles \cite{Zhai2026}, it is the first choice, a time-dependent particle mass, which
+simulations of coupled dark energy also use, together with a fifth force \cite{Baldi2010}. The second, the interacting vacuum with geodesic dark matter
+\cite{WangWandsZhaoXu2014,BorgesWands2020}, has been taken as far as one-loop perturbation theory
+\cite{SPTInteractingDarkSector}, and the thesis of Kaeonikhom \cite{KaeonikhomThesis} derives its Newtonian fluid
+equations and, for one form of the interaction in the early matter era, the growing modes needed for initial
+conditions, leaving the simulations to future work. A
+velocity-dependent term like that of the third choice is the leading non-linear effect in the coupled dark energy
+simulations of Ref.~\cite{Baldi2011}. For the running vacuum itself we have found only spherical-collapse calculations
+\cite{BasilakosPlionisSola2010}; a related model in which the gravitational constant also runs has been studied
+with halo mass functions \cite{Grande2011} and simulated \cite{BibianoCroton2016,BibianoCroton2017}. We have found
+no N-body simulation of the homogeneous case, and no N-body comparison of the choices at one background. Our
+search was not exhaustive, and we state the claim accordingly: to our knowledge these are the first simulations of
+a homogeneous interacting vacuum.
+
+The question of this paper is narrow. \emph{Given the same expansion history and the same linear amplitude today,
+how much does the non-linear matter power spectrum depend on the rule?} If the answer were ``not at all'', a
+simulation of any one rule would serve for all.
+
+It is not. For $\nu = \NuPFive$ the homogeneous rule has $\EHomPFiveShorterPlain{} \pm \EHomPFiveSEShorter\,\%$ more
+power than the local rule in the band $\BandLo{} < k \le \BandHi\,h\,{\rm Mpc}^{-1}$ today, and the homogeneous rule
+at rest $\ERestPFiveShorterPlain{} \pm \ERestPFiveSEShorter\,\%$ more. The difference is close to linear in the coupling
+and reverses with its sign. It is not explained by the different growth history of the rules, which accounts for
+most of the difference at $z = \zTwo$ and for almost none of it today. Two particle schemes for the homogeneous rule
+agree at mesh spacings of $\DxMid\,h^{-1}{\rm Mpc}$ and finer. The main uncertainty is the mesh spacing: registered
+tests give at most one per cent of the power ratio for the homogeneous rule and two per cent for the rule at rest,
+which failed its one-per-cent test, and they constrain the box of the headline numbers less well.
+
+We also report how the tests were made. Registered tests were written down before the runs
+they concern, most of them with a pass mark, and those that failed are reported, including our own prediction of the sign of the effect
+(Appendix~\ref{sec:failed}).
+
+Section~\ref{sec:model} defines the three rules and how each is put on particles. Section~\ref{sec:methods}
+describes the simulations and the tests. Section~\ref{sec:results} gives the results and Sec.~\ref{sec:robust} the
+numerical checks. Section~\ref{sec:discussion} discusses what they do and do not show.
