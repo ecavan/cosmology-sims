@@ -2,25 +2,26 @@
 \section{Results}\label{sec:results}
 All values are for $z=0$, the band $0.5<k\le1\,h\,{\rm Mpc}^{-1}$, $\nu=+0.05$ and fixed $\sigma_8$, unless stated.
 
-\subsection{The homogeneous rules have more small-scale power}\label{sec:res:excess}
+\subsection{More power in the band \texorpdfstring{$0.5<k\le1\,h\,{\rm Mpc}^{-1}$}{0.5 < k <= 1 h/Mpc}}\label{sec:res:excess}
 \begin{figure}[tbp]\centering
 \includegraphics[width=0.55\textwidth]{figures/fig9_rk.pdf}
-\caption{Ratio $R(k)=P_B/P_A$ of the homogeneous rule (B1) and the rule at rest (B2) to the local rule (A) at $z=0$, $\nu=+0.05$, fixed $\sigma_8$; $256^3$ particles in a $256\,h^{-1}{\rm Mpc}$ box. Lines: mean over 96 realisations; bands: $\pm1$ SE. Shaded: the band $0.5<k\le1\,h\,{\rm Mpc}^{-1}$ used for $E$. Bins up to half the Nyquist wavenumber are shown.}\label{fig:rk}
+\caption{Ratio $R(k)=P_B/P_A$ of the homogeneous rule (B1) and the rule at rest (B2) to the local rule (A) at $z=0$, $\nu=+0.05$, fixed $\sigma_8$. Solid: headline configuration, $256^3$ particles in a 256 Mpc/$h$ box, mesh spacing 1 Mpc/$h$ ($n=96$). Dotted: $256^3$ particles in a 128 Mpc/$h$ box, mesh spacing 0.5 Mpc/$h$ ($n=400$). Lines: means; bands: $\pm1$ SE. Shaded: the band $0.5<k\le1\,h\,{\rm Mpc}^{-1}$ used for $E$. The axis ends at half the Nyquist wavenumber of the headline mesh.}\label{fig:rk}
 \end{figure}
 Figure~\ref{fig:rk} shows the ratio of each homogeneous rule to the local rule as a function of wavenumber. In
 the band, the homogeneous rule has $E = +4.01 \pm 0.20\,\%$ and the rule at rest $E = +13.01 \pm 0.27\,\%$
 ($n=96$). The order of the two was also tested directly at $512^3$ particles in a $512\,h^{-1}{\rm Mpc}$ box:
 the ratio for the rule at rest exceeds that for the homogeneous rule by $0.0917 \pm 0.0009$ ($n=8$, paired).
 Table~\ref{tab:configsR} gives the ratios in every configuration.
+\slot{Coordinator: one sentence on $R(k)$ and mesh spacing (r\_of\_k.txt)}
 \begin{table}[tbp]\centering\footnotesize
-\caption{Ratio of each rule to the local rule (A) by configuration; $0.5<k\le1\,h\,{\rm Mpc}^{-1}$, $z=0$, $\nu=+0.05$, fixed $\sigma_8$. The B2 entry for the 256 Mpc/$h$ box at 1 Mpc/$h$ is given as $E=R-1$.}\label{tab:configsR}
+\caption{Ratio of each rule to the local rule (A) by configuration; $0.5<k\le1\,h\,{\rm Mpc}^{-1}$, $z=0$, $\nu=+0.05$, fixed $\sigma_8$. Where several values are given, the larger sets contain the smaller ones. The B2 entry for the 256 Mpc/$h$ box at 1 Mpc/$h$ is given as $E=R-1$.}\label{tab:configsR}
 \begin{tabular}{P{1.6cm}P{2.0cm}P{5.2cm}P{4.4cm}P{3.2cm}}
 \toprule spacing (Mpc/$h$) & $N^3$ / box (Mpc/$h$) & B1/A & B2/A & B1p/A \\ \midrule
-2 & 256$^3$ / 512 & 1.0280 $\pm$ 0.0020 (n 8, seeds 1--4); 1.0312 $\pm$ 0.0011 (n 48, X13) & 1.1141 $\pm$ 0.0027 (n 8); 1.1189 $\pm$ 0.0016 (n 48, X14) & 1.0500 $\pm$ 0.0020 (n 8) \\
+2 & 256$^3$ / 512 & 1.0280 $\pm$ 0.0020 (n 8); 1.0312 $\pm$ 0.0011 (n 48) & 1.1141 $\pm$ 0.0027 (n 8); 1.1189 $\pm$ 0.0016 (n 48) & 1.0500 $\pm$ 0.0020 (n 8) \\
 1 & 512$^3$ / 512 & 1.0417 $\pm$ 0.0028 (n 8); 1.0400 $\pm$ 0.0023 (n 12); 1.0411 $\pm$ 0.0019 (n 16) & 1.1334 $\pm$ 0.0032 (n 8) & -- \\
 1 & 256$^3$ / 256 & 1.0401 $\pm$ 0.0020 (n 96) & $E = +13.011 \pm 0.272$ \% (n 96) & -- \\
 1 & 128$^3$ / 128 & 1.0396 $\pm$ 0.0037 (n 192) & 1.1268 $\pm$ 0.0050 (n 192) & 1.0424 $\pm$ 0.0037 (n 192) \\
-0.5 & 512$^3$ / 256 & 1.0375 $\pm$ 0.0071 (n 8, seeds 1--4); 1.0315 $\pm$ 0.0041 (n 18, seeds 1--9) & -- (cut, round 4) & -- \\
+0.5 & 512$^3$ / 256 & 1.0375 $\pm$ 0.0071 (n 8); 1.0315 $\pm$ 0.0041 (n 18) & -- (not run) & -- \\
 0.5 & 256$^3$ / 128 & 1.0339 $\pm$ 0.0025 (n 400) & 1.1247 $\pm$ 0.0034 (n 400) & 1.0365 $\pm$ 0.0025 (n 400) \\
 \bottomrule
 \end{tabular}
@@ -65,7 +66,8 @@ proportional for $\nu>0$ and below it for $\nu<0$, which is what a small negativ
 A fit $E = a\nu + b\nu^2$ to the four positive couplings, registered without a pass mark, gives $a = 0.98\pm0.06$
 and $b = -3.6\pm1.0$ for the homogeneous rule, and $a = 2.66\pm0.09$, $b = -1.1\pm1.7$ for the rule at rest, whose
 curvature is not resolved. A fit to all seven couplings for the homogeneous rule, made after seeing the data,
-gives $a = 0.985\pm0.016$ and $b = -3.60\pm0.43$.
+gives $a = 0.985\pm0.016$ and $b = -3.60\pm0.43$; it treats the seven means as independent, although they
+share realisations.
 % the post hoc 7-point fit for B2 (chi2/dof 470/5) is NOT quoted in the article: B2 = B1 at nu < 0, so one
 % quadratic cannot describe both sides. It stays in the Supplement.
 
@@ -91,7 +93,9 @@ give the difference in band power between them, $g = P_{\rm B1p}/P_{\rm B1} - 1$
 It is $+2.14\pm0.01\,\%$ at $2\,h^{-1}{\rm Mpc}$, $+0.274\pm0.003\,\%$ at $1\,h^{-1}{\rm Mpc}$ and
 $+0.252\pm0.001\,\%$ at $0.5\,h^{-1}{\rm Mpc}$. The registered test applied at the finest spacing only, where
 $|g| + 2\,{\rm SE} \le 1\%$ reads ``numerical''. An earlier registered test at $2\,h^{-1}{\rm Mpc}$ and fixed
-primordial amplitude found a difference of $3.10\pm0.03\,\%$ and read ``discretisation-dependent''. So the two
+primordial amplitude found a difference of $3.10\pm0.03\,\%$ and read ``discretisation-dependent''. The two values differ because
+of the normalisation: on the same four realisations the difference is $3.10\pm0.03\,\%$ at fixed primordial
+amplitude and $2.12\pm0.02\,\%$ at fixed $\sigma_8$ (a comparison made afterwards, not registered). So the two
 schemes disagree at a mesh spacing of $2\,h^{-1}{\rm Mpc}$ and agree to $0.3\,\%$ at $1\,h^{-1}{\rm Mpc}$ and
 finer. On large scales they agree to $0.04\,\%$ at $2\,h^{-1}{\rm Mpc}$.
 % CHECK (pod correction note 7215bf86): the gap between 3.10 % (fixed amplitude) and 2.14 % (fixed sigma8) at
@@ -130,7 +134,7 @@ not registered & B1 & 512$^3$/512 (1 Mpc/$h$) $\to$ box 256, 0.5 Mpc/$h$, pooled
 
 \emph{From 2 to 1 $h^{-1}$Mpc} the ratio to the local rule rises by $0.96\pm0.31\,\%$ for the homogeneous rule
 ($n=12$) and by $1.74\pm0.43\,\%$ for the rule at rest ($n=8$). The coarser spacing underestimates the effect, and
-we do not use it for results.
+we do not use it for the excess in the band.
 
 \emph{Box size.} At $1\,h^{-1}{\rm Mpc}$ the homogeneous rule gives the same ratio in boxes of 256 and
 $512\,h^{-1}{\rm Mpc}$, to $+0.01\pm0.30\,\%$ (``box-converged at 1\%''), and in boxes of 128 and
@@ -160,7 +164,8 @@ The registered test, on the 96 headline realisations, was ``history does not exp
 0.5$ at $z=0$. For the homogeneous rule $E_H = +0.23\pm0.02\,\%$ against $E = +4.01\pm0.20\,\%$, and
 $q = 0.12\pm0.05$. For the rule at rest $E_H = -2.15\pm0.02\,\%$ against $+13.01\pm0.27\,\%$, and
 $q = -0.173\pm0.005$. Both pass. The mean of per-realisation ratios is heavy-tailed for the homogeneous rule
-(median 0.06); the ratio of the two means is also 0.06. An earlier test at a mesh spacing of
+(median 0.06); the ratio of the two means is also 0.06. After a first set of runs failed its registered validity check
+(Supplement), a re-registered test at a mesh spacing of
 $2\,h^{-1}{\rm Mpc}$, where the excess is $2.9\,\%$, gave $q = 0.27\pm0.02$ ($n=16$) and the same verdict.
 
 Table~\ref{tab:history} gives the same quantities at earlier redshifts, where no test was registered.
@@ -208,45 +213,48 @@ $-0.05$ & $-0.034 \pm 0.003$ \% & $+0.487 \pm 0.032$ \% & $+0.487 \pm 0.032$ \% 
 \includegraphics[width=0.55\textwidth]{figures/fig4_offset_k.pdf}
 \caption{Large-scale offset at fixed $\sigma_8$ per wavenumber bin, $P_{\sigma_8}/(A^2P_{\rm fa})-1$, with $P_{\sigma_8}$ the power at fixed $\sigma_8$, $P_{\rm fa}$ that at fixed primordial amplitude and $A$ the ratio of the initial amplitudes, for the homogeneous rule (B1) and the rule at rest (B2); $z=0$, $256^3$ particles in a 512 Mpc/$h$ box, $n=8$. Bars $\pm1$ SE. Dotted: $k=0.05\,h\,{\rm Mpc}^{-1}$. No test was registered.}\label{fig:offset}
 \end{figure}
-At fixed primordial amplitude the offsets are at most $0.3\,\%$. The offset is therefore tied to the larger
+At fixed primordial amplitude the offsets are at most $0.31\,\%$. The offset is therefore tied to the larger
 initial amplitude that fixing $\sigma_8$ requires.
 
 We registered two explanations and the first failed. If the offset were the fixed-amplitude offset evaluated at
 a higher amplitude, the runs at fixed $\sigma_8$ would lie on the curve measured at 0.5, 1 and 1.5 times the
-amplitude. They do not: $-0.99\pm0.04\,\%$ against $-0.17\pm0.02\,\%$ for the homogeneous rule. The second
+amplitude. They do not: $-0.99\pm0.04\,\%$ against $-0.17\pm0.02\,\%$ for the homogeneous rule, at a mesh
+spacing of $2\,h^{-1}{\rm Mpc}$ in the $512\,h^{-1}{\rm Mpc}$ box. The second
 explanation is non-linear coupling that reaches the large-scale band: power on these scales has a term of second
 order in the initial power, with a coefficient that we measured from pairs of runs at 1 and 1.5 times the
-amplitude. That coefficient predicts the offset of independent runs at fixed $\sigma_8$ to $0.03\,\%$ for both
+amplitude. That coefficient predicts the offset of separate runs, from the same seeds, at fixed $\sigma_8$ to $0.03\,\%$ for both
 rules, inside the registered $0.3\,\%$: ``second order in the model's amplitude''. The offset grows with $k$
 across the band, from about $0.2\,\%$ at the fundamental mode to about $1\,\%$ at $k=0.05$--$0.09\,h\,{\rm
-Mpc}^{-1}$ (Fig.~\ref{fig:offset}), and it scales roughly in proportion to $\nu$ (Table~\ref{tab:offset}).
+Mpc}^{-1}$ (Fig.~\ref{fig:offset}), and it scales roughly in proportion to $\nu$ for $\nu>0$ (Table~\ref{tab:offset}).
 
 \subsection{Predictions that failed}\label{sec:failed}
 Before the first production runs we froze six predictions. Table~\ref{tab:failed} lists them, and the registered
 predictions of later sets of runs, with their outcomes.
 \begin{table}[tbp]\centering\footnotesize
-\caption{The predictions frozen before the first production runs (P1--P6) and the registered predictions of later sets of runs, with their outcomes. Values for P1--P6 are at $256^3$ particles in a 512 Mpc/$h$ box ($n=8$). The labels are those of the Supplement.}\label{tab:failed}
+\caption{Predictions and their outcomes. Frozen predictions: first scored at $256^3$ particles in a 512 Mpc/$h$ box ($n=8$), with halo masses that include the weight of the created matter. $\rho$ is the ratio of the excess to that at $\nu=+0.05$ (or $-0.05$ on the negative side). The Supplement gives the original label of each row.}\label{tab:failed}
 \begin{tabular}{P{3.4cm}P{3.0cm}P{5.6cm}P{4.6cm}}
 \toprule prediction & mark & outcome (as first scored) & later \\ \midrule
-P1 linear scales & $|$dev$|$ within 1 \% & \textbf{FAIL}: 60/64 pass. All 4 fails are flipped B, about $-1.2$ \% & round 3 (fixed removal): \textbf{PASS 8/8} (n 16) \\
-P2 B1 vs A at fixed sigma8 & B1/A in [0.95, 0.99] ($\nu = +0.05$) & \textbf{FAIL} (all 3 couplings): B1/A 1.015--1.028; $\nu = +0.05$: $1.0280 \pm 0.0020$ & X13: $1.0312 \pm 0.0011$ (n 48): \textbf{FAIL} \\
-P2 B2 below B1 & B2/A $<$ B1/A & \textbf{FAIL} (all 3): B2 is above B1, not below & 512$^3$/512 (round 5 item 1): $d = +0.0917 \pm 0.0009$ (n 8): fails at both resolutions \\
-P3 $f_{\theta\pi} - f_\delta = \psi$ & within 2 \% & \textbf{FAIL}: 25/36 pass & post-freeze $D/\psi = 0.999$--1.005 (no mark) \\
-P3 RSD P2/P0, B1 vs A, $\nu = +0.05$ & +4 to +6 \% & \textbf{FAIL}: $+22.8 \pm 0.2$ \%, later declared invalid & round 2: $+2.62 \pm 0.12$ \% (n 8), X13: $+2.66 \pm 0.06$ \% (n 48): \textbf{FAIL} \\
-P4 sign (deficit for nu $>$ 0) & ratio $< 1$ & \textbf{FAIL}: 10/21 & unchanged after re-scoring \\
-P4 size & within $\times$1.5 & \textbf{FAIL}: 0/25. Every measured deficit is much smaller than the halo-model guess & unchanged \\
-P4 B deeper than A & B1, B2 below A & \textbf{FAIL} (strict): 5/6 & unchanged \\
-P4 fixed sigma8 & within 10 \% & \textbf{FAIL}: 7/12 & unchanged \\
-P5 misplaced mass & $< 1$ \% & PASS: exactly 0 in all 16 flipped-B runs & counter verified live \\
-P6 H1 & within 0.5 \%; ranges & PASS & unchanged \\
-R2 3b flipped-B1 deficit at 512$^3$ & within 2 SE of $-3.82$ \% and grows & $-2.052 \pm 0.022$ \% (n 4): \textbf{NOT explained} (grows, but to about half the predicted size) & -- \\
-R4 item 3 growth history & $q + 2$ SE $< 0.5$ & $q = 0.269 \pm 0.017$ (n 16): prediction holds & -- \\
-R10 growth history, homogeneous & $q + 2$ SE $< 0.5$ & $q = 0.119 \pm 0.050$ (n 96): prediction holds & -- \\
-R10 growth history, at rest & $q + 2$ SE $< 0.5$ & $q = -0.173 \pm 0.005$ (n 96): prediction holds & -- \\
-R7 items 1, 3 & $\rho \pm 2$ SE in [0.25, 0.55], [0.1, 0.3] & linear in nu (B1 and B2) & -- \\
-R7 item 2 & $E(-0.05) + 2$ SE $< 0$ & sign flips & -- \\
-R8 item 1 & $\rho \pm 2$ SE in [0.25, 0.55], [0.1, 0.3] & linear in nu (negative side) & -- \\
-R9 item A & ``one curve, $b < 0$'' & not made: gate failed at $\nu = \pm 0.07$ & -- \\
+\multicolumn{4}{l}{\textit{Frozen before the first production runs}} \\
+Linear growth on large scales & deviation within 1 \% & \textbf{FAIL}: 60/64 pass. All 4 fails are the homogeneous rules with the sign-changing history, about $-1.2$ \% & with corrected removal of matter: \textbf{PASS 8/8} (n 16) \\
+Homogeneous against local rule, band power at fixed $\sigma_8$ & B1/A in [0.95, 0.99] ($\nu = +0.05$) & \textbf{FAIL} (all 3 couplings): B1/A 1.015--1.028; $\nu = +0.05$: $1.0280 \pm 0.0020$ & more realisations: $1.0312 \pm 0.0011$ (n 48): \textbf{FAIL} \\
+Rule at rest below the homogeneous rule & B2/A $<$ B1/A & \textbf{FAIL} (all 3): B2 is above B1, not below & $512^3$ particles, 512 Mpc/$h$ box: $d = +0.0917 \pm 0.0009$ (n 8): fails at both resolutions \\
+Velocity against density growth rate, $f_{\theta\pi} - f_\delta = \psi$ & within 2 \% & \textbf{FAIL}: 25/36 pass & statistic defined afterwards: $D/\psi = 0.999$--1.005 (no mark) \\
+Redshift-space ratio $P_2/P_0$, B1 against A, $\nu = +0.05$ & +4 to +6 \% & \textbf{FAIL}: $+22.8 \pm 0.2$ \%, later declared invalid & re-measured: $+2.62 \pm 0.12$ \% (n 8); more realisations: $+2.66 \pm 0.06$ \% (n 48): \textbf{FAIL} \\
+Halo counts: deficit for $\nu > 0$ & ratio to twin $< 1$ & \textbf{FAIL}: 10/21 & unchanged after re-scoring \\
+Halo counts: size of the deficit & within $\times$1.5 & \textbf{FAIL}: 0/25. Every measured deficit is much smaller than the halo-model guess & unchanged \\
+Halo counts: deeper deficit for B1 and B2 than for A & B1, B2 below A & \textbf{FAIL} (strict): 5/6 & unchanged \\
+Halo counts at fixed $\sigma_8$ & within 10 \% & \textbf{FAIL}: 7/12 & unchanged \\
+Removed mass that could not be taken locally & $< 1$ \% & PASS: exactly 0 in all 16 runs with removal & counter verified live \\
+Running-$G$ comparison case, $\nu = -0.004$ & within 0.5 \%; ranges & PASS & unchanged \\ \midrule
+\multicolumn{4}{l}{\textit{Registered for later sets of runs}} \\
+Large-scale deficit of B1 with the sign-changing history, $512^3$ particles & within 2 SE of $-3.82$ \% and grows & $-2.052 \pm 0.022$ \% (n 4): \textbf{NOT explained} (grows, but to about half the predicted size) & -- \\
+Growth history, B1, 2 Mpc/$h$ & $q + 2$ SE $< 0.5$ & $q = 0.269 \pm 0.017$ (n 16): prediction holds & -- \\
+Growth history, B1, headline configuration & $q + 2$ SE $< 0.5$ & $q = 0.119 \pm 0.050$ (n 96): prediction holds & -- \\
+Growth history, B2, headline configuration & $q + 2$ SE $< 0.5$ & $q = -0.173 \pm 0.005$ (n 96): prediction holds & -- \\
+Linearity, $\nu = +0.02$ and $+0.01$ & $\rho \pm 2$ SE in [0.25, 0.55], [0.1, 0.3] & linear in $\nu$ (B1 and B2) & -- \\
+Sign, $\nu = -0.05$ & $E(-0.05) + 2$ SE $< 0$ & sign flips & -- \\
+Linearity, $\nu = -0.02$ and $-0.01$ & $\rho \pm 2$ SE in [0.25, 0.55], [0.1, 0.3] & linear in $\nu$ (negative side) & -- \\
+Curve including $\nu = \pm0.07$ & ``one curve, $b < 0$'' & not made: validity check failed at $\nu = \pm 0.07$ & -- \\
 \bottomrule
 \end{tabular}
 \end{table}

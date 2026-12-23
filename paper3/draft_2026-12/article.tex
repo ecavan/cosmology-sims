@@ -70,11 +70,11 @@ responsibility for the content.
 \appendix
 \section{Continuum-extrapolation test}\label{sec:continuum}
 
-\textbf{Analysis, not registered on pods; not used as a correction.} Computed from committed spectra only (no runs);
+\textbf{An analysis made after the runs; not used as a correction.} Computed from the saved spectra only (no new runs);
 it changes no registered reading. Method, test and verdict rule were written down before any spectrum was loaded; no
 deviation. Data: per realisation and bin $r = P_B/P_A$ ($z = 0$, $\nu = +0.05$
-onset, s8, $k \le 1.5\,h$/Mpc) for every s8 $N^3$/box configuration (homogeneous 6, its second scheme 3, at rest 5 configurations;
-fa excluded), mesh spacing $h = L/N$. Model M1: $R(k, h) = R_0(L, k)\,[1 + a (k h)^p]$, $R_0$ free per (box, bin),
+fixed $\sigma_8$, $k \le 1.5\,h$/Mpc) for every fixed-$\sigma_8$ $N^3$/box configuration (homogeneous 6, its second scheme 3, at rest 5 configurations;
+runs at fixed primordial amplitude excluded), mesh spacing $h = L/N$. Model M1: $R(k, h) = R_0(L, k)\,[1 + a (k h)^p]$, $R_0$ free per (box, bin),
 $a$, $p$ shared; weighted least squares, weights $1/{\rm SE}^2$ per (configuration, bin); SEs from $B = 1000$
 bootstrap resamples of realisations within each configuration. Hold-out test: fit on $h = 2$ and 1, predict the
 $h = 0.5$ band ratio ($0.5 < k \le 1$) per box; passes iff $|{\rm pred} - {\rm meas}| \le 2$ SE (in quadrature).

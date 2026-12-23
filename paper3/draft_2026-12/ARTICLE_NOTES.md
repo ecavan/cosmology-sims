@@ -327,3 +327,14 @@ so the Supplement is not yet the full record. STAGE12's q(k) tables are in neith
 
 - methods.tex and results.tex are the coordinator's text with the floats inserted; article.tex inputs them. The only word change is in BODY_TRACE.md.
 - The notes above on Sections 2 and 3, and on which sentences are non-verbatim, describe the earlier version. article.pdf: 14 pages.
+
+## Round 18 update (2026-12-22): R(k) against mesh spacing, rulings on round 17
+
+- r_of_k.py/.txt: R(k) in three configurations and the agreement limits (rules in FIGURE_NOTES, written first). Fig. 1 redrawn with the
+  spacing-0.5 curve. After the first run the script's list of failing bins was extended from k <= 1.6 to every bin; no rule changed.
+- "Power in the band" replaced "small-scale power" in three places: heading of 3.1, heading of 4.2, and the sentence of 4.2 on the
+  frozen prediction. The introduction, conclusions and abstract did not contain the phrase. The Supplement's own headings keep it.
+- 2.7, 3.2-3.6: rulings applied (word diff against the coordinator's text checked). Slots at the end of 3.1 and in 4.4.
+- Tables 2 and 8, Appendix A and the discussion: internal labels replaced; main.tex and supplement.tex have a new last section with the map.
+- discussion.tex is no longer byte-identical to revision 6 (two headings/phrases, "early sets of runs", one slot).
+- article.pdf 14 pages, supplement.pdf 52 pages.

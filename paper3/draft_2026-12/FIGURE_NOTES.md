@@ -571,3 +571,24 @@ was loaded and no ratio was formed.
 - As fig 2, with nu = -0.02, -0.01 (out/round8/scores.txt, item 1 table) and +0.035 (item 2 table) added. Same symbols, same
   dashed reference lines (proportional through each rule's own nu = +0.05 point; not a fit). fig 2 stays as it is, for the Supplement.
 - Article versions of figs 1, 3 and 4 are not redrawn; only captions change.
+
+## R(k) and resolution (rulings on round 17; written 2026-12-22 before any 128 Mpc/h spectrum was loaded for this)
+
+Already seen: R(k) of the headline configuration up to k = 1.571 (fig9_rk) and the band ratios of STAGE7. Not seen: R(k) per bin in the
+128 Mpc/h box. Committed spectra only; no new runs; not a registered test. Script r_of_k.py, output r_of_k.txt.
+
+- Configurations, z = 0, nu = +0.05, fixed sigma8, B1 and B2 over A:
+  H = 256^3 in 256 Mpc/h (spacing 1, seeds 101-148 x 2, n 96; round5/item3, B2 from round7/ref);
+  L1 = 128^3 in 128 Mpc/h (spacing 1, seeds 201-296 x 2, n 192; round6/item1);
+  L05 = 256^3 in 128 Mpc/h (spacing 0.5, seeds 201-400 x 2, n 400; round6/item2).
+- r = P_B/P_A per realisation and bin (same seed and phase); mean, SE = sd/sqrt(n), ddof 1. No rebinning, no smoothing.
+- Agreement of L1 and L05, per rule: paired on the 192 common realisations, d = r(L05)/r(L1) - 1 per bin, mean and SE. Both have
+  the same box and so the same bins (checked in the script). Two limits, both counted from the lowest k without a break:
+  (a) k_2SE = the last bin before the first one with |mean d| > 2 SE; (b) k_1% = the last bin before the first with |mean d| > 1 %.
+  About 1 bin in 20 exceeds 2 SE by chance and bins are correlated, so all bins that fail (a) are listed too. Also (c), stricter:
+  the last bin before the first with |mean d| + 2 SE > 1 %.
+- R at k = 1.0, 1.25, 1.5, 2.0: linear interpolation in k between the two neighbouring bin centres, per realisation, then mean and
+  SE. Values above half the Nyquist wavenumber of a mesh (1.571 at spacing 1, 3.142 at spacing 0.5) are marked.
+- Gates: the mode-weighted band means must reproduce STAGE7/8: H +4.012, +13.011 %; L1 1.0396, 1.1268; L05 1.0339, 1.1247.
+- Figure 1 (fig9_rk, redrawn): H as before (solid lines, +-1 SE bands), L05 overlaid as thinner dotted lines with +-1 SE bands,
+  same colour per rule; band shaded; k to half the Nyquist wavenumber of the headline mesh. L1 is not drawn.

@@ -16,6 +16,7 @@
 \newcommand{\src}[1]{\par\noindent{\footnotesize\textit{Source:} \path{#1}}\par\medskip}
 \newcommand{\srci}[1]{{\footnotesize[\textit{source:} \path{#1}]}}
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\slot}[1]{\fbox{\parbox{0.9\textwidth}{\centering\textbf{[#1]}}}}
 \setlength{\LTcapwidth}{\textwidth}
 \setlength{\tabcolsep}{3pt}
 \emergencystretch=2em
@@ -2320,6 +2321,50 @@ delta method). Grey lines at $F = 0$ and 1. Log $k$ axis. Values in \protect\pat
 %======================================================================
 \clearpage
 \input{discussion.tex}
+
+\section{Descriptions used in the article and the original labels}\label{sec:labels}
+
+The article describes tests in words. This table gives the label each has in this record and in
+\path{paper3/PREDICTIONS.md}. R$n$ is round $n$.
+
+\begin{longtable}{P{2.4cm}P{8.2cm}P{5.8cm}}
+\caption{Descriptions in the article and original labels.}\label{tab:labels}\\
+\toprule where & description in the article & original label \\ \midrule\endfirsthead
+\toprule where & description in the article & original label \\ \midrule\endhead
+text & fixed $\sigma_8$; fixed primordial amplitude & s8; fa \\
+text & ratio of the initial amplitudes, $A$ & extra\_scale \\
+text & constant coupling from $z_{\rm on}=3$; sign-changing history & onset; flipped \\
+text & validity check & gate (P1 statistic, fa, seed 101) \\
+Table 2 & B1/A and B2/A at 2 Mpc/$h$, n 48 & R3 X13; R3 X14 \\
+Table 2 & B2/A at $512^3$ in 256 Mpc/$h$, not run & R4 item 2, B2: cut \\
+Table 5 & spacing, fixed primordial amplitude & R2 3a \\
+Table 5 & spacing, B1, 2 to 1 Mpc/$h$, box 512 & R3 (b), X1, X9 \\
+Table 5 & spacing, B2, 2 to 1 Mpc/$h$, box 512 & R5 item 1 \\
+Table 5 & box and spacing, first runs & R4 item 2 \\
+Table 5 & box, 512 to 256 Mpc/$h$ & R5 item 3 \\
+Table 5 & box, 256 to 128 Mpc/$h$ & R6 item 1 \\
+Table 5 & spacing, 1 to 0.5 Mpc/$h$, box 128 (B1, B2, B1p) & R6 item 2 \\
+Table 5 & box and spacing, more runs & R6 item 3 \\
+Table 5 & difference $c - c_3$ & R6 items 2 and 3, $c_2 - c_3$ \\
+Table 5 & spacing, same box & R9 item B \\
+Table 8 & linear growth on large scales; with corrected removal of matter & P1; R3 (a) rerun \\
+Table 8 & homogeneous against local rule, band power; more realisations & P2, B1 vs A; R3 X13 \\
+Table 8 & rule at rest below the homogeneous rule; $512^3$ particles & P2, B2 below B1; R5 item 1 \\
+Table 8 & velocity against density growth rate; statistic defined afterwards & P3; post-freeze $D$ \\
+Table 8 & redshift-space ratio; re-measured; more realisations & P3 RSD; R2 step 2; R3 X13 \\
+Table 8 & halo counts: deficit, size, deeper for B1 and B2, fixed $\sigma_8$ & P4 (`phys' mass convention) \\
+Table 8 & removed mass that could not be taken locally & P5, misplaced mass \\
+Table 8 & running-$G$ comparison case, $\nu=-0.004$ & P6, H1 \\
+Table 8 & large-scale deficit of B1 with the sign-changing history & R2 3b, flipped B1 \\
+Table 8 & growth history, B1, 2 Mpc/$h$ & R4 item 3 \\
+Table 8 & growth history, B1 and B2, headline configuration & R10 \\
+Table 8 & linearity, $\nu=+0.02$ and $+0.01$; sign, $\nu=-0.05$ & R7 items 1 and 3; R7 item 2 \\
+Table 8 & linearity, $\nu=-0.02$ and $-0.01$ & R8 item 1 \\
+Table 8 & curve including $\nu=\pm0.07$ & R9 item A \\
+Appendix A & analysis made after the runs & ``analysis, not registered on pods'' \\
+Discussion & early sets of runs & rounds 1 to 3 \\
+\bottomrule
+\end{longtable}
 
 \bibliographystyle{unsrt}
 \bibliography{refs}

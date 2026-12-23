@@ -18,7 +18,7 @@ For couplings $|\nu| \gtrsim 0.01$, a survey analysis that aims at per-cent accu
 therefore treat ``the running vacuum'' as one model. A simulation that rescales every particle mass implements the local rule. Whether that is the right
 rule for a given theory is a question about the theory's perturbations, not about its background.
 
-\subsection{Why the homogeneous rule has more small-scale power}
+\subsection{Why the homogeneous rules have more power in the band}
 
 The obvious candidate is the growth history. Uniform creation dilutes the density contrast, so to reach the same
 $\sigma_8$ today the homogeneous model must start with a larger amplitude. Its linear power at $z = 2$ is then
@@ -43,7 +43,7 @@ the uniform placement of the created matter, which adds mass to voids and to the
 velocity given to the created matter. We have not tested either.
 
 Several of the predictions we froze before the first runs failed (Section~\ref{sec:failed}). Two bear on the main
-result. We predicted that the homogeneous rule would have \emph{less} small-scale power than the local rule
+result. We predicted that the homogeneous rule would have \emph{less} power in the band than the local rule
 (a ratio of $0.95$--$0.99$; measured $1.028 \pm 0.002$), and that the rule at rest would have less than the rule
 without drag. Both have more.  % STAGE2: P2
 We also predicted the size of the redshift-space signal and found about half of it.
@@ -87,11 +87,12 @@ seven points, made after seeing the data, gives $-3.60 \pm 0.43$.  % STAGE11; ST
 \begin{itemize}
 \item The code is particle-mesh with a spacing of $1\,h^{-1}{\rm Mpc}$. We quote nothing above
   $k = 1\,h\,{\rm Mpc}^{-1}$ and nothing that depends on halo interiors.
+\item \slot{Coordinator: limitation on $R(k)$ and mesh spacing (r\_of\_k.txt)}
 \item There are no baryons and no neutrinos.
 \item The headline results are at $z = 0$. The redshift dependence was not a registered reading; it is reported
   with that label.
 \item The coupling switches on at $z = 3$ with a constant $\nu$ afterwards. The results quoted here use this
-  history; a sign-changing history was run in the early rounds only (Section~\ref{sec:rounds}).
+  history; a sign-changing history was run in the early sets of runs only (Section~\ref{sec:rounds}).
 \item No comparison with survey data is made. The purpose is to measure how much the choice of rule matters, not
   to constrain $\nu$.
 \item We make no statement about which rule published simulations of related models implement. That requires
