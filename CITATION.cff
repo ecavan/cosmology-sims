@@ -7,7 +7,7 @@ authors:
     given-names: Elijah
     affiliation: "Independent researcher, Montréal, QC, Canada"
 version: 2.4.0
-doi: 10.5281/zenodo.24347604  # all versions; the 2.4.0 DOI is added after the release
+doi: 10.5281/zenodo.25584536  # 2.4.0; all versions: 10.5281/zenodo.24347604
 date-released: 2026-12-24
 license: MIT
 repository-code: "https://github.com/ecavan/cosmology-sims"
