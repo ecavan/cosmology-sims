@@ -57,6 +57,8 @@ Kept from 24 December 2026. Differences only; no force or boost value. A FAILED 
 | Box error between measured s, 1.8 a0 | addendum 20 | **changed after the result was seen**: larger neighbour in place of the straight line | entries above 0.01 unchanged: 580 (`simple`), 162 (`standard`) |
 | M4b at 1.93 a0, step 1, `simple` | addenda 18, 19 | **FAILED**, among others 0.0064 and 0.0098 vs 0.005 at s = 7.658, where no miss was expected | second session stopped; as reported with the ruling, full score to follow |
 | Rule for M4b at 5 < s < 8, 1.93 and 2.06 a0 | addendum 21 | **made after that score was seen**, before any 16-cell run there | decided by 16 cells at each point |
+| M4b at 2.06 a0, expected misses | addendum 22 | set before any score at 2.06 a0 known to this session | same terms as at 1.93 a0 |
+| Condition for dropping the 0.0055 minimum | addenda 12 and 22 | **NOT MET** 0.0022 vs 0.002 (`simple`) | the minimum stays; one direct r/32 run in the 8 s box decides, row and limit fixed before it |
 
 After the fact, not marks: with a floor of 0.0005 on both changes, A2 (ii) would miss 6/150 (main) and 7/150 (unsub.); scored as one value per point, 14/88 and 3/88.
 It fails under each of these readings.
