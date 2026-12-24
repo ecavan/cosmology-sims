@@ -30,7 +30,8 @@ Kept from 24 December 2026. Differences only; no force or boost value. A FAILED 
 | J3 size step in the 2 s and 4 s boxes | addendum 6 | passed 0.0005 vs 0.002, 0/160 (unsub. **FAILED** 0.00201, 2/160) | |
 | J4 order | addendum 6 | **FAILED** median -0.10 vs 0.74; 26 of 83 have no order (unsub. **FAILED** -9.2; 46 of 101) | as J2 |
 | A1b size step in the 4 s and 8 s boxes, 4 cells | addendum 6 | passed 0.0001 vs 0.002, 0/132 (unsub. 0.0001) | |
-| Check 3, one body | addendum 6 | our 60 values fixed on 24 December 2026, before the reference was seen | comparison not made yet |
+| Check 3, one body, official (corrected at s = 3, 4.3, 10) | addenda 6, 7 | passed 0.0055 vs 0.010, 0/60 | our values were fixed before the reference was seen; the reference's stated accuracy is 0.001 |
+| Check 3, as the table is delivered (corrected at s = 1.5 to 6): the gate | addendum 7 | passed 0.0094 vs 0.010, 0/60 | gate met at every s. The largest is at s = 10, where the table is not corrected. Without any correction: the same 0.0094 |
 | Range of the body-size correction, main file | addendum 7 | s = 1.5, 2, 3, 4.3, 6 pass for both functions; 8 misses for `standard`; 10 is out | the correction applies at grid points from s = 1.5 to 6, nowhere else. Fixed before the check 3 reference was seen |
 
 After the fact, not marks: with a floor of 0.0005 on both changes, A2 (ii) would miss 6/150 (main) and 7/150 (unsub.); scored as one value per point, 14/88 and 3/88.
