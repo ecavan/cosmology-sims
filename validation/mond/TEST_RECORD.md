@@ -38,6 +38,7 @@ Kept from 24 December 2026. Differences only; no force or boost value. A FAILED 
 | Bodies alone by a spline in x, 4 cells | addendum 8 (no mark) | **not usable**: up to 0.028 from direct runs | replaced by direct runs in the peak, addendum 11: within 0.00005 |
 | Stage 2, 4 cells: M1, M2, M3a, M8, main file | PREDICTIONS_4 | passed 0.0009 vs 0.003; 0.0044 vs 0.010; 0.0011 vs 0.003; 0.00002 vs 0.001 (unsub. passed too) | |
 | One-body value at r/32 against the reference, s = 1, theta = 0 | addendum 12 | **not met** in the strict reading: 0.0022 vs 0.002 (`simple`, box error taken off); 0.0017 without that step | the 0.0055 minimum of the body-size column stays at q = 0.1 |
+| Q0 port check, second machine | addendum 13 | passed 1.6e-15 vs 1e-6, 20/20 | run before its mark was published |
 
 After the fact, not marks: with a floor of 0.0005 on both changes, A2 (ii) would miss 6/150 (main) and 7/150 (unsub.); scored as one value per point, 14/88 and 3/88.
 It fails under each of these readings.
