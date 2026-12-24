@@ -53,7 +53,8 @@ Kept from 24 December 2026. Differences only; no force or boost value. A FAILED 
 | 16 against 8 cells at all 42 points above 0.01 where it can help | addenda 10 and 12 | passed: at most 0.0020 vs 0.005 (`simple`, 32 points), 0.0017 (`standard`, 10) | err_res there is max(abs(16 - 8), F) |
 | Body size at s = 0.65, 0.85, 0.95, theta = 0, 15, 30, no mark | addendum 12 | A + B at most 0.0017 (`simple`), 0.0011 (`standard`), all q | the 0.0055 minimum still stands at q = 0.1, by the strict reading of addendum 12 |
 | Body size at s = 15, 30, 60, no mark | addendum 12 | steps up to 0.0211 (`simple`, q = 1), 0.0034 (`standard`) | column larger than before for `simple` |
-| M4b at 1.93 a0, expected misses | addendum 19 | set at 16:53 EST, before this session had seen a score at 1.93 a0 | |
+| M4b at 1.93 a0, expected misses | addendum 19 | set at 16:53 EST, before any score at 1.93 a0 | stated by the second session at 16:56: step 1 not scored, no value opened |
+| Box error between measured s, 1.8 a0 | addendum 20 | **changed after the result was seen**: larger neighbour in place of the straight line | entries above 0.01 unchanged: 580 (`simple`), 162 (`standard`) |
 
 After the fact, not marks: with a floor of 0.0005 on both changes, A2 (ii) would miss 6/150 (main) and 7/150 (unsub.); scored as one value per point, 14/88 and 3/88.
 It fails under each of these readings.
