@@ -40,6 +40,13 @@ Kept from 24 December 2026. Differences only; no force or boost value. A FAILED 
 | One-body value at r/32 against the reference, s = 1, theta = 0 | addendum 12 | **not met** in the strict reading: 0.0022 vs 0.002 (`simple`, box error taken off); 0.0017 without that step | the 0.0055 minimum of the body-size column stays at q = 0.1 |
 | Q0 port check, second machine | addendum 13 | passed 1.6e-15 vs 1e-6, 20/20 | run before its mark was published |
 | Rule for direct r/16 values, s above 6 | addendum 14 | set before the results were seen | stated by the second session: at publication 1903 of 2520 solves of step 2 were on file, none opened; only row counts and timings had been looked at |
+| Stage 2, 8 cells: M4b momentum, main file | PREDICTIONS_4 | **FAILED** `simple` 0.0110 vs 0.005, 88/1911 (86 at s = 0.17 to 0.28, 2 at s = 8.97); `standard` passed 0.0039 | runs stopped for a ruling, as registered |
+| Stage 2, M4a momentum, unsub. | PREDICTIONS_4 | **FAILED** 0.085 vs 0.02, 189/1911 (`simple`); 0.075, 50/1911 (`standard`) | |
+| Stage 2, M5 4 to 8 cells, main file | PREDICTIONS_4 | **FAILED** 0.0165 vs 0.010, 4/2548 (`simple`); 0.0128, 4/2548 (`standard`) | recorded, does not stop the work (addendum 10) |
+| Stage 2, M5, unsub. | PREDICTIONS_4 | **FAILED** 0.112, 376/2548 (`simple`); 0.080, 239/2548 (`standard`) | |
+| Stage 2, 8 cells: M1, M2, M3b, M8, main file | PREDICTIONS_4 | passed 0.0009 vs 0.003; 0.0044 vs 0.010; 0.0003 vs 0.003; 0.00001 vs 0.001 (unsub. passed too: 0.0010, 0.0034, 0.0002, 0.00001) | M8 on direct runs alone also passed |
+| Stage 2, M9 off the grid | PREDICTIONS_4 | main passed 0.0013 vs 0.003; unsub. **FAILED** 0.0125, 2/16 (`simple`), passed 0.0022 (`standard`) | |
+| Bodies alone, 8 cells, 16 new points | addendum 12 | passed 0.00003 vs 0.001 | |
 
 After the fact, not marks: with a floor of 0.0005 on both changes, A2 (ii) would miss 6/150 (main) and 7/150 (unsub.); scored as one value per point, 14/88 and 3/88.
 It fails under each of these readings.
@@ -50,3 +57,7 @@ Without a mark (addendum 6): resolution error floor F = 0.0020, from A2b; the sp
 
 After the fact, not marks: at s = 10 the step from r/16 to r/32 often has the opposite sign to the step from r/8 to r/16. There the r/16 value is closer to
 r/32 than the r/8 value at only 13 of 48 values (main, q = 0.1 left out); at s = 3 and 4.3 at 105 of 112.
+
+After the fact, not marks: where the M4b misses come from (`simple`, small extra runs). Near s = 0.2 the imbalance does not fall from 4 to 8 cells, but in a box
+of 16 s instead of 8 s (4 cells) it is at most 0.0031 at the 24 points tested between s = 0.17 and 0.28, against up to 0.0072; eta changes by at most 0.0023 there. At s = 8.97 it falls from
+0.0110 to 0.0005 with 16 instead of 8 cells (4 s box); eta changes by at most 0.0019. So the first group is box size and the second mesh spacing.
