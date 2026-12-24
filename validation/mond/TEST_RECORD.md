@@ -35,6 +35,8 @@ Kept from 24 December 2026. Differences only; no force or boost value. A FAILED 
 | Range of the body-size correction, main file | addendum 7 | s = 1.5, 2, 3, 4.3, 6 pass for both functions; 8 misses for `standard`; 10 is out | the correction applies at grid points from s = 1.5 to 6, nowhere else. Fixed before the check 3 reference was seen |
 | Body-size changes at s = 0.3 to 2, existing runs, main file | addendum 9 | met 0.0021 vs 0.005 (unsub. 0.0035) | applied again to new runs |
 | The same at s = 0.5, 0.75, 1, down to r/32, main file | addendum 9 | met 0.0017 vs 0.005 (unsub. 0.0025) | Stage 2 went on |
+| Bodies alone by a spline in x, 4 cells | addendum 8 (no mark) | **not usable**: up to 0.028 from direct runs | replaced by direct runs in the peak, addendum 11: within 0.00005 |
+| Stage 2, 4 cells: M1, M2, M3a, M8, main file | PREDICTIONS_4 | passed 0.0009 vs 0.003; 0.0044 vs 0.010; 0.0011 vs 0.003; 0.00002 vs 0.001 (unsub. passed too) | |
 
 After the fact, not marks: with a floor of 0.0005 on both changes, A2 (ii) would miss 6/150 (main) and 7/150 (unsub.); scored as one value per point, 14/88 and 3/88.
 It fails under each of these readings.
