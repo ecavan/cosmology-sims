@@ -47,6 +47,9 @@ Kept from 24 December 2026. Differences only; no force or boost value. A FAILED 
 | Stage 2, 8 cells: M1, M2, M3b, M8, main file | PREDICTIONS_4 | passed 0.0009 vs 0.003; 0.0044 vs 0.010; 0.0003 vs 0.003; 0.00001 vs 0.001 (unsub. passed too: 0.0010, 0.0034, 0.0002, 0.00001) | M8 on direct runs alone also passed |
 | Stage 2, M9 off the grid | PREDICTIONS_4 | main passed 0.0013 vs 0.003; unsub. **FAILED** 0.0125, 2/16 (`simple`), passed 0.0022 (`standard`) | |
 | Bodies alone, 8 cells, 16 new points | addendum 12 | passed 0.00003 vs 0.001 | |
+| Main file after the M4b miss | addendum 18 | **deviation** from PREDICTIONS_4: the subtracted file stays the main one, by ruling | M4b stays FAILED |
+| Box 8 s to 16 s near s = 0.2, main file | addendum 18 | passed 0.0022 vs 0.005 (`simple`), 0.0010 (`standard`) | the change is the box error column there |
+| Box 8 s to 16 s at 7 values of s, main file, no mark | PREDICTIONS_4 | at most 0.0009 (`simple`), 0.0004 (`standard`); unsub. 0.0013, 0.0007 | without the runs near s = 0.2 the column would have been too small there |
 
 After the fact, not marks: with a floor of 0.0005 on both changes, A2 (ii) would miss 6/150 (main) and 7/150 (unsub.); scored as one value per point, 14/88 and 3/88.
 It fails under each of these readings.
