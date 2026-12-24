@@ -50,6 +50,10 @@ Kept from 24 December 2026. Differences only; no force or boost value. A FAILED 
 | Main file after the M4b miss | addendum 18 | **deviation** from PREDICTIONS_4: the subtracted file stays the main one, by ruling | M4b stays FAILED |
 | Box 8 s to 16 s near s = 0.2, main file | addendum 18 | passed 0.0022 vs 0.005 (`simple`), 0.0010 (`standard`) | the change is the box error column there |
 | Box 8 s to 16 s at 7 values of s, main file, no mark | PREDICTIONS_4 | at most 0.0009 (`simple`), 0.0004 (`standard`); unsub. 0.0013, 0.0007 | without the runs near s = 0.2 the column would have been too small there |
+| 16 against 8 cells at all 42 points above 0.01 where it can help | addenda 10 and 12 | passed: at most 0.0020 vs 0.005 (`simple`, 32 points), 0.0017 (`standard`, 10) | err_res there is max(abs(16 - 8), F) |
+| Body size at s = 0.65, 0.85, 0.95, theta = 0, 15, 30, no mark | addendum 12 | A + B at most 0.0017 (`simple`), 0.0011 (`standard`), all q | the 0.0055 minimum still stands at q = 0.1, by the strict reading of addendum 12 |
+| Body size at s = 15, 30, 60, no mark | addendum 12 | steps up to 0.0211 (`simple`, q = 1), 0.0034 (`standard`) | column larger than before for `simple` |
+| M4b at 1.93 a0, expected misses | addendum 19 | set at 16:53 EST, before this session had seen a score at 1.93 a0 | |
 
 After the fact, not marks: with a floor of 0.0005 on both changes, A2 (ii) would miss 6/150 (main) and 7/150 (unsub.); scored as one value per point, 14/88 and 3/88.
 It fails under each of these readings.
@@ -64,3 +68,7 @@ r/32 than the r/8 value at only 13 of 48 values (main, q = 0.1 left out); at s =
 After the fact, not marks: where the M4b misses come from (`simple`, small extra runs). Near s = 0.2 the imbalance does not fall from 4 to 8 cells, but in a box
 of 16 s instead of 8 s (4 cells) it is at most 0.0031 at the 24 points tested between s = 0.17 and 0.28, against up to 0.0072; eta changes by at most 0.0023 there. At s = 8.97 it falls from
 0.0110 to 0.0005 with 16 instead of 8 cells (4 s box); eta changes by at most 0.0019. So the first group is box size and the second mesh spacing.
+
+After the fact, not marks: the largest body-size steps at s = 15 and 30 (`simple`, q = 1, theta = 90) are single jumps of the runs with a smaller body, at the same body radius in units of r_M (0.94). At s = 15 the step from r/8 to r/16 is
+0.0120 with 8 cells per radius and 0.0007 with 16, so it is the mesh of the finer-body run and not the body size of the table. At s = 30 the same is likely but was not tested (it needs N = 1024). The registered column keeps the larger number.
+At theta = 180 deg, s = 1, 2, 3, the measured body-size error exceeds the table's column by at most 0.0004.
