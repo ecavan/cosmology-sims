@@ -33,6 +33,7 @@ Kept from 24 December 2026. Differences only; no force or boost value. A FAILED 
 | Check 3, one body, official (corrected at s = 3, 4.3, 10) | addenda 6, 7 | passed 0.0055 vs 0.010, 0/60 | our values were fixed before the reference was seen; the reference's stated accuracy is 0.001 |
 | Check 3, as the table is delivered (corrected at s = 1.5 to 6): the gate | addendum 7 | passed 0.0094 vs 0.010, 0/60 | gate met at every s. The largest is at s = 10, where the table is not corrected. Without any correction: the same 0.0094 |
 | Range of the body-size correction, main file | addendum 7 | s = 1.5, 2, 3, 4.3, 6 pass for both functions; 8 misses for `standard`; 10 is out | the correction applies at grid points from s = 1.5 to 6, nowhere else. Fixed before the check 3 reference was seen |
+| Body-size changes at s = 0.3 to 2, existing runs, main file | addendum 9 | met 0.0021 vs 0.005 (unsub. 0.0035) | applied again to new runs at s = 0.5, 0.75, 1 |
 
 After the fact, not marks: with a floor of 0.0005 on both changes, A2 (ii) would miss 6/150 (main) and 7/150 (unsub.); scored as one value per point, 14/88 and 3/88.
 It fails under each of these readings.
