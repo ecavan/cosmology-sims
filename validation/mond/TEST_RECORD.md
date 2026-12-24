@@ -60,6 +60,7 @@ Kept from 24 December 2026. Differences only; no force or boost value. A FAILED 
 | M4b at 2.06 a0, expected misses | addendum 22 | set before any score at 2.06 a0 known to this session | same terms as at 1.93 a0 |
 | Condition for dropping the 0.0055 minimum | addenda 12 and 22 | **NOT MET** 0.0022 vs 0.002 (`simple`) | the minimum stays; one direct r/32 run in the 8 s box decides, row and limit fixed before it |
 | Rule for the 0.0055 minimum | addendum 23 | **corrected** before the run: decided per function, not for both together | addendum 22 had misread the ruling; r/8 with 4 cells reported beside it |
+| Body-size minimum at 1.93 a0 | addendum 24 | set before check 3 at 1.93 a0 is compared and before the settling run | taken from check 3 at 1.93 a0, not from 1.8 a0; settled per function |
 
 After the fact, not marks: with a floor of 0.0005 on both changes, A2 (ii) would miss 6/150 (main) and 7/150 (unsub.); scored as one value per point, 14/88 and 3/88.
 It fails under each of these readings.
