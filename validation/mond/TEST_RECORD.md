@@ -23,6 +23,21 @@ Kept from 24 December 2026. Differences only; no force or boost value. A FAILED 
 | A1, first wording | not run as a test | **FAILED** 0.0146 vs 0.002, 30/66 | scored from runs already seen. Confounded because the two sides had different cells (8 and 4 per radius). Replaced by A1b |
 | A2 (i) resolution, 8 to 16 cells | addendum 5 | met 0.0019 vs 0.005 (unsub. 0.0044) | |
 | A2 (ii) resolution, halving | addendum 5 | **FAILED** 31/150 (unsub. 11/150) | replaced by A2b: the source ended at different distances on the three meshes |
+| A2b (i) resolution, 8 to 16 cells, matched edge | addendum 6 | passed 0.0017 vs 0.005, 0/176 (unsub. 0.0042) | |
+| A2b (ii) resolution, halving | addendum 6 | **FAILED** 27/150 (unsub. 6/150) | stays FAILED; by the rule set before the run, work went on. No extrapolation in resolution is made |
+| J1 size, r/16 to r/32, s = 3, 4.3 | addendum 6 | passed 0.0016 vs 0.005, 0/112 (unsub. **FAILED** 0.0059, 3/112) | |
+| J2 rate | addendum 6 | **FAILED** 39/160, of which 36 at s = 10 (unsub. **FAILED** 62/160) | the rate is not established; the body-size error is doubled |
+| J3 size step in the 2 s and 4 s boxes | addendum 6 | passed 0.0005 vs 0.002, 0/160 (unsub. **FAILED** 0.00201, 2/160) | |
+| J4 order | addendum 6 | **FAILED** median -0.10 vs 0.74; 26 of 83 have no order (unsub. **FAILED** -9.2; 46 of 101) | as J2 |
+| A1b size step in the 4 s and 8 s boxes, 4 cells | addendum 6 | passed 0.0001 vs 0.002, 0/132 (unsub. 0.0001) | |
+| Check 3, one body | addendum 6 | our 60 values fixed on 24 December 2026, before the reference was seen | comparison not made yet |
 
 After the fact, not marks: with a floor of 0.0005 on both changes, A2 (ii) would miss 6/150 (main) and 7/150 (unsub.); scored as one value per point, 14/88 and 3/88.
 It fails under each of these readings.
+
+Without a mark (addendum 6): resolution error floor F = 0.0020, from A2b; the spot check at s = 0.3, 1, 30 gives at most 0.0004 and leaves it there.
+12 against 6 empty layers in the 8 s box: at most 0.0001, both files. At s = 10 with q = 0.1 (reported, not required) the r/16 to r/32 step is at most
+0.0046 (unsub. 0.055) and misses the rate at 10 of 16 values (unsub. 13 of 16).
+
+After the fact, not marks: at s = 10 the step from r/16 to r/32 often has the opposite sign to the step from r/8 to r/16. There the r/16 value is closer to
+r/32 than the r/8 value at only 13 of 48 values (main, q = 0.1 left out); at s = 3 and 4.3 at 105 of 112.
