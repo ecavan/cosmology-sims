@@ -63,6 +63,16 @@ Kept from 24 December 2026. Differences only; no force or boost value. A FAILED 
 | Body-size minimum at 1.93 a0 | addendum 24 | set before check 3 at 1.93 a0 is compared and before the settling run | taken from check 3 at 1.93 a0, not from 1.8 a0; settled per function |
 | Extra one-body points at 1.93 a0, s = 0.6 to 1.3, theta = 0, 15, 30 | addendum 25 | set before the comparison, mark 0.010 | the body-size minimum is taken over them if the reference is fixed in time |
 | Place of the settling run at 1.93 a0 | addendum 26 | set before the check 3 values at 1.93 a0 are committed | at s = 1, theta = 0 and at the point of the largest difference; all must pass, per function |
+| Q1 8 to 16 cells, 8 s box, second machine, 1.8 a0, main file | addendum 13 | passed 0.0017 vs 0.005, 0/416 at s = 3 and 4.3; 0.0020, 0/150 at 75 points above 0.01 (unsub. 0.0042 at s = 3 and 4.3) | entered late, addendum 27 |
+| Q2 size, r/16 to r/32, s up to 4.3, 1.8 a0 | addendum 13 | passed 0.0015 vs 0.005, 0/320 (unsub. 0.0060, 5/320 above) | entered late |
+| Q3 rate, 1.8 a0 | addendum 13 | **FAILED** 98/560: 3 at s = 4.3, 12 at 6, 30 at 8, 53 at 10 (unsub. 151/560) | entered late; missing from the table files of 18:07 EST. As J2: no rate is used |
+| Q4 momentum at r/32, 1.8 a0 | addendum 13 | **FAILED** 0.0080 vs 0.005, 11/280: 8 at s = 1 (`simple`), 3 at s = 8, q = 0.1 (unsub. 257/280) | entered late; missing from the same files. At s = 1 the 4 s box makes it: at most 0.0004 in an 8 s box, where eta changes by up to 0.0041; the table uses 8 s there |
+| Body-size column at 6 < s <= 10, 1.8 a0 | addendum 14 | **deviation**, an error of this session: built from the 2 s box runs instead of the registered 4 s runs | registered column larger by at most 0.0022 (`simple`), 0.0009 (`standard`); no further point above 0.01. Next build: the larger of the two (addendum 27) |
+| Direct check of the body-size correction, s = 1.5 to 6, 1.8 a0 | addenda 13, 14 | **not made** when the table was called final | result goes into the rebuild |
+| Status of the 1.8 a0 table | addendum 27 | **not final** until rebuilt | one rebuild, after the r/32 comparison and the 16-cell runs at q = 1; the files of 18:07 EST are kept |
+| Body-size runs A1 and A2 at the grid s from 5.58 to 60, 1.93 a0 | addendum 27 | set after the errors at 1.8 a0 had been seen, before any of these runs | replaces a bound by measurements; can lower an error column. No new mark |
+| r/8 at s = 1.572 and 1.842; r/16 error doubled at s = 4.3 and 6; F = 0.0025, 1.93 a0 | addendum 27 | set after the body-size scores at 1.93 a0 had been seen | F is measured at 1.93 a0, not borrowed |
+| A stop inside the 2.06 a0 table | addendum 27 | ends that table only | 8 and 16 cells at its missed points |
 
 After the fact, not marks: with a floor of 0.0005 on both changes, A2 (ii) would miss 6/150 (main) and 7/150 (unsub.); scored as one value per point, 14/88 and 3/88.
 It fails under each of these readings.
