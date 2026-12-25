@@ -73,6 +73,14 @@ Kept from 24 December 2026. Differences only; no force or boost value. A FAILED 
 | Body-size runs A1 and A2 at the grid s from 5.58 to 60, 1.93 a0 | addendum 27 | set after the errors at 1.8 a0 had been seen, before any of these runs | replaces a bound by measurements; can lower an error column. No new mark |
 | r/8 at s = 1.572 and 1.842; r/16 error doubled at s = 4.3 and 6; F = 0.0025, 1.93 a0 | addendum 27 | set after the body-size scores at 1.93 a0 had been seen | F is measured at 1.93 a0, not borrowed |
 | A stop inside the 2.06 a0 table | addendum 27 | ends that table only | 8 and 16 cells at its missed points |
+| Settling run, one body at r/32 in the 8 s box, s = 1, theta = 0, 1.8 a0 | addenda 22, 23 | **met** for both functions: 0.0012 (`simple`), 0.0004 (`standard`) vs 0.002; r/8 with 4 cells beside it 0.0057, 0.0045 | the 0.0055 minimum is replaced by the measured column, which does not cover values carried below q = 0.1 |
+| Direct check of the body-size correction, s = 1.5 to 6, 1.8 a0 | addenda 13, 14 | passed 0.0001 vs 0.002, 0/468 for each function; without the correction r/8 differs by up to 0.0147 (`simple`), 0.0076 (`standard`) | the table stands; does not test r/16 against smaller bodies |
+| Body-size column at q = 1, s = 15, 30, 60, 1.8 a0, main file | addendum 28 | **changed after the result was seen**: steps from 16 cells per radius in place of 8. It lowers the column | with 8 cells the r/16 and r/32 bodies are under-resolved; the r/8 table value moves by at most 0.00003 |
+| The 1.8 a0 table files | addenda 27, 28 | rebuilt once, 25 December; summed error above 0.01 at 434 (`simple`), 141 (`standard`) of 2548, before 580 and 162 | table values unchanged; the files of 24 December, 18:07 EST, are kept. M4b (`simple`), M5, Q3 and Q4 stay FAILED |
+| Body-size runs A1 at 1.93 a0, Q3 and Q4, no new mark | addenda 13, 27 | **FAILED** Q3 196/560, Q4 9/280 | five of the seven separations were completed after the deadline |
+| Late A1 and A2 separations, 1.93 a0 | addendum 28 | **deviation**: deadline of 25 December, 08:30 EST, missed. The larger of the old column and the late measurement counts | set without knowing its effect on the table; A2 still running when it was written |
+| Where the 1.93 a0 table was assembled | addendum 28 | **deviation**: on a laptop, not on the machine that made the runs | arithmetic on finished rows, no solve |
+| M4b and M5 at 2.06 a0, main file | addenda 22, 27 | **FAILED** M4b 0.0091 vs 0.005, 73/1911 (`simple`), 0.0069, 1/1911 (`standard`); M5 0.0178 vs 0.010, 5/2548, and 0.0168, 7/2548 | table stopped, **incomplete and unused**; box and body-size columns owed before the freeze. F = 0.0025 |
 
 After the fact, not marks: with a floor of 0.0005 on both changes, A2 (ii) would miss 6/150 (main) and 7/150 (unsub.); scored as one value per point, 14/88 and 3/88.
 It fails under each of these readings.
