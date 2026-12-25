@@ -81,6 +81,24 @@ Kept from 24 December 2026. Differences only; no force or boost value. A FAILED 
 | Late A1 and A2 separations, 1.93 a0 | addendum 28 | **deviation**: deadline of 25 December, 08:30 EST, missed. The larger of the old column and the late measurement counts | set without knowing its effect on the table; A2 still running when it was written |
 | Where the 1.93 a0 table was assembled | addendum 28 | **deviation**: on a laptop, not on the machine that made the runs | arithmetic on finished rows, no solve |
 | M4b and M5 at 2.06 a0, main file | addenda 22, 27 | **FAILED** M4b 0.0091 vs 0.005, 73/1911 (`simple`), 0.0069, 1/1911 (`standard`); M5 0.0178 vs 0.010, 5/2548, and 0.0168, 7/2548 | table stopped, **incomplete and unused**; box and body-size columns owed before the freeze. F = 0.0025 |
+| **1.93 a0, full scores.** M4b momentum, 8 cells, main file | PREDICTIONS_4, addenda 16 to 21 | **FAILED** `simple` 0.0098 vs 0.005, 86/1911: 84 at s = 0.17 to 0.24, 2 at s = 7.66; `standard` passed 0.0044, 0/1911 | runs stopped, as registered; went on by addendum 21: at the 2 points 16 cells bring the residual to at most 0.0015, eta changes by at most 0.0020. Stays FAILED |
+| M5 4 to 8 cells, 1.93 a0, main file | PREDICTIONS_4 | **FAILED** 0.0217 vs 0.010, 9/2548 (`simple`); 0.0132, 2/2548 (`standard`) | recorded, does not stop the work (addendum 10) |
+| M4a and M5, 1.93 a0, unsub. | PREDICTIONS_4 | **FAILED** M4a 0.087 vs 0.02, 180/1911 (`simple`), 0.071, 44/1911 (`standard`); M5 0.087 vs 0.010, 365/2548, and 0.065, 228/2548 | |
+| M1, M2, M8, 1.93 a0, 8 cells, main file | PREDICTIONS_4 | passed 0.0009 vs 0.003; 0.0040 vs 0.010; 0.00001 vs 0.001 (unsub. passed too: 0.0010, 0.0031, 0.00001) | the 4-cell grid passed the same marks, both files |
+| M9 off the grid, 1.93 a0 | PREDICTIONS_4 | main passed 0.0017 vs 0.003; unsub. **FAILED** 0.0084, 2/16 (`simple`), passed 0.0027 (`standard`) | |
+| Bodies alone outside the direct range, 1.93 a0, no mark | addendum 16 | at most 0.00004 with 8 cells, 0.0002 with 4 | |
+| Box 8 s to 16 s, 1.93 a0, main file | addenda 17, 18 | passed 0.0020 vs 0.005 (`simple`), 0.0009 (`standard`) | sets the box error column |
+| Q2 size, r/16 to r/32, s up to 4.3, 1.93 a0 | addendum 13 | passed 0.0028 vs 0.005, 0/320 (unsub. 0.0062, 6/320 above) | |
+| Q3 rate, 1.93 a0 | addendum 13 | **FAILED** 101/560: 1 at s = 4.3 (`standard`), 15 at 6, 38 at 8, 47 at 10 (unsub. 161/560) | r/16 error doubled at s = 4.3 and 6 |
+| Q4 momentum at r/32, 1.93 a0 | addendum 13 | **FAILED** 0.0061 vs 0.005, 8/280, all at s = 1 (`simple`) (unsub. 256/280) | r/8 kept at s = 1.572 and 1.842 |
+| Where r/16 may be used, 1.93 a0 | addendum 14 | s = 6 passes; 8 misses for `standard`, 10 for both | r/8 kept above s = 6 |
+| Body-size runs A1 and A2 complete, 16 separations from s = 5.58 to 60, 1.93 a0, Q3 and Q4, no new mark | addenda 13, 27, 28 | **FAILED** Q3 419/1280, Q4 0.0109, 13/640 (unsub. 639/1280, 580/640) | includes the A1 counts above. 14 separations completed after the deadline; rule of addendum 28 applied once |
+| Resolution floor, 1.93 a0, no mark | addenda 6, 18 | 16 against 8 cells at most 0.0023 at 88 points | F = 0.0025 |
+| 16 against 8 cells at 36 points above 0.01 where it can help, 1.93 a0 | addenda 10, 12 | passed: at most 0.0020 vs 0.005 (`simple`, 20 points; `standard`, 16) | |
+| Check 3, one body against the independent solve, 1.93 a0 | addenda 18, 25 | passed 0.0098 vs 0.010, 0/82 (`simple`, at s = 10, **a small margin**); `standard` 0.0045 | our values were fixed before the reference was seen |
+| Settling run, 1.93 a0, s = 1, theta = 0 | addenda 24 to 26 | **met** for both functions: 0.0007 (`simple`), 0.0003 (`standard`) vs 0.002 | no minimum in the body-size column; it does not cover values carried below q = 0.1 |
+| The 1.93 a0 table | addenda 27, 28 | summed error above 0.01 at 683 (`simple`), 281 (`standard`) of 2548; 18 and 0 of them at s <= 5; largest 0.039, 0.034 | before the late separations 655 and 192. M4b (`simple`), M5, Q3 and Q4 stay FAILED. Not frozen |
+| The 1.8 a0 table, second build | addendum 28 | accepted by ruling of 25 December as the final 1.8 a0 table, with 434 (`simple`) and 141 (`standard`) points above 0.01 | the failed marks stay FAILED. Confirmed: the 16-cell steps at q = 1 go into the main file only, and at 1.8 a0 only |
 
 After the fact, not marks: with a floor of 0.0005 on both changes, A2 (ii) would miss 6/150 (main) and 7/150 (unsub.); scored as one value per point, 14/88 and 3/88.
 It fails under each of these readings.
