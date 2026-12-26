@@ -107,6 +107,9 @@ Kept from 24 December 2026. Differences only; no force or boost value. A FAILED 
 | M1, M2, M8, M9, 2.06 a0, 8 cells, main file | PREDICTIONS_4 | passed 0.0009 vs 0.003; 0.0037 vs 0.010; 0.00001 vs 0.001; 0.0020 vs 0.003 | the 4-cell grid passed M1, M2 and M8 too |
 | M4a, M5 and M9, 2.06 a0, unsub. | PREDICTIONS_4 | **FAILED** M4a 0.113 vs 0.02, 166/1911 (`simple`), 0.095, 42/1911 (`standard`); M5 0.089 vs 0.010, 352/2548, and 0.062, 211/2548; M9 0.0097 vs 0.003, 2/16 (`simple`), passed 0.0025 (`standard`) | |
 | Error columns of the 2.06 a0 table | addendum 29 | **deviation** from addendum 18: measured at 2.06 a0, not borrowed from 1.93 a0 | rules set before the table was assembled. Its values have no body-size correction, unlike the other two fields; not ruled yet |
+| Check 3, one body against the independent solve, 2.06 a0 | addendum 30 | **FAILED** `simple` 0.01002 vs 0.010, 1/41, at s = 10, theta = 180; `standard` passed 0.0064, 0/41 | stays FAILED. Addendum 29 says that the check was not made; it was made after it. Body size: 0.0008 there with the step to r/16, no mark |
+| Body-size minimum at 2.06 a0 | addendum 30 | **set after that result was seen**: at least 0.0077 at q = 0.1, theta below 45 deg, s = 0.5 to 1.5, both functions | can only raise the error; a later settling run may lift it |
+| The 2.06 a0 table | addenda 29, 30 | summed error above 0.01 at 687 (`simple`), 261 (`standard`) of 2548; before the minimum 666 and 240 | flagged and counted. M4b, M5, Q3, Q4 and check 3 (`simple`) stay FAILED. Not frozen |
 
 After the fact, not marks: with a floor of 0.0005 on both changes, A2 (ii) would miss 6/150 (main) and 7/150 (unsub.); scored as one value per point, 14/88 and 3/88.
 It fails under each of these readings.
