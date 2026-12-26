@@ -99,6 +99,14 @@ Kept from 24 December 2026. Differences only; no force or boost value. A FAILED 
 | Settling run, 1.93 a0, s = 1, theta = 0 | addenda 24 to 26 | **met** for both functions: 0.0007 (`simple`), 0.0003 (`standard`) vs 0.002 | no minimum in the body-size column; it does not cover values carried below q = 0.1 |
 | The 1.93 a0 table | addenda 27, 28 | summed error above 0.01 at 683 (`simple`), 281 (`standard`) of 2548; 18 and 0 of them at s <= 5; largest 0.039, 0.034 | before the late separations 655 and 192. M4b (`simple`), M5, Q3 and Q4 stay FAILED. Not frozen |
 | The 1.8 a0 table, second build | addendum 28 | accepted by ruling of 25 December as the final 1.8 a0 table, with 434 (`simple`) and 141 (`standard`) points above 0.01 | the failed marks stay FAILED. Confirmed: the 16-cell steps at q = 1 go into the main file only, and at 1.8 a0 only |
+| Entries of a table with summed error above 0.01 | addendum 29 | **changed after the counts were known**: flagged and counted, not refused; the value is used unchanged | refusing runs only as a labelled robustness variant. The same at 1.80, 1.93 and 2.06 a0 |
+| Box 8 s to 16 s, 2.06 a0, main file | addenda 18, 28 | passed 0.0019 vs 0.005 (`simple`), 0.0008 (`standard`) | sets the box error column |
+| Q2 size, r/16 to r/32, s up to 4.3, 2.06 a0 | addendum 13 | passed 0.0029 vs 0.005, 0/320 (unsub. 0.0068, 6/320 above) | |
+| Q3 rate, 2.06 a0 | addendum 13 | **FAILED** 106/560: 1 at s = 3 and 3 at 4.3 (`standard`), 18 at 6, 38 at 8, 46 at 10 (unsub. 176/560) | r/8 is used at every s |
+| Q4 momentum at r/32, 2.06 a0 | addendum 13 | **FAILED** 0.0053 vs 0.005, 3/280, all at s = 1 (`simple`) (unsub. 257/280) | |
+| M1, M2, M8, M9, 2.06 a0, 8 cells, main file | PREDICTIONS_4 | passed 0.0009 vs 0.003; 0.0037 vs 0.010; 0.00001 vs 0.001; 0.0020 vs 0.003 | the 4-cell grid passed M1, M2 and M8 too |
+| M4a, M5 and M9, 2.06 a0, unsub. | PREDICTIONS_4 | **FAILED** M4a 0.113 vs 0.02, 166/1911 (`simple`), 0.095, 42/1911 (`standard`); M5 0.089 vs 0.010, 352/2548, and 0.062, 211/2548; M9 0.0097 vs 0.003, 2/16 (`simple`), passed 0.0025 (`standard`) | |
+| Error columns of the 2.06 a0 table | addendum 29 | **deviation** from addendum 18: measured at 2.06 a0, not borrowed from 1.93 a0 | rules set before the table was assembled. Its values have no body-size correction, unlike the other two fields; not ruled yet |
 
 After the fact, not marks: with a floor of 0.0005 on both changes, A2 (ii) would miss 6/150 (main) and 7/150 (unsub.); scored as one value per point, 14/88 and 3/88.
 It fails under each of these readings.
