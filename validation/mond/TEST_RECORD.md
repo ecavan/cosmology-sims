@@ -110,6 +110,9 @@ Kept from 24 December 2026. Differences only; no force or boost value. A FAILED 
 | Check 3, one body against the independent solve, 2.06 a0 | addendum 30 | **FAILED** `simple` 0.01002 vs 0.010, 1/41, at s = 10, theta = 180; `standard` passed 0.0064, 0/41 | stays FAILED. Addendum 29 says that the check was not made; it was made after it. Body size: 0.0008 there with the step to r/16, no mark |
 | Body-size minimum at 2.06 a0 | addendum 30 | **set after that result was seen**: at least 0.0077 at q = 0.1, theta below 45 deg, s = 0.5 to 1.5, both functions | can only raise the error; a later settling run may lift it |
 | The 2.06 a0 table | addenda 29, 30 | summed error above 0.01 at 687 (`simple`), 261 (`standard`) of 2548; before the minimum 666 and 240 | flagged and counted. M4b, M5, Q3, Q4 and check 3 (`simple`) stay FAILED. Not frozen |
+| Energy of orbits in the table as read, `simple`, 1.93 a0, 95 % within 2 % | addendum 31 | **FAILED** at every alpha but 0: 0.8210 +- 0.0010 (-0.5), 0.8789 +- 0.0007 (0.5), 0.8251 +- 0.0004 (1), 0.7948 +- 0.0002 (1.5); control 1.0000; n = 192,000 each | the radial and tangential entries do not come from one potential; 98 to 100 % of it within the quoted errors |
+| Off-grid check of the potential fit, `simple`, 1.93 a0 | addendum 31 | **FAILED** 0.0035 vs 0.003, 2/16, mean 0.00084 +- 0.00027 | used in the simulations as it stands, by ruling. The table as read passes, 0.0007, 0/16 |
+| Energy of orbits in the potential fit, `simple`, 1.80, 1.93 and 2.06 a0 | addendum 31 | passed at every alpha and in every cell; lowest alpha 0.9982 +- 0.0001 (1.80, 1.93), 0.9983 +- 0.0001 (2.06); n = 192,000 each | `standard` not checked |
 
 After the fact, not marks: with a floor of 0.0005 on both changes, A2 (ii) would miss 6/150 (main) and 7/150 (unsub.); scored as one value per point, 14/88 and 3/88.
 It fails under each of these readings.
